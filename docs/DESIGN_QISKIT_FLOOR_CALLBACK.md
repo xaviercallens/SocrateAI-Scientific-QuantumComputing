@@ -1,7 +1,7 @@
 # Design Spec — Callback `check_reported_energy` pour Qiskit 2.x & `qiskit-alice-bob-provider` (QC1-P4.2 + Issue #81)
 
-**Statut (2026-12-14) :** **Spécification de design uniquement — non implémenté.**  
-L'implémentation est bloquée jusqu'à l'ouverture de la porte humaine `H-GO-1`, la formalisation de la borne finie-$N$ (QC1-P4.1) et le pré-enregistrement `prereg/QC1-P4.json`. Toute PR vers `Alice-Bob-SW/qiskit-alice-bob-provider` est en outre soumise à la porte externe `H-EXT` ([`../AGENTS.md`](../AGENTS.md)).
+**Statut (2026-12-14) :** **Implémenté localement dans [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) sous le pré-enregistrement scellé [`prereg/QC1-P4.json`](../prereg/QC1-P4.json) (`tag prereg/qc1-P4`, `proposed tier N / A-cond — awaiting H-TIER`).**  
+Toute PR externe vers `Alice-Bob-SW/qiskit-alice-bob-provider` (notamment le patch local vérifié [`patches/qiskit_alice_bob_provider_issue81.patch`](../solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch) pour l'Issue #81) demeure strictement verrouillée derrière la porte humaine **`H-EXT`** ([`../AGENTS.md`](../AGENTS.md)).
 
 ---
 

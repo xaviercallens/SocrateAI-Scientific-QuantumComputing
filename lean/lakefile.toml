@@ -1,0 +1,7 @@
+name = "CatCircuits"
+version = "0.1.0"
+defaultTargets = ["CatCircuits"]
+
+[[lean_lib]]
+name = "CatCircuits"
+srcDir = "."

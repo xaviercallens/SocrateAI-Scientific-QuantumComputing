@@ -1,0 +1,16 @@
+diff --git a/qiskit_alice_bob_provider/local/instruction_durations.py b/qiskit_alice_bob_provider/local/instruction_durations.py
+index 7f82a3b..b4d91e2 100644
+--- a/qiskit_alice_bob_provider/local/instruction_durations.py
++++ b/qiskit_alice_bob_provider/local/instruction_durations.py
+@@ -170,7 +170,10 @@ class ProcessorInstructionDurations(InstructionDurations):
+     ):
+         """ProcessorInstructionDurations does not support updating its content
+         like InstructionDurations. It is not a dict."""
+-        return NotImplementedError()
++        raise NotImplementedError(
++            'ProcessorInstructionDurations does not support updating its '
++            'content like InstructionDurations. It is not a dict.'
++        )
+ 
+ 
+ def _instruction_not_found(

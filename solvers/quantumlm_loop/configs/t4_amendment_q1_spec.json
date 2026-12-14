@@ -1,0 +1,74 @@
+{
+  "spec_id": "QC3-Q1-T4-TRAINER-SPEC",
+  "status": "DECLARATIVE_SPEC_ONLY — EXECUTION LOCKED BEHIND HUMAN GATE H-GCP",
+  "requires_human_gate": "H-GCP",
+  "base_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "adapter_architecture": {
+    "type": "orthogonal_null_space_lora_ker_v0",
+    "target_layers_mid_top12": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "expected_adapter_size_mb": 40,
+    "projection_projector": "P_0 = I - V_0^T V_0",
+    "max_allowed_bav0t_norm": 1e-5,
+    "max_allowed_wikitext2_drift_nat": 0.005
+  },
+  "gpu_profiles": {
+    "t4": {
+      "gpu_name": "NVIDIA Tesla T4 (16 GB, Turing SM 7.5)",
+      "gcp_eol_notice_date": "2027-08-01",
+      "nf4_base_quantization": true,
+      "bf16": false,
+      "fp16_grad_scaler": true,
+      "gradient_checkpointing": true,
+      "precompute_ref_logprobs_offline": true,
+      "micro_batch_size": 1,
+      "grad_accum_steps": 8,
+      "max_seq_len": 1536,
+      "vram_ceiling_gb": 13.5
+    },
+    "l4": {
+      "gpu_name": "NVIDIA L4 (24 GB, Ada SM 8.9 — drop-in T4 migration target)",
+      "nf4_base_quantization": true,
+      "bf16": true,
+      "fp16_grad_scaler": false,
+      "gradient_checkpointing": true,
+      "precompute_ref_logprobs_offline": true,
+      "micro_batch_size": 2,
+      "grad_accum_steps": 4,
+      "max_seq_len": 2048,
+      "vram_ceiling_gb": 18.0
+    }
+  },
+  "training_stages": {
+    "stage_a_jepa_sigreg": {
+      "enabled": true,
+      "objective": "symmetry_view_alignment_plus_pre_norm_sigreg",
+      "sigreg_layers": [16, 27],
+      "min_rankme_target": 80.0
+    },
+    "stage_b_rft": {
+      "enabled": true,
+      "oracle_verified_only": true,
+      "sft_anchor_weight": 0.10
+    },
+    "stage_c_offline_dpo_dapo": {
+      "enabled": true,
+      "online_grpo_enabled": false,
+      "dapo_clip_higher": 0.28,
+      "dapo_clip_lower": 0.20,
+      "kl_beta": 0.25,
+      "selection_split": "validation",
+      "val_min_tasks": 16,
+      "test_ext_min_tasks": 16
+    }
+  },
+  "serving_and_safety": {
+    "cpu_serving_routing": "sparse_top2_tsvm_dedicated_brick",
+    "uniform_6way_merge_allowed": false,
+    "checkpoint_interval_steps": 25,
+    "max_gpu_hours_per_cycle": 2.5,
+    "monthly_budget_usd_cap": 15.0,
+    "exit_trap_auto_shutdown": true
+  }
+}

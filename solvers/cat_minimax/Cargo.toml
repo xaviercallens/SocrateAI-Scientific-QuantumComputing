@@ -1,0 +1,8 @@
+[package]
+name = "cat_minimax"
+version = "0.1.0"
+edition = "2021"
+description = "Continuous cat-qubit physics, LDPC-cat & Elevator codes, and Dual-Scale Minimax Regret (frustopt) resource estimator calibrated on Alice & Bob 2023-2026 benchmarks (QC2-P2 / W1)."
+license = "Apache-2.0 OR MIT"
+
+[dependencies]

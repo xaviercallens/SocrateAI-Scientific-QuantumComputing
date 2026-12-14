@@ -1,0 +1,171 @@
+{
+  "prereg_id": "QC2-P3",
+  "julia_version": "1.11.4",
+  "upstream_dislou_commit": "01860e5977ba356c2c4741fa4c62f4256ee7dfd5",
+  "q2_08_hybrid_schur": {
+    "well_conditioned_mode": "diagonal",
+    "well_conditioned_kappa_V": 1.2174697129376799e+01,
+    "well_conditioned_overhead_ratio": -1.7682276020498395e-02,
+    "near_ep_eps": 1.0000000000000001e-18,
+    "near_ep_kappa_V": 1.7156570009030464e+16,
+    "near_ep_unitarity_defect": 0.0000000000000000e+00,
+    "near_ep_schur_rel_error": 7.1476709107996548e-16,
+    "exact_jordan_ep_schur_rel_error": 7.1476709107996548e-16,
+    "naive_diagonal_failed_or_degraded": true,
+    "naive_near_ep_1e15_rel_error": 9.7297297297297292e-01
+  },
+  "q2_09_nonnormal_and_first_passage": {
+    "two_mode_cat_dim_full": 60,
+    "two_mode_cat_dim_reduced": 20,
+    "segment_time": 2.5000000000000000e-01,
+    "departure_from_normality_fro": 9.2033735926774920e+00,
+    "numerical_abscissa": -3.2832002683118285e-03,
+    "coupling_norm_T12": 5.8248497057206414e+00,
+    "fast_subspace_init_norm": 9.3362943454331590e-02,
+    "true_state_trunc_error": 1.4033843268973294e-02,
+    "certified_state_trunc_upper_bound": 6.9563521751825008e-02,
+    "true_survival_trunc_error": 1.8374674442434014e-04,
+    "certified_survival_trunc_upper_bound": 1.4396612706216666e-01,
+    "unordered_negative_control_init_norm": 9.9999499567358952e-01,
+    "ep_model_params": {
+      "g": 4.0000000000000000e+00,
+      "gamma1": 2.0000000000000001e-01,
+      "gamma2": 2.0000000000000000e+00,
+      "eps_ep": 0.0000000000000000e+00
+    },
+    "ep_first_passage_brackets": [{
+  "u_threshold": 1.0000000000000001e-15,
+  "t_lo": 9.8184894409079071e+00,
+  "t_hi": 9.8184894409079124e+00,
+  "bracket_width": 5.3290705182007514e-15,
+  "s_at_t_lo_lower": 1.0000000000000129e-15,
+  "s_at_t_hi_upper": 9.9999999999999160e-16
+}, {
+  "u_threshold": 9.9999999999999998e-13,
+  "t_lo": 8.0838104088452649e+00,
+  "t_hi": 8.0838104088452702e+00,
+  "bracket_width": 5.3290705182007514e-15,
+  "s_at_t_lo_lower": 1.0000000000000081e-12,
+  "s_at_t_hi_upper": 9.9999999999998706e-13
+}, {
+  "u_threshold": 1.0000000000000001e-09,
+  "t_lo": 6.3264632444147058e+00,
+  "t_hi": 6.3264632444147084e+00,
+  "bracket_width": 2.6645352591003757e-15,
+  "s_at_t_lo_lower": 1.0000000000000052e-09,
+  "s_at_t_hi_upper": 9.9999999999999489e-10
+}, {
+  "u_threshold": 9.9999999999999995e-07,
+  "t_lo": 4.5301493308593708e+00,
+  "t_hi": 4.5301493308593734e+00,
+  "bracket_width": 2.6645352591003757e-15,
+  "s_at_t_lo_lower": 1.0000000000000038e-06,
+  "s_at_t_hi_upper": 9.9999999999999381e-07
+}, {
+  "u_threshold": 1.0000000000000000e-03,
+  "t_lo": 2.6482995288353650e+00,
+  "t_hi": 2.6482995288353663e+00,
+  "bracket_width": 1.3322676295501878e-15,
+  "s_at_t_lo_lower": 1.0000000000000026e-03,
+  "s_at_t_hi_upper": 9.9999999999999785e-04
+}, {
+  "u_threshold": 2.5000000000000000e-01,
+  "t_lo": 9.0449830862530445e-01,
+  "t_hi": 9.0449830862530478e-01,
+  "bracket_width": 3.3306690738754696e-16,
+  "s_at_t_lo_lower": 2.5000000000000011e-01,
+  "s_at_t_hi_upper": 2.4999999999999989e-01
+}, {
+  "u_threshold": 5.0000000000000000e-01,
+  "t_lo": 6.0515572316379262e-01,
+  "t_hi": 6.0515572316379296e-01,
+  "bracket_width": 3.3306690738754696e-16,
+  "s_at_t_lo_lower": 5.0000000000000022e-01,
+  "s_at_t_hi_upper": 4.9999999999999983e-01
+}, {
+  "u_threshold": 9.0000000000000002e-01,
+  "t_lo": 2.1989365514334858e-01,
+  "t_hi": 2.1989365514334866e-01,
+  "bracket_width": 8.3266726846886741e-17,
+  "s_at_t_lo_lower": 9.0000000000000002e-01,
+  "s_at_t_hi_upper": 9.0000000000000002e-01
+}, {
+  "u_threshold": 9.9999999900000003e-01,
+  "t_lo": 4.9999998610903348e-09,
+  "t_hi": 4.9999998610903373e-09,
+  "bracket_width": 2.4815418376590830e-24,
+  "s_at_t_lo_lower": 9.9999999900000003e-01,
+  "s_at_t_hi_upper": 9.9999999900000003e-01
+}, {
+  "u_threshold": 9.9999999999900002e-01,
+  "t_lo": 4.9998893914018918e-12,
+  "t_hi": 4.9998893914018942e-12,
+  "bracket_width": 2.4233807008389483e-27,
+  "s_at_t_lo_lower": 9.9999999999900002e-01,
+  "s_at_t_hi_upper": 9.9999999999900002e-01
+}, {
+  "u_threshold": 9.9999999999999900e-01,
+  "t_lo": 4.9960036108132060e-15,
+  "t_hi": 4.9960036108132084e-15,
+  "bracket_width": 2.3665827156630354e-30,
+  "s_at_t_lo_lower": 9.9999999999999900e-01,
+  "s_at_t_hi_upper": 9.9999999999999900e-01
+}],
+    "cat_small_first_passage_brackets": [{
+  "u_threshold": 9.9999999999999998e-13,
+  "t_lo": 1.3982949521382025e+02,
+  "t_hi": 1.3982949521382034e+02,
+  "bracket_width": 8.5265128291212022e-14
+}, {
+  "u_threshold": 9.9999999999999995e-07,
+  "t_lo": 6.6780755370129796e+01,
+  "t_hi": 6.6780755370129839e+01,
+  "bracket_width": 4.2632564145606011e-14
+}, {
+  "u_threshold": 5.0000000000000000e-01,
+  "t_lo": 9.1335753174770351e-01,
+  "t_hi": 9.1335753174770384e-01,
+  "bracket_width": 3.3306690738754696e-16
+}, {
+  "u_threshold": 9.9999999999900002e-01,
+  "t_lo": 1.2277891966160642e-12,
+  "t_hi": 1.2277891966160648e-12,
+  "bracket_width": 6.0584517520973707e-28
+}]
+  },
+  "q2_10_krylov_quantics_scaling": [{
+  "alpha_sq": 1.0000000000000000e+01,
+  "fock_dim": 64,
+  "quantics_bits": 6,
+  "dense_schur_ms": 6.1456350000000004e+00,
+  "dense_bytes": 196608,
+  "krylov_schur_ms": 3.7615799999999999e-01,
+  "krylov_bytes": 33072,
+  "quantics_mpo_bytes": 55296,
+  "krylov_vs_dense_speedup": 1.6337908538433318e+01,
+  "quantics_vs_dense_mem_ratio": 2.8125000000000000e-01
+}, {
+  "alpha_sq": 2.0000000000000000e+01,
+  "fock_dim": 128,
+  "quantics_bits": 7,
+  "dense_schur_ms": 3.8945456000000000e+01,
+  "dense_bytes": 786432,
+  "krylov_schur_ms": 6.3310299999999997e-01,
+  "krylov_bytes": 70704,
+  "quantics_mpo_bytes": 114688,
+  "krylov_vs_dense_speedup": 6.1515197369148467e+01,
+  "quantics_vs_dense_mem_ratio": 1.4583333333333334e-01
+}, {
+  "alpha_sq": 3.0000000000000000e+01,
+  "fock_dim": 256,
+  "quantics_bits": 8,
+  "dense_schur_ms": 1.5658368100000001e+02,
+  "dense_bytes": 3145728,
+  "krylov_schur_ms": 9.9388699999999996e-01,
+  "krylov_bytes": 151856,
+  "quantics_mpo_bytes": 131072,
+  "krylov_vs_dense_speedup": 1.5754676437059749e+02,
+  "quantics_vs_dense_mem_ratio": 4.1666666666666664e-02
+}],
+  "proposed_tier": "proposed tier B (certified outward-rounded 256-bit ball first-passage & dissipative Schur Duhamel bounds) + proposed tier N (Julia 1.11 hybrid Schur & scaling benchmarks) — awaiting H-TIER"
+}

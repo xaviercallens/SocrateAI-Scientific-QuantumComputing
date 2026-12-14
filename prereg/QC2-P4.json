@@ -1,0 +1,47 @@
+{
+  "id": "QC2-P4",
+  "stage": "Wave 2 — QC Stream 2 (W2: Symplectic Dual-Scale Bosonic GKP Obstruction Phi_6^{amb,Sp} > 0 & 2D A_2 Flip-Chip Crosstalk)",
+  "parent": "QC2-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-2 (owner roadmap continuation 2026-12-14)",
+  "target_tier": "proposed tier B (Arb ball-arithmetic certificate of 6D ambient symplectic frustration Phi_6^{amb,Sp} >= t_6 > 0 with rigorous Gaussian tail bounds) + proposed tier N/L (Siegel H_3 symplectic minimax GKP search, m=1..4 table, and finite-N 2D A_2 vs Z^2 crosstalk with CPW anisotropy control) — awaiting H-TIER",
+  "upstream_anchors": {
+    "papers": [
+      "Cohn & Kumar 2007 (JAMS 20:99-148: universal optimality framework & Poisson theta duality)",
+      "Cohn, Kumar, Miller, Radchenko & Viazovska 2022 (Annals of Math. 196:983-1082: unconditional universal optimality of E_8 in d=8 / 4 bosonic modes)",
+      "Faulhuber & Petersen 2026 (arXiv:2611.06278: periodic uniqueness of A_2 in d=2 / 1 bosonic mode, conditional on openai/math)",
+      "Luo & Wei 2026 (arXiv:2609.37615 preprint: D_4 lattice theta optimality in d=4 / 2 bosonic modes)",
+      "Conrad, Eisert & Seifert / Royer, Singh & Girvin (multimode symplectic GKP codes Lambda^perp = J Lambda*)",
+      "Conway & Sloane 1994 (J. Number Theory 48:373-382, Table I & Section 6: 6D isodual lattice mE_6 with det 1 and minimal norm 1 + 1/sqrt(3))",
+      "Poor & Yuen 2006 (Bull. London Math. Soc. 38(6):913-924, Theorem 2.4; cf. Sawatani, Watanabe & Okuda 2010, JTNB 22:209-217, Section 3: exact 6D Bergé-Martinet dual Hermite constant gamma'_6 = sqrt(8/3))",
+      "Ruiz et al. 2025 (arXiv:2401.09541: 2D cellular LDPC-cat codes & planar flip-chip resonator topology)"
+    ],
+    "epistemic_guardrails": [
+      "LL-03: 1D rotational 2-cat code != 2D GKP lattice; full m-mode bosonic phase space R^{2m} always has even dimension d = 2m (target d = 6 for m = 3 modes)",
+      "LL-04: planar CPW in-plane dipole (1 - 3 cos^2 theta)/r^3 is anisotropic and non-monotone (mandatory negative control)",
+      "LL-05: distinguish proven ambient symplectic obstruction Phi_6^{amb,Sp} >= t_6 > 0 (E_6 != E_6* => E_6 not in L_6^{Sp}) from intrinsic symplectic frustration Phi_6^{Sp} explored numerically on Siegel H_3"
+    ]
+  },
+  "hypothesis": "(H1) Rigorous ball arithmetic (`python-flint` Arb, 256-bit working precision with closed-form radial packing-integral tail bounds on outer shells) combined with the peer-reviewed 6D Bergé-Martinet dual Hermite constant `gamma'_6 = sqrt(8/3)` (Poor & Yuen 2006, Theorem 2.4) certifies: (a) exact theta coincidence `Theta_{J L*}(alpha) = Theta_{L*}(alpha)` for symplectic duals and Poisson duality `Theta_{E_6}(alpha) == alpha^{-3} Theta_{E_6*}(1/alpha)` to `< 1e-30` ball radius; (b) an unconditional strictly positive lower bound `Phi_6^{amb,Sp}([1/40, 40]) >= ln(2 exp(-40*pi*sqrt(8/3)) / (Theta_{E_6^(1)}(40) - 1)) >= t_6 > 0.48` over ALL symplectically self-dual 3-mode GKP lattices `L_0 in L_6^{Sp}` (since `L_0^* = -J L_0` implies `mu(L_0) <= gamma'_6 = sqrt(8/3)` and `Theta_{L_0}(alpha) - 1 >= 2 exp(-pi*alpha*sqrt(8/3))`), together with certified pairwise dual-scale crossing of `(E_6^(1), (E_6^(1))*)` on `[1/4, 4]`. (H2) Optimization over the 12-parameter Siegel upper half-space H_3 (`B(X, Y) in Sp(6, R)`) finds a symplectically self-dual 3-mode GKP lattice `Lambda_{Sp,6}^*` whose worst-case log-theta excess on `alpha in [1/4, 4]` relative to the `(E_6^(1), (E_6^(1))*)` envelope and logical displacement error indicator on `sigma in [0.15, 0.60]` are strictly lower than `Z^6` and `A_2^3`. (H3) On finite 2D chips of `N in {64, 256, 758, 2000}` resonators at fixed areal density, `A_2` reduces nearest-neighbor and total evanescent crosstalk `exp(-r/xi)` (and 2D Bessel `K_0(r/xi)`) by `>= 25%` for `a/xi >= 4` while maintaining physical coordination degree 6 compatible with cellular LDPC-cat parity checks.",
+  "prediction": {
+    "arb_certified_positive_gap_excludes_zero": true,
+    "arb_ambient_symplectic_lower_bound_t6_min": 0.45,
+    "siegel_minimax_beats_z6_and_a2_cubed": true,
+    "a2_evanescent_crosstalk_reduction_at_n758_axi4_min": 0.25,
+    "cpw_anisotropy_sign_inversion_detected": true
+  },
+  "kill_criterion": "Immediate halt and LL.md diagnostic if: (1) Arb ball intervals (including analytical outer-shell tail bounds) fail to exclude 0 on `Phi_6^{amb,Sp}([1/40, 40])` or fail the Poisson duality check on `E_6^(1)`; (2) any Siegel H_3 candidate violates `||B^T J B - J|| < 1e-12`; or (3) planar CPW anisotropy reverses the A_2 vs Z^2 sum for aligned coplanar dipoles without being flagged and restricted to vertical/flip-chip & evanescent regimes.",
+  "evidence_kind": "Reproducible `python-flint` Arb ball-arithmetic certificate (`solvers/bosonic_lattices/`) + Siegel H_3 symplectic optimizer + finite-N 2D chip crosstalk & CPW control suite + independent T1-Verifier Arb/mpmath audit.",
+  "controls": {
+    "positive_controls": [
+      "In d = 2 (1 mode, A_2 = A_2*) and d = 8 (4 modes, E_8 = E_8*), Arb confirms zero dual-scale asymmetry `Theta_L(alpha) - alpha^{-d/2} Theta_L(1/alpha)` encloses 0 across all tested `alpha in [1/4, 4]`",
+      "Exact Poisson theta identity `Theta_L(alpha) == alpha^{-3} Theta_{L*}(1/alpha)` verified in Arb to < 1e-30 ball radius on E_6 and E_6* (confirming tail bounds are sound!)",
+      "Thue minimal-distance ratio `r_min(A_2)/r_min(Z^2) = (4/3)^(1/4) = 1.07456993...` verified on finite N = 758 bulk interior"
+    ],
+    "negative_controls": [
+      "Non-symplectic unimodular 6D lattice `E_6` rejected by symplectic self-duality audit (`E_6^perp = J E_6*` not isometric to `E_6`, kissing numbers 72 vs 54)",
+      "Planar CPW in-plane dipole `(1 - 3 cos^2 theta)/r^3` orientation sweep demonstrating sign reversal and non-monotonicity (`LL-04`)",
+      "Insufficient shell cutoff `R_cut` automatically widens Arb tail ball rather than claiming an uncertified gap"
+    ]
+  }
+}

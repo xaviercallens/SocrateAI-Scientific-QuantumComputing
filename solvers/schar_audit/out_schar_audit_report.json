@@ -1,0 +1,147 @@
+{
+  "reference_repo": "Alice-Bob-SW/schar-code",
+  "reference_commit": "a109835912105981d73d35bf95f103d702149590",
+  "all_invariants_passed": true,
+  "subroutines_audited": [
+    {
+      "subroutine": "ComputeExponent",
+      "source_mode": "live_file:compute_exponent.py",
+      "passed_invariants": true,
+      "dirty_targets": [
+        {
+          "subroutine": "ComputeExponent",
+          "target_var": "offset",
+          "address_var": "address[j - 1]",
+          "lookup_line": 88,
+          "ops_before_free": [
+            "QQAdder(port=i, line=91)"
+          ],
+          "dirty_freed_line": 92,
+          "immediate_adjoint_uncomputed": false
+        },
+        {
+          "subroutine": "ComputeExponent",
+          "target_var": "offset",
+          "address_var": "address_last",
+          "lookup_line": 95,
+          "ops_before_free": [
+            "QQAdder(port=i, line=99)"
+          ],
+          "dirty_freed_line": 100,
+          "immediate_adjoint_uncomputed": true
+        }
+      ],
+      "merged_phaseup_sites": [],
+      "notes": [
+        "Line 100: ComputeExponent.build_composite_bloq uncomputes target='offset' (address='address_last') immediately via qrom.adjoint() instead of dirty-free + deferred Phaseup."
+      ]
+    },
+    {
+      "subroutine": "UnderflowPhasefix",
+      "source_mode": "live_file:underflow_phasefix.py",
+      "passed_invariants": true,
+      "dirty_targets": [
+        {
+          "subroutine": "UnderflowPhasefix",
+          "target_var": "target_lookup",
+          "address_var": "address",
+          "lookup_line": 63,
+          "ops_before_free": [
+            "HalfCompare(port=i, line=64)",
+            "HalfCompare.adjoint()(port=i, line=70)"
+          ],
+          "dirty_freed_line": 77,
+          "immediate_adjoint_uncomputed": false
+        }
+      ],
+      "merged_phaseup_sites": [],
+      "notes": []
+    },
+    {
+      "subroutine": "AccumulateResidue",
+      "source_mode": "live_file:accumulate_residue.py",
+      "passed_invariants": true,
+      "dirty_targets": [
+        {
+          "subroutine": "AccumulateResidue",
+          "target_var": "target_lookup4a",
+          "address_var": "r_chunk[j]",
+          "lookup_line": 129,
+          "ops_before_free": [
+            "QQAdder.adjoint()(port=i, line=135)"
+          ],
+          "dirty_freed_line": 141,
+          "immediate_adjoint_uncomputed": false
+        }
+      ],
+      "merged_phaseup_sites": [
+        "line 160: Phaseup(selection=r_chunk[j])"
+      ],
+      "notes": []
+    },
+    {
+      "subroutine": "ModMulStep",
+      "source_mode": "live_file:compute_residue.py",
+      "passed_invariants": true,
+      "dirty_targets": [
+        {
+          "subroutine": "ModMulStep",
+          "target_var": "target_windowed_modmul",
+          "address_var": "address_windowed_modmul",
+          "lookup_line": 250,
+          "ops_before_free": [
+            "QQAdder.adjoint()(port=i, line=256)"
+          ],
+          "dirty_freed_line": 261,
+          "immediate_adjoint_uncomputed": false
+        }
+      ],
+      "merged_phaseup_sites": [
+        "ComputeResidueAdjoint.uncompute_underflow: Phaseup(size_a + size_b)"
+      ],
+      "notes": []
+    }
+  ],
+  "upstream_findings": [
+    {
+      "id": "FINDING-SCHAR-01",
+      "severity": "benign_decomposition_vs_call_graph_mismatch",
+      "location": "src/scharcode/bloqs/factoring/delayed_mbu/compute_exponent.py:100-104 & docstring:31-32",
+      "summary": "ComputeExponent.build_composite_bloq immediately uncomputes the partial window `address_last` via `self.qrom(...).adjoint()` (instead of `bb.free(offset, dirty=True)`), whereas `ComputeExponent.build_call_graph` omits `.adjoint()` and `ApproxModExp` applies `Phaseup(last_w1)` at line 241 (`Last Phaseup` in `costs.py`). Resource counts in `costs.py` / arXiv:2610.37839v2 Appendix B.1.1 are unaffected; replacing lines 100-104 with `bb.free(offset, dirty=True)` aligns decomposition with call graph."
+    }
+  ],
+  "costs_reconciliation": {
+    "rsa2048_params": {
+      "num_primes": 22658,
+      "l_p": 20,
+      "n_e": 1280,
+      "log_n_e": 11,
+      "kappa": 33,
+      "w1": 6,
+      "w3": 3,
+      "w4": 5
+    },
+    "analytic_counts": {
+      "ComputeExponent_Phaseup_immediate": 4849026,
+      "ComputeExponent_LastPhaseup_delayed": 214,
+      "AccumulateResidue_Phaseup_immediate_expected": 135948,
+      "AccumulateResidue_Phaseup_delayed": 90632,
+      "ComputeResidue_pair_UnderflowPhasefix_naive_unpaired_expected": 1189545.0,
+      "ComputeResidueAdjoint_UnderflowPhasefix_schar_expected": 793030.0,
+      "AccumulateResidue_UnderflowPhasefix_schar_expected": 45316.0,
+      "Total_Oracle_UnderflowPhasefix_schar_expected": 838346.0,
+      "ComputeResidueAdjoint_Phaseup_delayed": 1586060
+    },
+    "live_qualtran_costs_check": {
+      "executed": true,
+      "delayed_total_phaseup_rsa2048": 1699564.0,
+      "immediate_total_phaseup_rsa2048": 8179752.0,
+      "phaseup_reduction_ratio": 4.8129,
+      "delayed_underflow_phasefix_rsa2048": 838346.0,
+      "immediate_underflow_phasefix_rsa2048": 838346.0,
+      "delayed_total_lookup_rsa2048": 8179752.0,
+      "immediate_total_lookup_rsa2048": 8179752.0,
+      "last_phaseup_calls_rsa2048": 214
+    }
+  }
+}
