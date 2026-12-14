@@ -1,0 +1,15 @@
+[package]
+name = "astrolabe_qec_nostd"
+version = "0.1.0"
+edition = "2021"
+description = "Multiplier-free, float-free #![no_std] E8 Conway-Sloane temporal-8 soft decoder aligned bit-for-bit with Lean 4"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "astrolabe_qec_nostd"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

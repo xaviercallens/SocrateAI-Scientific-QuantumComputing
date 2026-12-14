@@ -1,0 +1,96 @@
+{
+  "all_acceptance_gates_passed": true,
+  "calibration": {
+    "backend_probe": {
+      "active_physics_engine": "QuTiP 5.3.1 2-photon Lindblad master equation (mesolve)",
+      "dynamiqs_installed": false,
+      "qiskit_alice_bob_provider_installed": false,
+      "qutip_version": "5.3.1"
+    },
+    "calibrated_s4_means_minus": [
+      -2.000059,
+      -1.999992,
+      -1.999991,
+      -1.999991,
+      -1.999991,
+      -1.999991,
+      -1.999991,
+      -1.999991
+    ],
+    "calibrated_s4_means_plus": [
+      2.000059,
+      1.999992,
+      1.999991,
+      1.999991,
+      1.999991,
+      1.999991,
+      1.999991,
+      1.999991
+    ],
+    "physical_parameters": {
+      "alpha": 2.0,
+      "fock_truncation": 24,
+      "homodyne_gain_to_scale_S4": 1.000063,
+      "kappa1_over_kappa2": 0.001,
+      "kappa_1_khz": 1.0,
+      "kappa_2_mhz": 1.0,
+      "mean_photon_number_nbar_end": 3.999464,
+      "slice_duration_ns": 100.0,
+      "t_meas_us": 0.8
+    }
+  },
+  "experiment_id": "QC4-P1-ALICE-BOB-TEMPORAL8-BENCH",
+  "mid_measurement_jump_detection": {
+    "active_astrolabe_e8_ordered_slices": {
+      "f1": 0.997667,
+      "precision": 1.0,
+      "recall": 0.995344
+    },
+    "control_mean_near_zero_proxy": {
+      "f1": 0.904554,
+      "precision": 1.0,
+      "recall": 0.82574
+    },
+    "negative_control_NC_QC4_02_randomly_permuted_slices": {
+      "control_passed": true,
+      "f1": 0.053074,
+      "f1_collapse_delta": 0.944593,
+      "mean_threshold_permutation_mismatches": 0,
+      "precision": 0.987952,
+      "recall": 0.02727
+    }
+  },
+  "negative_control_NC_QC4_03_zero_signal_pure_noise": {
+    "astrolabe_e8_accuracy": 0.491667,
+    "chance_level": 0.5,
+    "control_passed": true,
+    "mean_threshold_accuracy": 0.494,
+    "three_sigma_band": 0.019365
+  },
+  "readout_glitch_regimes": {
+    "clean_awgn_no_glitch": {
+      "astrolabe_e8_temporal8_ler": 0.0,
+      "error_reduction_factor": null,
+      "glitch_probability": 0.0,
+      "mean_hard_threshold_ler": 0.0,
+      "trials": 6000
+    },
+    "mixed_25pct_single_slice_glitch": {
+      "astrolabe_e8_temporal8_ler": 0.0,
+      "error_reduction_factor": null,
+      "glitch_probability": 0.25,
+      "mean_hard_threshold_ler": 0.079167,
+      "trials": 6000
+    },
+    "stress_100pct_single_slice_glitch": {
+      "astrolabe_e8_temporal8_ler": 0.0005,
+      "error_reduction_factor": 652.0,
+      "glitch_probability": 1.0,
+      "mean_hard_threshold_ler": 0.326,
+      "trials": 6000
+    }
+  },
+  "seed": 20261214,
+  "tier": "proposed tier B / N (Tier X Microscope v2 \u2014 awaiting H-TIER)",
+  "trials_per_arm": 6000
+}

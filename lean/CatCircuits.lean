@@ -1,2 +1,4 @@
 import CatCircuits.DelayedMBU
 import CatCircuits.GatedImageCM
+import CatCircuits.QuantumFrustration_Piste3_E8_QEC
+import CatCircuits.AstrolabeQEC_Temporal8_E8

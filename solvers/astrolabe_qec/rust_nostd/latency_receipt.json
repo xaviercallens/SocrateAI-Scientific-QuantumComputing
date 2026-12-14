@@ -1,0 +1,13 @@
+{
+  "crate": "astrolabe_qec_nostd",
+  "no_std": true,
+  "floating_point_ops": 0,
+  "multiply_ops_in_decoder": 0,
+  "iterations": 200000,
+  "mean_latency_ns": 102.277,
+  "median_latency_ns": 95.807,
+  "p99_latency_ns": 205.045,
+  "budget_ns": 1000.0,
+  "within_submicrosecond_budget": true,
+  "checksum_guard": 1972123
+}
