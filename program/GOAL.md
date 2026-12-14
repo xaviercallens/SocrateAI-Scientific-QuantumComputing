@@ -1,7 +1,7 @@
-# GOAL — Programme SocrateAI Quantum Computing (QC Stream 1 & QC Stream 2 — Alice & Bob)
+# GOAL — Programme SocrateAI Quantum Computing (QC Streams 1–3 : Hardware, Alice & Bob, `JEPA-QuantumLM`)
 
 **Dernière mise à jour :** 2026-12-14  
-**État courant :** **Phase P0 / QC2-P0 terminée (planification & étude). Implémentation bloquée en attente de la porte humaine `H-GO-1`.**
+**État courant :** **Phase P0 / QC2-P0 / QC3-P0 terminée (planification & étude). Implémentation bloquée en attente des portes humaines `H-GO-1` et `H-GCP`.**
 
 **But global.** Produire des contributions mathématiques, formelles (Lean 4) et numériques certifiées (Rust / Julia / Arb) de niveau recherche, directement vérifiables et utiles à **Alice & Bob** et à l'écosystème **Paris-Saclay / École Polytechnique / Inria**, sans surdéclarer aucun tier épistémique.
 
@@ -33,7 +33,22 @@
 
 ---
 
-## 2. Rappel des échelons — QC Stream 1 (Planar Universal Optimality → Hardware)
+## 2. Échelons — QC Stream 3 (`JEPA-QuantumLM` boucle fermée : CPU Inference/Oracles ↔ GCP VM T4 Trainer)
+
+Détails & budget matériel dans [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](../docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md). Baseline vérifiée (`2026-12-13`, 5 graines) : `51,41 / 100` publié dont `15` pts présence fichiers, **`36,41 / 85` dépendant du modèle**.
+
+| ID | Phase | Échelon (objectif précis) | Machine | Tier visé | Producteur | Vérificateur | Critère de clôture | Budget | État (2026-12-14) |
+|---|---|---|---|---|---|---|---|---|---|
+| **`Q3-01`** | Hygiène & Prereg | Remplacer les 15 pts `local_checks` par de vrais tests exécutés ; purger `rx_decomp_*` (`0,81`) & doublons (`< 0,85`) ; figer Amendement Q1 (`>= 32` train, **`>= 16` val**, **`>= 16` `test_ext`** via `sha256 % 4`) | **CPU** | N / L | `T1-Oracle-Harvester` / `T0` | `T1-Verifier` | Tag `prereg/QC3-Q1` + manifeste SHA-256 + 0 fuite `>= 0,85` | 2 | **bloqué : porte `H-GO-1`** |
+| **`Q3-02`** | Récolte CPU | Pipeline inférence CPU (`OLLAMA_NUM_GPU=0` / `:8094`, **Sparse Top-2 + `TSV-M`**) + boucle 2 tours (`Turn-1 → Oracle Qiskit/Stim/QuTiP/Qualtran/QC1–QC2 → Turn-2`) produisant le shard JSONL scellé | **CPU** | N | `T1-Oracle-Harvester` | `T1-Verifier` | Shard SHA-256 vérifié (positifs + hard-negatives + traces réparation) uploadé GCS/datalake | 2 | bloqué (`Q3-01`) |
+| **`Q3-03`** | Runner T4 | Préparer & tester à sec (15 min) le runner GCP Spot T4 séparé (`NF4 + FP16 GradScaler`, logprobs réf. précalculés, `ker(V_0)` `mid_top12`, checkpoint GCS / 25 steps, `EXIT` trap auto-shutdown, flag `--gpu l4`) | **GCP T4** | N | `T1-JEPA-Trainer` | `T1-Verifier` | Pic VRAM `<= 13,5 Go`, reprise Spot testée, arrêt auto vérifié | 1 (`<= 15 min` GPU) | **bloqué : porte `H-GCP`** |
+| **`Q3-04`** | Cycle Q1 | Entraîner Amendement Q1 sur GCP Spot T4 (Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, zéro GRPO en ligne) + éval aveugle **5 graines** sur CPU | **GCP T4 → CPU** | **N** | `T1-JEPA-Trainer` | `T1-Verifier` (CPU) | `||BAV₀ᵀ|| < 1e-5`, prose `Δ <= +0,005` nat, gain strict sur `val >= 16` & non-régression `test_ext >= 16`, rapport complet `/85` + vrais tests | `<= 2,5 h` GPU (`~$0,50` Spot) | bloqué (`Q3-02`, `Q3-03`) |
+| **`Q3-05`** | Boucle fermée | Cliquet monotone → déploiement CPU `quantum_p0` (`Sparse Top-2 + TSV-M` + GGUF `Q4_K_M`) comme proposeur `T2-Grind` dans QC1/QC2 + récolte continue des nouveaux échelons clos (cible long terme `>= 80 / 100` honnête) | **CPU ↔ GCP T4** | N | `T1-Oracle-Harvester` + `T1-JEPA-Trainer` | `T1-Verifier` | Rétroaction vérifiée sur `>= 1` jalon QC1/QC2 réel, coût `<= $15/mois` | Continu (`<= $15/mois`) | bloqué (`Q3-04`, `H-TIER`) |
+| **`Q3-06`** | Publication | Carte de modèle, export HF (`callensxavier/jepa-quantumlm-v2`) et archive Zenodo | — | N / L | `T0-Architect` | Humain | **Accord explicite `H-TIER` et `H-PUB`** | — | **bloqué : portes `H-TIER` / `H-PUB`** |
+
+---
+
+## 3. Rappel des échelons — QC Stream 1 (Planar Universal Optimality → Hardware)
 
 Détails dans [`docs/QC_STREAM1_WORKFLOW.md`](../docs/QC_STREAM1_WORKFLOW.md).
 
@@ -48,21 +63,23 @@ Détails dans [`docs/QC_STREAM1_WORKFLOW.md`](../docs/QC_STREAM1_WORKFLOW.md).
 
 ---
 
-## 3. Portes humaines (jamais franchies par un agent seul)
+## 4. Portes humaines (jamais franchies par un agent seul)
 
 | Porte | Périmètre verrouillé |
 |---|---|
-| **`H-GO-1`** | Autorisation de démarrer l'implémentation de la **Vague 1** (`Q2-01`..`Q2-07`, `Q2-14`, `Q1-P1`). |
+| **`H-GO-1`** | Autorisation de démarrer l'implémentation de la **Vague 1** (`Q2-01`..`Q2-07`, `Q2-14`, `Q1-P1`, `Q3-01`..`Q3-02` CPU). |
 | **`H-GO-2`** | Autorisation de démarrer l'implémentation de la **Vague 2** (`Q2-08`..`Q2-13`). |
-| **`H-TIER`** | Toute promotion de tier (`C → N/B`, `B → A`), et tout changement de sens d'un énoncé Lean figé. |
+| **`H-GCP`** | Autorisation de lancer/provisionner la **VM GCP Spot NVIDIA T4** (ou migration L4) pour `Q3-03`..`Q3-05`, dans le plafond `<= 2,5 h/cycle` et `<= $15/mois`. |
+| **`H-TIER`** | Toute promotion de tier (`C → N/B`, `B → A`), tout changement de sens d'un énoncé Lean figé, ou toute promotion de checkpoint `JEPA-QuantumLM`. |
 | **`H-EXT`** | Toute interaction externe : fork/PR/issue sur `Alice-Bob-SW/*`, e-mail ou présentation à Alice & Bob, LMF, Inria QUANTIC, École Polytechnique / Quantum-Saclay. |
-| **`H-PUB`** | Release GitHub, DOI Zenodo, dépôt arXiv, choix d'auteurs et de licence. |
+| **`H-PUB`** | Release GitHub, DOI Zenodo, dépôt arXiv, `hf upload` (`callensxavier/*`), choix d'auteurs et de licence. |
 | **`H-DEL`** | Suppression de fichiers ou de caches (`rm -rf` interdit). |
 
 ---
 
-## 4. Critères d'arrêt automatiques
+## 5. Critères d'arrêt automatiques
 
-1. **5 itérations sans échelon clos** sur un chantier → gel de la branche et escalade à `T0-Architect` / propriétaire.
-2. **Écart non résolu entre deux chemins indépendants** (Rust vs Python, f64 vs Arb, Qualtran vs Lean, ou erreur $> 5\%$ sur un point publié d'Alice & Bob) → arrêt immédiat + diagnostic consigné dans [`LL.md`](../LL.md).
-3. **Découverte d'une contradiction ou d'un bug potentiel dans un dépôt `Alice-Bob-SW`** (ex. violation de commutation phase dans `schar-code`) → arrêt immédiat, double vérification indépendante locale, et escalade au propriétaire avant toute communication (`H-EXT`).
+1. **5 itérations sans échelon clos** sur un chantier QC1/QC2 → gel de la branche et escalade à `T0-Architect` / propriétaire.
+2. **2 cycles GCP T4 consécutifs sans gain sur validation disjointe (`>= 16` tâches)**, ou divergence `val` vs `test_ext` (`> 15 pts`, leçon B1), ou violation `||BAV₀ᵀ|| >= 1e-5` / dérive prose `> +0,005` nat → arrêt immédiat de la boucle QC3 et diagnostic dans [`LL.md`](../LL.md).
+3. **Écart non résolu entre deux chemins indépendants** (Rust vs Python, f64 vs Arb, Qualtran vs Lean, ou erreur $> 5\%$ sur un point publié d'Alice & Bob) → arrêt immédiat + diagnostic consigné dans [`LL.md`](../LL.md).
+4. **Découverte d'une contradiction ou d'un bug potentiel dans un dépôt `Alice-Bob-SW`** (ex. violation de commutation phase dans `schar-code`) → arrêt immédiat, double vérification indépendante locale, et escalade au propriétaire avant toute communication (`H-EXT`).

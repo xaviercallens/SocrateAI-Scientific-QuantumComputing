@@ -28,25 +28,28 @@ Modèle directement aligné sur `SocrateAI-Scientific-FrustratedOptimality/progr
      - **W4 / QC1-P1 (Lean 4)** : `lake build`, `sorry_grep`, `#print axioms`, audit de fidélité d'énoncé (`lean-proof-gate`), exécution indépendante de l'auditeur DAG + test négatif.
      - **W1 (`anb-estimator` Rust)** : `cargo test --release` + réimplémentation Python indépendante sur la grille de calibration RSA-2048 & FeMoco-54.
      - **W3 (`DiSLOUTrajectories.jl` Julia)** : comparaison contre l'équation maîtresse exacte au point exceptionnel + ré-encadrement indépendant `Arblib.jl` / `python-flint`.
-     - **W2 (Bosonic GKP & Crosstalk 2D)** : re-calcul indépendant Arb de la borne $\Phi_6^{\mathrm{Sp}} \ge t_6 > 0$ + audit de l'anisotropie CPW.
+     - **W2 (Bosonic GKP & Crosstalk 2D)** : re-calcul indépendant Arb de la borne $\Phi_6^{\mathrm{amb,Sp}} \ge \Phi_6 \ge t_6 > 0$ + audit de l'anisotropie CPW.
+     - **QC3 (`JEPA-QuantumLM` boucle fermée)** : évaluation aveugle **5 graines sur Machine A (CPU)** par `T1-Verifier` ≠ `T1-JEPA-Trainer` (`val >= 16`, `test_ext >= 16`, vrais tests locaux, `||BAV₀ᵀ|| < 1e-5`, WikiText-2 + LAMBADA NLL `Δ <= +0,005` nat, audit fuite `difflib < 0,85`).
    - En cas de divergence : **arrêt immédiat**, consignation dans [`LL.md`](../LL.md), pas de fusion.
 6. **Enregistrer le résultat** :
    - Archiver le rapport du vérificateur dans `verification/<id>_audit.md`.
    - Mettre à jour le tableau dans [`program/GOAL.md`](GOAL.md) et la table des itérations ci-dessous.
    - Commit atomique : `E<id>: <énoncé court> — proposed tier <X> (awaiting H-TIER)`.
 7. **Contrôle des portes humaines** :
-   - Ne jamais promouvoir un tier seul, ne jamais pousser ou ouvrir une PR externe (`Alice-Bob-SW/*`) sans **`H-EXT`**.
+   - Ne jamais promouvoir un tier seul, ne jamais démarrer de VM GPU GCP sans **`H-GCP`**, ni pousser / ouvrir de PR externe (`Alice-Bob-SW/*`, `hf upload`) sans **`H-EXT` / `H-PUB`**.
 
 ---
 
-## 2. Matrice des environnements d'exécution (à préparer après `H-GO-1`)
+## 2. Matrice des environnements d'exécution (à préparer après `H-GO-1` / `H-GCP`)
 
-| Chantier | Pile technique | Vérificateur objectif |
-|---|---|---|
-| **W4 / QC1-P1** | Lean `v4.34.1` + Mathlib `v4.34.1` (`d13f23b7`) ; Python 3.12 + `qualtran` (lecture seule de `Alice-Bob-SW/schar-code`) | Noyau Lean (`lake build` + `#print axioms`) + contrôle négatif DAG |
-| **W1** | Rust (`cargo`, traits `resource_estimator` compatibles `anb-estimator` + noyau `frustopt`) ; Python 3.12 (double calcul) | `cargo test --release` + reproduction des points publiés (`2302.06639`, `2610.37839`, `2610.37840`) |
-| **W3** | Julia 1.11+ (`QuantumToolbox.jl`, `DiSLOUTrajectories.jl`, `Arblib.jl` / `IntervalArithmetic.jl`) | Équation maîtresse exacte + encadrement d'intervalles |
-| **W2** | Rust (`frustopt`) + Python `python-flint` (Arb) | Arithmétique de boules Arb avec queues analytiques bornées |
+| Chantier | Machine / Ressource | Pile technique | Vérificateur objectif |
+|---|---|---|---|
+| **W4 / QC1-P1** | Machine A (CPU) | Lean `v4.34.1` + Mathlib `v4.34.1` (`d13f23b7`) ; Python 3.12 + `qualtran` (lecture seule de `Alice-Bob-SW/schar-code`) | Noyau Lean (`lake build` + `#print axioms`) + contrôle négatif DAG |
+| **W1** | Machine A (CPU) | Rust (`cargo`, traits `resource_estimator` compatibles `anb-estimator` + noyau `frustopt`) ; Python 3.12 (double calcul) | `cargo test --release` + reproduction des points publiés (`2302.06639`, `2610.37839`, `2610.37840`) |
+| **W3** | Machine A (CPU) | Julia 1.11+ (`QuantumToolbox.jl`, `DiSLOUTrajectories.jl`, `Arblib.jl` / `IntervalArithmetic.jl`) | Équation maîtresse exacte + encadrement d'intervalles |
+| **W2** | Machine A (CPU) | Rust (`frustopt` sur $\mathbb{H}_3$) + Python `python-flint` (Arb) | Arithmétique de boules Arb avec queues analytiques bornées |
+| **QC3 — Inférence, Oracles & Harvest** | **Machine A (CPU permanent, 0 GPU)** | Ollama (`OLLAMA_NUM_GPU=0`, `Q4_K_M`) / HiveMind FastAPI `:8094` (**Sparse Top-2 + `TSV-M`**) + Qiskit `2.6.2`, Stim `1.16.0`, QuTiP `5.3.1`, Qualtran, Lean/Rust/Julia | Oracles déterministes (`Operator.equiv`, `DETECTOR`, CPTP, vrais tests) + audit `difflib < 0,85` + éval aveugle 5 graines |
+| **QC3 — Entraînement `ker(V_0)`** | **Machine B (VM GCP Spot NVIDIA T4 16 Go, `SM 7.5`, séparée · porte `H-GCP`)** | `n1-standard-4/8 + 1× T4` (`NF4 + FP16 GradScaler`, jamais `BF16`), `Qwen2.5-Coder-7B` gelé, `mid_top12` (`16..27`), Stage A JEPA+`SIGReg` / Stage B RFT / Stage C DPO (`kl_beta >= 0,25`), `EXIT` trap auto-shutdown (hook `--gpu l4` pré-août 2027) | `||BAV₀ᵀ|| < 1e-5`, WikiText/LAMBADA `Δ <= +0,005` nat, sélection uniquement sur `val >= 16` |
 
 ---
 
@@ -56,3 +59,4 @@ Modèle directement aligné sur `SocrateAI-Scientific-FrustratedOptimality/progr
 |---|---|---|---|---|---|
 | 0a | 2026-10-11 | `Q1-P0` | Claude | Claude (re-check) | Préparation QC Stream 1, 73 papiers, Chroma (`qc_literature` 2 574 chunks, `qc_streams` 91 chunks). |
 | 0b | 2026-12-14 | `QC2-P0` | Antigravity (`T0-Architect`) | En attente revue humaine (`H-GO-1`) | Scan local + `Alice-Bob-SW` + veille fin 2026 ; étude QC2 Saclay/Polytechnique, roadmap unifiée, gouvernance `AGENTS.md`, `GOAL.md`, `LOOP.md`, `LL.md` (aucune implémentation de code). |
+| 0c | 2026-12-14 | `QC3-P0` | Antigravity (`T0-Architect`) | En attente revue humaine (`H-GO-1` / `H-GCP`) | Design de la boucle fermée `JEPA-QuantumLM` (Machine A CPU inférence/oracles réels QC1+QC2 ↔ Machine B VM GCP Spot T4 séparée `NF4+FP16` + plan pré-EoS T4 août 2027), intégrée dans `ROADMAP.md`, `GOAL.md`, `LOOP.md`, `AGENTS.md` (aucun code ni GPU lancé). |

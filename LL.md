@@ -21,3 +21,18 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
 ### LL-04 — Anisotropie du crosstalk dipolaire $1/r^3$ entre résonateurs CPW planaires (W2-B)
 - **Piège détecté :** le couplage dipolaire électromagnétique entre résonateurs coplanaires (CPW) dans un même plan suit une dépendance angulaire $(1 - 3\cos^2\theta)/r^3$, qui change de signe et n'est **pas** complètement monotone ; les corollaires Lean `D1/D1b` (Riesz $s = 3$) ne s'y appliquent donc pas directement sans hypothèse supplémentaire.
 - **Correction :** restreindre l'application directe de `D1/D1b` aux **modes dipolaires verticaux hors-plan** (cavités coaxiales / stubs 3D / couplages flip-chip verticaux) ou à une **borne d'enveloppe isotrope**, et mettre au premier plan le gain **inconditionnel** de distance minimale $+7{,}46\%$ de $A_2$ sur $\mathbb{Z}^2$ (théorème de Thue, Tier L) pour le crosstalk **évanescent exponentiel** $e^{-r/\xi}$, tout en imposant un contrôle négatif d'anisotropie CPW dans `Q2-13`.
+
+### LL-05 — Précision W2-A : frustration symplectique ambiante $\Phi_6^{\mathrm{amb,Sp}}$ vs intrinsèque $\Phi_6^{\mathrm{Sp}}$ (et veille $D_4$)
+- **Affinement mathématique :** tout réseau symplectiquement autodual $L_0 \in \mathcal{L}_6^{\mathrm{Sp}}$ vérifie $L_0^* = -JL_0 \cong L_0$ (isodualité automatique). Par conséquent, l'obstruction $E_6 \neq E_6^*$ prouve rigoureusement $E_6 \notin \mathcal{L}_6^{\mathrm{Sp}}$ et **$\Phi_6^{\mathrm{amb,Sp}} \ge \Phi_6 > 0$** (comparé au plancher euclidien global $m_\alpha$), tandis que la frustration *intrinsèque* $\Phi_6^{\mathrm{Sp}}$ (restreinte à $\mathcal{L}_6^{\mathrm{Sp}}$) reste une question ouverte (**Tier C**) à explorer dans `frustopt` via la paramétrisation de Siegel sur $\mathbb{H}_3$ ($12$ paramètres réels au lieu de $20$ ; cf. `SocrateAI-Scientific-FrustratedOptimality#1`). Par ailleurs, en $d = 4$, noter la prépublication non relue Luo–Wei (`arXiv:2609.37615`, 29 sept. 2026) annonçant l'optimalité thêta de $D_4$ parmi les réseaux.
+
+---
+
+## 2026-12-14 — Phase QC3-P0 (Boucle fermée `JEPA-QuantumLM` : CPU ↔ GCP VM T4)
+
+### LL-06 — Garde-fous issus de l'audit `HiveMind` (Amendement B1) et des contraintes matérielles GCP T4
+- **Constats vérifiés sur `xaviercallens/HiveMind` (13–14 déc. 2026) :**
+  1. L'Amendement B1 (BioLM) a démontré qu'une sélection sur seulement `3` tâches de validation produit un sur-apprentissage sévère (`val: 48,06 → 95,66` contre `test_ext: 0/2` et test historique `85,48 → 78,30`).
+  2. Le score publié `51,41/100` de `JEPA-QuantumLM v1` inclut `15` points de simple présence de fichiers (`local_ok = 1.0`, modèle seul `= 36,41/85`), et le corpus miné contient des quasi-doublons (`parametric_quantum:rx_decomp_*`, `0,81`).
+  3. La NVIDIA Tesla T4 (`SM 7.5`, Turing, 16 Go) ne possède **pas** de `BF16` matériel natif ; de plus, Google Cloud a annoncé la **fin de support des GPU T4/P4 pour le 1er août 2027** (documentation GCP consultée le 2026-12-14).
+- **Règles intégrées à QC Stream 3 ([`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md)) :** (i) purge des fuites (`difflib < 0,85`) et remplacement des 15 pts factices par de vrais tests exécutés avant tout run GPU ; (ii) splits disjoints `val >= 16` et `test_ext >= 16` ; (iii) découplage strict Machine A CPU (inférence `Sparse Top-2 + TSV-M`, oracles réels QC1/QC2, récolte 2 tours, vérif aveugle 5 graines) vs Machine B GCP Spot T4 séparée (`NF4 + FP16 GradScaler`, logprobs réf. précalculés hors VRAM, zéro GRPO en ligne, DPO/DAPO `kl_beta >= 0,25`, `EXIT` trap auto-shutdown `<= 2,5 h/cycle`, porte **`H-GCP`**) ; (iv) commutateur `--gpu {t4,l4}` prévu dès le départ pour migration sans friction vers L4 avant août 2027.
+

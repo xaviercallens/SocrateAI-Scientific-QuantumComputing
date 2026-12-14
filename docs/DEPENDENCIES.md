@@ -158,3 +158,15 @@ Inventory only (read-only audit; nothing cloned, forked or modified upstream yet
 - `arXiv:2611.06278` (2026-11-05) — Faulhuber & Petersen, *Uniqueness of the hexagonal lattice's universal optimality*.
 - **Pending external record (`Q2-00`)**: `sDPrg/deposit/25190802` — returned HTTP 404 on Zenodo public API on 2026-12-14; not yet accessible.
 
+---
+
+## 10. Update 2026-12-14 — QC Stream 3 dependencies (`JEPA-QuantumLM` closed loop: CPU ↔ GCP T4)
+
+| Dependency / Resource | Identifier / Version | Role in QC Stream 3 | Notes / Constraints (2026-12-14) |
+|---|---|---|---|
+| `xaviercallens/HiveMind` | `main` (`quantumlm_oracle_verifier.py`, `jepa_x_v2_autonomous_improvement_loop.py`, `t4_training_window.sh`, `E_JEPAX_BIO_QUANTUM_RESCORE_PREREGISTRATION.md`) | Upstream `JEPA-QuantumLM` specialist, `ker(V_0)` LoRA training stack, 5-seed rescore receipts | Baseline v1 (`jepa_quantumlm_7b_nf4_p0.pt`): `51.41/100` published, `36.41/85` model-dependent; Amendment B1 lesson requires `val >= 16` tasks |
+| Hugging Face Specialist & GGUF | `callensxavier/jepa-quantumlm-v1`, `callensxavier/jepa-x-swarm-v2-gguf`, Zenodo `10.5281/zenodo.24868986` | Base `~40 MB` `ker(V_0)` adapter & `Q4_K_M` CPU bundle (`4.47 GB`) | Serve via **Sparse Top-2 + `TSV-M`** on CPU (`OLLAMA_NUM_GPU=0` / `:8094`), never uniform 6-way averaging; no automated `hf upload` (`H-PUB`) |
+| Deterministic Python Quantum Oracles (CPU) | `Qiskit 2.6.2`, `Stim 1.16.0`, `QuTiP 5.3.1`, `Qiskit/qiskit_humaneval` (151 tasks), `qualtran` | Machine A deterministic execution oracles + 2-turn repair diagnostics | Replace 15-pt file-presence checks with real executed tests (`pytest` / `cargo test` / `lake build`) |
+| GCP Compute Engine — T4 Spot (Training Machine B) | `n1-standard-4/8` + `1× nvidia-tesla-t4` (16 GB GDDR6, Turing `SM 7.5`, e.g. `us-east4-b` / `europe-west4`) | Ephemeral gradient-update bursts (`NF4 + FP16 GradScaler`, no native `BF16`), gated on **`H-GCP`** | GPU `$0.35/h` on-demand, from `~$0.11/h` Spot (`~$0.16–$0.22/h` node Spot); **GCP T4 EoS announced for August 1, 2027** → keep `--gpu l4` (`g2-standard-4`, 24 GB, native `BF16`) migration hook ready |
+
+
