@@ -1,0 +1,68 @@
+{
+  "prereg_id": "QC2-P2",
+  "epistemic_status": "proposed tier N (awaiting H-TIER); Elevator gamma_gate sensitivity explicitly marked Tier C",
+  "anb_estimator_2023_regression": {
+    "ecdlp_256_fixed_physical_qubits": 126260,
+    "ecdlp_256_fixed_runtime_hours": 7.573722061389,
+    "ecdlp_256_fixed_total_error": 0.159004101638,
+    "adder_128_grid_physical_qubits": 13427,
+    "adder_128_grid_runtime_seconds": 0.013297500000,
+    "adder_128_grid_total_error": 0.000193407374,
+    "adder_128_continuous_alpha2": 15.500995483733,
+    "adder_128_continuous_total_error": 0.000123526048
+  },
+  "published_2026_calibration": [
+    {"id": "RSA2048_RepCat_pZ_5e-4_d15", "workload": "RSA-2048", "estimated_qubits": 49649, "published_qubits": 49649, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Eq. 106 & Sec. C.7.2"},
+    {"id": "RSA2048_RepCat_pZ_1e-3_d17", "workload": "RSA-2048", "estimated_qubits": 55497, "published_qubits": 55497, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Eq. 106 & Table 32"},
+    {"id": "RSA2048_LdpcCat_pZ_5e-4_13_16", "workload": "RSA-2048", "estimated_qubits": 22593, "published_qubits": 22593, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Eq. 129 & Table 1"},
+    {"id": "RSA2048_LdpcCat_pZ_1e-3_17_22", "workload": "RSA-2048", "estimated_qubits": 25673, "published_qubits": 25673, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Eq. 129 & Sec. C.8.2"},
+    {"id": "RSA2048_RepElevator_pZ_5e-4_dZ17", "workload": "RSA-2048", "estimated_qubits": 98560, "published_qubits": 98560, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Sec. C.9.4 & Table 32"},
+    {"id": "RSA2048_LdpcElevator_pZ_5e-4_dZ17", "workload": "RSA-2048", "estimated_qubits": 44850, "published_qubits": 44850, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Table 32 (~45,000 in abstract)"},
+    {"id": "ECDLP256_LdpcCat_pZ_5e-4_13_16", "workload": "ECDLP-256 (secp256k1)", "estimated_qubits": 29588, "published_qubits": 29588, "rel_error": 0.000000000000, "source": "arXiv:2610.37839v2 Eq. 173 & Table 1"},
+    {"id": "FeMoco54_RepCat_pZ_5e-4_d15", "workload": "FeMoco-54", "estimated_qubits": 11192, "published_qubits": 11192, "rel_error": 0.000000000000, "source": "arXiv:2610.37840v2 Eq. 37, Table 1 & Table 6"},
+    {"id": "FeMoco54_RepCat_pZ_1e-3_d17", "workload": "FeMoco-54", "estimated_qubits": 12072, "published_qubits": 12072, "rel_error": 0.000000000000, "source": "arXiv:2610.37840v2 Eq. 37 & Table 6"},
+    {"id": "FeMoco54_LdpcCat_pZ_5e-4_15_16", "workload": "FeMoco-54", "estimated_qubits": 6808, "published_qubits": 6808, "rel_error": 0.000000000000, "source": "arXiv:2610.37840v2 Eq. 41, Table 1 & Table 8"},
+    {"id": "FeMoco54_LdpcCat_pZ_1e-3_17_22", "workload": "FeMoco-54", "estimated_qubits": 7280, "published_qubits": 7280, "rel_error": 0.000000000000, "source": "arXiv:2610.37840v2 Eq. 41 & Table 8"},
+    {"id": "FeMoco54_RepElevator_pZ_5e-4_dZ17", "workload": "FeMoco-54", "estimated_qubits": 19830, "published_qubits": 19830, "rel_error": 0.000000000000, "source": "arXiv:2610.37840v2 Sec. V.4"},
+    {"id": "FeMoco54_LdpcElevator_pZ_5e-4_dZ17", "workload": "FeMoco-54", "estimated_qubits": 12062, "published_qubits": 12051, "rel_error": 0.000912787321, "source": "arXiv:2610.37840v2 Sec. V.4 (77% rounded ratio -> 12,051; exact ratio -> 12,062)"}
+  ],
+  "dual_scale_minimax_results": [
+    {
+      "workload": "RSA-2048",
+      "gamma_gate_tier_c": 1.0,
+      "max_shot_error": 0.35,
+      "phi_chip_nat": 0.973107244308,
+      "phi_chip_cost_ratio": 2.646153945093,
+      "minimax_winner": {"label": "LdpcElevator(base=(15,16), d_Z=19, gamma_C=1.00)", "tier": "C (proportional Elevator-LDPC scaling)", "physical_qubits": 50527, "worst_regret_nat": 0.973107244308},
+      "minimax_winner_without_scaled_ldpc_elevator": {"label": "RepElevator(d_Z=17, gamma_C=1.00)", "tier": "N/L (memory volume baseline; gate overhead uncompiled)", "physical_qubits": 98560, "worst_regret_nat": 1.474540358788},
+      "fragile_asymptotic_optimum": {"label": "LdpcCat(d_rep=13, d_LDPC=16)", "physical_qubits": 22593, "feasible_across_all_regimes": false, "worst_regret_nat": "INF"}
+    },
+    {
+      "workload": "ECDLP-256 (secp256k1)",
+      "gamma_gate_tier_c": 1.0,
+      "max_shot_error": 0.35,
+      "phi_chip_nat": 0.905184835146,
+      "phi_chip_cost_ratio": 2.472388865183,
+      "minimax_winner": {"label": "LdpcElevator(base=(13,16), d_Z=17, gamma_C=1.00)", "tier": "C (proportional Elevator-LDPC scaling)", "physical_qubits": 66714, "worst_regret_nat": 0.905184835146},
+      "minimax_winner_without_scaled_ldpc_elevator": {"label": "RepElevator(d_Z=17, gamma_C=1.00)", "tier": "N/L (memory volume baseline; gate overhead uncompiled)", "physical_qubits": 114400, "worst_regret_nat": 1.384118935262},
+      "fragile_asymptotic_optimum": {"label": "LdpcCat(d_rep=13, d_LDPC=16)", "physical_qubits": 29588, "feasible_across_all_regimes": false, "worst_regret_nat": "INF"}
+    },
+    {
+      "workload": "FeMoco-54",
+      "gamma_gate_tier_c": 1.0,
+      "max_shot_error": 0.35,
+      "phi_chip_nat": 0.797583658004,
+      "phi_chip_cost_ratio": 2.220169752395,
+      "minimax_winner": {"label": "LdpcElevator(base=(13,16), d_Z=17, gamma_C=1.00)", "tier": "C (proportional Elevator-LDPC scaling)", "physical_qubits": 11871, "worst_regret_nat": 0.797583658004},
+      "minimax_winner_without_scaled_ldpc_elevator": {"label": "RepElevator(d_Z=17, gamma_C=1.00)", "tier": "N/L (memory volume baseline; gate overhead uncompiled)", "physical_qubits": 19830, "worst_regret_nat": 1.176460284298},
+      "fragile_asymptotic_optimum": {"label": "LdpcCat(d_rep=13, d_LDPC=16)", "physical_qubits": 6700, "feasible_across_all_regimes": false, "worst_regret_nat": "INF"}
+    }
+  ],
+  "tier_c_elevator_gamma_gate_sensitivity_rsa2048": [
+    {"gamma_gate_tier_c": 1.00, "winner": "LdpcElevator(base=(15,16), d_Z=19, gamma_C=1.00)", "winner_qubits": 50527, "phi_chip_nat": 0.973107244308, "phi_chip_cost_ratio": 2.646153945093},
+    {"gamma_gate_tier_c": 1.25, "winner": "LdpcElevator(base=(15,16), d_Z=19, gamma_C=1.25)", "winner_qubits": 50527, "phi_chip_nat": 1.230273621352, "phi_chip_cost_ratio": 3.422165785824},
+    {"gamma_gate_tier_c": 1.50, "winner": "LdpcElevator(base=(15,16), d_Z=19, gamma_C=1.50)", "winner_qubits": 50527, "phi_chip_nat": 1.449070680767, "phi_chip_cost_ratio": 4.259154561173},
+    {"gamma_gate_tier_c": 2.00, "winner": "LdpcElevator(base=(15,16), d_Z=19, gamma_C=2.00)", "winner_qubits": 50527, "phi_chip_nat": 1.809703758461, "phi_chip_cost_ratio": 6.108637531976},
+    {"gamma_gate_tier_c": 3.00, "winner": "LdpcElevator(base=(17,22), d_Z=21, gamma_C=3.00)", "winner_qubits": 55602, "phi_chip_nat": 2.313464146449, "phi_chip_cost_ratio": 10.109384455383}
+  ]
+}
