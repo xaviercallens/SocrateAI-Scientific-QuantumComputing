@@ -1,0 +1,42 @@
+{
+  "prereg_id": "QC1-P4",
+  "noiseless_false_positive_rate": 0.0,
+  "zne_overshoot_hard_violation_detection_rate": 1.0,
+  "cm_vs_2rdm_lp_comparison": [
+    {
+      "N": 4,
+      "K_qubits": 16,
+      "commensurate": true,
+      "exact_ground_energy": 8.153098826700731,
+      "pair_minimum_bound": 8.153098826700685,
+      "cm_continuum_floor_lower": 8.153098824479683,
+      "lp_2rdm_discrete_lower": 8.153098826700731,
+      "cm_floor_ms": 19.317244999911054,
+      "lp_2rdm_ms": 7.7913950008223765
+    },
+    {
+      "N": 6,
+      "K_qubits": 16,
+      "commensurate": false,
+      "exact_lattice_gas_ground_energy": 145.34422141604944,
+      "pair_minimum_bound": 20.382747066751715,
+      "lp_2rdm_discrete_lower": 23.047739006448598,
+      "lp_2rdm_ms": 9.387198000695207
+    },
+    {
+      "N": 9,
+      "K_qubits": 36,
+      "commensurate": true,
+      "exact_a2_sublattice_energy": 18.610091148792776,
+      "pair_minimum_bound": 2.6585844484528978,
+      "cm_continuum_floor_lower": 18.610091142864142,
+      "lp_2rdm_discrete_lower": 4.275001727692493,
+      "cm_floor_ms": 21.9873740006733,
+      "lp_2rdm_ms": 77.18151600056444,
+      "cm_faster_than_2rdm_lp": true
+    }
+  ],
+  "issue_81_local_patch_verified": true,
+  "external_github_writes": 0,
+  "proposed_tier": "proposed tier N (Qiskit 2.6 EstimatorV2 callback, CM vs 2-RDM LP benchmark, and local Issue #81 patch; periodic CM floor A-cond on OAI.AtomicTriangular) \u2014 awaiting H-TIER (and H-EXT for upstream PR)"
+}
