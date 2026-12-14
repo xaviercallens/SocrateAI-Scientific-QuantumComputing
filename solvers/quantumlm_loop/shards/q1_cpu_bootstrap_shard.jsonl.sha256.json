@@ -1,0 +1,14 @@
+{
+  "prereg_id": "QC3-Q1",
+  "milestone": "Q3-02",
+  "mode": "bootstrap-selftest",
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0,
+  "source_catalog_sha256": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+  "shard_file": "q1_cpu_bootstrap_shard.jsonl",
+  "shard_sha256": "1a9b28e71d3406b03959c5637a18ed688981869fc8143825632426e7ef4ed4ff",
+  "train_tasks_evaluated": 32,
+  "turn1_passes": 0,
+  "turn2_repairs": 32,
+  "sealed_records_count": 32
+}

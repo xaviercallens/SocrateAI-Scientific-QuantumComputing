@@ -1,0 +1,138 @@
+# ROADMAP — SocrateAI-Scientific-QuantumComputing
+
+**Dernière mise à jour :** 2026-12-14  
+**État global :** **Vague 1 (`H-GO-1`) implémentée et auditée ([PR #2](https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/pull/2)) ; Vague 2 (`H-GO-2`) et passerelles locales (`QC1-P4.2` / `Q2-14` / `Q2-15`) implémentées sur `wave2/h-go-2-implementation` (`awaiting H-TIER`). Runs GPU cloud (`H-GCP`) et actions externes (`H-EXT` / `H-PUB`) verrouillés.**
+
+Ce dépôt organise désormais **trois streams complémentaires** partageant les mêmes règles épistémiques ([`AGENTS.md`](../AGENTS.md)) et la même boucle opérationnelle ([`program/GOAL.md`](../program/GOAL.md), [`program/LOOP.md`](../program/LOOP.md)) :
+
+| Stream | Objet | Statut (2026-12-14) | Document de référence |
+|---|---|---|---|
+| **QC Stream 1** | Optimalité universelle planaire → matériel quantique (Rydberg Riesz-6, cristaux de Wigner/excitons sous grilles métalliques, plancher VQE) | P0 ✅ (11 oct. 2026) ; **P4.2 callback Qiskit 2.6 ✅ (`awaiting H-TIER`)** ; P1–P3, P5 ⛔ | [`docs/QC_STREAM1_WORKFLOW.md`](QC_STREAM1_WORKFLOW.md) · [`docs/DESIGN_QISKIT_FLOOR_CALLBACK.md`](DESIGN_QISKIT_FLOOR_CALLBACK.md) |
+| **QC Stream 2** | **Dual-Scale, optimalité universelle & vérification formelle → Alice & Bob (Cat Qubits, LDPC/Elevator, DiSLOU, Shor/FeMoco)** et écosystème **Paris-Saclay / École Polytechnique** | **QC2-P0 ✅ ; Vague 1 (`QC2-P1` W4, `QC2-P2` W1) ✅ ; Vague 2 (`QC2-P3` W3, `QC2-P4` W2, `Q2-14`, `Q2-15`) ✅ local (`awaiting H-TIER`)** ; `Q2-16` ⛔ (`H-EXT`) | [`docs/QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md) · [`docs/QC_STREAM2_WORKFLOW.md`](QC_STREAM2_WORKFLOW.md) |
+| **QC Stream 3** | **Boucle fermée `JEPA-QuantumLM`** (`HiveMind` `ker(V_0)` ~40 Mo) : inférence & oracles réels QC1/QC2 sur **CPU** ↔ entraînement burst sur **VM GCP Spot NVIDIA T4 séparée** | **QC3-P0 ✅ ; `Q3-01`–`Q3-02` ✅ CPU (`6/6` vrais tests locaux + shard SHA-256)** ; `Q3-03`–`Q3-06` ⛔ (`H-GCP` / `H-PUB`) | [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](QC_STREAM3_JEPA_QUANTUMLM_LOOP.md) |
+
+---
+
+## 1. Architecture des dépendances inter-streams
+
+```mermaid
+flowchart LR
+    subgraph Upstream["Actifs SocrateAI & Littérature 2026"]
+        UO["triangular-universal-optimality-lean\n(D1-D4, Tier A-cond)"]
+        FO["FrustratedOptimality\n(Dual-Scale, frustopt, Arb)"]
+        QF["QuantumFluids\n(52 thms dual-gate, Tier A)"]
+        RS["rusty-SUNDIALS\n(qf-yukawa-crystal, Robertson Arb)"]
+        AB["Alice-Bob-SW & ArXiv 2026\n(anb-estimator, DiSLOU, schar-code,\n2610.37839, 2610.37840, 2610.36067)"]
+        HM["HiveMind JEPA-QuantumLM v1\n(ker(V_0) ~40 Mo, 36.41/85 mod.)"]
+    end
+
+    subgraph QC2["QC Stream 2 — Alice & Bob / Saclay-IP Paris"]
+        W4["QC2-P1 (W4)\nLean 4 inconditionnel (Tier A)\ndelayed_mbu ≡ immediate_mbu\n+ Audit DAG schar-code"]
+        W1["QC2-P2 (W1)\nDual-Scale Minimax anb-estimator\n(LDPC-cat + Elevator + p_X^sat)"]
+        W3["QC2-P3 (W3)\nDiSLOUTrajectories.jl\nSchur ordonné + Enveloppes Arb"]
+        W2["QC2-P4 (W2)\nGKP symplectique (Φ₆^amb,Sp > 0)\n+ Crosstalk 2D A2 flip-chip"]
+        W5["QC2-P5\nPackaging, PRs upstream & Outreach\n(Porte humaine H-EXT)"]
+    end
+
+    subgraph QC1["QC Stream 1 — Matériel analogique & VQE"]
+        Q1P1["QC1-P1\nAudit T1 + lemme image-charge"]
+        Q1P2["QC1-P2..P4\nRiesz-6 Aquila, Enveloppe grilles,\nCallback plancher VQE"]
+    end
+
+    subgraph QC3["QC Stream 3 — Boucle fermée JEPA-QuantumLM"]
+        CPU["Noeud CPU permanent\nInférence Sparse Top-2 + TSV-M\nOracles réels & Récolte 2 tours\nÉval aveugle 5 graines"]
+        T4["VM GCP Spot T4 séparée\nEntraînement pur NF4+FP16 ker(V_0)\nJEPA+SIGReg · RFT · DPO (kl>=0.25)\nAuto-shutdown <= 2.5 h (H-GCP)"]
+    end
+
+    AB --> W4
+    AB --> W1
+    FO --> W1
+    AB --> W3
+    RS --> W3
+    FO --> W2
+    UO --> W2
+    UO --> Q1P1
+    QF --> Q1P1
+    Q1P1 --> Q1P2
+    Q1P2 --> W5
+    W4 --> W5
+    W1 --> W5
+    W3 --> W5
+    W2 --> W5
+    HM --> CPU
+    Q1P2 -->|"Tâches & oracles réels"| CPU
+    W4 -->|"Oracles Qualtran/Lean"| CPU
+    W1 -->|"Tests Stim/Rust"| CPU
+    W3 -->|"Tests QuTiP/Julia"| CPU
+    CPU -->|"Shards SHA-256 vérifiés"| T4
+    T4 -->|"Adapteur ~40 Mo validé"| CPU
+    CPU -.->|"Proposeur T2-Grind (0 GPU)"| QC2
+```
+
+---
+
+## 2. Exécution par vagues
+
+L'ordonnancement privilégie les résultats **inconditionnels** et **directement vérifiables** qui répondent à des limites explicitement documentées par Alice & Bob, tout en bouclant progressivement l'amélioration de `JEPA-QuantumLM` sur ces environnements réels.
+
+### Vague 0 — Préparation & Gouvernance ✅ (2026-12-14)
+- [x] Scan local + GitHub (`xaviercallens`, `Alice-Bob-SW`) + veille math/QC sept.–déc. 2026 (`2610.37839`, `2610.37840`, `2610.36067`, `2601.10786`, `2611.06278`, `2609.17356`, `2609.37615`).
+- [x] Étude scientifique et stratégie Paris-Saclay / École Polytechnique ([`docs/QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md)).
+- [x] Workflow détaillé QC2 ([`docs/QC_STREAM2_WORKFLOW.md`](QC_STREAM2_WORKFLOW.md)) + design callback Qiskit 2.x ([`docs/DESIGN_QISKIT_FLOOR_CALLBACK.md`](DESIGN_QISKIT_FLOOR_CALLBACK.md)).
+- [x] Architecture & allocation de ressources QC3 boucle fermée `JEPA-QuantumLM` CPU ↔ GCP VM T4 ([`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](QC_STREAM3_JEPA_QUANTUMLM_LOOP.md)).
+- [x] Gouvernance multi-agents ([`AGENTS.md`](../AGENTS.md), [`GEMINI.md`](../GEMINI.md), [`.agent/rules/qc-programme.md`](../.agent/rules/qc-programme.md)), tableau d'objectifs ([`program/GOAL.md`](../program/GOAL.md)), boucle autoresearch ([`program/LOOP.md`](../program/LOOP.md)) et journal d'erreurs ([`LL.md`](../LL.md)).
+- [ ] **Jalon conditionnel `Q2-00`** : intégrer `sDPrg/deposit/25190802` dès réception du lien publié / PDF (actuellement 404 public Zenodo).
+
+### Vague 1 — Crédibilité formelle, ingénierie immédiate & hygiène benchmark QC3 ✅ (`H-GO-1`, PR #2)
+> *Pré-enregistrements scellés au commit `2c5fc9c` (`prereg/qc2-P1`, `prereg/qc2-P2`, `prereg/QC3-Q1`) ; implémentation et audits `T1-Verifier` au commit `3a88fb7` (`awaiting H-TIER`).*
+
+1. **QC2-P1 (W4 — Lean 4 inconditionnel sur `schar-code`)** ✅ :
+   - `lean/CatCircuits/DelayedMBU.lean` compilé sous Lean `v4.34.1` (`0 sorry`, axiomes restreints à `[propext, Quot.sound]`).
+   - Auditeur statique DAG Python/Qualtran (`solvers/schar_audit/`, `FINDING-SCHAR-01` isolé, `7/7` pytest) + portabilité FeMoco (`2610.37840`).
+2. **QC2-P2 (W1 — Dual-Scale Minimax pour `anb-estimator`)** ✅ :
+   - Crate Rust `solvers/cat_minimax/` (`LdpcCatCode`, `ElevatorConcatCode`, regret minimax $\Phi_{\text{chip}}(\Lambda)$), `13/13` ancres publiées reproduites à `<= 0,09 %` et concordantes à `4,25e-10` avec le vérificateur Python indépendant.
+3. **QC3-P1 (`Q3-01` & `Q3-02` — Hygiène benchmark & récolte CPU, zéro GPU)** ✅ :
+   - Vrais tests locaux exécutés, purge `< 0,85`, catalogue scellé SHA-256 de `64` tâches (`32/16/16`) et shard 2 tours CPU (`32` traces vérifiées, `0,0 h` GPU) + spec T4 verrouillée `H-GCP`.
+
+### Vague 2 — Certification numérique, géométrie bosonique & premier cycle T4 `JEPA-QuantumLM` ✅ local (`H-GO-2`) / ⛔ GPU (`H-GCP`)
+> *Pré-enregistrements scellés au commit `51c2e77` (`prereg/qc2-P3`, `prereg/qc2-P4`, `prereg/qc1-P4`). Les runs GPU GCP T4 (`Q3-03`/`Q3-04`) demeurent verrouillés derrière **`H-GCP`**.*
+
+4. **QC2-P3 (W3 — Certification de `DiSLOUTrajectories.jl`)** ✅ local (`awaiting H-TIER`) :
+   - Module Julia 1.11.4 [`solvers/dislou_schur/`](../solvers/dislou_schur/) : dispatch hybride Diagonal / **Schur complexe ordonné** (`ordschur!`, $G = I$ à $< 10^{-14}$, surcoût $< 5\,\%$ hors EP, erreur $< 10^{-13}$ sur EP de Jordan défectif $\kappa_1(V) = \infty$).
+   - Borne dissipative de Duhamel–Schur sur le modèle chat 2-modes désaccordés (§5.2 de `2610.36067`) + solveur `:certified` en arithmétique de boules MPFR 400 bits à arrondi dirigé sur $u \in [10^{-15}, 1 - 10^{-15}]$.
+   - Note d'architecture & benchmark Krylov-Schur / Quantics-MPO (`2605.27515`) pour $|\alpha|^2 \in \{10, 20, 30\}$.
+5. **QC2-P4 (W2 — Obstruction Dual-Scale symplectique & Crosstalk 2D $A_2$)** ✅ local (`awaiting H-TIER`) :
+   - Module Python/Arb [`solvers/bosonic_lattices/`](../solvers/bosonic_lattices/) : certificat `python-flint` Arb 256 bits + constante de Bergé–Martinet $\gamma_6' = \sqrt{8/3}$ (Poor & Yuen 2006) de **$\Phi_6^{\mathrm{amb,Sp}}([1/40, 40]) \ge t_6 > 0,484 > 0$**, et recherche minimax symplectique sur l'espace de Siegel $\mathbb{H}_3$ ($12$ paramètres).
+   - Étude quantitative finie-$N \in \{64, 256, 758, 2000\}$ du crosstalk 2D ($A_2$ vs $\mathbb{Z}^2$ : dipolaire vertical $1/r^3$, évanescent $e^{-r/\xi}$, Bessel $K_0$, contrôle négatif obligatoire d'anisotropie CPW `LL-04` et compatibilité degré $\le 6$ LDPC-cat `2401.09541`).
+6. **QC3-P2 (`Q3-03` & `Q3-04` — Cycle Amendement Q1 sur GCP Spot T4 + Vérification aveugle CPU)** ⛔ (*verrouillé derrière **`H-GCP`***) :
+   - Suite locale CPU étendue à `6/6` vrais tests exécutés (`real_local_checks.py`).
+   - Entraînement pur (`<= 2,5 h GPU`, `~$0,45–$0,55` Spot) sur VM GCP Spot NVIDIA T4 dédiée (`NF4 + FP16 GradScaler`, `ker(V_0)` `mid_top12`, Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, auto-shutdown `EXIT` trap ; hook `--gpu l4` prêt avant l'EoS T4 d'août 2027) — uniquement après ouverture de `H-GCP`.
+
+### Vague 3 — Harmonisation QC Stream 1, boucle continue QC3 & passerelles transverses (Partiellement complétée en local)
+> *Passerelles locales implémentées sous `H-GO-1`/`H-GO-2` ; actions externes verrouillées sous `H-EXT`.*
+
+7. **QC1-P4.2 (`check_reported_energy` Qiskit 2.6)** ✅ local (`awaiting H-TIER`) : [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) implémente `CMFloorSpec`, `EnergyFloorCallback` (`EstimatorV2`), la comparaison 3-voies (minimum de paire vs plancher continu CM $O(1)$ vs relaxation 2-RDM LP discrète sur $N \in \{4, 6, 9\}$) et la détection 100 % des dépassements ZNE ; `QC1-P1..P3` restent à planifier.
+8. **QC3-P3 (`Q3-05` — Cliquet monotone & rétroaction QC1/QC2)** ⛔ (*bloqué par `Q3-04` / `H-GCP`*).
+9. **Passerelles dépôts frères** :
+   - PR design `SocrateAI-Scientific-CryptoShield` (#8) et `SocrateAI-Scientific-FrustratedOptimality` (#1) ouvertes.
+   - Patch local unifié vérifié par `git apply --check` pour `Alice-Bob-SW/qiskit-alice-bob-provider` #81 ([`qiskit_alice_bob_provider_issue81.patch`](../solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch), soumission externe verrouillée sous `H-EXT`).
+
+### Vague 4 — Packaging, Relecture humaine & Valorisation Saclay / IP Paris / Alice & Bob (`Q2-15` ✅ local · `Q2-16`/`Q3-06` ⛔ `H-EXT`/`H-PUB`)
+> *Déclenchement externe : **Portes humaines `H-TIER`, `H-EXT` et `H-PUB`** obligatoires.*
+
+10. **QC2-P5 & QC3-P4 (`Q2-15` ✅, `Q2-16` & `Q3-06` ⛔)** :
+    - [x] **2 notes techniques auto-portantes rédigées en local (`Q2-15`)** : [`docs/NOTE_A_SACLAY_LMF_DELAYED_MBU.md`](NOTE_A_SACLAY_LMF_DELAYED_MBU.md) (W4 pour LMF/QUACS + Alice & Bob) et [`docs/NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md`](NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md) (W1+W2+W3 pour Inria QUANTIC / IP Paris / Quantum-Saclay / Alice & Bob).
+    - [ ] Ouverture contrôlée des PRs upstream (`anb-estimator`, `DiSLOUTrajectories.jl`, `schar-code`, `qiskit-alice-bob-provider`) après accord explicite du propriétaire (**`H-EXT`**).
+    - [ ] Décision humaine de dépôt Zenodo / arXiv / Hugging Face (`callensxavier/jepa-quantumlm-v2`, Porte **`H-PUB`**).
+
+---
+
+## 3. Portes humaines non négociables
+
+| Porte | Ce qu'elle verrouille | Décideur |
+|---|---|---|
+| **`H-GO-1` / `H-GO-2`** | Passage de la planification (P0) à l'implémentation de code (Vagues 1 et 2). | Propriétaire (Xavier) |
+| **`H-GCP`** | Allocation de la VM GCP Spot NVIDIA T4 (ou L4), fenêtre d'exécution et plafond budgétaire cloud (`<= 2,5 h/cycle`, `<= $15/mois` QC3). | Propriétaire (Xavier) |
+| **`H-TIER`** | Toute promotion de tier épistémique (`C → N/B`, `B → A`), validation d'un énoncé Lean figé ou promotion d'un checkpoint `JEPA-QuantumLM`. | Propriétaire + vérificateur humain |
+| **`H-EXT`** | Toute action publique vers un tiers : fork/PR/issue sur `Alice-Bob-SW/*`, e-mail ou partage vers Alice & Bob, LMF, Inria QUANTIC, École Polytechnique. | Propriétaire |
+| **`H-PUB`** | Création d'une release GitHub, d'un DOI Zenodo, d'un dépôt arXiv ou d'un `hf upload` (`callensxavier/*`). | Propriétaire |

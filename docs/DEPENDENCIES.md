@@ -123,3 +123,50 @@ From the amazon-braket-examples notebook `01_Introduction_to_Aquila` output. The
 - Price: $0.30 per task plus $0.01 per shot (pricing page, 2026-10-11); 1–1000 shots per task.
 
 **Encoding consequence.** Atom positions are classical parameters fixed before the run, and the interaction exists only between atoms in the Rydberg state. The QPU therefore cannot relax continuous positions. Idea 1 has to be posed as Rydberg occupation (a lattice gas / MIS problem) on a fine grid of candidate sites, with C₆/r⁶ = Riesz s = 6 as the native potential. See `QC_STREAM1_WORKFLOW.md` P1.2.
+
+---
+
+## 9. Update 2026-12-14 — QC Stream 2 dependencies (Alice & Bob / Dual-Scale / Formal Verification)
+
+Inventory only (read-only audit; nothing cloned, forked or modified upstream yet).
+
+### 9.1 Sibling SocrateAI repositories (GitHub `xaviercallens`)
+| Repository | Role in QC Stream 2 | Status (2026-12-14) |
+|---|---|---|
+| `xaviercallens/SocrateAI-Scientific-FrustratedOptimality` | Dual-Scale framework ($\alpha \leftrightarrow 1/\alpha$), obstruction theorem ($\Phi_d > 0$ for $d \in \{3,5,6,7\}$), zero-dependency Rust minimax crate `rust/frustopt` (F7), Arb certification pipeline (Axe A2) | Active (updated 2026-12-14); feeds **W1** and **W2-A** |
+| `xaviercallens/triangular-universal-optimality-lean` | Lean 4 corollaries D1/D1b (Riesz $s=3 > 2$) | Tag v0.3.0 (Tier A-cond); feeds **W2-B** |
+| `xaviercallens/SocrateAI-Scientific-CryptoShield` | PQC threat-intelligence feed (`feeds/cryptoshield_threat_feed_v1.json`, ECDSA-P384 signed) | Target for **Q2-14** cross-update (`arXiv:2610.37839`) |
+| `xaviercallens/rusty-SUNDIALS` (Zenodo `24539567`, `24216837`) | Validated ODE enclosures methodology | Reference methodology for **W3.2** trajectory bounds |
+
+### 9.2 Target external repositories (`https://github.com/Alice-Bob-SW`, read-only audit)
+| Repository | License | Audited commit / state (2026-12-14) | QC2 Workstream |
+|---|---|---|---|
+| `Alice-Bob-SW/anb-estimator` | MIT / Apache-2.0 (verify before PR) | Rust + PyO3 Q# estimator (`arXiv:2302.06639`); repetition code only, `k1_k2 = 1e-5` hardcoded; open issue #1 (LDPC) | **W1** (`QC2-P2`) |
+| `Alice-Bob-SW/DiSLOUTrajectories.jl` | BSD-3-Clause | Julia package for `arXiv:2610.36067`; diagonal Layer II/III (`src/layer2.jl`, `src/layer3.jl`), heuristic clamp in `src/first_passage.jl` | **W3** (`QC2-P3`) |
+| `Alice-Bob-SW/schar-code` | Apache-2.0 | Qualtran implementation of `arXiv:2610.37839` App. B (`delayed_mbu` vs `immediate_mbu`); phase correctness of `delayed_mbu` explicitly unverified by simulation | **W4** (`QC2-P1`) |
+| `Alice-Bob-SW/qiskit-alice-bob-provider` | Apache-2.0 | Qiskit 2.x provider (updated 2026-12-02); open issue #81 (`ProcessorInstructionDurations.update()`) | **Q2-14** & **QC1-P4.2** |
+
+### 9.3 New late-2026 literature (to add to `corpus/seed_papers.py` in `Q2-14`)
+- `arXiv:2401.09541` (*Nature Communications* 16, 1040, 2025) — Ruiz, Guillaud, Leverrier, Mirrahimi, Vuillot, *LDPC-cat codes for low-overhead quantum computing in 2D*.
+- `arXiv:2601.10786` (v2 2026-09-21) — Shanahan & Ruiz, *Elevator Codes: Concatenation for resource-efficient quantum memory under biased noise*.
+- `arXiv:2605.27515` (2026-05-26) — Alice & Bob / CEA Grenoble, *A multilevel tensor network compression technique for simulating open quantum systems* (Quantics-MPS).
+- `arXiv:2608.31154` (v2 2026-09-25) — *Engineering multi-photon dissipation with a dc-voltage-biased Josephson junction*.
+- `arXiv:2609.17356` (2026-09-15) — *On Sarnak–Strömbergsson conjecture* (3D FCC/BCC theta separation).
+- `arXiv:2610.36067` (2026-10-26) — Pacchioni, Mercurio, Winkel, Minganti, *Diagonal, Switching, and Locally Optimal Unraveling for efficient quantum trajectories in metastable open quantum systems*.
+- `arXiv:2610.37839` / `IACR ePrint 2026/2665` (v2 2026-11-19) — Pappalardo et al., *Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days*.
+- `arXiv:2610.37840` (v2 2026-11-18, announced 2026-12-14) — Kroell et al., *Ground-state energy estimation compiled on cat qubits: 6 808 qubits for FeMoco-54 in 23.6 hours*.
+- `arXiv:2611.06278` (2026-11-05) — Faulhuber & Petersen, *Uniqueness of the hexagonal lattice's universal optimality*.
+- **Pending external record (`Q2-00`)**: `sDPrg/deposit/25190802` — returned HTTP 404 on Zenodo public API on 2026-12-14; not yet accessible.
+
+---
+
+## 10. Update 2026-12-14 — QC Stream 3 dependencies (`JEPA-QuantumLM` closed loop: CPU ↔ GCP T4)
+
+| Dependency / Resource | Identifier / Version | Role in QC Stream 3 | Notes / Constraints (2026-12-14) |
+|---|---|---|---|
+| `xaviercallens/HiveMind` | `main` (`quantumlm_oracle_verifier.py`, `jepa_x_v2_autonomous_improvement_loop.py`, `t4_training_window.sh`, `E_JEPAX_BIO_QUANTUM_RESCORE_PREREGISTRATION.md`) | Upstream `JEPA-QuantumLM` specialist, `ker(V_0)` LoRA training stack, 5-seed rescore receipts | Baseline v1 (`jepa_quantumlm_7b_nf4_p0.pt`): `51.41/100` published, `36.41/85` model-dependent; Amendment B1 lesson requires `val >= 16` tasks |
+| Hugging Face Specialist & GGUF | `callensxavier/jepa-quantumlm-v1`, `callensxavier/jepa-x-swarm-v2-gguf`, Zenodo `10.5281/zenodo.24868986` | Base `~40 MB` `ker(V_0)` adapter & `Q4_K_M` CPU bundle (`4.47 GB`) | Serve via **Sparse Top-2 + `TSV-M`** on CPU (`OLLAMA_NUM_GPU=0` / `:8094`), never uniform 6-way averaging; no automated `hf upload` (`H-PUB`) |
+| Deterministic Python Quantum Oracles (CPU) | `Qiskit 2.6.2`, `Stim 1.16.0`, `QuTiP 5.3.1`, `Qiskit/qiskit_humaneval` (151 tasks), `qualtran` | Machine A deterministic execution oracles + 2-turn repair diagnostics | Replace 15-pt file-presence checks with real executed tests (`pytest` / `cargo test` / `lake build`) |
+| GCP Compute Engine — T4 Spot (Training Machine B) | `n1-standard-4/8` + `1× nvidia-tesla-t4` (16 GB GDDR6, Turing `SM 7.5`, e.g. `us-east4-b` / `europe-west4`) | Ephemeral gradient-update bursts (`NF4 + FP16 GradScaler`, no native `BF16`), gated on **`H-GCP`** | GPU `$0.35/h` on-demand, from `~$0.11/h` Spot (`~$0.16–$0.22/h` node Spot); **GCP T4 EoS announced for August 1, 2027** → keep `--gpu l4` (`g2-standard-4`, 24 GB, native `BF16`) migration hook ready |
+
+

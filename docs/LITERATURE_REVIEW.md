@@ -121,3 +121,22 @@ Montgomery 1988 (10.1017/S0017089500007047) · Rankin 1953 (10.1017/S20406185000
   `query_chroma.py --verify` **PASS 8/8** probes, both after the abstracts and after the full text.
 - `qc_streams`: **91 chunks** from 21 documents. Each chunk is labelled with its real repository; worktree copies
   carry the branch name.
+
+---
+
+## 6. Update 2026-12-14 — Late-2026 mathematical advances & QC Stream 2 (Alice & Bob)
+
+Sections 1–5 above are preserved verbatim as the 2026-10-11 first pass. Three mathematical/computational developments from Sept.–Dec. 2026 directly update findings **F1**, **F8/D3** and the solver baseline architecture, and motivate opening **QC Stream 2** ([`QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md)):
+
+- **F13. Periodic uniqueness of $A_2$ universal optimality (`arXiv:2611.06278`, Faulhuber & Petersen, 5 Nov 2026, preprint — Tier L preprint).**
+  - Building conditionally on the September 2026 OpenAI atomic certificate (`openai/math`), Faulhuber and Petersen prove that up to Euclidean motion, the hexagonal lattice $A_2$ is the **unique periodic configuration** of fixed density minimizing all Gaussian energies.
+  - *Impact on QC Stream 1*: refines **F1** and clarifies **D3** (`universal_optimum_not_unique`): deleting finitely many points breaks uniqueness among *general* locally finite configurations (liminf sense), whereas among *periodic* configurations uniqueness now holds conditionally on the upstream OpenAI proof. The peer-reviewed status of 2D Cohn–Kumar itself remains open.
+- **F14. 3D theta and Epstein minimization (`arXiv:2609.17356`, *On Sarnak–Strömbergsson conjecture*, 15 Sept 2026, preprint — Tier L preprint).**
+  - Establishes scale separation between FCC ($\alpha > 1$) and BCC ($\alpha < 1$) for 3D lattice theta functions, with equality at the self-dual point $\alpha = 1$.
+  - *Impact*: provides an independent external benchmark for the 3D Dual-Scale frustration analysis and the minimax compromise (`m.c.c.` isodual lattice) studied in `frustopt`.
+- **F15. Dual-Scale frustration framework and `frustopt` (`xaviercallens/SocrateAI-Scientific-FrustratedOptimality`, F7, updated 14 Dec 2026 — Tier N/C; Arb certificates for Leech zeros Tier B proposed).**
+  - Introduces the scale-frustration index $\Phi = \inf_x \sup_\alpha [\log E_\alpha(x) - \log m_\alpha]$, the Dual-Scale obstruction theorem ($\Phi_d > 0$ for $d \in \{3, 5, 6, 7\}$ because the densest lattice and its dual differ), and the zero-dependency Rust minimax solver `rust/frustopt` (confirming $\Phi_2 \approx 0$ at $A_2$, $\Phi_4 \approx 0$ at $D_4$, $\Phi_3^{[1/8,8]} \approx 6.845 \times 10^{-4}$ at `m.c.c.`).
+  - *Impact*: bridges **QC Stream 1** (exact Epstein/theta reference baselines and 3D cavity extensions) and **QC Stream 2** (robust minimax architecture design $\Phi_{\text{chip}}$ for `anb-estimator`, and 3-mode symplectic GKP obstruction $\Phi_6^{\mathrm{Sp}} \ge \Phi_6 > 0$).
+- **F16. Alice & Bob 2026 cat-qubit & bosonic simulation stack (`arXiv:2401.09541` *Nat. Comms.* 2025, `2601.10786`, `2605.27515`, `2608.31154`, `2610.36067`, `2610.37839`, `2610.37840`).**
+  - Full architectural audit and citations are recorded in [`QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md) §6 and [`DEPENDENCIES.md`](DEPENDENCIES.md) §9. These papers are queued for ingestion into `qc_literature` under milestone `Q2-14` (keeping `qc_literature` strictly separate from `qc_streams`).
+

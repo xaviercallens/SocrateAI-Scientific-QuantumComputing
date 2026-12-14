@@ -1,0 +1,34 @@
+{
+  "id": "QC1-P4",
+  "stage": "Wave 2/3 Bridge — QC Stream 1 P4.2 & QC2 Q2-14 (`check_reported_energy` Qiskit 2.6 Floor Callback + Local Fix for qiskit-alice-bob-provider Issue #81)",
+  "parent": "Q1-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 / H-GO-2 (local implementation only; upstream PR to Alice-Bob-SW remains strictly locked behind H-EXT)",
+  "target_tier": "proposed tier N (Qiskit 2.6 EstimatorV2 / VQE energy-floor audit callback, exact/SDP finite-N benchmark comparison, and local verified patch for qiskit-alice-bob-provider #81; infinite-volume CM lattice floor marked A-cond on OAI.AtomicTriangular) — awaiting H-TIER (and H-EXT before any upstream PR)",
+  "upstream_anchors": {
+    "design_spec": "docs/DESIGN_QISKIT_FLOOR_CALLBACK.md",
+    "provider_repo": "https://github.com/Alice-Bob-SW/qiskit-alice-bob-provider",
+    "provider_commit": "d23875d5d9c9ea612d59f425a09b6f4805622055",
+    "provider_issue": "https://github.com/Alice-Bob-SW/qiskit-alice-bob-provider/issues/81 (`ProcessorInstructionDurations.update()` returns `NotImplementedError()` instead of raising it)"
+  },
+  "hypothesis": "(H1) For finite-N 2D completely monotone pair-potential configurations (Riesz s = 6 Rydberg van der Waals and single-plane image-screened Riesz-6 in a periodic A_2-commensurate cell or confined box with explicit analytical lower-bound boundary correction), the one-sided `EnergyFloorCallback` / `EstimatorV2` wrapper achieves 0% false positives on exact/noiseless ground states while flagging 100% of synthetic ZNE/mitigation overshoots `E_hat + k_sigma * sigma_stat < E_floor` as `VIOLATION_HARD`. (H2) Comparing the closed-form geometric CM pair-decomposition / lattice lower bound against a 2-body Anderson/SDP cluster lower bound on small `N in {4, 6, 9}` instances quantifies where the closed-form floor is tight and O(1)-time verifiable. (H3) Replacing `return NotImplementedError()` with `raise NotImplementedError(...)` in a local patch artifact for `ProcessorInstructionDurations.update()` resolves issue #81 and passes unit verification without modifying any external GitHub repository.",
+  "prediction": {
+    "noiseless_false_positive_rate": 0.0,
+    "zne_overshoot_hard_violation_detection_rate": 1.0,
+    "issue_81_raises_not_implemented_error": true,
+    "external_github_writes": 0
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) any physical configuration in the valid CM domain has true exact energy strictly below the computed finite-N `e_floor_lower` (soundness violation!); (2) the finite-N geometric floor is looser than trivial zero or looser than elementary pair-minimum bounds on every tested commensurate cell; or (3) any code attempts an unapproved external GitHub action on `Alice-Bob-SW/*`.",
+  "evidence_kind": "Qiskit 2.6 Python callback & `EstimatorV2` audit module (`solvers/qiskit_floor_callback/`) + finite-N exact/Arb soundness checks + local unified `.patch` & regression test for `qiskit-alice-bob-provider` #81 + independent T1-Verifier audit.",
+  "controls": {
+    "positive_controls": [
+      "Commensurate N = 4 and N = 9 periodic A_2 Riesz-6 configurations achieve exact equality (0% false-positive rate) against the analytical lattice floor with Arb tail bound",
+      "Qiskit 2.6 variational circuit evaluation on an Ising-mapped Riesz-6 lattice-gas Hamiltonian logs `status == 'OK'` throughout noiseless optimization"
+    ],
+    "negative_controls": [
+      "Injected ZNE linear-extrapolation overshoot (`E_reported = E_exact - 0.15`, `std_error = 0.02`, `k_sigma = 3`) triggers `VIOLATION_HARD` 100% of the time",
+      "Non-CM potential (Coulomb s = 1 without neutralizing background, or planar anisotropic CPW dipole) is rejected fail-closed by `CMFloorSpec` domain validation",
+      "Unpatched `ProcessorInstructionDurations.update()` confirmed to silently return an exception instance while patched version raises `NotImplementedError`"
+    ]
+  }
+}

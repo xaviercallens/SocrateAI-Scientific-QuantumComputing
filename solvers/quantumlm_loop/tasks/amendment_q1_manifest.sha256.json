@@ -1,0 +1,34 @@
+{
+  "prereg_id": "QC3-Q1",
+  "catalog_file": "amendment_q1_tasks.json",
+  "catalog_sha256": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+  "total_tasks": 64,
+  "splits": {
+    "train": 32,
+    "validation": 16,
+    "test_ext": 16
+  },
+  "domain_counts": {
+    "qiskit2": 16,
+    "stim_qec": 16,
+    "qutip5": 16,
+    "qc_math_bosonic": 16
+  },
+  "leakage_audit": {
+    "threshold": 0.85,
+    "max_similarity_vs_historical_test": 0.7797,
+    "max_similarity_train_vs_eval": 0.8024,
+    "max_similarity_any_pair": 0.8024,
+    "worst_pair_ids": [
+      "q1_qiskit_toffoli_clifford_t_r6",
+      "q1_qiskit_cy_from_s_sdg_cx_r8"
+    ],
+    "contaminated_rx_decomp_purged": true
+  },
+  "oracle_verification": {
+    "executed": true,
+    "reference_passed": 64,
+    "wrong_rejected": 64,
+    "total": 64
+  }
+}
