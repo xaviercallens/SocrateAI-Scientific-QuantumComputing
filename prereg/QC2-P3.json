@@ -1,0 +1,39 @@
+{
+  "id": "QC2-P3",
+  "stage": "Wave 2 — QC Stream 2 (W3: Numerical Certification, Hybrid Ordered Schur & Certified First-Passage for DiSLOUTrajectories.jl)",
+  "parent": "QC2-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-2 (owner roadmap continuation 2026-12-14)",
+  "target_tier": "proposed tier B (certified outward-rounded / Arb first-passage enclosures & Schur non-normal trajectory bounds) + proposed tier N/L (Julia 1.11 hybrid Schur benchmarks & Krylov-Schur / Quantics-MPS scaling) — awaiting H-TIER",
+  "upstream_anchors": {
+    "dislou_repo": "https://github.com/Alice-Bob-SW/DiSLOUTrajectories.jl",
+    "dislou_commit": "01860e5977ba356c2c4741fa4c62f4256ee7dfd5",
+    "papers": [
+      "arXiv:2610.36067 (DiSLOU quantum trajectories on cat qubits: Eqs. 2, 9, 15-21, 24-25, Section 3.2.1, 3.3.3 & Section 5.2 two-mode detuned cat)",
+      "arXiv:2605.27515 (Quantics-MPS / tensor-compressed bosonic Lindblad dynamics at large photon number)"
+    ],
+    "julia_toolchain": "Julia 1.11.4 (LinearAlgebra LAPACK schur / ordschur!) + Python 3.12 python-flint 0.9.0 (Arb second path)"
+  },
+  "hypothesis": "(H1) In Julia 1.11, the hybrid Diagonal / Ordered Complex Schur (`ordschur!` sorted by ascending decay rate gamma_j = -2 Im T_jj, giving exact orthonormal metric G = I) propagator introduces < 5% runtime overhead relative to pure diagonal propagation in well-conditioned regimes (kappa_2(V) < 1e4), while maintaining < 1e-4 relative error on no-jump survival s(t) and observable expectations <n(t)> at/near non-Hermitian exceptional points (kappa_2(V) >= 1e8, including defective EP where upstream DiSLOU throws ArgumentError or diagonal solve degrades > 1e-2). (H2) On the published Section 5.2 two-mode detuned memory-buffer cat model (Eqs. 24-25, dim = 60 QUICK / reduced Layer-III subspace m = 20), the Schur departure-from-normality & invariant-subspace coupling bound yields a non-trivial (< 1) certified segment error bound, and `:certified` first-passage root finding (directed-rounding / Arb ball Krawczyk + monotone interval enclosure [t_lo, t_hi] replacing heuristic `_clamp01` + `(16N+8)*eps`) rigorously brackets 100% of tested jump thresholds u in [1e-15, 1 - 1e-15] with s_upper(t_lo) >= u >= s_lower(t_hi). (H3) Reproducible memory and wall-time scaling across |alpha|^2 in {10, 20, 30} quantifies the crossover between dense O(N^3) eigensolves, sparse partial Schur/Krylov projection, and Quantics-MPO storage.",
+  "prediction": {
+    "well_conditioned_overhead_max": 0.05,
+    "exceptional_point_schur_max_rel_error": 1e-4,
+    "certified_first_passage_enclosure_rate": 1.0,
+    "certified_bracket_max_width": 1e-12,
+    "two_mode_cat_segment_bound_nontrivial": true
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) ordered Schur propagation incurs > 10x runtime overhead even for reduced subspace m <= 20 without accuracy gain near ill-conditioned gauges; (2) any `:certified` first-passage interval [t_lo, t_hi] fails independent Arb ball verification `s_arb(t_lo) >= u >= s_arb(t_hi)` across u in [1e-15, 1 - 1e-15]; or (3) the non-normal amplification / truncation bound is identically >= 1.0 (vacuous) across all physical no-jump segments of the two-mode cat model.",
+  "evidence_kind": "Executable Julia 1.11.4 module & test suite (`solvers/dislou_schur/`) + deterministic JSON benchmark report + independent Python `python-flint` (Arb) & QuTiP/SciPy master-equation verification by T1-Verifier.",
+  "controls": {
+    "positive_controls": [
+      "Exact defective 2x2 and multi-level Jordan / near-EP non-Hermitian benchmarks comparing Diagonal vs Ordered Schur vs Arb exact matrix exponential",
+      "Published DiSLOUTrajectories.jl Section 5.2 two-mode detuned cat Hamiltonian & collapse operators (`Na=12, Nb=5`, `Delta_a=-0.5, Delta_b=41.0, g2=1.5, kappa_a=5e-3, kappa_b=15.0`)",
+      "100% Arb ball-inclusion check on extreme rare-event thresholds `u = 1e-15`, `u = 1e-12`, and `u = 1 - 1e-15`"
+    ],
+    "negative_controls": [
+      "Upstream naive eigenvector solve (`V \\ psi0` with `s(t) = c(t)' * G * c(t)`) tested near EP (`eps = 1e-15` and `eps = 0`) demonstrating catastrophic condition blowup / rank failure caught by `kappa_2(V) >= kappa_th` switch",
+      "Corrupted non-monotone or non-Hermitian metric input rejected fail-closed by `:certified` first-passage solver",
+      "Unordered Schur truncation (discarding slow modes instead of fast-decaying modes) verified to fail the Layer-III residual gate"
+    ]
+  }
+}

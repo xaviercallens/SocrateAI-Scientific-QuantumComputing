@@ -1,0 +1,353 @@
+{
+  "prereg_id": "QC2-P4",
+  "q2_11_arb_certificate": {
+    "arb_precision_bits": 256,
+    "symplectic_euclidean_shell_coincidence": true,
+    "poisson_duality_e6_alpha2_contains_zero": true,
+    "poisson_duality_e6_alpha1p25_ball_radius": 3.221518443591035e-39,
+    "positive_control_a2_zero_asymmetry": true,
+    "positive_control_e8_zero_asymmetry": true,
+    "pairwise_e6_vs_e6dual_window_quarter_to_4": {
+      "log_excess_e6dual_over_e6_at_alpha4_lower": 0.518093888925671,
+      "log_excess_e6_over_e6dual_at_alpha0p25_lower": 4.047469076054291e-08,
+      "strict_crossing_certified": true
+    },
+    "ambient_symplectic_obstruction_certificate": {
+      "scale_window": [
+        0.025,
+        40.0
+      ],
+      "witness_alpha0": 40.0,
+      "berge_martinet_gamma6_prime": "sqrt(8/3)",
+      "berge_martinet_source": "Poor & Yuen 2006, Bull. London Math. Soc. 38(6):913-924, Theorem 2.4",
+      "hermite_gamma6_e6": "2 * 3^(-1/6)",
+      "e6_kissing_number": 72,
+      "e6_dual_kissing_number": 54,
+      "theta_excess_e6_at_40_str": "[9.329824395833657392548934934853346370812084559960846391184274767345171907e-90 +/- 5.17e-163]",
+      "tail_upper_e6_at_40_str": "[1.007451759784091840757104851634754747836725069429856040785405984220119030e-328 +/- 5.38e-401]",
+      "symplectic_selfdual_lower_at_40_str": "[1.5147457924677951539668404810090006647889332247664943131819584171339992100e-89 +/- 6.08e-163]",
+      "certified_lower_bound_t6": 0.4846165308977309,
+      "certified_upper_enclosure_t6": 0.484616530897731,
+      "zero_excluded": true
+    }
+  },
+  "q2_12_siegel_h3_minimax": {
+    "alpha_grid": [
+      0.25,
+      0.3535533905932738,
+      0.5,
+      0.7071067811865475,
+      1.0,
+      1.4142135623730951,
+      1.9999999999999998,
+      2.82842712474619,
+      4.0
+    ],
+    "regret_Z6_window_0p25_to_4": 6.569498179602961,
+    "regret_A2_cubed_window_0p25_to_4": 5.275466290911419,
+    "regret_Siegel_H3_star_window_0p25_to_4": 2.6394842920331723,
+    "minimal_sq_norm_Z6": 1.0,
+    "minimal_sq_norm_A2_cubed": 1.0825317547305482,
+    "minimal_sq_norm_Siegel_H3_star": 1.2603958894803455,
+    "berge_martinet_6d_cap": 1.632993161855452,
+    "siegel_star_beats_Z6_and_A2_cubed": true,
+    "siegel_star_symplectic_defect_inf": 1.2874203893297901e-15,
+    "siegel_star_params_12": [
+      0.23625757916850532,
+      0.3858789221960399,
+      0.4296124940678758,
+      0.6997895660862095,
+      -0.0700124330944003,
+      0.3091753174316563,
+      -0.09913045175771712,
+      0.31574605137445877,
+      -0.10798692682899963,
+      0.2903614037760658,
+      0.33882619396625957,
+      -0.11571293480690326
+    ],
+    "siegel_star_basis_B": [
+      [
+        0.8850545006584326,
+        0.1444917641836844,
+        0.12631905883774736,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.1444917641836844,
+        0.9189806684931422,
+        0.20012146101107267,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.12631905883774736,
+        0.2001214610110727,
+        0.9677341263079553,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.31912540590274746,
+        0.47472722427442793,
+        0.5228171603248571,
+        1.1728824884527607,
+        -0.1581977302670183,
+        -0.12038291095862817
+      ],
+      [
+        0.4337938011045363,
+        0.6848384190760438,
+        0.12103335187130128,
+        -0.1581977302670183,
+        1.1608130843324003,
+        -0.2193993331720185
+      ],
+      [
+        0.4091689865550942,
+        0.05960801084828188,
+        0.3394567612065087,
+        -0.12038291095862812,
+        -0.21939933317201848,
+        1.0944257749309207
+      ]
+    ],
+    "gaussian_displacement_channel_sweep": [
+      {
+        "sigma_displacement": 0.15,
+        "effective_alpha": 7.07355302630646,
+        "theta_error_proxy_Z6": 2.680357726437265e-09,
+        "theta_error_proxy_A2_cubed": 2.6406457156326683e-10,
+        "theta_error_proxy_Siegel_star": 2.7373356497022683e-12
+      },
+      {
+        "sigma_displacement": 0.25,
+        "effective_alpha": 2.5464790894703255,
+        "theta_error_proxy_Z6": 0.004032309688721265,
+        "theta_error_proxy_A2_cubed": 0.0019268340246425685,
+        "theta_error_proxy_Siegel_star": 0.0003948539168572585
+      },
+      {
+        "sigma_displacement": 0.35,
+        "effective_alpha": 1.2992240252399623,
+        "theta_error_proxy_Z6": 0.22044487334788784,
+        "theta_error_proxy_A2_cubed": 0.17385515340582214,
+        "theta_error_proxy_Siegel_star": 0.10323078630461743
+      },
+      {
+        "sigma_displacement": 0.45,
+        "effective_alpha": 0.7859503362562732,
+        "theta_error_proxy_Z6": 1.557526988162658,
+        "theta_error_proxy_A2_cubed": 1.4562810586679888,
+        "theta_error_proxy_Siegel_star": 1.3009706077306364
+      },
+      {
+        "sigma_displacement": 0.6,
+        "effective_alpha": 0.44209706414415373,
+        "theta_error_proxy_Z6": 10.6873877599704,
+        "theta_error_proxy_A2_cubed": 10.63433555625674,
+        "theta_error_proxy_Siegel_star": 10.58878486101207
+      }
+    ],
+    "unified_bosonic_phase_space_table": [
+      {
+        "modes_m": 1,
+        "phase_space_dim": 2,
+        "optimal_lattice": "A_2 (hexagonal GKP)",
+        "symplectic_self_dual": true,
+        "ambient_symplectic_frustration": "Phi_2^{amb,Sp} = 0",
+        "epistemic_tier": "A-cond (periodic uniqueness via Faulhuber-Petersen arXiv:2611.06278 conditional on openai/math; unconditional among 2D Bravais lattices via Montgomery 1988 Tier L)"
+      },
+      {
+        "modes_m": 2,
+        "phase_space_dim": 4,
+        "optimal_lattice": "D_4 (tesseract / 2-mode symplectic GKP)",
+        "symplectic_self_dual": true,
+        "ambient_symplectic_frustration": "Phi_4^{amb,Sp} = 0 (conjectured; 0 numerically on Siegel H_2)",
+        "epistemic_tier": "L-preprint / C (Luo & Wei arXiv:2609.37615 preprint for lattice theta; general universal optimality open)"
+      },
+      {
+        "modes_m": 3,
+        "phase_space_dim": 6,
+        "optimal_lattice": "No universal symplectic optimizer (E_6 not in L_6^{Sp}); Siegel H_3 minimax Lambda_{Sp,6}^*",
+        "symplectic_self_dual": true,
+        "ambient_symplectic_frustration": "Phi_6^{amb,Sp}([1/40, 40]) >= 0.484 > 0 certified",
+        "epistemic_tier": "proposed tier B (Arb + Poor-Yuen 2006 gamma'_6 = sqrt(8/3) obstruction) + proposed tier N (Siegel H_3 minimax) \u2014 awaiting H-TIER"
+      },
+      {
+        "modes_m": 4,
+        "phase_space_dim": 8,
+        "optimal_lattice": "E_8 (4-mode symplectic GKP)",
+        "symplectic_self_dual": true,
+        "ambient_symplectic_frustration": "Phi_8^{amb,Sp} = 0",
+        "epistemic_tier": "L (peer-reviewed unconditional universal optimality: Cohn, Kumar, Miller, Radchenko & Viazovska 2022, Annals of Math. 196:983-1082)"
+      }
+    ]
+  },
+  "q2_13_2d_chip_crosstalk": {
+    "finite_n_scaling": [
+      {
+        "N": 64,
+        "rmin_ratio_A2_over_Z2": 1.0745699318235415,
+        "thue_exact_ratio": 1.074569931823542,
+        "vertical_dipole_1_over_r3_mean_Z2": 6.1005988309155725,
+        "vertical_dipole_1_over_r3_mean_A2": 5.970079030713691,
+        "vertical_dipole_1_over_r3_bulk_Z2": 7.485880900719996,
+        "vertical_dipole_1_over_r3_bulk_A2": 7.345849691251253,
+        "vertical_dipole_bulk_reduction_frac": 0.018706042926127098,
+        "vertical_dipole_nn_peak_reduction_frac": 0.19407255113234267,
+        "evanescent_axi4_nn_peak_reduction_frac": 0.25790627315859715,
+        "evanescent_axi4_bulk_sum_reduction_frac": 0.037949316625248364,
+        "evanescent_axi10_bulk_sum_reduction_frac": 0.2992796579495116
+      },
+      {
+        "N": 256,
+        "rmin_ratio_A2_over_Z2": 1.0745699318235415,
+        "thue_exact_ratio": 1.074569931823542,
+        "vertical_dipole_1_over_r3_mean_Z2": 7.245843943765484,
+        "vertical_dipole_1_over_r3_mean_A2": 7.134307167736161,
+        "vertical_dipole_1_over_r3_bulk_Z2": 8.25965129551229,
+        "vertical_dipole_1_over_r3_bulk_A2": 8.119225684688207,
+        "vertical_dipole_bulk_reduction_frac": 0.017001397008174046,
+        "vertical_dipole_nn_peak_reduction_frac": 0.19407255113234267,
+        "evanescent_axi4_nn_peak_reduction_frac": 0.25790627315859715,
+        "evanescent_axi4_bulk_sum_reduction_frac": 0.037920886973466295,
+        "evanescent_axi10_bulk_sum_reduction_frac": 0.2992796564103879
+      },
+      {
+        "N": 758,
+        "rmin_ratio_A2_over_Z2": 1.0745699318235413,
+        "thue_exact_ratio": 1.074569931823542,
+        "vertical_dipole_1_over_r3_mean_Z2": 7.866028070717968,
+        "vertical_dipole_1_over_r3_mean_A2": 7.729378566269037,
+        "vertical_dipole_1_over_r3_bulk_Z2": 8.584101121671827,
+        "vertical_dipole_1_over_r3_bulk_A2": 8.443204365344908,
+        "vertical_dipole_bulk_reduction_frac": 0.016413687855004966,
+        "vertical_dipole_nn_peak_reduction_frac": 0.19407255113234234,
+        "evanescent_axi4_nn_peak_reduction_frac": 0.2579062731585965,
+        "evanescent_axi4_bulk_sum_reduction_frac": 0.0379208825355416,
+        "evanescent_axi10_bulk_sum_reduction_frac": 0.2992796564103881
+      },
+      {
+        "N": 2000,
+        "rmin_ratio_A2_over_Z2": 1.0745699318235413,
+        "thue_exact_ratio": 1.074569931823542,
+        "vertical_dipole_1_over_r3_mean_Z2": 8.235688031639304,
+        "vertical_dipole_1_over_r3_mean_A2": 8.09522004701873,
+        "vertical_dipole_1_over_r3_bulk_Z2": 8.75678459207049,
+        "vertical_dipole_1_over_r3_bulk_A2": 8.615899801950134,
+        "vertical_dipole_bulk_reduction_frac": 0.016088644026704957,
+        "vertical_dipole_nn_peak_reduction_frac": 0.19407255113234234,
+        "evanescent_axi4_nn_peak_reduction_frac": 0.2579062731585965,
+        "evanescent_axi4_bulk_sum_reduction_frac": 0.037920882535550926,
+        "evanescent_axi10_bulk_sum_reduction_frac": 0.29927965641038756
+      }
+    ],
+    "n758_evanescent_and_bessel_sweep": [
+      {
+        "xi_over_a": 0.1,
+        "a_over_xi": 10.0,
+        "evanescent_nn_peak_reduction_frac": 0.5255975743566128,
+        "evanescent_bulk_sum_reduction_frac": 0.2992796564103881,
+        "bessel_k0_nn_peak_reduction_frac": 0.5419904686753312,
+        "bessel_k0_bulk_sum_reduction_frac": 0.32189077630028673
+      },
+      {
+        "xi_over_a": 0.2,
+        "a_over_xi": 5.0,
+        "evanescent_nn_peak_reduction_frac": 0.31123122483420673,
+        "evanescent_bulk_sum_reduction_frac": 0.06914269253365268,
+        "bessel_k0_nn_peak_reduction_frac": 0.3345797919176927,
+        "bessel_k0_bulk_sum_reduction_frac": 0.08775194208239812
+      },
+      {
+        "xi_over_a": 0.25,
+        "a_over_xi": 4.0,
+        "evanescent_nn_peak_reduction_frac": 0.2579062731585965,
+        "evanescent_bulk_sum_reduction_frac": 0.0379208825355416,
+        "bessel_k0_nn_peak_reduction_frac": 0.2828426677854716,
+        "bessel_k0_bulk_sum_reduction_frac": 0.052520920902604296
+      },
+      {
+        "xi_over_a": 0.5,
+        "a_over_xi": 2.0,
+        "evanescent_nn_peak_reduction_frac": 0.13855137887311963,
+        "evanescent_bulk_sum_reduction_frac": 0.004875313976009266,
+        "bessel_k0_nn_peak_reduction_frac": 0.16641817393837743,
+        "bessel_k0_bulk_sum_reduction_frac": 0.009878520218780218
+      },
+      {
+        "xi_over_a": 1.0,
+        "a_over_xi": 1.0,
+        "evanescent_nn_peak_reduction_frac": 0.07185743491267449,
+        "evanescent_bulk_sum_reduction_frac": 0.0005858997081961137,
+        "bessel_k0_nn_peak_reduction_frac": 0.10019859719053781,
+        "bessel_k0_bulk_sum_reduction_frac": 0.0019971780656599103
+      }
+    ],
+    "cpw_planar_anisotropy_negative_control": {
+      "kernel": "(1 - 3 cos^2(theta - phi)) / r^3",
+      "is_completely_monotone": false,
+      "sign_inversion_detected": true,
+      "orientation_sweep": [
+        {
+          "dipole_angle_deg": 0.0,
+          "signed_bulk_sum_Z2": -4.2920505608359125,
+          "signed_bulk_sum_A2": -4.221434734919608,
+          "abs_magnitude_bulk_sum_Z2": 10.063145786982147,
+          "abs_magnitude_bulk_sum_A2": 7.738891803502929,
+          "min_pairwise_coupling_A2": -1.6118548977353195,
+          "max_pairwise_coupling_A2": 0.2014818622169164
+        },
+        {
+          "dipole_angle_deg": 15.0,
+          "signed_bulk_sum_Z2": -4.292299405466562,
+          "signed_bulk_sum_A2": -4.221542864089726,
+          "abs_magnitude_bulk_sum_Z2": 9.544225763717133,
+          "abs_magnitude_bulk_sum_A2": 8.664857324608095,
+          "min_pairwise_coupling_A2": -1.4498941909236969,
+          "max_pairwise_coupling_A2": 0.6439667420560362
+        },
+        {
+          "dipole_angle_deg": 30.0,
+          "signed_bulk_sum_Z2": -4.2924815723793905,
+          "signed_bulk_sum_A2": -4.221666887626184,
+          "abs_magnitude_bulk_sum_Z2": 7.942534786537071,
+          "abs_magnitude_bulk_sum_A2": 9.202571711549753,
+          "min_pairwise_coupling_A2": -1.007409311084575,
+          "max_pairwise_coupling_A2": 0.8059274488676593
+        },
+        {
+          "dipole_angle_deg": 45.0,
+          "signed_bulk_sum_Z2": -4.292548250097213,
+          "signed_bulk_sum_A2": -4.221773573522541,
+          "abs_magnitude_bulk_sum_Z2": 7.217616559503557,
+          "abs_magnitude_bulk_sum_A2": 8.665098050006542,
+          "min_pairwise_coupling_A2": -1.449894190923695,
+          "max_pairwise_coupling_A2": 0.6439667420560363
+        },
+        {
+          "dipole_angle_deg": 90.0,
+          "signed_bulk_sum_Z2": -4.292050560835913,
+          "signed_bulk_sum_A2": -4.221769630425299,
+          "abs_magnitude_bulk_sum_Z2": 10.063145786982146,
+          "abs_magnitude_bulk_sum_A2": 9.202664940710164,
+          "min_pairwise_coupling_A2": -1.007409311084575,
+          "max_pairwise_coupling_A2": 0.8059274488676598
+        }
+      ],
+      "domain_restriction_logged": "Cohn-Kumar / Montgomery A_2 optimality restricted to isotropic vertical flip-chip 1/r^3, evanescent exp(-r/xi), and 2D Bessel K_0(r/xi) regimes (`LL-04`)."
+    },
+    "cellular_ldpc_cat_n758_compatibility": {
+      "reference": "Ruiz et al. 2025 (arXiv:2401.09541: 758-cat-qubit cellular LDPC architecture)",
+      "max_physical_degree_A2": 6,
+      "bulk_coordination_number_A2": 6,
+      "degree_le_6_verified": true
+    }
+  },
+  "proposed_tier": "proposed tier B (Q2-11 Arb + Poor-Yuen 2006 6D symplectic obstruction) + proposed tier N/L (Q2-12 Siegel H_3 minimax & Q2-13 finite-N 2D crosstalk with CPW control) \u2014 awaiting H-TIER"
+}

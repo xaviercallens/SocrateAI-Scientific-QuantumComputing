@@ -171,6 +171,51 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_py)
 
+    # 4. Julia 1.11 hybrid Schur & certified first-passage suite (`solvers/dislou_schur/`)
+    julia_candidates = [
+        os.environ.get("JULIA_BIN", ""),
+        str(Path.home() / ".local" / "julia-1.11.4" / "bin" / "julia"),
+        shutil.which("julia") or "",
+    ]
+    julia_bin = next((c for c in julia_candidates if c and Path(c).is_file()), "")
+    if julia_bin:
+        r_jl = _run_check(
+            "julia_dislou_schur_tests",
+            [julia_bin, "--project=.", "test/runtests.jl"],
+            repo_root / "solvers" / "dislou_schur",
+            timeout_s=180.0,
+        )
+    else:
+        r_jl = SubprocessCheckReceipt(
+            name="julia_dislou_schur_tests",
+            command=["julia", "--project=.", "test/runtests.jl"],
+            cwd=str(repo_root / "solvers" / "dislou_schur"),
+            passed=False,
+            returncode=127,
+            elapsed_s=0.0,
+            stdout_tail="",
+            stderr_tail="Julia 1.11 binary not found",
+        )
+    receipts.append(r_jl)
+
+    # 5. Python/Arb 6D symplectic GKP obstruction & 2D crosstalk suite (`solvers/bosonic_lattices/`)
+    r_bos = _run_check(
+        "python_bosonic_lattices_arb_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_bosonic_lattices.py"],
+        repo_root / "solvers" / "bosonic_lattices",
+        timeout_s=120.0,
+    )
+    receipts.append(r_bos)
+
+    # 6. Qiskit 2.6 `check_reported_energy` floor callback & Issue #81 patch suite (`solvers/qiskit_floor_callback/`)
+    r_floor = _run_check(
+        "python_qiskit_floor_callback_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_floor_callback.py"],
+        repo_root / "solvers" / "qiskit_floor_callback",
+        timeout_s=120.0,
+    )
+    receipts.append(r_floor)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0
