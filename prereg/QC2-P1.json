@@ -1,0 +1,44 @@
+{
+  "id": "QC2-P1",
+  "stage": "Wave 1 — QC Stream 2 (W4: Formal Verification of schar-code delayed_mbu)",
+  "parent": "QC2-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 (owner authorization 2026-12-14)",
+  "target_tier": "proposed tier A (Lean 4 unconditional theorems) + proposed tier B/N (Qualtran static DAG audit & FeMoco portability) — awaiting H-TIER",
+  "upstream_anchors": {
+    "schar_code_repo": "https://github.com/Alice-Bob-SW/schar-code",
+    "schar_code_commit": "a109835912105981d73d35bf95f103d702149590",
+    "papers": [
+      "arXiv:2610.37839v2 (Appendix B.1.1-B.1.4: ComputeExponent, ComputeResidue, UnderflowPhasefix, AccumulateResidue)",
+      "arXiv:2610.37840v2 (Section V.1.2 & Section V.2.2: OuterPrep, InnerPrep, RPrep+Rot, dirty SelectSwap)"
+    ],
+    "lean_toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "hypothesis": "(H1) In pure Lean 4 (v4.34.1), the algebraic phase-kickback equivalence theorems mx_commutes_diag_ctrl, phaseup_merge_xor, delayed_mbu_phase_equiv, and underflow_xor_phasefix_equiv compile without sorry and depend solely on standard Lean kernel axioms (subset of {propext, Classical.choice, Quot.sound}). (H2) Static AST/Qualtran DAG audit of Alice-Bob-SW/schar-code confirms that across ComputeExponent (+ Last Phaseup), ComputeResidue + ComputeResidueAdjoint, UnderflowPhasefix, and AccumulateResidue, every dirty-freed target register undergoes exclusively target-diagonal operations prior to X-basis measurement, every address register is preserved or deterministically reconstructed in the Z-basis at the merged Phaseup site, and symbolic Phaseup / Rational(1,2) UnderflowPhasefix counts match analysis/costs.py (any build_composite_bloq vs build_call_graph discrepancy is isolated and reported). (H3) The FeMoco state-preparation subroutines OuterPrep, InnerPrep, and RPrep+Rot (arXiv:2610.37840v2 Section V.1.2 & V.2.2) satisfy the delayed_mbu_phase_equiv preconditions, whereas OuterPrep-dagger and InnerPrep-dagger fall outside address conservation and consequently apply unmerged Phaseup per step.",
+  "prediction": {
+    "lean_zero_sorry": true,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "schar_subroutines_audited": [
+      "ComputeExponent + ApproxModExp Last Phaseup",
+      "ComputeResidue + ComputeResidueAdjoint",
+      "UnderflowPhasefix (forward/reverse XOR merge)",
+      "AccumulateResidue"
+    ],
+    "negative_control_rejection_rate": 1.0,
+    "small_width_statevector_max_phase_error": 1e-12
+  },
+  "kill_criterion": "Immediate halt and LL.md diagnostic if: (1) any DelayedMBU.lean theorem requires sorry, admit, native_decide, or an axiom outside {propext, Classical.choice, Quot.sound}; (2) a real schar-code delayed_mbu subroutine applies a non-diagonal gate on a dirty lookup target before X-measurement or mutates an address register before merged Phaseup without phase compensation (escalate locally to owner before any H-EXT action); or (3) the DAG auditor fails to reject 100% of planted negative controls.",
+  "evidence_kind": "Lean 4.34.1 kernel verification (lake build + #print axioms) + deterministic Python/Qualtran static DAG & symbolic cost auditor + small-width exact statevector cross-check + independent T1-Verifier replay.",
+  "controls": {
+    "positive_controls": [
+      "Concrete non-vacuity instantiation in Lean 4 on explicit multi-round bitvector lookup tables",
+      "Exact 2^n complex statevector simulation comparing immediate_mbu vs delayed_mbu across all measurement bitstrings m on small bitwidths",
+      "Symbolic reconciliation of Phaseup and Rational(1,2) UnderflowPhasefix counts against schar-code analysis/costs.py on RSA-2048 parameters"
+    ],
+    "negative_controls": [
+      "Lean 4 theorem hadamard_breaks_mx_commutation proving that a non-diagonal single-qubit Hadamard/bit-flip on the dirty target violates post-M_X phase equivalence",
+      "Planted Hadamard / XGate on dirty target register inside a synthetic schar-code subroutine -> audit_mbu.py must fail closed",
+      "Planted in-place mutation of address register prior to merged Phaseup -> audit_mbu.py must fail closed"
+    ]
+  }
+}

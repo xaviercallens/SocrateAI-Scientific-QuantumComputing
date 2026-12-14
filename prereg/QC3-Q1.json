@@ -1,0 +1,50 @@
+{
+  "id": "QC3-Q1",
+  "stage": "Wave 1 — QC Stream 3 (Q3-01 & Q3-02: CPU Closed-Loop Preparation for JEPA-QuantumLM Amendment Q1)",
+  "parent": "QC3-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 (CPU preparation opened 2026-12-14; GPU VM execution remains strictly locked behind H-GCP)",
+  "target_tier": "proposed tier N (CPU deterministic oracle benchmark, leakage audit, 2-turn harvester, and declarative T4 training specification) — awaiting H-TIER (and H-GCP before any GPU run)",
+  "upstream_anchors": {
+    "hivemind_baseline_audit": "E_JEPAX_BQ_RESCORE_QUANTUM_2026-12-13.json (51.41/100 published = 36.41/85 model-dependent + 15/15 static file-presence check)",
+    "historical_held_out_test_tasks": [
+      "q_test_bell_psi_minus",
+      "q_test_grover_2q_11",
+      "q_test_phase_kickback_bernstein_vazirani",
+      "q_test_rx_from_h_rz_h",
+      "q_test_stim_rep3_syndrome",
+      "q_test_qutip_cptp_depolarizing",
+      "q_test_qutip_heisenberg_triplet_singlet",
+      "q_test_triangular_lattice_density"
+    ],
+    "known_contaminated_patterns_to_purge": [
+      "parametric_quantum:rx_decomp_*",
+      "phi_minus_state near-duplicate of bell_psi_minus (>= 0.85 normalized difflib similarity)"
+    ]
+  },
+  "hypothesis": "(H1) Replacing the static 15-point file-presence stub with real subprocess execution (lake build on lean/, cargo test --release on solvers/cat_minimax/, pytest on solvers/schar_audit/) provides an honest fail-closed local verification score in [0.0, 1.0]. (H2) A sealed 64-task Amendment Q1 catalog spanning Qiskit 2.6, Stim 1.16, QuTiP 5.3, and QC1/QC2 mathematical checks can be constructed and deterministically verified on CPU such that 64/64 reference solutions pass their real physics/math oracle, 64/64 hard-negative stubs fail their oracle, 0/64 tasks exceed 0.85 normalized difflib similarity against the 8 historical held-out HiveMind test tasks (nor across train vs validation/test_ext), and deterministic sha256(task_id) % 4 partitioning yields >= 32 train, >= 16 validation, and >= 16 frozen test_ext tasks. (H3) The CPU-only 2-turn oracle harvester (Turn-1 -> deterministic oracle -> structured diagnostic repair prompt -> Turn-2 -> DPO/RFT/JEPA-view records) produces a SHA-256-sealed JSONL shard ready for later GCP Spot T4 training once H-GCP is opened.",
+  "prediction": {
+    "total_q1_tasks_min": 64,
+    "train_tasks_min": 32,
+    "validation_tasks_min": 16,
+    "test_ext_tasks_min": 16,
+    "reference_oracle_pass_rate": 1.0,
+    "wrong_stub_oracle_pass_rate": 0.0,
+    "max_allowed_difflib_similarity": 0.85,
+    "gpu_hours_used_in_wave1": 0.0
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) any Amendment Q1 reference solution fails its real Qiskit/Stim/QuTiP/QC oracle or any wrong_code stub silently passes; (2) any train task has normalized difflib similarity >= 0.85 against any historical held-out test task, validation task, or test_ext task; (3) sha256(task_id) % 4 yields fewer than 16 validation or fewer than 16 test_ext tasks; or (4) any script attempts to provision a GCP VM or invoke CUDA without explicit H-GCP authorization.",
+  "evidence_kind": "CPU-executed Qiskit 2.6 / Stim 1.16 / QuTiP 5.3 / Python deterministic oracle suite + SHA-256 task & shard manifests + real subprocess local checks + independent T1-Verifier audit.",
+  "controls": {
+    "positive_controls": [
+      "64/64 reference_code solutions execute and pass real Qiskit/Stim/QuTiP/QC assertions on CPU (CUDA_VISIBLE_DEVICES=\"\")",
+      "End-to-end 2-turn CPU harvest test turning a Turn-1 oracle diagnostic failure into an oracle-verified Turn-2 repair and sealed JSONL DPO pair",
+      "Real local checks execute lake build, cargo test --release, and pytest with non-zero timing receipts"
+    ],
+    "negative_controls": [
+      "64/64 wrong_code hard-negative solutions fail their deterministic oracle (0% false-positive rate)",
+      "Planted near-duplicate clone (>= 0.85 similarity to q_test_rx_from_h_rz_h or q_test_bell_psi_minus) is deterministically rejected by leakage_hygiene.py",
+      "Corrupted SHA-256 shard digest or missing subprocess target causes fail-closed non-zero exit"
+    ]
+  }
+}

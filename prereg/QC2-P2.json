@@ -1,0 +1,40 @@
+{
+  "id": "QC2-P2",
+  "stage": "Wave 1 — QC Stream 2 (W1: Continuous Cat-Qubit Estimator & Dual-Scale Minimax Regret)",
+  "parent": "QC2-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 (owner authorization 2026-12-14)",
+  "target_tier": "proposed tier N (reproducible Rust estimator calibrated <= 5% on published anchors, independently verified in Python; Elevator logical gate multiplier gamma_gate explicitly marked Tier C) — awaiting H-TIER",
+  "upstream_anchors": {
+    "anb_estimator_repo": "https://github.com/Alice-Bob-SW/anb-estimator",
+    "anb_estimator_commit": "6700dc406dff5d54d45896aca15df21865f7803b",
+    "papers": [
+      "arXiv:2302.06639 (Gouzien et al. 2023: Eqs. 3, 4, D8, E1, Table III 15 Toffoli factories, Table IV ECDLP-256)",
+      "arXiv:2401.09541 (Ruiz et al. 2025 Nature Comms: LDPC-cat codes [165+8l, 34+2l, 22])",
+      "arXiv:2601.10786v2 (Elevator Codes: Concatenation for resource-efficient quantum memory under biased noise, [15,9,3])",
+      "arXiv:2610.37839v2 (Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days — Eqs. 106, 122, 129, 147, 148, 153, 154, Table 20, Section C.9.4 & D.3.1)",
+      "arXiv:2610.37840v2 (Ground-state energy estimation compiled on cat qubits: 6 808 qubits for FeMoco-54 in 23.6 hours — Table 1, Eq. 42, Table 12, Section V.4)"
+    ]
+  },
+  "hypothesis": "(H1) Generalizing anb-estimator with continuous CatQubitParams { k1_k2, px_sat, inv_kappa2_ns } reproduces upstream tests/paper_examples.rs (ECDLP-256 126,260 physical qubits / 7.573722 h at fixed parameters, 128-bit ripple-carry adder 13,427 physical qubits, and all 6 RepetitionCode LER reference points within 1e-4) when px_sat = 0, k1_k2 = 1e-5, inv_kappa2_ns = 100 ns. (H2) Adding LdpcCatCode (Table 20 & Eq. 147 of arXiv:2610.37839v2) and ElevatorConcatCode (Eqs. 153-154 memory model Tier L + explicit gamma_gate >= 1.0 Tier C) reproduces all 6+ published late-2026 physical-qubit anchor points within <= 5% relative error: RSA-2048 Rep-cat (49,649 at p_Z=5e-4; 55,497 at p_Z=1e-3), RSA-2048 LDPC-cat (22,593 at p_Z=5e-4; 25,673 at p_Z=1e-3), RSA-2048 Elevator at p_X=1e-11 (98,560 rep-Elevator; ~45,000 / 44,850 scaled LDPC-Elevator), ECDLP-256 LDPC-cat (29,588), and FeMoco-54 at p_Z=5e-4 (11,192 Rep-cat; 6,808 dirty / 7,164 clean LDPC-cat; 19,830 rep-Elevator; ~12,100 / 12,051 scaled LDPC-Elevator). (H3) Over the physical uncertainty box Lambda spanning p_Z in [5e-4, 1e-3] and p_X^sat from asymptotic 100-year bit-flip lifetime down to 1-hour / 1e-11 per cycle, the Dual-Scale Minimax Regret architecture theta_fab^* reduces worst-case spacetime/qubit regret by >= 20% (or avoids total failure where unprotected pure-Z codes fail the target error budget once p_X^sat >= 1e-11) relative to the fragile single-point asymptotic optimum.",
+  "prediction": {
+    "upstream_anb_regression_exact": true,
+    "published_2026_anchors_max_rel_error": 0.05,
+    "minimax_worst_case_regret_reduction_min": 0.20,
+    "independent_python_vs_rust_max_rel_diff": 1e-9
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) any of the 6 primary published physical-qubit anchors in arXiv:2610.37839v2 or arXiv:2610.37840v2 deviates by > 5% from the Rust estimator; (2) independent Python verification disagrees with Rust on identical equations by > 1e-9 relative error; or (3) Phi_chip(Lambda) across the multi-regime box Lambda is trivial (<= 0.01 nat difference across all candidate designs).",
+  "evidence_kind": "Standalone Rust crate (cargo test --release) + deterministic JSON benchmark report + independent Python re-implementation from primary arXiv equations by T1-Verifier.",
+  "controls": {
+    "positive_controls": [
+      "Bit-exact / 1e-12 reproduction of anb-estimator tests/paper_examples.rs (126,260 qubits ECDLP-256 and 13,427 qubits 128-bit Q# ripple-carry adder) and src/code.rs 6 LER points",
+      "Single-point regime |Lambda| = 1 returns minimax regret Phi_chip({lambda_0}) == 0.0 within 1e-12",
+      "Cross-calibration table on 11 published 2026 footprints (RSA-2048, ECDLP-256, FeMoco-54 across Rep-cat, LDPC-cat, and Elevator)"
+    ],
+    "negative_controls": [
+      "Above-threshold noise (p_Z >= p_th, e.g. p_Z = 0.05) or infeasible error budget returns explicit Err (never silent NaN or underflow clamp)",
+      "Unprotected pure-Z code (Rep-cat or LDPC-cat without outer bit-flip protection) evaluated at Helium-2 / 1-hour bit-flip floor (p_X^sat >= 1e-9 to 1e-11 on 2.79e12 volume) explicitly flags bit-flip budget violation rather than reporting an invalid 22,593-qubit optimum",
+      "Anti-numerology hygiene (Rule 7): zero alpha <-> 1/alpha involution assumed on single-mode cat noise; gamma_gate >= 1.0 sensitivity sweep reported separately as Tier C"
+    ]
+  }
+}
