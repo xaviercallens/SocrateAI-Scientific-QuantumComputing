@@ -111,3 +111,15 @@ Lean files, a lakefile, Rust crates, Braket/Bloqade/Pulser programs, QPU submiss
 - Merge of `physics/ubound.py` (triangular-UO branch `docs/physicist-guide`).
 - Jellium main-run output (J1).
 - LeanMaster `declarations.db` re-index, so that the D1–D3 corollaries become searchable there.
+
+---
+
+## 6. Update 2026-12-14 — Integration of late-2026 advances (`2611.06278`, `2609.17356`, `frustopt`) & Qiskit 2.x P4 design
+
+Sections 1–5 above remain verbatim from the 2026-10-11 preparation commit. The following planning additions apply when QC Stream 1 phases open (gated on `H-GO-1`, see [`ROADMAP.md`](ROADMAP.md) and [`../program/GOAL.md`](../program/GOAL.md)):
+
+- **P1 (Statement audit & uniqueness scope):** record `arXiv:2611.06278` (Faulhuber–Petersen periodic uniqueness of $A_2$, conditional on `openai/math`) alongside D3 (`universal_optimum_not_unique` for general locally finite configurations), so P2 and P5 state both periodic uniqueness and finite-defect non-uniqueness accurately.
+- **P2 (Classical baselines & exact lattice reference):** reuse the zero-dependency Rust solver `frustopt` (`xaviercallens/SocrateAI-Scientific-FrustratedOptimality`, F7) for fast, exact dual-scale Epstein zeta and theta reference floors in 2D ($A_2$, $\mathbb{Z}^2$) and 3D (FCC/BCC/`m.c.c.`, cross-checked against `arXiv:2609.17356`).
+- **P4.2 (`check_reported_energy` callback for Qiskit 2.x + `qiskit-alice-bob-provider`):** design specified in [`DESIGN_QISKIT_FLOOR_CALLBACK.md`](DESIGN_QISKIT_FLOOR_CALLBACK.md) (design-only in P0; targets Qiskit 2.5+ `EstimatorV2` / `BackendV2` and `LogicalCatProcessor` / `PhysicalCatProcessor`, together with the diagnosis of `Alice-Bob-SW/qiskit-alice-bob-provider` issue #81 gated behind `H-EXT`).
+- **Sibling stream opened:** **QC Stream 2 — Bosonic / Cat-Qubit Engineering (Alice & Bob)** is planned in [`QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md) and [`QC_STREAM2_WORKFLOW.md`](QC_STREAM2_WORKFLOW.md).
+
