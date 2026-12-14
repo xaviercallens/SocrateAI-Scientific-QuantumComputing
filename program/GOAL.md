@@ -1,11 +1,11 @@
-# GOAL — Programme SocrateAI Quantum Computing (QC Streams 1–3 : Hardware, Alice & Bob, `JEPA-QuantumLM`)
+# GOAL — Programme SocrateAI Quantum Computing (QC Streams 1–4 : Hardware, Alice & Bob, `JEPA-QuantumLM`, Quantum Optimisé par Frustration)
 
 **Dernière mise à jour :** 2026-12-14  
-**État courant :** **Portes locales `H-GO-1` et `H-GO-2` exécutées par le propriétaire (2026-12-14) ; PRs #1–#3 fusionnées dans `worktree-qc-stream1-prep`. Vagues 1, 2 et 3 locales (`Q2-01`..`Q2-15`, `Q1-P1`..`Q1-P5`, `Q3-01`..`Q3-02` CPU avec `8/8` vraies suites locales et shard additif Vague 3) implémentées et auditées avec succès par `T1-Verifier` (`awaiting H-TIER`). Seuls les jalons bloqués par une ressource externe ou une porte humaine verrouillée (`Q2-00` 404 Zenodo, `Q3-03`..`Q3-05` GPU `H-GCP`, `Q2-16`/`Q3-06` `H-EXT`/`H-PUB`, promotions `H-TIER`) restent en attente.**
+**État courant :** **Portes locales `H-GO-1` et `H-GO-2` exécutées par le propriétaire (2026-12-14) ; PRs #1–#3 fusionnées dans `worktree-qc-stream1-prep`. Vagues 1, 2 et 3 locales (`Q2-01`..`Q2-15`, `Q1-P1`..`Q1-P5`, `Q3-01`..`Q3-02` CPU avec `8/8` vraies suites locales et shard additif Vague 3, [PR #4](https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/pull/4)) implémentées et auditées par `T1-Verifier` (`awaiting H-TIER`). `QC Stream 4` (*Le Quantum Optimisé par Frustration* : Pont $^4\mathrm{He}$/Pr H. Godfrin + Piste 3 Astrolabe-QEC $E_8$ + Axes 1–2) cadré avec blueprint Lean `v4.34.1` audité en mémoire (`LL-16`), prêt sous porte `H-GO-3`. Extinction automatique en fin de tâche active pour les VMs CPU et GPU ([`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh)).**
 
-**But global.** Produire des contributions mathématiques, formelles (Lean 4) et numériques certifiées (Rust / Julia / Arb) de niveau recherche, directement vérifiables et utiles à **Alice & Bob** et à l'écosystème **Paris-Saclay / École Polytechnique / Inria**, sans surdéclarer aucun tier épistémique.
+**But global.** Produire des contributions mathématiques, formelles (Lean 4), matérielles temps réel (`#![no_std]` Rust / FPGA ouvert) et numériques certifiées (Rust / Julia / Arb) de niveau recherche, directement vérifiables et utiles à **Alice & Bob** et à l'écosystème **ENS / École Polytechnique / Paris-Saclay / Inria**, sans surdéclarer aucun tier épistémique et avec extinction automatique des machines CPU et GPU dès la fin de chaque exécution.
 
-**Mesure de progrès.** Nombre d'échelons clos (Tier A sans `sorry`, Tier B certifié Arb, ou Tier N/L reproductible avec contrôle négatif), chacun audité par un **agent vérificateur indépendant** (`Producteur ≠ Vérificateur`) puis validé par le propriétaire.
+**Mesure de progrès.** Nombre d'échelons clos (Tier A sans `sorry`, Tier B certifié Arb / exact, ou Tier N/L reproductible avec contrôle négatif — incluant le registre **Tier X** du *Microscope Épistémique v2* pour les bancs FPGA / SDKs / QPU à graines scellées), chacun audité par un **agent vérificateur indépendant** (`Producteur ≠ Vérificateur`) puis validé par le propriétaire.
 
 ---
 
@@ -33,17 +33,17 @@
 
 ---
 
-## 2. Échelons — QC Stream 3 (`JEPA-QuantumLM` boucle fermée : CPU Inference/Oracles ↔ GCP VM T4 Trainer)
+## 2. Échelons — QC Stream 3 (`JEPA-QuantumLM` boucle fermée : CPU Inference/Oracles ↔ GCP VM T4 Trainer, auto-stop CPU & GPU)
 
-Détails & budget matériel dans [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](../docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md). Baseline vérifiée (`2026-12-13`, 5 graines) : `51,41 / 100` publié dont `15` pts présence fichiers, **`36,41 / 85` dépendant du modèle**.
+Détails & budget matériel dans [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](../docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md) et garde d'extinction [`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh). Baseline vérifiée (`2026-12-13`, 5 graines) : `51,41 / 100` publié dont `15` pts présence fichiers, **`36,41 / 85` dépendant du modèle**.
 
 | ID | Phase | Échelon (objectif précis) | Machine | Tier visé | Producteur | Vérificateur | Critère de clôture | Budget | État (2026-12-14) |
 |---|---|---|---|---|---|---|---|---|---|
-| **`Q3-01`** | Hygiène & Prereg | Remplacer les 15 pts `local_checks` par **`8/8` vraies suites exécutées** (Lean 4 `DelayedMBU`+`GatedImageCM`, Rust `cat_minimax`+`riesz6`, Qualtran, Julia 1.11, Arb `bosonic`+`gated`, Qiskit 2.6) ; purger `rx_decomp_*` (`< 0,85`) ; figer Amendement Q1 (`32/16/16`) | **CPU** | N / L | `T1-Oracle-Harvester` / `T0` | `T1-Verifier` | Tag `prereg/QC3-Q1` (`2c5fc9c`) + `8/8` suites locales vertes + manifeste SHA-256 (`5f18c3cf...` intact) + `64/64` oracles vérifiés + 0 fuite `>= 0,85` | 2 | ✅ **clos — `proposed tier N (awaiting H-TIER)`** ([`QC3-Q1_audit.md`](../verification/QC3-Q1_audit.md), [`QC1-P3_audit.md`](../verification/QC1-P3_audit.md)) |
-| **`Q3-02`** | Récolte CPU | Pipeline inférence CPU (`OLLAMA_NUM_GPU=0` / `:8094`, **Sparse Top-2 + `TSV-M`**) + boucle 2 tours + shard Vague 1 (`32` traces) + shard additif Vague 3 (`8` traces QC1/QC2) + spec T4 déclarative | **CPU** | N | `T1-Oracle-Harvester` | `T1-Verifier` | Shards SHA-256 vérifiés (`1a9b28e7...` + `a2db409c...`, `difflib <= 0,4818 < 0,85`, `0,0 h` GPU) + config T4 verrouillée `H-GCP` | 2 | ✅ **clos — `proposed tier N (awaiting H-TIER)`** ([`QC3-Q1_audit.md`](../verification/QC3-Q1_audit.md), [`QC1-P3_audit.md`](../verification/QC1-P3_audit.md)) |
-| **`Q3-03`** | Runner T4 | Préparer & tester à sec (15 min) le runner GCP Spot T4 séparé (`NF4 + FP16 GradScaler`, logprobs réf. précalculés, `ker(V_0)` `mid_top12`, checkpoint GCS / 25 steps, `EXIT` trap auto-shutdown, flag `--gpu l4`) | **GCP T4** | N | `T1-JEPA-Trainer` | `T1-Verifier` | Pic VRAM `<= 13,5 Go`, reprise Spot testée, arrêt auto vérifié | 1 (`<= 15 min` GPU) | **bloqué : porte `H-GCP`** |
-| **`Q3-04`** | Cycle Q1 | Entraîner Amendement Q1 sur GCP Spot T4 (Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, zéro GRPO en ligne) + éval aveugle **5 graines** sur CPU | **GCP T4 → CPU** | **N** | `T1-JEPA-Trainer` | `T1-Verifier` (CPU) | `||BAV₀ᵀ|| < 1e-5`, prose `Δ <= +0,005` nat, gain strict sur `val >= 16` & non-régression `test_ext >= 16`, rapport complet `/85` + vrais tests | `<= 2,5 h` GPU (`~$0,50` Spot) | bloqué (`Q3-03`, `H-GCP`) |
-| **`Q3-05`** | Boucle fermée | Cliquet monotone → déploiement CPU `quantum_p0` (`Sparse Top-2 + TSV-M` + GGUF `Q4_K_M`) comme proposeur `T2-Grind` dans QC1/QC2 + récolte continue des nouveaux échelons clos (cible long terme `>= 80 / 100` honnête) | **CPU ↔ GCP T4** | N | `T1-Oracle-Harvester` + `T1-JEPA-Trainer` | `T1-Verifier` | Rétroaction vérifiée sur `>= 1` jalon QC1/QC2 réel, coût `<= $15/mois` | Continu (`<= $15/mois`) | bloqué (`Q3-04`, `H-TIER`) |
+| **`Q3-01`** | Hygiène & Prereg | Remplacer les 15 pts `local_checks` par **`8/8` vraies suites exécutées** (Lean 4 `DelayedMBU`+`GatedImageCM`, Rust `cat_minimax`+`riesz6`, Qualtran, Julia 1.11, Arb `bosonic`+`gated`, Qiskit 2.6) ; purger `rx_decomp_*` (`< 0,85`) ; figer Amendement Q1 (`32/16/16`) | **CPU (auto-stop)** | N / L | `T1-Oracle-Harvester` / `T0` | `T1-Verifier` | Tag `prereg/QC3-Q1` (`2c5fc9c`) + `8/8` suites locales vertes + manifeste SHA-256 (`5f18c3cf...` intact) + `64/64` oracles vérifiés + 0 fuite `>= 0,85` | 2 | ✅ **clos — `proposed tier N (awaiting H-TIER)`** ([`QC3-Q1_audit.md`](../verification/QC3-Q1_audit.md), [`QC1-P3_audit.md`](../verification/QC1-P3_audit.md)) |
+| **`Q3-02`** | Récolte CPU | Pipeline inférence CPU (`OLLAMA_NUM_GPU=0` / `:8094`, **Sparse Top-2 + `TSV-M`**) + boucle 2 tours + shard Vague 1 (`32` traces) + shard additif Vague 3 (`8` traces QC1/QC2) + spec T4 déclarative avec auto-stop CPU/GPU | **CPU (auto-stop)** | N | `T1-Oracle-Harvester` | `T1-Verifier` | Shards SHA-256 vérifiés (`1a9b28e7...` + `a2db409c...`, `difflib <= 0,4818 < 0,85`, `0,0 h` GPU) + config T4 verrouillée `H-GCP` | 2 | ✅ **clos — `proposed tier N (awaiting H-TIER)`** ([`QC3-Q1_audit.md`](../verification/QC3-Q1_audit.md), [`QC1-P3_audit.md`](../verification/QC1-P3_audit.md)) |
+| **`Q3-03`** | Runner T4 | Préparer & tester à sec (15 min) le runner GCP Spot T4 séparé (`NF4 + FP16 GradScaler`, logprobs réf. précalculés, `ker(V_0)` `mid_top12`, checkpoint GCS / 25 steps, `vm_autostop_guard.sh --role gpu`, flag `--gpu l4`) | **GCP T4 (auto-stop)** | N | `T1-JEPA-Trainer` | `T1-Verifier` | Pic VRAM `<= 13,5 Go`, reprise Spot testée, arrêt auto CPU & GPU vérifié | 1 (`<= 15 min` GPU) | **bloqué : porte `H-GCP`** |
+| **`Q3-04`** | Cycle Q1 | Entraîner Amendement Q1 sur GCP Spot T4 (Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, zéro GRPO en ligne) + éval aveugle **5 graines** sur CPU (avec extinction auto en fin de lot) | **GCP T4 → CPU (auto-stop)** | **N** | `T1-JEPA-Trainer` | `T1-Verifier` (CPU) | `||BAV₀ᵀ|| < 1e-5`, prose `Δ <= +0,005` nat, gain strict sur `val >= 16` & non-régression `test_ext >= 16`, rapport complet `/85` + vrais tests, VMs éteintes | `<= 2,5 h` GPU (`~$0,50` Spot) | bloqué (`Q3-03`, `H-GCP`) |
+| **`Q3-05`** | Boucle fermée | Cliquet monotone → déploiement CPU `quantum_p0` (`Sparse Top-2 + TSV-M` + GGUF `Q4_K_M`) comme proposeur `T2-Grind` dans QC1/QC2/QC4 + récolte continue des nouveaux échelons clos (cible long terme `>= 80 / 100` honnête) | **CPU ↔ GCP T4 (auto-stop)** | N | `T1-Oracle-Harvester` + `T1-JEPA-Trainer` | `T1-Verifier` | Rétroaction vérifiée sur `>= 1` jalon QC1/QC2/QC4 réel, coût `<= $15/mois`, `0` VM laissée allumée | Continu (`<= $15/mois`) | bloqué (`Q3-04`, `H-TIER`) |
 | **`Q3-06`** | Publication | Carte de modèle, export HF (`callensxavier/jepa-quantumlm-v2`) et archive Zenodo | — | N / L | `T0-Architect` | Humain | **Accord explicite `H-TIER` et `H-PUB`** | — | **bloqué : portes `H-TIER` / `H-PUB`** |
 
 ---
@@ -63,23 +63,42 @@ Détails dans [`docs/QC_STREAM1_WORKFLOW.md`](../docs/QC_STREAM1_WORKFLOW.md).
 
 ---
 
-## 4. Portes humaines (jamais franchies par un agent seul)
+## 4. Échelons — QC Stream 4 (*Le Quantum Optimisé par Frustration* : Pont $^4\mathrm{He}$ / Pr H. Godfrin, Astrolabe-QEC $E_8$ Lean 4 $\to$ `#![no_std]`/FPGA $\to$ Alice & Bob)
+
+Spécification intégrale, quarantaine épistémique et blueprint Lean `v4.34.1` audité en mémoire (`LL-16`) dans [`docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md`](../docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md).
+
+| ID | Axe / Étape | Échelon (objectif précis) | Tier visé | Producteur | Vérificateur | Critère de clôture | Budget | État (2026-12-14) |
+|---|---|---|---|---|---|---|---|---|
+| **`Q4-01`** | Piste 3 / Étape 1A | Pré-enregistrer `prereg/QC4-P1.json` ; intégrer `lean/CatCircuits/AstrolabeE8QEC.lean` (Blocs 1–4 : dualité $^4\mathrm{He}$ `Bras V`/`Bras 0`, $H_8 [8,4,4]$ & `240` racines $E_8$, CSS Steane $[[7,1,3]]$, parité `decodeD8Int` corrigée `LL-16`) + rejeu indépendant `nanoda` | **A** | `T1-Lean-Prover` | `T1-Verifier` | `lake build` vert (`0 sorry`), axiomes ⊆ `{propext, Classical.choice, Quot.sound}`, rejeu `nanoda` vert | 2 | **prêt — attente `H-GO-3`** (blueprint audité en mémoire `LL-16`) |
+| **`Q4-02`** | Piste 3 / Étape 1B | Étendre Lean 4 au coset complet $E_8 = D_8 \cup (D_8 + \frac{1}{2}\mathbf{1})$ via LUT bornée `{0, 1, 4, 9, 16}` (`0` multiplication), prouver l'optimalité euclidienne `decodeE8Int_nearest_lattice_point` + témoin négatif collision poids-2 Steane + fuzzer contre-factuel | **A / B** | `T1-Lean-Prover` | `T1-Verifier` | Théorème d'optimalité euclidienne $E_8$ compilé (`0 sorry`) + `100 %` kill-rate du fuzzer contre-factuel | 3 | attente `H-GO-3` (`Q4-01`) |
+| **`Q4-03`** | Piste 3 / Étape 2A | Crate Rust `#![no_std]` `solvers/astrolabe_qec/` (compatible `RunuX`) + pré-pondération par décalages binaires `Astrolabe-Cat-LLR` ($w_i = 2^{s_i}$, `0` multiplieur, canal biaisé $p_Z \gg p_X$) + benchmark gain SNR souple $E_8$ vs seuillage dur 1-bit sur Steane $[[7,1,3]]$ & GKP 4-modes | **B / N** | `T1-FPGA-NoStd` | `T1-Verifier` (Python) | `cargo test --release` `#![no_std]` vert, bit-exactitude Rust vs Lean sur $10^5$ vecteurs, courbe LER souple vs dur reproductible | 3 | attente `H-GO-3` (`Q4-02`) |
+| **`Q4-04`** | Piste 3 / Étape 2B | Génération RTL déterministe & synthèse FPGA ouverte (`Yosys + nextpnr`, cibles Lattice ECP5 / Xilinx Artix-7) | **N (`Tier X`)** | `T1-FPGA-NoStd` | `T1-Verifier` | Rapport de synthèse archivable : **`0` bloc DSP**, **`0` unité flottante**, latence déterministe $\ll 1\,\mu\mathrm{s}$ (`< 50 ns` visés) | 2 | attente `H-GO-3` (`Q4-03`) |
+| **`Q4-05`** | Piste 3 / Étape 3A | Banc `Felis` (`qiskit-alice-bob-provider`, jusqu'à 40 cat qubits émulés sur CPU) : `Astrolabe-Cat-LLR` vs seuillage dur sur répétition-chat 1D & LDPC-chat 2D + contrôles négatifs | **N (`Tier X`)** | `T1-Rust-Estimator` / `T1-FPGA-NoStd` | `T1-Verifier` | Graines scellées, publication intégrale des cas positifs et négatifs, auto-stop CPU vérifié | 2 | attente `H-GO-3` (`Q4-03`) |
+| **`Q4-06`** | Axe 2 / Étape 3B | Preuve Lean 4 de la borne inférieure duale par triangles élémentaires $H = \sum_\triangle H_\triangle$ $[E_{\mathrm{bas}}, E_{\mathrm{haut}}]$ sur $A_2$ + banc dissipatif `Dynamiqs` (états sombres $L_k|\psi_{\mathrm{cible}}\rangle = 0$, homotopie $\sigma(t)$, Lanczos-Kahan 8–12 pas) | **A / N (`Tier X`)** | `T1-Lean-Prover` + `T1-Julia-DiSLOU` | `T1-Verifier` | Borne Lean `0 sorry` ; simulation `Dynamiqs` reproductible + extinction immédiate de la VM GPU (`vm_autostop_guard.sh --role gpu`) | 3 | attente `H-GO-3` (**+ `H-GCP`** si run GPU `Dynamiqs`) |
+| **`Q4-07`** | Axe 1 / Étape 4 | Banc `Pulser` / `solvers/riesz6/` sur $A_2$ : dipôles topologiques `5-7` ($q_v = 6 - z_v$), point auto-dual d'Aubry–André $\lambda = 2J$ (`QMBS`) et contrôle négatif obligatoire $C_6 = 0 \implies \beta_1 \equiv 0$ (`GUDHI`) | **C / B / N (`Tier X`)** | `T1-Bosonic-Geometer` | `T1-Verifier` | Contrôle négatif $\beta_1(C_6 = 0) = 0$ vérifié à `100 %`, rapport falsifiable complet (succès et réfutations) | 2 | attente `H-GO-3` |
+| **`Q4-08`** | Étape 3C & Passerelles | Validation sur traces réelles `Boson 4` (Google Cloud) puis partage technique *The Cat Tree*, passerelle **Polytechnique (`X` / Saclay)** et passerelle **Normale Sup (`ENS` / Pr Henri Godfrin)** avec dépôt compilable en quelques secondes | **L / N (`Tier X`)** | Humain + `T0-Architect` | Humain | **Accord explicite `H-GCP`, `H-TIER`, `H-EXT` et `H-PUB`** | — | **bloqué : portes `H-GCP` / `H-TIER` / `H-EXT` / `H-PUB`** |
+
+---
+
+## 5. Portes humaines (jamais franchies par un agent seul)
 
 | Porte | Périmètre verrouillé |
 |---|---|
-| **`H-GO-1`** | Autorisation de démarrer l'implémentation de la **Vague 1** (`Q2-01`..`Q2-07`, `Q2-14`, `Q1-P1`, `Q3-01`..`Q3-02` CPU). |
-| **`H-GO-2`** | Autorisation de démarrer l'implémentation de la **Vague 2** (`Q2-08`..`Q2-13`). |
-| **`H-GCP`** | Autorisation de lancer/provisionner la **VM GCP Spot NVIDIA T4** (ou migration L4) pour `Q3-03`..`Q3-05`, dans le plafond `<= 2,5 h/cycle` et `<= $15/mois`. |
+| **`H-GO-1` / `H-GO-2`** | Autorisation de démarrer l'implémentation des **Vagues 1 et 2** (ouverte par le propriétaire le `2026-12-14`). |
+| **`H-GO-3`** | Autorisation de démarrer l'implémentation de code de **QC Stream 4** (`Q4-01`..`Q4-07`, en commençant par `prereg/QC4-P1.json` et `AstrolabeE8QEC.lean`). |
+| **`H-GCP`** | Autorisation de lancer toute **VM cloud GPU** (Spot T4/L4 `Q3-03`..`Q3-05` ou GPU `Dynamiqs` `Q4-06`), toute **VM batch CPU cloud dédiée**, ou tout crédit QPU (`Boson 4` `Q4-08`), obligatoirement encapsulée sous [`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh). |
 | **`H-TIER`** | Toute promotion de tier (`C → N/B`, `B → A`), tout changement de sens d'un énoncé Lean figé, ou toute promotion de checkpoint `JEPA-QuantumLM`. |
-| **`H-EXT`** | Toute interaction externe : fork/PR/issue sur `Alice-Bob-SW/*`, e-mail ou présentation à Alice & Bob, LMF, Inria QUANTIC, École Polytechnique / Quantum-Saclay. |
+| **`H-EXT`** | Toute interaction externe : fork/PR/issue sur `Alice-Bob-SW/*`, post sur *The Cat Tree*, prise de contact Alice & Bob, ENS, Institut Néel (Pr H. Godfrin), LMF, Inria QUANTIC, École Polytechnique / Quantum-Saclay. |
 | **`H-PUB`** | Release GitHub, DOI Zenodo, dépôt arXiv, `hf upload` (`callensxavier/*`), choix d'auteurs et de licence. |
 | **`H-DEL`** | Suppression de fichiers ou de caches (`rm -rf` interdit). |
 
 ---
 
-## 5. Critères d'arrêt automatiques
+## 6. Critères d'arrêt automatiques & Extinction VM CPU/GPU
 
-1. **5 itérations sans échelon clos** sur un chantier QC1/QC2 → gel de la branche et escalade à `T0-Architect` / propriétaire.
-2. **2 cycles GCP T4 consécutifs sans gain sur validation disjointe (`>= 16` tâches)**, ou divergence `val` vs `test_ext` (`> 15 pts`, leçon B1), ou violation `||BAV₀ᵀ|| >= 1e-5` / dérive prose `> +0,005` nat → arrêt immédiat de la boucle QC3 et diagnostic dans [`LL.md`](../LL.md).
-3. **Écart non résolu entre deux chemins indépendants** (Rust vs Python, f64 vs Arb, Qualtran vs Lean, ou erreur $> 5\%$ sur un point publié d'Alice & Bob) → arrêt immédiat + diagnostic consigné dans [`LL.md`](../LL.md).
-4. **Découverte d'une contradiction ou d'un bug potentiel dans un dépôt `Alice-Bob-SW`** (ex. violation de commutation phase dans `schar-code`) → arrêt immédiat, double vérification indépendante locale, et escalade au propriétaire avant toute communication (`H-EXT`).
+1. **Extinction automatique obligatoire des VMs CPU et GPU en fin d'exécution** : tout job batch lancé sur une VM cloud CPU ou GPU doit passer par [`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh) (`trap EXIT INT TERM`), qui vide les reçus SHA-256 puis éteint immédiatement l'instance (`gcloud compute instances stop` / `poweroff`), et tous les sous-agents de calcul doivent être terminés en fin de session (`0` ressource résiduelle active).
+2. **5 itérations sans échelon clos** sur un chantier QC1/QC2/QC4 → gel de la branche et escalade à `T0-Architect` / propriétaire.
+3. **2 cycles GCP T4 consécutifs sans gain sur validation disjointe (`>= 16` tâches)**, ou divergence `val` vs `test_ext` (`> 15 pts`, leçon B1), ou violation `||BAV₀ᵀ|| >= 1e-5` / dérive prose `> +0,005` nat → arrêt immédiat de la boucle QC3, extinction VM et diagnostic dans [`LL.md`](../LL.md).
+4. **Écart non résolu entre deux chemins indépendants** (Rust `#![no_std]` vs Lean `decodeE8Int`, Rust vs Python, f64 vs Arb, Qualtran vs Lean, ou erreur $> 5\%$ sur un point publié d'Alice & Bob) → arrêt immédiat + diagnostic consigné dans [`LL.md`](../LL.md).
+5. **Découverte d'une contradiction ou d'un bug potentiel dans un dépôt `Alice-Bob-SW`** → arrêt immédiat, double vérification indépendante locale, et escalade au propriétaire avant toute communication (`H-EXT`).
+
