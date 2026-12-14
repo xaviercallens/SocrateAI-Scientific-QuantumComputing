@@ -1,0 +1,10 @@
+[package]
+name = "riesz6"
+version = "0.1.0"
+edition = "2021"
+description = "QC Stream 1 Phase P2 (QC1-P2): Riesz-6 Rydberg lattice-gas verification benchmark, exact branch-and-bound, SA/PT Rønnow baselines, and full-Hilbert-space AHS Schrödinger ramp"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

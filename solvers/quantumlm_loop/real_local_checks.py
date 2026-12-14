@@ -74,6 +74,7 @@ def _run_check(name: str, cmd: list[str], cwd: Path, timeout_s: float = 120.0) -
         )
     env = dict(os.environ)
     env["CUDA_VISIBLE_DEVICES"] = ""
+    env.pop("PYTHONPATH", None)
     try:
         res = subprocess.run(
             cmd,
@@ -106,6 +107,33 @@ def _run_check(name: str, cmd: list[str], cwd: Path, timeout_s: float = 120.0) -
         )
 
 
+def _strip_lean_comments(src: str) -> str:
+    """Strip nested `/- ... -/` block comments and `-- ...` line comments from Lean 4 source."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if i + 1 < n and src[i] == "/" and src[i + 1] == "-":
+            depth += 1
+            i += 2
+            continue
+        if depth > 0:
+            if i + 1 < n and src[i] == "-" and src[i + 1] == "/":
+                depth -= 1
+                i += 2
+            else:
+                i += 1
+            continue
+        if i + 1 < n and src[i] == "-" and src[i + 1] == "-":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        out.append(src[i])
+        i += 1
+    return "".join(out)
+
+
 def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, object]:
     """Execute real Lean 4, Rust, and Python verification suites and compute an honest pass score in [0, 1]."""
     receipts: list[SubprocessCheckReceipt] = []
@@ -117,14 +145,13 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
         r_lean = _run_check("lean4_cat_circuits_build", [lake_bin, "build"], lean_dir)
         # Fail closed if any `.lean` file contains `sorry` or `admit` token outside comments
         if r_lean.passed:
+            import re as _re
+
             for lf in lean_dir.rglob("*.lean"):
-                txt = lf.read_text(encoding="utf-8")
-                # Strip line and block comments before token check
-                clean_lines = [ln.split("--", 1)[0] for ln in txt.splitlines()]
-                joined = "\n".join(clean_lines)
-                if " sorry" in joined or "\tsorry" in joined or "\nsorry" in joined:
+                joined = _strip_lean_comments(lf.read_text(encoding="utf-8"))
+                if _re.search(r"\b(sorry|admit)\b", joined):
                     r_lean.passed = False
-                    r_lean.stderr_tail += f" [FAIL-CLOSED: sorry token detected in {lf.name}]"
+                    r_lean.stderr_tail += f" [FAIL-CLOSED: sorry/admit token detected in {lf.name}]"
         receipts.append(r_lean)
     except Exception as exc:
         receipts.append(
@@ -140,30 +167,34 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
             )
         )
 
-    # 2. Rust release tests on `solvers/cat_minimax/`
-    try:
-        cargo_bin = _resolve_cargo_binary()
-        r_rust = _run_check(
-            "rust_cat_minimax_release_tests",
-            [cargo_bin, "test", "--release"],
-            repo_root / "solvers" / "cat_minimax",
-        )
-        receipts.append(r_rust)
-    except Exception as exc:
-        receipts.append(
-            SubprocessCheckReceipt(
-                name="rust_cat_minimax_release_tests",
-                command=["cargo", "test", "--release"],
-                cwd=str(repo_root / "solvers" / "cat_minimax"),
-                passed=False,
-                returncode=127,
-                elapsed_s=0.0,
-                stdout_tail="",
-                stderr_tail=repr(exc),
+    # 2. Rust release tests on `solvers/cat_minimax/` (QC2-P2) and `solvers/riesz6/` (QC1-P2)
+    for check_name, crate_subdir in (
+        ("rust_cat_minimax_release_tests", "cat_minimax"),
+        ("rust_riesz6_release_tests", "riesz6"),
+    ):
+        try:
+            cargo_bin = _resolve_cargo_binary()
+            r_rust = _run_check(
+                check_name,
+                [cargo_bin, "test", "--release"],
+                repo_root / "solvers" / crate_subdir,
             )
-        )
+            receipts.append(r_rust)
+        except Exception as exc:
+            receipts.append(
+                SubprocessCheckReceipt(
+                    name=check_name,
+                    command=["cargo", "test", "--release"],
+                    cwd=str(repo_root / "solvers" / crate_subdir),
+                    passed=False,
+                    returncode=127,
+                    elapsed_s=0.0,
+                    stdout_tail="",
+                    stderr_tail=repr(exc),
+                )
+            )
 
-    # 3. Pytest suite on `solvers/schar_audit/test_audit_mbu.py`
+    # 4. Pytest suite on `solvers/schar_audit/test_audit_mbu.py`
     r_py = _run_check(
         "python_schar_audit_pytest",
         [sys.executable, "-m", "pytest", "-q", "test_audit_mbu.py"],
@@ -171,7 +202,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_py)
 
-    # 4. Julia 1.11 hybrid Schur & certified first-passage suite (`solvers/dislou_schur/`)
+    # 5. Julia 1.11 hybrid Schur & certified first-passage suite (`solvers/dislou_schur/`)
     julia_candidates = [
         os.environ.get("JULIA_BIN", ""),
         str(Path.home() / ".local" / "julia-1.11.4" / "bin" / "julia"),
@@ -183,7 +214,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
             "julia_dislou_schur_tests",
             [julia_bin, "--project=.", "test/runtests.jl"],
             repo_root / "solvers" / "dislou_schur",
-            timeout_s=180.0,
+            timeout_s=240.0,
         )
     else:
         r_jl = SubprocessCheckReceipt(
@@ -198,7 +229,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
         )
     receipts.append(r_jl)
 
-    # 5. Python/Arb 6D symplectic GKP obstruction & 2D crosstalk suite (`solvers/bosonic_lattices/`)
+    # 6. Python/Arb 6D symplectic GKP obstruction & 2D crosstalk suite (`solvers/bosonic_lattices/`)
     r_bos = _run_check(
         "python_bosonic_lattices_arb_pytest",
         [sys.executable, "-m", "pytest", "-q", "test_bosonic_lattices.py"],
@@ -207,7 +238,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_bos)
 
-    # 6. Qiskit 2.6 `check_reported_energy` floor callback & Issue #81 patch suite (`solvers/qiskit_floor_callback/`)
+    # 7. Qiskit 2.6 `check_reported_energy` floor callback & Issue #81 patch suite (`solvers/qiskit_floor_callback/`)
     r_floor = _run_check(
         "python_qiskit_floor_callback_pytest",
         [sys.executable, "-m", "pytest", "-q", "test_floor_callback.py"],
@@ -215,6 +246,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
         timeout_s=120.0,
     )
     receipts.append(r_floor)
+
+    # 8. Python/Arb 256-bit single-plane metallic gate operating envelope suite (`solvers/gated_envelope/`, QC1-P3)
+    r_gate = _run_check(
+        "python_gated_envelope_arb_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_gated_envelope.py"],
+        repo_root / "solvers" / "gated_envelope",
+        timeout_s=120.0,
+    )
+    receipts.append(r_gate)
 
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)

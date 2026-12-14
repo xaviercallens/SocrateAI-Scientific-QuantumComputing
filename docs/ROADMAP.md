@@ -108,20 +108,24 @@ L'ordonnancement privilégie les résultats **inconditionnels** et **directement
    - Suite locale CPU étendue à `6/6` vrais tests exécutés (`real_local_checks.py`).
    - Entraînement pur (`<= 2,5 h GPU`, `~$0,45–$0,55` Spot) sur VM GCP Spot NVIDIA T4 dédiée (`NF4 + FP16 GradScaler`, `ker(V_0)` `mid_top12`, Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, auto-shutdown `EXIT` trap ; hook `--gpu l4` prêt avant l'EoS T4 d'août 2027) — uniquement après ouverture de `H-GCP`.
 
-### Vague 3 — Harmonisation QC Stream 1, boucle continue QC3 & passerelles transverses (Partiellement complétée en local)
-> *Passerelles locales implémentées sous `H-GO-1`/`H-GO-2` ; actions externes verrouillées sous `H-EXT`.*
+### Vague 3 — Harmonisation complète de QC Stream 1 (`P1`–`P5`), boucle CPU `8/8` QC3 & passerelles transverses ✅ local (`awaiting H-TIER`)
+> *Pré-enregistrements scellés au commit `022d934` (`prereg/qc1-P1`, `prereg/qc1-P2`, `prereg/qc1-P3`) après fusion des PRs #1–#3 dans `worktree-qc-stream1-prep` ; actions externes verrouillées sous `H-EXT` et GPU sous `H-GCP`.*
 
-7. **QC1-P4.2 (`check_reported_energy` Qiskit 2.6)** ✅ local (`awaiting H-TIER`) : [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) implémente `CMFloorSpec`, `EnergyFloorCallback` (`EstimatorV2`), la comparaison 3-voies (minimum de paire vs plancher continu CM $O(1)$ vs relaxation 2-RDM LP discrète sur $N \in \{4, 6, 9\}$) et la détection 100 % des dépassements ZNE ; `QC1-P1..P3` restent à planifier.
-8. **QC3-P3 (`Q3-05` — Cliquet monotone & rétroaction QC1/QC2)** ⛔ (*bloqué par `Q3-04` / `H-GCP`*).
+7. **QC Stream 1 complet (`QC1-P1`..`QC1-P5`)** ✅ local (`awaiting H-TIER`) :
+   - **`QC1-P1`** : [`lean/CatCircuits/GatedImageCM.lean`](../lean/CatCircuits/GatedImageCM.lean) (Lean `v4.34.1`, `0 sorry`, positivité des dérivées formelles d'ordre arbitraire pour Riesz-$2m$ et Coulomb demi-entier écrantés par plan image + contrôle négatif Rydberg-dressing $g''(1/2) = -128/81 < 0$) et [`docs/QC1_P1_AUDIT_AND_GATE_BRIDGE.md`](QC1_P1_AUDIT_AND_GATE_BRIDGE.md) (`triangular-uo` @ `8d591d72`, `QuantumFluids` @ `bc28e1e1`).
+   - **`QC1-P2`** : [`solvers/riesz6/`](../solvers/riesz6/) (benchmark de vérification Riesz-6 conforme à Aquila $a_{\mathrm{fine}} = 4{,}5\,\mu\mathrm{m}$, exact `2^K` & BnB, contrôle négatif $\mathbb{Z}^2$, SA/PT Rønnow `TTT_99`, rampe adiabatique AHS Strang `N=12000` $P_{\mathrm{target}} = 99{,}06\,\%$ vérifiée à `2,43e-6` contre `DOP853` d'ordre 8).
+   - **`QC1-P3` & `QC1-P5`** : [`solvers/gated_envelope/`](../solvers/gated_envelope/) (certificats Arb 256 bits avec queues de Voronoï exactes sur $d \in [0{,}2, 5{,}0]$, `30/30` inclusions `mpmath` 80 dps, module de cisaillement $C_{44}$ avec queue IBP analytique, garde Lindemann/F11) et [`docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md`](NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md).
+   - **`QC1-P4.2`** : [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) (`CMFloorSpec`, `EnergyFloorCallback` Qiskit 2.6 `EstimatorV2`, comparaison 2-RDM LP sur $N \in \{4, 6, 9\}$ et détection 100 % des dépassements ZNE).
+8. **QC3-P3 (Extension CPU `8/8` & shard additif Vague 3 ✅ · Cliquet T4 `Q3-05` ⛔ `H-GCP`)** : [`real_local_checks.py`](../solvers/quantumlm_loop/real_local_checks.py) exécute désormais `8/8` vraies suites de vérification locales sur CPU, complétées par le shard 2 tours additif scellé SHA-256 [`wave3_qc1_qc2_expansion_2turn_cpu.jsonl`](../solvers/quantumlm_loop/shards/wave3_qc1_qc2_expansion_2turn_cpu.jsonl) (`0,0 h` GPU).
 9. **Passerelles dépôts frères** :
    - PR design `SocrateAI-Scientific-CryptoShield` (#8) et `SocrateAI-Scientific-FrustratedOptimality` (#1) ouvertes.
    - Patch local unifié vérifié par `git apply --check` pour `Alice-Bob-SW/qiskit-alice-bob-provider` #81 ([`qiskit_alice_bob_provider_issue81.patch`](../solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch), soumission externe verrouillée sous `H-EXT`).
 
-### Vague 4 — Packaging, Relecture humaine & Valorisation Saclay / IP Paris / Alice & Bob (`Q2-15` ✅ local · `Q2-16`/`Q3-06` ⛔ `H-EXT`/`H-PUB`)
+### Vague 4 — Packaging, Relecture humaine & Valorisation Saclay / IP Paris / Alice & Bob (`Q2-15` & `NOTE_C` ✅ local · `Q2-16`/`Q3-06` ⛔ `H-EXT`/`H-PUB`)
 > *Déclenchement externe : **Portes humaines `H-TIER`, `H-EXT` et `H-PUB`** obligatoires.*
 
 10. **QC2-P5 & QC3-P4 (`Q2-15` ✅, `Q2-16` & `Q3-06` ⛔)** :
-    - [x] **2 notes techniques auto-portantes rédigées en local (`Q2-15`)** : [`docs/NOTE_A_SACLAY_LMF_DELAYED_MBU.md`](NOTE_A_SACLAY_LMF_DELAYED_MBU.md) (W4 pour LMF/QUACS + Alice & Bob) et [`docs/NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md`](NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md) (W1+W2+W3 pour Inria QUANTIC / IP Paris / Quantum-Saclay / Alice & Bob).
+    - [x] **3 notes techniques auto-portantes rédigées en local** : [`docs/NOTE_A_SACLAY_LMF_DELAYED_MBU.md`](NOTE_A_SACLAY_LMF_DELAYED_MBU.md) (W4), [`docs/NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md`](NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md) (W1+W2+W3) et [`docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md`](NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md) (QC1 layouts & défauts).
     - [ ] Ouverture contrôlée des PRs upstream (`anb-estimator`, `DiSLOUTrajectories.jl`, `schar-code`, `qiskit-alice-bob-provider`) après accord explicite du propriétaire (**`H-EXT`**).
     - [ ] Décision humaine de dépôt Zenodo / arXiv / Hugging Face (`callensxavier/jepa-quantumlm-v2`, Porte **`H-PUB`**).
 
