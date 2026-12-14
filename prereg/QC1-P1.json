@@ -1,0 +1,42 @@
+{
+  "id": "QC1-P1",
+  "stage": "Wave 3 — QC Stream 1 Phase P1 (Statement Audit, Single-Plane Metallic Gate Image-Charge Complete Monotonicity in Lean 4, QuantumFluids Dual-Gate Bridge Audit, and Rydberg-Dressing Non-CM Negative Control)",
+  "parent": "Q1-P0",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 / Wave 3 continuation",
+  "target_tier": "proposed tier A (pure Lean 4.34.1 core proof of arbitrary-order alternating formal-derivative and forward-finite-difference positivity for single-plane gated Riesz & Coulomb image kernels plus exact Rydberg-dressing non-CM negative control; infinite-volume planar A_2 universal-optimality corollary explicitly marked A-cond on OAI.AtomicTriangular.universal_energy_minimum @ openai/math fd4aeeb2) — awaiting H-TIER",
+  "upstream_anchors": {
+    "workflow_spec": "docs/QC_STREAM1_WORKFLOW.md (§3 P1.1-P1.4 & §6)",
+    "triangular_uo_repo": "https://github.com/xaviercallens/triangular-universal-optimality-lean",
+    "triangular_uo_commit": "8d591d7201c356fabdfb3f76e1251cc181e5cdfb",
+    "openai_math_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+    "quantum_fluids_repo": "https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids",
+    "quantum_fluids_commit": "bc28e1e151fff7101839fd81a2eeb26d3fdefe30",
+    "quantum_fluids_modules": [
+      "exploration/exciton/lean/GatedKernel.lean",
+      "exploration/exciton/lean/GatedKernelBridge.lean"
+    ],
+    "aquila_hardware_spec": "Wurtz et al., arXiv:2306.11727 (2023) & QuEra Aquila specifications (87Rb |70S_{1/2}>, C_6 = 2*pi * 862690 MHz*um^6, a_min = 4.0 um)",
+    "dressing_non_cm_literature": "Henkel, Nath & Pohl, Phys. Rev. Lett. 104, 195302 (2010), arXiv:1001.0519"
+  },
+  "hypothesis": "(H1) Without modifying any existing declaration in `lean/CatCircuits/DelayedMBU.lean` (Rule 1), a pure Lean 4.34.1 module `lean/CatCircuits/GatedImageCM.lean` proves with zero `sorry` and standard axioms subset of `{propext, Classical.choice, Quot.sound}` that: (a) for every integer exponent `m >= 1` (`s = 2m`, covering bare Rydberg `s = 6` as `d -> infinity` and screened Riesz-2m), the single-plane image difference `f_m(u; d) = u^(-m) - (u + 4*d^2)^(-m)` has strictly positive alternating `k`-th formal derivatives `(-1)^k D^k f_m(u; d) > 0` for all `k : Nat`, `u > 0`, `d > 0`; (b) for the single-plane image-screened Coulomb kernel `f_{1/2}(u; d) = u^(-1/2) - (u + 4*d^2)^(-1/2)` (P1.2), its `k`-th alternating formal half-integer derivative `(-1)^k D^k f_{1/2}(u; d) = (oddDoubleFact(k) / 2^k) * (u^(-(2k+1)/2) - (u + 4*d^2)^(-(2k+1)/2))` has strictly positive rational prefactor and strictly positive difference on `0 < u < u + 4*d^2` for every `k : Nat`; and (c) discrete Bernstein-Laplace mixtures satisfy arbitrary-order alternating forward finite-difference positivity `(-1)^k (Delta_h^k phi)(u) > 0` for all `k : Nat`, `h > 0`. (H2) For the Rydberg-dressing soft-core potential `g_dress(u) = 1 / (1 + u^3)` (`u = (r / r_c)^2`, F3), Lean 4 certifies the exact second derivative `g_dress''(u) = 6*u*(2*u^3 - 1) / (1 + u^3)^3` and proves `g_dress''(1/2) = -128/81 < 0`, refuting complete monotonicity in `r^2`. (H3) `docs/QC1_P1_AUDIT_AND_GATE_BRIDGE.md` pins `triangular-universal-optimality-lean` (`8d591d72`) and `SocrateAI-Scientific-QuantumFluids` (`bc28e1e1`), verifying definitional identity between `GatedKernel.AdmissiblePotential` and `OAI.AtomicTriangular.AdmissiblePotential` while keeping Red-Team item T1 explicitly open (`A-cond`).",
+  "prediction": {
+    "lake_build_exit_code": 0,
+    "sorry_count": 0,
+    "delayed_mbu_bytes_modified": 0,
+    "non_standard_axioms": [],
+    "dressing_second_deriv_at_half_rational": "-128/81"
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) `lake build` fails, uses `sorry`, modifies `lean/CatCircuits/DelayedMBU.lean`, or depends on any axiom outside `{propext, Classical.choice, Quot.sound}`; (2) alternating derivative or forward-difference positivity fails for any `k : Nat` and `d > 0`; or (3) `GatedKernel.AdmissiblePotential` in `SocrateAI-Scientific-QuantumFluids` is found incompatible with `OAI.AtomicTriangular.AdmissiblePotential`.",
+  "evidence_kind": "Lean 4.34.1 proof module (`lean/CatCircuits/GatedImageCM.lean`) + `#print axioms` audit + pinned cross-repository statement & bridge audit (`docs/QC1_P1_AUDIT_AND_GATE_BRIDGE.md`) + independent T1-Verifier replay.",
+  "controls": {
+    "positive_controls": [
+      "Integer power `m = 3` (`s = 6` van der Waals) and half-integer `p = 1/2` (`s = 1` gated Coulomb) alternating derivative positivity verified for arbitrary `k : Nat`, `u > 0`, `d > 0`",
+      "Arbitrary-order alternating forward finite difference `(-1)^k (Delta_h^k phi)(u) > 0` verified by induction on `k : Nat` for positive Stieltjes/exponential mixtures"
+    ],
+    "negative_controls": [
+      "Rydberg-dressing soft-core potential `g_dress(u) = (1 + u^3)^(-1)` proven non-CM at `u = 1/2` (`g_dress''(1/2) = -128/81 < 0`)",
+      "Reversed-sign image defect `u^(-m) + (u + 4*d^2)^(-m)` vs unscreened wrong-order difference `(u + 4*d^2)^(-m) - u^(-m) < 0` rejected by strict positivity check"
+    ]
+  }
+}
