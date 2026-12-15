@@ -27,7 +27,7 @@ else
   PY_BIN="python3"
 fi
 
-PROJECT_ID="${GCP_PROJECT_ID:-}"
+PROJECT_ID="${GCP_PROJECT_ID:-${GCP_PROJECT:-gen-lang-client-0625573011}}"
 MAX_HOURS="2.5"
 MAX_USD="3.00"
 MAX_CYCLES="3"
@@ -71,7 +71,7 @@ echo "=== [Spot T4 1/4] Pre-Flight Budget Fuse (< \$12.00 << 15 EUR / \$15) & CP
   --max-cycles "${MAX_CYCLES}" > /tmp/t4_preflight_smoke.json
 
 EST_USD="$("${PY_BIN}" -c 'import json; r=json.load(open("/tmp/t4_preflight_smoke.json")); print(r["budget_fuse"]["estimated_worst_case_usd"])')"
-echo "[Spot T4] Pre-flight smoke PASS — estimated worst-case Spot T4 spend: \$${EST_USD} USD (cap \$${MAX_USD} <= \$12.00)."
+echo "[Spot T4] Pre-flight smoke PASS — target project: ${PROJECT_ID}, worst-case Spot T4 spend: \$${EST_USD} USD (cap \$${MAX_USD} <= \$12.00)."
 
 if [[ "${DRY_RUN_SMOKE}" == "1" ]]; then
   echo "[Spot T4] --dry-run-smoke requested; stopping cleanly before cloud VM provisioning."
@@ -79,25 +79,31 @@ if [[ "${DRY_RUN_SMOKE}" == "1" ]]; then
 fi
 
 echo "=== [Spot T4 2/4] Verifying Google Cloud Authentication ==="
-if ! GCLOUD_AUTH_OUT="$(gcloud auth list 2>&1)"; then
+if ! GCLOUD_AUTH_OUT="$(gcloud projects list --limit=1 --format=json --quiet 2>&1)"; then
   echo "================================================================================" >&2
   echo "[Spot T4 BLOCKED ON GCLOUD AUTH] gcloud returned:" >&2
   echo "${GCLOUD_AUTH_OUT}" >&2
   echo "--------------------------------------------------------------------------------" >&2
   echo "Action requise (1 clic) :" >&2
-  echo "  1. Dans Antigravity : Settings > Environment > Connect Google Cloud (compte Google personnel)" >&2
+  echo "  1. Dans Antigravity : Settings > Environment > Connect Google Cloud (même compte Google personnel)" >&2
   echo "     OU lancez depuis votre terminal authentifié :" >&2
-  echo "     cd ~/xdev/SocrateAI-Scientific-QuantumComputing && ./solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh --project <VOTRE_GCP_PROJECT_ID>" >&2
+  echo "     cd ~/xdev/SocrateAI-Scientific-QuantumComputing && GCP_PROJECT=${PROJECT_ID} ./solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh" >&2
   echo "================================================================================" >&2
   exit 3
 fi
 
-if [[ -z "${PROJECT_ID}" ]]; then
-  PROJECT_ID="$(gcloud config get-value project 2>/dev/null || true)"
+if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
+  PROJECT_ID="$(gcloud config get-value project --quiet 2>/dev/null || true)"
 fi
 if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo "ERROR: Pass --project <GCP_PROJECT_ID> or set GCP_PROJECT_ID." >&2
+  echo "ERROR: Pass --project <GCP_PROJECT_ID> or set GCP_PROJECT." >&2
   exit 2
+fi
+
+export CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF
+BILLING_ARGS=()
+if [[ -n "${CLOUDSDK_AUTH_ACCESS_TOKEN:-}${CLOUDSDK_AUTH_ACCESS_TOKEN_FILE:-}" ]]; then
+  BILLING_ARGS=("--billing-project=${PROJECT_ID}")
 fi
 
 VM_NAME="socrate-jepa-qlm-spot-t4-$(date -u +%Y%m%d-%H%M%S)"
@@ -110,17 +116,19 @@ cleanup_spot_vm() {
     echo "[Spot T4 Auto-Delete Trap] Deleting ephemeral Spot T4 VM ${VM_NAME} in ${CHOSEN_ZONE} (rc=${rc})..."
     gcloud compute instances delete "${VM_NAME}" \
       --project="${PROJECT_ID}" \
+      "${BILLING_ARGS[@]}" \
       --zone="${CHOSEN_ZONE}" \
       --quiet || true
   fi
 }
 trap cleanup_spot_vm EXIT INT TERM
 
-echo "=== [Spot T4 3/4] Provisioning Ephemeral Spot n1-standard-4 + 1x T4 (Auto-Delete Fuse ${MAX_MINUTES} min) ==="
+echo "=== [Spot T4 3/4] Provisioning Ephemeral Spot n1-standard-4 + 1x T4 in ${PROJECT_ID} (Auto-Delete Fuse ${MAX_MINUTES} min) ==="
 for z in "${ZONES[@]}"; do
   echo "[Spot T4] Trying zone ${z}..."
   if gcloud compute instances create "${VM_NAME}" \
       --project="${PROJECT_ID}" \
+      "${BILLING_ARGS[@]}" \
       --zone="${z}" \
       --machine-type="n1-standard-4" \
       --accelerator="type=nvidia-tesla-t4,count=1" \
@@ -133,7 +141,8 @@ for z in "${ZONES[@]}"; do
       --boot-disk-type="pd-balanced" \
       --boot-disk-auto-delete \
       --metadata="install-nvidia-driver=True,startup-script=#!/bin/bash
-shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &" ; then
+shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &" \
+      --quiet ; then
     CHOSEN_ZONE="${z}"
     break
   fi
@@ -146,7 +155,7 @@ fi
 
 echo "=== [Spot T4 4/4] Uploading Verified Shards, Running Overnight ker(V_0) Loop & Fetching Receipt ==="
 for _attempt in $(seq 1 18); do
-  if gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}" --command="nvidia-smi" >/dev/null 2>&1; then
+  if gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --command="nvidia-smi" --quiet >/dev/null 2>&1; then
     break
   fi
   sleep 10
@@ -158,9 +167,9 @@ tar -czf "${TAR_BUNDLE}" -C "${REPO_ROOT}" \
   solvers/quantumlm_loop
 
 gcloud compute scp "${TAR_BUNDLE}" "${VM_NAME}:/tmp/payload.tar.gz" \
-  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
 
-gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}" --command="
+gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet --command="
   set -euo pipefail
   mkdir -p ~/qc_run && tar -xzf /tmp/payload.tar.gz -C ~/qc_run
   python3 -m pip install --quiet bitsandbytes transformers accelerate scipy
@@ -175,8 +184,8 @@ gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}
 
 mkdir -p "${SCRIPT_DIR}/t4_artifacts"
 gcloud compute scp --recurse "${VM_NAME}:~/qc_run/t4_artifacts/*" "${SCRIPT_DIR}/t4_artifacts/" \
-  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
 gcloud compute scp "${VM_NAME}:~/qc_run/gpu_autostop_receipt.json" "${SCRIPT_DIR}/t4_artifacts/gpu_autostop_receipt.json" \
-  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
 
 echo "[Spot T4] Artifacts fetched to ${SCRIPT_DIR}/t4_artifacts/. Triggering immediate VM deletion via EXIT trap."
