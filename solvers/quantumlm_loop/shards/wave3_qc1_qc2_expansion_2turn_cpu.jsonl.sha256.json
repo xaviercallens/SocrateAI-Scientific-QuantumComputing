@@ -1,0 +1,17 @@
+{
+  "shard_file": "wave3_qc1_qc2_expansion_2turn_cpu.jsonl",
+  "shard_sha256": "a2db409cc165271c9924d99fd555e214ae274314f8db473316c9ef517751e532",
+  "wave": "wave3_qc1_qc2_expansion",
+  "preserves_wave1_amendment_q1_untouched": true,
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0,
+  "tasks_evaluated": 8,
+  "turn1_rejections": 8,
+  "turn2_repairs": 8,
+  "sealed_records_count": 8,
+  "leakage_audit": {
+    "max_similarity_vs_historical_test": 0.3699,
+    "max_similarity_vs_q1_val_and_test_ext": 0.4818,
+    "max_similarity_internal": 0.428
+  }
+}

@@ -68,7 +68,11 @@
     "uniform_6way_merge_allowed": false,
     "checkpoint_interval_steps": 25,
     "max_gpu_hours_per_cycle": 2.5,
+    "max_cpu_batch_hours_per_cycle": 2.0,
     "monthly_budget_usd_cap": 15.0,
-    "exit_trap_auto_shutdown": true
+    "exit_trap_auto_shutdown": true,
+    "cpu_vm_exit_trap_auto_shutdown": true,
+    "gpu_vm_exit_trap_auto_shutdown": true,
+    "autostop_wrapper_script": "scripts/vm_autostop_guard.sh"
   }
 }

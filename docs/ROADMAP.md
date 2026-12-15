@@ -1,15 +1,16 @@
 # ROADMAP — SocrateAI-Scientific-QuantumComputing
 
 **Dernière mise à jour :** 2026-12-14  
-**État global :** **Vague 1 (`H-GO-1`) implémentée et auditée ([PR #2](https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/pull/2)) ; Vague 2 (`H-GO-2`) et passerelles locales (`QC1-P4.2` / `Q2-14` / `Q2-15`) implémentées sur `wave2/h-go-2-implementation` (`awaiting H-TIER`). Runs GPU cloud (`H-GCP`) et actions externes (`H-EXT` / `H-PUB`) verrouillés.**
+**État global :** **Vagues 1 (`H-GO-1`, PR #2), 2 (`H-GO-2`, PR #3) et 3 (`QC1-P1`..`P5` + `QC3` `8/8` CPU, [PR #4](https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/pull/4)) implémentées et auditées en local (`awaiting H-TIER`). `QC Stream 4` (*Le Quantum Optimisé par Frustration* : Pont $^4\mathrm{He}$ / Pr H. Godfrin, Astrolabe-QEC $E_8$ Lean 4 $\to$ `#![no_std]`/FPGA $\to$ `Felis`/`Dynamiqs`/`Boson 4`) cadré et prêt sous porte `H-GO-3`. Arrêt automatique obligatoire des VMs CPU et GPU en fin de tâche ([`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh)). Runs GPU cloud (`H-GCP`) et actions externes (`H-EXT` / `H-PUB`) verrouillés.**
 
-Ce dépôt organise désormais **trois streams complémentaires** partageant les mêmes règles épistémiques ([`AGENTS.md`](../AGENTS.md)) et la même boucle opérationnelle ([`program/GOAL.md`](../program/GOAL.md), [`program/LOOP.md`](../program/LOOP.md)) :
+Ce dépôt organise désormais **quatre streams complémentaires** partageant les mêmes règles épistémiques ([`AGENTS.md`](../AGENTS.md)), le même garde-fou d'extinction automatique CPU/GPU ([`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh)) et la même boucle opérationnelle ([`program/GOAL.md`](../program/GOAL.md), [`program/LOOP.md`](../program/LOOP.md)) :
 
 | Stream | Objet | Statut (2026-12-14) | Document de référence |
 |---|---|---|---|
-| **QC Stream 1** | Optimalité universelle planaire → matériel quantique (Rydberg Riesz-6, cristaux de Wigner/excitons sous grilles métalliques, plancher VQE) | P0 ✅ (11 oct. 2026) ; **P4.2 callback Qiskit 2.6 ✅ (`awaiting H-TIER`)** ; P1–P3, P5 ⛔ | [`docs/QC_STREAM1_WORKFLOW.md`](QC_STREAM1_WORKFLOW.md) · [`docs/DESIGN_QISKIT_FLOOR_CALLBACK.md`](DESIGN_QISKIT_FLOOR_CALLBACK.md) |
+| **QC Stream 1** | Optimalité universelle planaire → matériel quantique (Rydberg Riesz-6, cristaux de Wigner/excitons sous grilles métalliques, plancher VQE) | **P0 ✅ ; `P1`–`P5` ✅ local (`awaiting H-TIER`, [PR #4](https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/pull/4))** | [`docs/QC_STREAM1_WORKFLOW.md`](QC_STREAM1_WORKFLOW.md) · [`docs/QC1_P1_AUDIT_AND_GATE_BRIDGE.md`](QC1_P1_AUDIT_AND_GATE_BRIDGE.md) · [`docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md`](NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md) |
 | **QC Stream 2** | **Dual-Scale, optimalité universelle & vérification formelle → Alice & Bob (Cat Qubits, LDPC/Elevator, DiSLOU, Shor/FeMoco)** et écosystème **Paris-Saclay / École Polytechnique** | **QC2-P0 ✅ ; Vague 1 (`QC2-P1` W4, `QC2-P2` W1) ✅ ; Vague 2 (`QC2-P3` W3, `QC2-P4` W2, `Q2-14`, `Q2-15`) ✅ local (`awaiting H-TIER`)** ; `Q2-16` ⛔ (`H-EXT`) | [`docs/QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md) · [`docs/QC_STREAM2_WORKFLOW.md`](QC_STREAM2_WORKFLOW.md) |
-| **QC Stream 3** | **Boucle fermée `JEPA-QuantumLM`** (`HiveMind` `ker(V_0)` ~40 Mo) : inférence & oracles réels QC1/QC2 sur **CPU** ↔ entraînement burst sur **VM GCP Spot NVIDIA T4 séparée** | **QC3-P0 ✅ ; `Q3-01`–`Q3-02` ✅ CPU (`6/6` vrais tests locaux + shard SHA-256)** ; `Q3-03`–`Q3-06` ⛔ (`H-GCP` / `H-PUB`) | [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](QC_STREAM3_JEPA_QUANTUMLM_LOOP.md) |
+| **QC Stream 3** | **Boucle fermée `JEPA-QuantumLM`** (`HiveMind` `ker(V_0)` ~40 Mo) : inférence & oracles réels QC1/QC2 sur **CPU** ↔ entraînement burst sur **VM GCP Spot NVIDIA T4 séparée** (**auto-stop CPU & GPU**) | **QC3-P0 ✅ ; `Q3-01`–`Q3-02` ✅ CPU (`8/8` vrais tests locaux + 2 shards SHA-256)** ; `Q3-03`–`Q3-06` ⛔ (`H-GCP` / `H-PUB`) | [`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](QC_STREAM3_JEPA_QUANTUMLM_LOOP.md) |
+| **QC Stream 4** | **Le Quantum Optimisé par Frustration** : Pont fluides quantiques ($^4\mathrm{He}$ / Pr H. Godfrin), Axe 1 Rydberg $A_2$/`QMBS`, Axe 2 dissipation Lindblad/Lanczos + encadrement Lean $[E_{\mathrm{bas}}, E_{\mathrm{haut}}]$, **Axe 3 (`Piste 3`) Astrolabe-QEC $E_8$** (`Lean 4` `0-sorry` $\to$ `#![no_std]`/FPGA `0-DSP` $\to$ `Felis` / `Dynamiqs` / `Boson 4`, passerelles **ENS** & **Polytechnique `X`**) | **`QC4-P0` ✅ (cadrage + blueprint Lean `v4.34.1` audité en mémoire `LL-16`)** ; `Q4-01`–`Q4-08` prêts sous **`H-GO-3`** (`H-GCP`/`H-EXT` pour GPU/QPU/outreach) | [`docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md`](QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md) |
 
 ---
 
@@ -17,12 +18,13 @@ Ce dépôt organise désormais **trois streams complémentaires** partageant les
 
 ```mermaid
 flowchart LR
-    subgraph Upstream["Actifs SocrateAI & Littérature 2026"]
+    subgraph Upstream["Actifs SocrateAI, Fluides 4He & Littérature 2026"]
         UO["triangular-universal-optimality-lean\n(D1-D4, Tier A-cond)"]
-        FO["FrustratedOptimality\n(Dual-Scale, frustopt, Arb)"]
-        QF["QuantumFluids\n(52 thms dual-gate, Tier A)"]
+        FO["FrustratedOptimality & DualScaleStream2\n(Dual-Scale, frustopt, Arb)"]
+        QF["QuantumFluids & Pont 4He/Graphite\n(Pr H. Godfrin : Bras V vs Bras 0)"]
+        AG["Agora-LeanMaster & RunuX\n(nanoda, gate.sh, Rust no_std)"]
         RS["rusty-SUNDIALS\n(qf-yukawa-crystal, Robertson Arb)"]
-        AB["Alice-Bob-SW & ArXiv 2026\n(anb-estimator, DiSLOU, schar-code,\n2610.37839, 2610.37840, 2610.36067)"]
+        AB["Alice-Bob-SW & SDKs ouverts\n(anb-estimator, DiSLOU, schar-code,\nFelis, Dynamiqs, Boson 4)"]
         HM["HiveMind JEPA-QuantumLM v1\n(ker(V_0) ~40 Mo, 36.41/85 mod.)"]
     end
 
@@ -35,13 +37,19 @@ flowchart LR
     end
 
     subgraph QC1["QC Stream 1 — Matériel analogique & VQE"]
-        Q1P1["QC1-P1\nAudit T1 + lemme image-charge"]
-        Q1P2["QC1-P2..P4\nRiesz-6 Aquila, Enveloppe grilles,\nCallback plancher VQE"]
+        Q1P1["QC1-P1\nAudit T1 + GatedImageCM.lean"]
+        Q1P2["QC1-P2..P5\nRiesz-6 Aquila, Enveloppe grilles,\nCallback VQE & Note C"]
     end
 
-    subgraph QC3["QC Stream 3 — Boucle fermée JEPA-QuantumLM"]
-        CPU["Noeud CPU permanent\nInférence Sparse Top-2 + TSV-M\nOracles réels & Récolte 2 tours\nÉval aveugle 5 graines"]
-        T4["VM GCP Spot T4 séparée\nEntraînement pur NF4+FP16 ker(V_0)\nJEPA+SIGReg · RFT · DPO (kl>=0.25)\nAuto-shutdown <= 2.5 h (H-GCP)"]
+    subgraph QC4["QC Stream 4 — Le Quantum Optimisé par Frustration"]
+        Q4P3["Piste 3 : Astrolabe-QEC E8 (Priorité)\nLean 4 H8 / Steane [[7,1,3]] / E8\nLUT {0,1,4,9,16} 0-DSP + Cat-LLR"]
+        Q4HW["Circuit Ultra-Rapide\nRust no_std + FPGA Yosys/nextpnr\nLatence < 1 us, 0 FPU, 0 DSP"]
+        Q4AX["Axes 1 & 2 + Validation SDKs\nFelis (40 catq) · Dynamiqs · Pulser\nBorne Lean [E_bas, E_haut] · Boson 4"]
+    end
+
+    subgraph QC3["QC Stream 3 — Boucle JEPA-QuantumLM (Auto-Stop CPU & GPU)"]
+        CPU["Noeud / VM CPU (auto-stop lot)\nInférence Sparse Top-2 + TSV-M\nOracles 8/8 & Récolte 2 tours"]
+        T4["VM GCP Spot T4/L4 (auto-stop EXIT)\nEntraînement pur NF4+FP16 ker(V_0)\n<= 2.5 h (Porte H-GCP)"]
     end
 
     AB --> W4
@@ -54,16 +62,24 @@ flowchart LR
     UO --> Q1P1
     QF --> Q1P1
     Q1P1 --> Q1P2
+    QF --> Q4P3
+    AG --> Q4P3
+    W2 -->|"Réseau E8 (4 modes)"| Q4P3
+    Q4P3 --> Q4HW
+    Q4HW --> Q4AX
+    AB --> Q4AX
+    Q1P2 --> Q4AX
+    W3 --> Q4AX
+    Q4AX -->|"Passerelles ENS & Polytechnique X"| W5
     Q1P2 --> W5
     W4 --> W5
     W1 --> W5
     W3 --> W5
     W2 --> W5
     HM --> CPU
-    Q1P2 -->|"Tâches & oracles réels"| CPU
-    W4 -->|"Oracles Qualtran/Lean"| CPU
-    W1 -->|"Tests Stim/Rust"| CPU
-    W3 -->|"Tests QuTiP/Julia"| CPU
+    Q1P2 -->|"Oracles QC1"| CPU
+    W4 -->|"Oracles QC2"| CPU
+    Q4HW -.->|"Oracles QEC E8"| CPU
     CPU -->|"Shards SHA-256 vérifiés"| T4
     T4 -->|"Adapteur ~40 Mo validé"| CPU
     CPU -.->|"Proposeur T2-Grind (0 GPU)"| QC2
@@ -108,31 +124,50 @@ L'ordonnancement privilégie les résultats **inconditionnels** et **directement
    - Suite locale CPU étendue à `6/6` vrais tests exécutés (`real_local_checks.py`).
    - Entraînement pur (`<= 2,5 h GPU`, `~$0,45–$0,55` Spot) sur VM GCP Spot NVIDIA T4 dédiée (`NF4 + FP16 GradScaler`, `ker(V_0)` `mid_top12`, Stage A JEPA+`SIGReg`, Stage B RFT, Stage C DPO/DAPO `kl_beta >= 0,25`, auto-shutdown `EXIT` trap ; hook `--gpu l4` prêt avant l'EoS T4 d'août 2027) — uniquement après ouverture de `H-GCP`.
 
-### Vague 3 — Harmonisation QC Stream 1, boucle continue QC3 & passerelles transverses (Partiellement complétée en local)
-> *Passerelles locales implémentées sous `H-GO-1`/`H-GO-2` ; actions externes verrouillées sous `H-EXT`.*
+### Vague 3 — Harmonisation complète de QC Stream 1 (`P1`–`P5`), boucle CPU `8/8` QC3 & passerelles transverses ✅ local (`awaiting H-TIER`)
+> *Pré-enregistrements scellés au commit `022d934` (`prereg/qc1-P1`, `prereg/qc1-P2`, `prereg/qc1-P3`) après fusion des PRs #1–#3 dans `worktree-qc-stream1-prep` ; actions externes verrouillées sous `H-EXT` et GPU sous `H-GCP`.*
 
-7. **QC1-P4.2 (`check_reported_energy` Qiskit 2.6)** ✅ local (`awaiting H-TIER`) : [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) implémente `CMFloorSpec`, `EnergyFloorCallback` (`EstimatorV2`), la comparaison 3-voies (minimum de paire vs plancher continu CM $O(1)$ vs relaxation 2-RDM LP discrète sur $N \in \{4, 6, 9\}$) et la détection 100 % des dépassements ZNE ; `QC1-P1..P3` restent à planifier.
-8. **QC3-P3 (`Q3-05` — Cliquet monotone & rétroaction QC1/QC2)** ⛔ (*bloqué par `Q3-04` / `H-GCP`*).
+7. **QC Stream 1 complet (`QC1-P1`..`QC1-P5`)** ✅ local (`awaiting H-TIER`) :
+   - **`QC1-P1`** : [`lean/CatCircuits/GatedImageCM.lean`](../lean/CatCircuits/GatedImageCM.lean) (Lean `v4.34.1`, `0 sorry`, positivité des dérivées formelles d'ordre arbitraire pour Riesz-$2m$ et Coulomb demi-entier écrantés par plan image + contrôle négatif Rydberg-dressing $g''(1/2) = -128/81 < 0$) et [`docs/QC1_P1_AUDIT_AND_GATE_BRIDGE.md`](QC1_P1_AUDIT_AND_GATE_BRIDGE.md) (`triangular-uo` @ `8d591d72`, `QuantumFluids` @ `bc28e1e1`).
+   - **`QC1-P2`** : [`solvers/riesz6/`](../solvers/riesz6/) (benchmark de vérification Riesz-6 conforme à Aquila $a_{\mathrm{fine}} = 4{,}5\,\mu\mathrm{m}$, exact `2^K` & BnB, contrôle négatif $\mathbb{Z}^2$, SA/PT Rønnow `TTT_99`, rampe adiabatique AHS Strang `N=12000` $P_{\mathrm{target}} = 99{,}06\,\%$ vérifiée à `2,43e-6` contre `DOP853` d'ordre 8).
+   - **`QC1-P3` & `QC1-P5`** : [`solvers/gated_envelope/`](../solvers/gated_envelope/) (certificats Arb 256 bits avec queues de Voronoï exactes sur $d \in [0{,}2, 5{,}0]$, `30/30` inclusions `mpmath` 80 dps, module de cisaillement $C_{44}$ avec queue IBP analytique, garde Lindemann/F11) et [`docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md`](NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md).
+   - **`QC1-P4.2`** : [`solvers/qiskit_floor_callback/`](../solvers/qiskit_floor_callback/) (`CMFloorSpec`, `EnergyFloorCallback` Qiskit 2.6 `EstimatorV2`, comparaison 2-RDM LP sur $N \in \{4, 6, 9\}$ et détection 100 % des dépassements ZNE).
+8. **QC3-P3 (Extension CPU `8/8` & shard additif Vague 3 ✅ · Cliquet T4 `Q3-05` ⛔ `H-GCP`)** : [`real_local_checks.py`](../solvers/quantumlm_loop/real_local_checks.py) exécute désormais `8/8` vraies suites de vérification locales sur CPU, complétées par le shard 2 tours additif scellé SHA-256 [`wave3_qc1_qc2_expansion_2turn_cpu.jsonl`](../solvers/quantumlm_loop/shards/wave3_qc1_qc2_expansion_2turn_cpu.jsonl) (`0,0 h` GPU).
 9. **Passerelles dépôts frères** :
    - PR design `SocrateAI-Scientific-CryptoShield` (#8) et `SocrateAI-Scientific-FrustratedOptimality` (#1) ouvertes.
    - Patch local unifié vérifié par `git apply --check` pour `Alice-Bob-SW/qiskit-alice-bob-provider` #81 ([`qiskit_alice_bob_provider_issue81.patch`](../solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch), soumission externe verrouillée sous `H-EXT`).
 
-### Vague 4 — Packaging, Relecture humaine & Valorisation Saclay / IP Paris / Alice & Bob (`Q2-15` ✅ local · `Q2-16`/`Q3-06` ⛔ `H-EXT`/`H-PUB`)
+### Vague 4 — Packaging, Relecture humaine & Valorisation Saclay / IP Paris / Alice & Bob (`Q2-15` & `NOTE_C` ✅ local · `Q2-16`/`Q3-06` ⛔ `H-EXT`/`H-PUB`)
 > *Déclenchement externe : **Portes humaines `H-TIER`, `H-EXT` et `H-PUB`** obligatoires.*
 
 10. **QC2-P5 & QC3-P4 (`Q2-15` ✅, `Q2-16` & `Q3-06` ⛔)** :
-    - [x] **2 notes techniques auto-portantes rédigées en local (`Q2-15`)** : [`docs/NOTE_A_SACLAY_LMF_DELAYED_MBU.md`](NOTE_A_SACLAY_LMF_DELAYED_MBU.md) (W4 pour LMF/QUACS + Alice & Bob) et [`docs/NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md`](NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md) (W1+W2+W3 pour Inria QUANTIC / IP Paris / Quantum-Saclay / Alice & Bob).
+    - [x] **3 notes techniques auto-portantes rédigées en local** : [`docs/NOTE_A_SACLAY_LMF_DELAYED_MBU.md`](NOTE_A_SACLAY_LMF_DELAYED_MBU.md) (W4), [`docs/NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md`](NOTE_B_SACLAY_QUANTIC_CAT_BOSONIC.md) (W1+W2+W3) et [`docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md`](NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md) (QC1 layouts & défauts).
     - [ ] Ouverture contrôlée des PRs upstream (`anb-estimator`, `DiSLOUTrajectories.jl`, `schar-code`, `qiskit-alice-bob-provider`) après accord explicite du propriétaire (**`H-EXT`**).
     - [ ] Décision humaine de dépôt Zenodo / arXiv / Hugging Face (`callensxavier/jepa-quantumlm-v2`, Porte **`H-PUB`**).
 
+### Vague 5 — Le Quantum Optimisé par Frustration (`QC Stream 4` : Pont $^4\mathrm{He}$, Astrolabe-QEC $E_8$ Lean 4 $\to$ `#![no_std]`/FPGA $\to$ `Felis`/`Dynamiqs`/`Boson 4`) (`QC4-P0` ✅ · `Q4-01`..`Q4-07` prêts sous `H-GO-3`)
+> *Spécification complète et blueprint Lean `v4.34.1` audité en mémoire (`LL-16`) dans [`docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md`](QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md). Toute machine batch CPU ou GPU utilisée dans ce stream s'éteint automatiquement en fin d'exécution via [`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh).*
+
+11. **Étape 1 (`Q4-01` & `Q4-02` — L'Horloger Logiciel, Tier A/B, priorité immédiate dès `H-GO-3`)** :
+    - Module Lean `v4.34.1` `lean/CatCircuits/AstrolabeE8QEC.lean` (`0 sorry` + rejeu indépendant `nanoda`) formalisant : (Bloc 1) la règle de dualité particule-vortex $^4\mathrm{He}$/graphite du Pr Henri Godfrin (`Bras V` miroir forcé vs `Bras 0` KT thermique contrôle négatif) + plancher Dual-Scale ; (Bloc 2) le code de Hamming étendu $H_8 [8,4,4]$ auto-dual doublement pair et les `240` racines de la Construction A de $E_8$ ; (Bloc 3) la commutation CSS et l'identifiabilité 1-qubit du code de Steane $[[7,1,3]]$ (dual de $A_2$) ; (Bloc 4) le décodeur entier sans multiplication `decodeD8Int` (`LL-16`) étendu à `decodeE8Int` sur $E_8 = D_8 \cup (D_8 + \frac{1}{2}\mathbf{1})$ via la table bornée **`{0, 1, 4, 9, 16}`** (`0` multiplication) + fuzzer contre-factuel (`100 %` kill-rate).
+12. **Étape 2 (`Q4-03` & `Q4-04` — Le Circuit Ultra-Rapide `#![no_std]` & FPGA ouvert, Tier B/N/`Tier X`)** :
+    - Crate Rust `#![no_std]` `solvers/astrolabe_qec/` (compatible `RunuX`) intégrant la pré-pondération par décalages binaires **`Astrolabe-Cat-LLR`** ($w_i = 2^{s_i}$, `0` multiplieur) pour le canal fortement biaisé ($p_Z \gg p_X$) des qubits de chat, suivie d'une synthèse RTL ouverte (`Yosys + nextpnr`, ECP5 / Artix-7 : **`0` DSP**, **`0` FPU**, latence déterministe $\ll 1\,\mu\mathrm{s}$).
+13. **Étape 3 & Axes 1–2 (`Q4-05`..`Q4-08` — SDKs ouverts Alice & Bob, dissipation frustrée, Rydberg $A_2$ & Passerelles ENS / Polytechnique `X`)** :
+    - **`Q4-05`** : Émulation réaliste via **`Felis`** (`qiskit-alice-bob-provider`, jusqu'à 40 cat qubits sur CPU auto-stop) avec contrôles négatifs.
+    - **`Q4-06`** : Borne inférieure duale Lean 4 par décomposition en triangles $H = \sum_\triangle H_\triangle$ $[E_{\mathrm{bas}}, E_{\mathrm{haut}}]$ + relaxation dissipative par états sombres $L_k |\psi_{\mathrm{cible}}\rangle = 0$, homotopie $\sigma(t)$ et sonde de Lanczos-Kahan sur **`Dynamiqs`** (GPU Spot sous `H-GCP` + `vm_autostop_guard.sh --role gpu`).
+    - **`Q4-07`** : Registres Rydberg $A_2$ (`Pulser` / `solvers/riesz6/`) avec dipôles `5-7`, point auto-dual d'Aubry–André $\lambda = 2J$ (`QMBS`) et contrôle négatif topologique obligatoire $C_6 = 0 \implies \beta_1 \equiv 0$ (`GUDHI`).
+    - **`Q4-08`** : Validation sur traces réelles **`Boson 4`** (Google Cloud, `H-GCP`) puis dialogue structuré via *The Cat Tree*, le réseau **École Polytechnique (`X` / Saclay / TGCC)** et le réseau **Normale Sup (`ENS Ulm / ENS Lyon` / Pr Henri Godfrin)** (`H-EXT` / `H-PUB`).
+
 ---
 
-## 3. Portes humaines non négociables
+## 3. Portes humaines & garde-fous d'extinction non négociables
 
-| Porte | Ce qu'elle verrouille | Décideur |
+| Porte / Garde | Ce qu'elle verrouille | Décideur |
 |---|---|---|
-| **`H-GO-1` / `H-GO-2`** | Passage de la planification (P0) à l'implémentation de code (Vagues 1 et 2). | Propriétaire (Xavier) |
-| **`H-GCP`** | Allocation de la VM GCP Spot NVIDIA T4 (ou L4), fenêtre d'exécution et plafond budgétaire cloud (`<= 2,5 h/cycle`, `<= $15/mois` QC3). | Propriétaire (Xavier) |
+| **`H-GO-1` / `H-GO-2`** | Passage de la planification (P0) à l'implémentation des Vagues 1, 2 et 3 (ouvertes le `2026-12-14`). | Propriétaire (Xavier) |
+| **`H-GO-3`** | Passage du cadrage `QC4-P0` à l'implémentation de code de **QC Stream 4** (`Q4-01`..`Q4-07`, en commençant par `prereg/QC4-P1.json` & `AstrolabeE8QEC.lean`). | Propriétaire (Xavier) |
+| **`H-GCP` + Auto-Stop CPU/GPU** | Allocation de toute VM cloud GPU (Spot T4/L4 QC3 ou `Dynamiqs` `Q4-06`), VM batch CPU cloud dédiée ou crédit QPU (`Boson 4`), avec extinction automatique obligatoire en fin de tâche via [`scripts/vm_autostop_guard.sh`](../scripts/vm_autostop_guard.sh). | Propriétaire (Xavier) |
 | **`H-TIER`** | Toute promotion de tier épistémique (`C → N/B`, `B → A`), validation d'un énoncé Lean figé ou promotion d'un checkpoint `JEPA-QuantumLM`. | Propriétaire + vérificateur humain |
-| **`H-EXT`** | Toute action publique vers un tiers : fork/PR/issue sur `Alice-Bob-SW/*`, e-mail ou partage vers Alice & Bob, LMF, Inria QUANTIC, École Polytechnique. | Propriétaire |
+| **`H-EXT`** | Toute action publique vers un tiers : fork/PR/issue sur `Alice-Bob-SW/*`, partage sur *The Cat Tree* ou contact vers Alice & Bob, ENS, Institut Néel (Pr H. Godfrin), LMF, Inria QUANTIC, École Polytechnique. | Propriétaire |
 | **`H-PUB`** | Création d'une release GitHub, d'un DOI Zenodo, d'un dépôt arXiv ou d'un `hf upload` (`callensxavier/*`). | Propriétaire |
+

@@ -1,0 +1,31 @@
+# NOTE C — QC Stream 1 Phase P5 (`P5.1`–`P5.2`): Color-Code / Trapped-Ion Triangular Layouts and Crystal Defect Guardrails
+
+**Milestone:** `QC1-P5` (`P5.1` & `P5.2`, preregistered alongside [`prereg/QC1-P3.json`](../prereg/QC1-P3.json), git tag `prereg/qc1-P3`)  
+**Date:** 2026-12-14  
+**Epistemic Status:** Literature synthesis (**Tier L**) joined to pinned Lean 4 corollaries (`D1`–`D3` in `xaviercallens/triangular-universal-optimality-lean` @ `8d591d72`, **`proposed tier A-cond`** on `OAI.AtomicTriangular.universal_energy_minimum` @ `openai/math` `fd4aeeb2`) and Wave 2–3 Arb/numerical crosstalk and gated-crystal checks (**`proposed tier B/N — awaiting H-TIER`**).
+
+---
+
+## 1. Milestone `P5.1` — Triangular $A_2$ / Dual-Hexagonal Color-Code Layouts vs Physical Interactions
+
+### 1.1 Topological Color-Code Geometry & 2D Superconducting / Neutral-Atom Arrays
+- **3-colorable plaquette dual of $A_2$ (`Tier L`):** A planar 2D topological color code (Bombin & Martin-Delgado, *Phys. Rev. Lett.* 97, 180501, 2006, `arXiv:quant-ph/0605138`) requires a trivalent lattice with 3-colorable faces (the honeycomb / `4.8.8` / `6.6.6` family), whose plaquette centers form the **triangular Bravais lattice $A_2$** (coordination $6$). Placing data qubits on honeycomb vertices and stabilizer ancillas (or resonators) on $A_2$ face centers enables transversal full Clifford group operations in 2D (`arXiv:2312.03982`, `arXiv:2412.14256`).
+- **What our results establish vs do not establish (`Rule 7` anti-numerology):**
+  1. **Superconducting resonator & flip-chip dipolar crosstalk (`QC2-P4` / `W2-B`, `proposed tier N/B`):** When isotropic out-of-plane magnetic or electric dipole parasitics decay as $1 / r^3$ (Riesz $s = 3 > 2$, covered by `D1`/`D1b`), an $A_2$ resonator layout reduces total bulk dipolar parasitic coupling per resonator by `1.58%` (and nearest-neighbor peak parasitic coupling by `19.41%`) at fixed areal density compared to a square $\mathbb{Z}^2$ grid (`solvers/bosonic_lattices/crosstalk_2d.py`), *provided* planar coplanar-waveguide (CPW) orientation anisotropy remains below the cross-over evaluated in `QC2-P4`.
+  2. **Neutral-atom optical tweezer arrays (`F5`, `F7`):** Tweezer coordinates on processors such as QuEra Aquila (`arXiv:2306.11727`) or Pasqal Fresnel are **classically programmed by SLM/AOD holograms prior to execution**. Ground-state neutral atoms do not self-assemble via long-range repulsion; universal optimality of $A_2$ applies instead to the *excited Rydberg occupation sublattice* (`QC1-P2`, `solvers/riesz6/`) and to spatial blockade packing efficiency.
+  3. **Trapped-ion 2D crystals (`F7`, `F10`, `QC1-P3`):** Planar triangular crystals self-assemble natively in Penning traps (Britton et al., *Nature* 484, 489, 2012, `arXiv:1204.5789`; Bohnet et al., *Science* 352, 1297, 2016, `arXiv:1512.03756`) and monolithic 2D RF Paul traps (`arXiv:2302.00565`, `arXiv:2311.17163`).
+     - **Unscreened Coulomb (`1/r`, $s = 1 \le 2$):** *Not* covered by `D1` or `OAI.AtomicTriangular.AdmissiblePotential` because $1/r$ is non-integrable in 2D without harmonic-trap / Jellium renormalization (`F7`, `F12`).
+     - **Electrode-screened Coulomb (`1/r - (r^2 + 4 d^2)^{-1/2} \sim 2 d^2 / r^3`):** Covered directly by [`CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_alternating_pos`](../lean/CatCircuits/GatedImageCM.lean) (`QC1-P1.2`) and certified across $d \in [0.2, 5.0]$ against $\mathbb{Z}^2$ and honeycomb competitors in [`solvers/gated_envelope/gated_envelope_arb.py`](../solvers/gated_envelope/gated_envelope_arb.py) (`QC1-P3`).
+
+---
+
+## 2. Milestone `P5.2` — Point Defects, `D3` Liminf Energy Density, and Fracton–Elasticity Guardrails (`F8`, `F9`, `F13`)
+
+### 2.1 Precise Meaning of Lean Corollary `D3` Alongside `arXiv:2611.06278` (`F13`)
+- **`D3` (`universal_optimum_not_unique` in `triangular-universal-optimality-lean` @ `8d591d72`):** Deleting (or displacing) finitely many points from $A_2$ leaves the **thermodynamic $\liminf$ energy per particle** unchanged because $O(1)$ missing bonds divided by $N$ vanish as $N \to \infty$.
+- **Periodic uniqueness (`arXiv:2611.06278`, Faulhuber & Petersen, Nov 2026 — `Tier L preprint`):** Among **periodic** planar configurations of fixed areal density, $A_2$ is unique up to Euclidean rigid motion (conditionally on the upstream `openai/math` certificate). Thus `D3` and `arXiv:2611.06278` are completely consistent: periodic defects (a finite density of vacancies) strictly raise the energy density, whereas a *zero-density* finite set of point defects leaves the infinite-volume energy per particle invariant.
+
+### 2.2 What `D3` Does *Not* Imply (Strict Exclusion of Vacancy-Anyon Claims, `F8` & `F9`)
+1. **Finite formation energy & interstitial preference (`F9`):** Invariance of the $N \to \infty$ energy *per particle* says nothing about the $O(1)$ defect formation energy $E_{\mathrm{def}} = \lim_{N \to \infty} (E_{N \mp 1} - (N \mp 1) e_\infty)$. Quantum Monte Carlo studies of the 2D Wigner crystal (Candido, Bernu & Ceperley, `arXiv:cond-mat/0002366`; Azadi et al., `arXiv:2206.07191`) show that **centered interstitials have lower formation energy than vacancies**, and near quantum melting ($r_s \approx 31\text{--}37$) self-doped defects mediate spin-exchange kinetic magnetism (`arXiv:2309.13121`) rather than protected logical subspaces.
+2. **Restricted fracton/dipole mobility — not anyonic braiding (`F8`):** By 2D fracton–elasticity duality (Pretko & Radzihovsky, *Phys. Rev. Lett.* 120, 195301, 2018, `arXiv:1711.11044`; `arXiv:2509.14344`), disclinations map to immobile fractons and dislocations (Burgers vectors) map to lineon/dipole excitations constrained to glide along lattice directions. **Bare vacancies and interstitials in a 2D crystal carry no topological degeneracy and no non-Abelian braiding statistics.**
+3. **When topological defect braiding actually arises:** Non-Abelian Majorana-like projective braiding requires **code-level twist defects** (dislocations interrupting stabilizer colorings in a 2D topological color or surface code; Bombin, *Phys. Rev. Lett.* 105, 030403, 2010, `arXiv:1004.1838`; `arXiv:1208.4834`; `arXiv:1806.02820`), where the physical $A_2$ / honeycomb register supplies only the underlying stabilizer connectivity graph (`P5.1`), not the topological protection itself.

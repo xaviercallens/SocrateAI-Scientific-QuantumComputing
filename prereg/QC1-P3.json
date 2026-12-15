@@ -1,0 +1,45 @@
+{
+  "id": "QC1-P3",
+  "stage": "Wave 3 — QC Stream 1 Phases P3 & P5 (256-Bit Arb Metallic-Gate Operating Envelope, Exact Image-Sum Tail Bounds, Dynamical Hessian Audit, Lindemann Melting Crossover, and NOTE_C Layouts/Defects)",
+  "parent": "QC1-P1",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 / Wave 3 continuation",
+  "target_tier": "proposed tier B (256-bit `python-flint` Arb ball-arithmetic single-plane image-screened Coulomb & dipolar lattice energy certificates with closed-form outer-shell tail bounds across d in {0.2, 0.5, 1.0, 2.0, 5.0}; Hessian shear audit, shifted-force truncation negative control, and harmonic Lindemann melting crossover proposed tier N; infinite-volume optimality explicitly A-cond on OAI.AtomicTriangular) — awaiting H-TIER",
+  "upstream_anchors": {
+    "workflow_spec": "docs/QC_STREAM1_WORKFLOW.md (§3 P3.1-P3.3 & P5.1-P5.2)",
+    "literature_findings": "docs/LITERATURE_REVIEW.md (F7, F8, F9, F10, F11)",
+    "quantum_fluids_anchor": "SocrateAI-Scientific-QuantumFluids @ bc28e1e151fff7101839fd81a2eeb26d3fdefe30 (Zenodo 23297479, gated exciton Lindemann rigidity threshold d / a_M >= 49; Zenodo 23293429 r_c truncation erratum)",
+    "wigner_melting_literature": [
+      "Tanatar & Ceperley, Phys. Rev. B 39, 5005 (1989) (2D electron Wigner crystal melting r_s = 37 +/- 5)",
+      "Drummond & Needs, Phys. Rev. Lett. 102, 126402 (2009), arXiv:0901.2342 (2D Wigner melting r_s = 31 +/- 1)",
+      "Zhou et al., Nature Physics 18, 544 (2022) / arXiv:2210.12337 (single-electron-on-neon trap qubits — explicitly excluded from bulk crystal envelope per F11)"
+    ],
+    "layouts_and_defects_literature": [
+      "Bombin & Martin-Delgado, Phys. Rev. Lett. 97, 180501 (2006), arXiv:quant-ph/0605138 (2D topological color codes on 3-valent / 3-colorable hexagonal-dual A_2 lattices)",
+      "Pretko & Radzihovsky, Phys. Rev. Lett. 120, 195301 (2018), arXiv:1711.11044 (fracton-elasticity duality: crystal defects have restricted mobility, not anyonic braiding, F8)",
+      "Bombin, Phys. Rev. Lett. 105, 030403 (2010), arXiv:1004.1838 (code-level twist defects)"
+    ]
+  },
+  "hypothesis": "(H1) Evaluated in 256-bit `python-flint` Arb ball arithmetic at fixed unit areal density `rho = 1` using exact single-plane image sums `V_Coul_img(r; d) = r^(-1) - (r^2 + 4*d^2)^(-1/2)` (`~ 2*d^2 / r^3`, integrable in 2D without Jellium subtraction) and `V_dip_img(r; d) = r^(-3) - (r^2 + 4*d^2)^(-3/2)` (`~ 6*d^2 / r^5`) with closed-form radial packing outer-shell tail bounds, the certified energy per particle satisfies `E_{A_2}(d) < E_{Z^2}(d) < E_{honeycomb}(d)` with strictly disjoint Arb intervals across every gate distance `d in {0.2, 0.5, 1.0, 2.0, 5.0}`. (H2) Finite-patch / acoustic shear Hessian evaluation confirms strictly positive shear modulus `C_shear(A_2, d) > 0` across all tested `d`, whereas `Z^2` exhibits a strictly negative shear modulus `C_shear(Z^2, d) < 0` (mechanical saddle instability, `Negative Control 1`), and unguarded shifted-force truncation at `r_c = 1.6` without tail bounds corrupts the true energy ordering/gap (`Negative Control 2`, illustrating the Zenodo 23293429 truncation pitfall). (H3) Joining the harmonic zero-point Lindemann ratio with `d / a_M >= 49` (gated excitons) and `r_s in [31, 37]` (2D electron Wigner crystals) defines a fail-closed crystal-phase operating check that explicitly rejects single-electron neon/helium trap architectures (`F11`), while `docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md` records `P5.1`-`P5.2` within strict `F7`-`F9` guardrails.",
+  "prediction": {
+    "arb_precision_bits": 256,
+    "disjoint_a2_below_z2_all_d": true,
+    "disjoint_z2_below_honeycomb_all_d": true,
+    "a2_shear_modulus_positive_all_d": true,
+    "z2_shear_modulus_negative_all_d": true,
+    "single_electron_trap_rejected_fail_closed": true
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) certified Arb intervals for `E_{A_2}(d)` and `E_{Z^2}(d)` overlap or invert at any `d in {0.2, 0.5, 1.0, 2.0, 5.0}` once rigorous outer-shell tail bounds are included; (2) an independent 80-dps `mpmath` evaluation falls outside any certified Arb enclosure; or (3) any code or note claims Wigner-crystal envelope applicability to single-electron neon/helium trap qubits (`F11`) or claims anyonic braiding for bare crystal vacancies (`F8`).",
+  "evidence_kind": "256-bit `python-flint` Arb solver & pytest suite (`solvers/gated_envelope/`) + archived JSON certificate (`solvers/gated_envelope/out_qc1_p3_gated_envelope.json`) + `docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md` + independent 80-dps `mpmath` verification by `T1-Verifier`.",
+  "controls": {
+    "positive_controls": [
+      "Disjoint 256-bit Arb enclosures `E_{A_2}(d).upper < E_{Z^2}(d).lower < E_{honeycomb}(d).lower` across all `d in {0.2, 0.5, 1.0, 2.0, 5.0}` for both gated Coulomb and gated dipolar kernels",
+      "Monotone tightening and mutual intersection of certified Arb intervals when doubling cutoff radius `R_cut` from `40` to `80` (verifying soundness of the analytical outer-shell tail bound)"
+    ],
+    "negative_controls": [
+      "Square lattice `Z^2` proven dynamically unstable (`C_shear < 0` saddle mode) under homogeneous volume-preserving shear across all `d`",
+      "Short-cutoff shifted-force truncation (`r_c = 1.6`, no tail bound) demonstrated to distort/invert lattice energy differences relative to the certified infinite-sum Arb enclosure",
+      "Domain validator rejects `architecture='single_electron_neon_trap'` and `r_s < 31.0` (quantum-melted Fermi liquid regime) fail-closed"
+    ]
+  }
+}

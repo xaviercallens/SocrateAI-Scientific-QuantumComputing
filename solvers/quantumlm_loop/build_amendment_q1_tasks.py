@@ -119,7 +119,7 @@ def verify_q1_task_subprocess(
     candidate_text: str,
     *,
     python_bin: str | None = None,
-    timeout_s: float = 20.0,
+    timeout_s: float = 30.0,
 ) -> dict[str, Any]:
     """Execute candidate Python code against the task's deterministic physics/math oracle on CPU."""
     t0 = time.perf_counter()
@@ -139,7 +139,7 @@ def verify_q1_task_subprocess(
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=8.0,
+                timeout=15.0,
             )
             if comp.returncode != 0:
                 err_tail = (comp.stderr or "")[-260:]

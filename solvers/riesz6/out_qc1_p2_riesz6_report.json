@@ -1,0 +1,89 @@
+{
+  "milestone": "QC1-P2",
+  "c6_rad_per_us_um6": 5420441.132650757,
+  "a_fine_um": 4.5,
+  "delta_commensurate_rad_per_us": 92.0,
+  "k12_exact": {
+    "ground_energy_rad_per_us": -182.0757183493051,
+    "first_excited_energy_rad_per_us": -152.69190611643504,
+    "classical_gap_rad_per_us": 29.38381223287007,
+    "ground_masks": [
+      324,
+      552,
+      1041,
+      2178
+    ],
+    "nodes_visited": 813
+  },
+  "k16_tri_sector4_interaction_min": 128.0232226961478,
+  "k16_sq_sector4_interaction_min": 132.72378799034865,
+  "k16_a2_vs_z2_interaction_reduction_pct": 3.5416147816265386,
+  "k16_grand_canonical_exact": {
+    "ground_energy_rad_per_us": -239.97677730385223,
+    "first_excited_energy_rad_per_us": -212.0780090709562,
+    "classical_gap_rad_per_us": 27.898768232896032,
+    "ground_masks": [
+      1285,
+      2570,
+      20560,
+      41120
+    ],
+    "nodes_visited": 3537
+  },
+  "k16_sa_baseline": {
+    "method": "SimulatedAnnealing",
+    "num_trials": 64,
+    "sweeps_per_trial": 90,
+    "success_probability": 0.75,
+    "ttt99_sweeps": 360
+  },
+  "k16_pt_baseline": {
+    "method": "ParallelTempering",
+    "num_trials": 64,
+    "sweeps_per_trial": 160,
+    "success_probability": 0.90625,
+    "ttt99_sweeps": 320
+  },
+  "k12_ahs_adiabatic": {
+    "schedule": {
+      "t_total_us": 3.6,
+      "omega_max_rad_per_us": 12.566370614359172,
+      "delta_initial_rad_per_us": -45.0,
+      "delta_final_rad_per_us": 92.0
+    },
+    "aquila_compliant": true,
+    "strang_steps": 12000,
+    "final_norm_drift": 6.106226635438361e-14,
+    "target_sublattice_probability": 0.9906003953390141,
+    "per_sublattice_probabilities": [
+      0.2476500988347528,
+      0.24765009883475697,
+      0.2476500988347531,
+      0.24765009883475117
+    ],
+    "expected_final_classical_energy": -181.7962554249459,
+    "exact_ground_energy": -182.07571834930513,
+    "floor_violations_detected": 0
+  },
+  "k12_ahs_diabatic_control": {
+    "schedule": {
+      "t_total_us": 0.08,
+      "omega_max_rad_per_us": 12.566370614359172,
+      "delta_initial_rad_per_us": -45.0,
+      "delta_final_rad_per_us": 92.0
+    },
+    "aquila_compliant": true,
+    "strang_steps": 1200,
+    "final_norm_drift": 9.325873406851315e-15,
+    "target_sublattice_probability": 0.0007438400877966475,
+    "per_sublattice_probabilities": [
+      0.0001859600219491628,
+      0.00018596002194916155,
+      0.0001859600219491616,
+      0.0001859600219491616
+    ],
+    "expected_final_classical_energy": -47.5508206639569,
+    "exact_ground_energy": -182.07571834930513,
+    "floor_violations_detected": 0
+  }
+}

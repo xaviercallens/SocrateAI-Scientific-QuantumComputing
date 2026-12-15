@@ -1,0 +1,39 @@
+{
+  "id": "QC1-P2",
+  "stage": "Wave 3 — QC Stream 1 Phase P2 (Riesz-6 Rydberg Lattice-Gas Verification Benchmark: Fine Triangular A_2 vs Square Z^2 Negative Control, Exact/SA/PT Baselines, and Full-Hilbert-Space AHS Adiabatic Ramp)",
+  "parent": "QC1-P1",
+  "date": "2026-12-14",
+  "human_gate_opened": "H-GO-1 / Wave 3 continuation (local CPU emulation only; zero paid cloud QPU submissions — H-GCP remains locked)",
+  "target_tier": "proposed tier N (reproducible Rust release crate `solvers/riesz6/` with fixed seeds, exact branch-and-bound ground-state certificates, SA/PT Rønnow time-to-target baselines, and exact Schrödinger AHS adiabatic ramp; framed strictly as a hardware/emulator verification benchmark, NOT a quantum-advantage claim per F4) — awaiting H-TIER",
+  "upstream_anchors": {
+    "workflow_spec": "docs/QC_STREAM1_WORKFLOW.md (§3 P2.1-P2.4)",
+    "literature_findings": "docs/LITERATURE_REVIEW.md (F1, F3, F4, F5, F6, F13)",
+    "aquila_hardware_spec": "Wurtz et al., arXiv:2306.11727 (2023) & QuEra Aquila specifications (87Rb |70S_{1/2}>, C_6 = 2*pi * 862690 MHz*um^6 = 5420441.131 rad/us*um^6, a_min = 4.0 um, Omega_max <= 2*pi * 2.5 MHz, t_max <= 4.0 us)",
+    "speedup_methodology": "Rønnow et al., Science 345, 420 (2014), arXiv:1401.2910; MIS classical baseline framing arXiv:2307.09442"
+  },
+  "hypothesis": "(H1) On an Aquila-compliant fine triangular candidate register (`a_fine = 4.5 um >= 4.0 um`, periodic `K = 12` and `K = 16` commensurate cells hosting the `1/4`-filling equilateral `A_2` sublattice of spacing `a_target = 2 * a_fine = 9.0 um`), exact enumeration / branch-and-bound certifies that across the commensurate detuning plateau the `4`-fold translated `A_2` sublattice configurations form the exact classical ground-state manifold, achieving strictly lower pairwise Riesz-6 repulsion energy at matched areal density and excitation count than an isometric-density square `Z^2` candidate register (`Negative Control 1`). (H2) Exact full-Hilbert-space unitary integration (`dim = 2^12 = 4096`, RK4 with unitarity drift `| ||psi|| - 1 | < 1e-9`) of the Aquila-feasible AHS adiabatic schedule (`t_total = 3.6 us <= 4.0 us`, `Omega_max = 2*pi * 2.0 MHz <= 2*pi * 2.5 MHz`) concentrates terminal computational-basis probability `P_target >= p_star = 0.70` onto the exact `A_2` sublattice ground-state manifold, whereas a fast diabatic quench (`t_total = 0.08 us`, `Negative Control 2`) yields `P_target < 0.25`; 100% of computational-basis configurations satisfy the finite-N classical energy lower bound (`0` floor violations). (H3) Deterministic Simulated Annealing and Parallel Tempering baselines measure Rønnow `TTT_99` quantiles and confirm rapid classical solvability at `K <= 16` (zero quantum-advantage claims).",
+  "prediction": {
+    "a_fine_um": 4.5,
+    "aquila_min_distance_respected": true,
+    "exact_ground_state_is_a2_sublattice": true,
+    "a2_interaction_strictly_below_z2_at_matched_density": true,
+    "ahs_adiabatic_target_prob_min": 0.70,
+    "ahs_diabatic_control_target_prob_max": 0.25,
+    "ahs_norm_drift_max": 1e-8,
+    "floor_violation_count": 0,
+    "paid_qpu_tasks_submitted": 0
+  },
+  "kill_criterion": "Immediate halt and LL.md entry if: (1) the exact finite-N ground state on the commensurate fine-triangular cell fails to be the `A_2` sublattice across the commensurate detuning plateau; (2) the Aquila-compliant adiabatic AHS ramp fails to reach `P_target >= 0.70` on the `K = 12` benchmark or disagrees with an independent Python `scipy`/`qutip` Schrödinger integration by more than `1e-5` in target probability; (3) any configuration violates the finite-N interaction floor; or (4) any paid cloud QPU task is invoked.",
+  "evidence_kind": "Rust release crate (`solvers/riesz6/`, `cargo test --release`) + archived JSON report (`solvers/riesz6/out_qc1_p2_riesz6_report.json`) + independent Python `qutip`/`scipy` Schrödinger & exact-enumeration second-path verification by `T1-Verifier`.",
+  "controls": {
+    "positive_controls": [
+      "Exact branch-and-bound and brute-force `2^K` enumerators agree to machine precision (`< 1e-12`) on `K = 12` and `K = 16` fine-triangular ground states and spectral gaps",
+      "Smooth Aquila-compliant adiabatic AHS ramp (`t_total = 3.6 us`, `Omega_max = 2*pi * 2.0 MHz`) concentrates `>= 70%` probability on the 4-fold `A_2` sublattice manifold"
+    ],
+    "negative_controls": [
+      "Square `Z^2` candidate register at matched areal density and particle number `N_R = 4` (`K = 16`) exhibits strictly higher Riesz-6 interaction energy than the `A_2` sublattice",
+      "Fast diabatic ramp (`t_total = 0.08 us`) fails adiabatic tracking (`P_target < 0.25`), confirming sensitivity to coherent sweep rate",
+      "Synthetic negative-energy corrupted snapshot triggers one-sided finite-N floor rejection"
+    ]
+  }
+}
