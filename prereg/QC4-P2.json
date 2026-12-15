@@ -1,0 +1,55 @@
+{
+  "experiment_id": "QC4-P2",
+  "stream": "QC Stream 4 — Le Quantum Optimise par Frustration (Q4-04 FPGA RTL Synthesis, Q4-05 Multi-Qubit Biased Cat-LLR, Q4-06 Lean 4 A2 Dual Energy Bracket & Lindblad Homotopy, Q4-07 A2 QMBS & C6=0 Persistent-Homology Negative Control)",
+  "date_utc": "2026-12-15T05:32:00Z",
+  "gate_authorization": "Owner continuation request ('continune the roadmpa with a loop every day' + bilingual FR/EN article staged without Zenodo publication, 2026-12-15)",
+  "target_tiers": {
+    "q4_04_fpga_rtl_yosys_nextpnr": "Tier B / N (Tier X Microscope v2: synthesizable Verilog-2005 RTL cycle-exact with Lean 4 & Rust #![no_std] via iverilog, synthesized & placed-and-routed on Lattice ECP5 via Yosys + nextpnr-ecp5 with 0 MULT18X18D DSP blocks, 0 FPU, deterministic latency << 1 us)",
+    "q4_05_multiqubit_cat_llr_qec": "Tier N (Tier X: seeded multi-qubit biased cat-qubit 1D repetition & 2D planar code soft-decision Astrolabe-Cat-LLR dyadic shift decoder vs binary hard thresholding)",
+    "q4_06_lean4_a2_triangle_bracket_and_homotopy": "Tier A (Lean 4.34.1 0-sorry proof of elementary A2 triangle decomposition dual lower bound E_bas <= <psi|H|psi> <= E_haut) + Tier N (CPU Lindblad dark-state dissipation L_k|psi_target>=0, multi-scale homotopy sigma(t), and Kahan-compensated matrix-free Lanczos escape probe)",
+    "q4_07_a2_qmbs_and_beta1_negative_control": "Tier B / N / C (Tier X: A2 vs Z2 Riesz-6 Rydberg scar memory benchmark with 5-7 disclination dipole & Aubry-Andre lambda=2J scan, mandatory C6=0 => beta_1 == 0 Vietoris-Rips 1st Betti negative control)"
+  },
+  "hypotheses": [
+    {
+      "id": "H-QC4-04",
+      "claim": "The synthesizable Verilog RTL module astrolabe_e8_decoder matches Lean 4 decodeE8Int and Rust #![no_std] decode_e8_temporal8 bit-for-bit across all 240 E8 roots and 2,000 pseudorandom 8-slice vectors in iverilog simulation, and maps on Lattice ECP5-25F (Yosys + nextpnr-ecp5) with 0 DSP multiplier blocks (MULT18X18D = 0), 0 floating-point units, and deterministic pipeline latency < 100 ns (<< 1,000 ns)."
+    },
+    {
+      "id": "H-QC4-05",
+      "claim": "On biased cat-qubit channels (p_Z >> p_X, kappa_1/kappa_2 in [1e-4, 1e-2]) across multi-qubit repetition-cat blocks (d = 7, 8) with analog IQ readout, dyadic bit-shift pre-weighted Astrolabe-Cat-LLR E8 soft decoding strictly reduces logical phase-flip error rate relative to 1-bit hard-threshold syndrome decoding."
+    },
+    {
+      "id": "H-QC4-06",
+      "claim": "For any Hamiltonian decomposed into elementary A2 triangular plaquettes H = sum_{Delta} H_Delta with certified local triangle floor e_Delta <= <psi|H_Delta|psi>, the global expectation satisfies sum_{Delta} e_Delta <= <psi|H|psi> (Lean 4 Tier A, 0 sorry), and engineered Lindblad dark-state dissipation with multi-scale homotopy sigma(t) converges strictly closer to the certified floor [E_bas, E_haut] than unassisted linear-ramp unitary/dephased evolution."
+    },
+    {
+      "id": "H-QC4-07",
+      "claim": "At zero Rydberg van der Waals coupling (C6 = 0), the quantum mutual-information graph between initially separable atoms has identically zero 1-dimensional persistent homology (beta_1 == 0 across all filtration thresholds), whereas interacting A2 plaquettes exhibit non-trivial entanglement loops and enhanced isotropy (1:1 nearest-neighbor, 1:27 next-nearest shell) over Z2 (1:8 diagonal anisotropy)."
+    }
+  ],
+  "mandatory_negative_controls": [
+    {
+      "id": "NC-QC4-05",
+      "description": "RTL counterfactual parity-flip fault injection: disabling the D8 parity flip in Verilog immediately fails the iverilog testbench against Lean/Rust reference vectors."
+    },
+    {
+      "id": "NC-QC4-06",
+      "description": "Unbiased / inverted shift negative control in Astrolabe-Cat-LLR: applying anti-correlated dyadic shifts degrades LER relative to matched LLR shifts."
+    },
+    {
+      "id": "NC-QC4-07",
+      "description": "Wrong dark-state jump operator negative control in Axe 2 Lindblad evolution: replacing target-annihilating L_k with thermalizing/bit-flip jump operators destroys convergence to the [E_bas, E_haut] ground-state bracket."
+    },
+    {
+      "id": "NC-QC4-08",
+      "description": "Separable C6 = 0 Rydberg negative control in Axe 1: mutual information I(i:j) = 0 for all pairs (i != j), forcing Vietoris-Rips persistent homology beta_1(epsilon) == 0 for every filtration threshold epsilon > 0."
+    }
+  ],
+  "stop_criteria": [
+    "Any non-zero MULT18X18D / DSP block usage or > 1000 ns latency in Yosys + nextpnr-ecp5 stops Q4-04.",
+    "Any bit mismatch between iverilog RTL simulation and Rust/Lean decodeE8Int stops Q4-04 and logs in LL.md.",
+    "Any sorry, sorryAx, or native_decide in A2TriangleBracket.lean stops Q4-06.",
+    "Any non-zero beta_1 at C6 = 0 stops Q4-07 immediately.",
+    "Zero external Zenodo upload/publication calls permitted (H-PUB locked; Zenodo package must remain strictly local/staged with environment-variable token support disabled by default)."
+  ]
+}
