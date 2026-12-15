@@ -1,0 +1,41 @@
+{
+  "all_q4_10_gates_passed": true,
+  "experiment_id": "QC4-P3-Q4-10-XILINX-XC7-GATE-SYNTHESIS",
+  "post_synthesis_gate_level_verification": {
+    "mismatches_vs_lean4_and_rust": 0,
+    "negative_control_NC_QC4_09_lut_init_fault_killed": true,
+    "pipeline_latency_cycles": 2,
+    "seed": 2026121502,
+    "sim_library": "/usr/share/yosys/xilinx/cells_sim.v",
+    "vectors_tested": 747
+  },
+  "rtl_module": "solvers/astrolabe_qec/rtl/astrolabe_e8_decoder.v",
+  "rtl_sha256": "e9c588dbed09fd92631ca73cc86efdc72d65bcf260c89f4ce0b14d174ec1ad67",
+  "tier": "proposed tier B / N (Tier X Microscope v2 \u2014 awaiting H-TIER)",
+  "yosys_xilinx_7series_artix7": {
+    "CARRY4_fast_carry_chains": 673,
+    "DSP48E1_multipliers": 0,
+    "FDRE_flipflops": 462,
+    "LUT_breakdown": {
+      "LUT1": 30,
+      "LUT2": 910,
+      "LUT3": 1280,
+      "LUT4": 96,
+      "LUT5": 335,
+      "LUT6": 597
+    },
+    "LUT_total": 3248,
+    "MUXF7": 220,
+    "MUXF8": 65,
+    "RAMB18E1": 0,
+    "RAMB36E1": 0,
+    "dsp_suppression_flag_used": false,
+    "floating_point_units": 0,
+    "target_family": "Xilinx 7-Series Artix-7 (xc7)"
+  },
+  "yosys_xilinx_ultrascale_plus_crosscheck": {
+    "DSP48E2_multipliers": 0,
+    "dsp_suppression_flag_used": false,
+    "target_family": "Xilinx UltraScale+ (xcup)"
+  }
+}

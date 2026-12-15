@@ -1,0 +1,110 @@
+{
+  "all_q4_11_gates_passed": true,
+  "experiment_id": "QC4-P3-Q4-11-FELIS-40CAT-AND-GUDHI-A2-57",
+  "part_a_felis_40q_physical_cats": {
+    "backend_name": "EMU:40Q:PHYSICAL_CATS",
+    "felis_40q_simultaneous_run": {
+      "active_cat_qubits": 40,
+      "grid_topology": "5x8 physical-cat coupling grid (134 directed edges)",
+      "max_qubit_phase_flip_rate": 0.039062,
+      "mean_qubit_phase_flip_rate": 0.015552,
+      "min_qubit_phase_flip_rate": 0.0,
+      "native_ops_used": [
+        "cx",
+        "delay",
+        "initialize",
+        "measure_x"
+      ],
+      "shots": 1024
+    },
+    "felis_calibrated_h8_decoding": {
+      "astrolabe_cat_llr_zero_mult_ler": 0.191833,
+      "cat_llr_vs_hard_reduction_factor": 1.553,
+      "dyadic_shifts_s_i": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "felis_calibrated_channel_p_z": [
+        0.196777,
+        0.1875,
+        0.183594,
+        0.178223,
+        0.052246,
+        0.043945,
+        0.046631,
+        0.049072
+      ],
+      "hard_1bit_syndrome_ler": 0.298,
+      "lean_certified_3erasure_soft_ler": 0.192833,
+      "soft_3erasure_vs_hard_reduction_factor": 1.545,
+      "trials": 6000
+    },
+    "local_issue81_patch_active": true,
+    "negative_control_NC_QC4_10_low_photon_bias_collapse": {
+      "control_passed": true,
+      "high_photon_nbar_10_0": {
+        "bias_lower_bound_pz_over_px": 1354.0,
+        "p_x_bit_flip": 0.000125,
+        "p_z_phase_flip": 0.16925
+      },
+      "low_photon_nbar_4_0": {
+        "bias_pz_over_px": 10.246,
+        "p_x_bit_flip": 0.007125,
+        "p_z_phase_flip": 0.073
+      }
+    },
+    "qiskit_version": "2.6.3"
+  },
+  "part_b_gudhi_rips_and_a2_57_dipole": {
+    "aubry_andre_57_dipole_qmbs_sweep": {
+      "lambda_over_J_0.5": {
+        "dipole_57_peak_revival_fidelity": 0.050485,
+        "is_aubry_andre_self_dual_point": false,
+        "pristine_a2_peak_revival_fidelity": 0.033408,
+        "revival_delta_dipole_minus_pristine": 0.017078
+      },
+      "lambda_over_J_1.0": {
+        "dipole_57_peak_revival_fidelity": 0.049499,
+        "is_aubry_andre_self_dual_point": false,
+        "pristine_a2_peak_revival_fidelity": 0.058558,
+        "revival_delta_dipole_minus_pristine": -0.00906
+      },
+      "lambda_over_J_2.0": {
+        "dipole_57_peak_revival_fidelity": 0.186134,
+        "is_aubry_andre_self_dual_point": true,
+        "pristine_a2_peak_revival_fidelity": 0.186737,
+        "revival_delta_dipole_minus_pristine": -0.000603
+      },
+      "lambda_over_J_4.0": {
+        "dipole_57_peak_revival_fidelity": 0.542403,
+        "is_aubry_andre_self_dual_point": false,
+        "pristine_a2_peak_revival_fidelity": 0.536722,
+        "revival_delta_dipole_minus_pristine": 0.00568
+      }
+    },
+    "cluster_sites": 10,
+    "defect_epistemic_hygiene": "5-7 Frank-charge disclination dipole (q_v = +1/-1, net charge 0; elastic defect per NOTE_C F8, not an anyon)",
+    "gudhi_interacting_ring_h1_bars": [
+      [
+        0.319381,
+        0.998398
+      ]
+    ],
+    "gudhi_interacting_ring_max_beta1": 1,
+    "gudhi_version": "3.13.0",
+    "negative_control_NC_QC4_11_C6_zero_gudhi_rips": {
+      "control_passed": true,
+      "gudhi_h1_bars": [],
+      "max_pairwise_qmi_bits": 8.008566259537296e-16,
+      "persistent_beta1": 0
+    },
+    "net_frank_charge": 0
+  },
+  "tier": "proposed tier B / N [Tier X] (Aubry-Andre 5-7 QMBS hypothesis Tier C \u2014 awaiting H-TIER)"
+}

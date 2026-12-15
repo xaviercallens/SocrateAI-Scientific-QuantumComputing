@@ -129,10 +129,31 @@ def test_wave3_additive_expansion_shard_and_zero_leakage(tmp_path: Path) -> None
     assert verify_sealed_shard_integrity(tmp_path / "test_wave3_expansion.jsonl") is True
 
 
+def test_wave4_qc4_additive_shard_and_zero_leakage(tmp_path: Path) -> None:
+    from harvest_wave4_qc4_cpu import harvest_wave4_qc4_shard
+
+    rec = harvest_wave4_qc4_shard(
+        shard_name="test_wave4_qc4.jsonl",
+        shards_dir=tmp_path,
+    )
+    assert rec["preserves_wave1_amendment_q1_untouched"] is True
+    assert rec["preserves_wave3_shard_untouched"] is True
+    assert rec["cpu_only_enforced"] is True
+    assert rec["gpu_hours_used"] == 0.0
+    assert rec["tasks_evaluated"] == 8
+    assert rec["turn1_rejections"] == 8
+    assert rec["turn2_repairs"] == 8
+    assert rec["sealed_records_count"] == 8
+    assert rec["leakage_audit"]["max_similarity_vs_historical_test"] < 0.85
+    assert rec["leakage_audit"]["max_similarity_vs_q1_val_and_test_ext"] < 0.85
+    assert rec["leakage_audit"]["max_similarity_vs_wave3_shard"] < 0.85
+    assert verify_sealed_shard_integrity(tmp_path / "test_wave4_qc4.jsonl") is True
+
+
 def test_real_executed_local_checks_pass() -> None:
     res = run_real_executed_local_checks()
     assert res["replaces_legacy_static_dir_presence"] is True
     assert res["all_passed"] is True
-    assert res["passed_checks"] == 9
-    assert res["total_checks"] == 9
+    assert res["passed_checks"] == 10
+    assert res["total_checks"] == 10
     assert res["honest_local_pass_rate"] == 1.0

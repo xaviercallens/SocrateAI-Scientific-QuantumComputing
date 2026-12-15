@@ -267,6 +267,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_gate)
 
+    # 10. QC4-P3 Xilinx Artix-7 0-DSP gate synthesis, Felis 40-cat-qubit & GUDHI A2 5-7 suite (`solvers/astrolabe_qec/`)
+    r_qc4_p3 = _run_check(
+        "python_qc4_p3_felis_xilinx_gudhi_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_qc4_p3_felis_xilinx_gudhi.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=120.0,
+    )
+    receipts.append(r_qc4_p3)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

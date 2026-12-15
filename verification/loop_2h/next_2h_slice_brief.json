@@ -1,0 +1,32 @@
+{
+  "blocked_human_gate_slices": [
+    "QC3-T4-Q1",
+    "QC4-BOSON4-OUTREACH"
+  ],
+  "cadence": "0 */2 * * *",
+  "completed_slices": [
+    "QC4-P3"
+  ],
+  "next_local_slice": {
+    "acceptance_gate": "cargo test --release + Felis 5x8 2D parity-check benchmark beating 1-bit hard BP + negative control (shuffled parity graph) + independent T1-Verifier audit",
+    "branch": "wave5/qc4-p4-ldpccat-bp-astrolabe",
+    "human_gate_required": null,
+    "milestones": [
+      "Q4-12"
+    ],
+    "prereg_file": "prereg/QC4-P4.json",
+    "prereg_tag": "prereg/qc4-P4",
+    "producer_role": "T1-FPGA-NoStd",
+    "slice_id": "QC4-P4",
+    "status": "queued_local",
+    "title": "2D LDPC-Cat Cellular/Belief-Propagation + Astrolabe-Cat-LLR Hybrid Pre-Decoder on 5x8 Felis Physical-Cat Grid (CPU-Only)",
+    "verifier_role": "T1-Verifier"
+  },
+  "protocol": [
+    "1. Write prereg/<slice_id>.json alone on dedicated branch and tag prereg/<slice_id>",
+    "2. Implement producer artifacts with deterministic seeds and mandatory negative control",
+    "3. Run independent T1-Verifier second-path audit -> verification/<slice_id>_audit.md",
+    "4. Open PR targeting worktree-qc-stream1-prep (never cross H-TIER / H-GCP / H-EXT / H-PUB)"
+  ],
+  "queued_local_count": 4
+}
