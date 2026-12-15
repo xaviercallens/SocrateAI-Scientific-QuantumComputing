@@ -135,5 +135,18 @@
     "unitErr7": "f47c3fca9b6cdab8",
     "unitErr8": "efa878f339fdab85",
     "weight8": "e1bda99ab5800c6f"
+  },
+  "CatCircuits/SteaneSoftCapacity.lean": {
+    "h8_three_erasure_unique_recovery": "3d051a40046752c3",
+    "h8_weight2_detectable_all_pairs": "24369c5634d7d51e",
+    "h8_weight2_syndrome_collision_all_pairs": "61b0748983e81fe9",
+    "pairErr7": "b6345b609a70e8fe",
+    "pairErr8": "ace1984fb0d8d044",
+    "soft_reliability_strictly_dominates_hard_t1_on_h8": "68b48410358cc389",
+    "steane_two_erasure_unique_recovery": "6c4b0fc4dff45257",
+    "steane_weight2_nonzero_syndrome": "f403fa6f90d10b45",
+    "steane_weight2_syndrome_collision_all_pairs": "72edc34ee86645a3",
+    "threeErasurePattern8": "62beb2689e1bcf8d",
+    "twoErasurePattern7": "bcf15c017cee04de"
   }
 }

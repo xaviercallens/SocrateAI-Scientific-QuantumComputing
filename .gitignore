@@ -8,3 +8,5 @@ paper/**/*.out
 paper/dist/zenodo_staged_bundle_v1/
 verification/daily/*_real_local_checks.json
 verification/daily/cron_daily.log
+verification/loop_2h/latest_real_local_checks.json
+verification/loop_2h/cron_2h.log

@@ -1,0 +1,81 @@
+name: Roadmap 2-Hour Verification & PR Loop
+
+on:
+  schedule:
+    # Runs automatically every 2 hours (00:00, 02:00, ..., 22:00 UTC) — zero cloud GPU spend, zero external writes
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  roadmap-2h-verify-and-pr:
+    name: Every-2-Hours Verification & Rolling Roadmap PR
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Python verification & quantum/TDA dependencies (incl. locally patched Felis)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy scipy qiskit qiskit-aer stim qutip python-flint mpmath matplotlib gudhi pydantic requests typing-extensions tenacity
+          git clone --depth 1 https://github.com/Alice-Bob-SW/qiskit-alice-bob-provider.git /tmp/ab_felis_src
+          (cd /tmp/ab_felis_src && git apply "${GITHUB_WORKSPACE}/solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch")
+          python -m pip install --no-deps /tmp/ab_felis_src
+
+      - name: Execute 2-hour verification & roadmap queue dispatch
+        run: |
+          chmod +x scripts/roadmap_2h_pr_loop.sh
+          SOCRATE_PYTHON="$(which python)" ./scripts/roadmap_2h_pr_loop.sh --run-once --fast-verify
+
+      - name: Open or update rolling 2-hour roadmap PR if receipt/brief changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain verification/loop_2h/)" ]]; then
+            BRANCH="auto/roadmap-2h-progress"
+            git checkout -B "${BRANCH}"
+            git add verification/loop_2h/latest_2h_cycle_receipt.json verification/loop_2h/next_2h_slice_brief.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(loop-2h): refresh 2-hour verification receipt & next roadmap slice brief"
+              git push -f origin "${BRANCH}"
+              EXISTING="$(gh pr list --head "${BRANCH}" --base worktree-qc-stream1-prep --state open --json number --jq '.[0].number // empty')"
+              NEXT_SLICE="$(jq -r '.next_queued_local_slice_id // "NONE"' verification/loop_2h/latest_2h_cycle_receipt.json)"
+              NEXT_TITLE="$(jq -r '.next_queued_local_slice_title // "Awaiting human gates"' verification/loop_2h/latest_2h_cycle_receipt.json)"
+              if [[ -z "${EXISTING}" ]]; then
+                gh pr create \
+                  --base worktree-qc-stream1-prep \
+                  --head "${BRANCH}" \
+                  --title "Loop 2h Roadmap Status & Next Queued Slice (${NEXT_SLICE})" \
+                  --body "Automated every-2-hours (\`0 */2 * * *\`) verification receipt & next PR slice brief (\`${NEXT_SLICE}\`: ${NEXT_TITLE}). Zero human gates crossed (\`H-TIER\` / \`H-GCP\` / \`H-EXT\` / \`H-PUB\` intact)."
+              fi
+            fi
+          fi
+
+      - name: Upload 2-hour cycle receipt & next-slice brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadmap-2h-cycle-bundle
+          path: |
+            verification/loop_2h/latest_2h_cycle_receipt.json
+            verification/loop_2h/next_2h_slice_brief.json
+          retention-days: 14

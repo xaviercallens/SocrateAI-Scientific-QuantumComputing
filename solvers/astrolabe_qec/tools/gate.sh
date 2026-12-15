@@ -52,7 +52,8 @@ echo "=== [G3] Exhaustive #print axioms Gate (LeanMaster axiom_audit.py) ==="
 LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/axiom_audit.py" \
   CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean \
   CatCircuits/AstrolabeQEC_Temporal8_E8.lean \
-  CatCircuits/A2TriangleBracket.lean
+  CatCircuits/A2TriangleBracket.lean \
+  CatCircuits/SteaneSoftCapacity.lean
 
 echo "=== [G4] Statement Lock Gate (LeanMaster statement_lock.py) ==="
 mkdir -p "${LEAN_DIR}/docs"
@@ -61,12 +62,14 @@ if [[ ! -f "${LOCK_FILE}" ]]; then
   LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/statement_lock.py" --update \
     "${LEAN_DIR}/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean" \
     "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
-    "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean"
+    "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean" \
+    "${LEAN_DIR}/CatCircuits/SteaneSoftCapacity.lean"
 fi
 LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/statement_lock.py" --check \
   "${LEAN_DIR}/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean" \
   "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
-  "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean"
+  "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean" \
+  "${LEAN_DIR}/CatCircuits/SteaneSoftCapacity.lean"
 
 echo "=== [G5] Rust #![no_std] Core Parity & Sub-Microsecond Latency Gate ==="
 (cd "${ASTRO_DIR}/rust_nostd" && cargo test --release --quiet)
