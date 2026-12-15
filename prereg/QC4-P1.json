@@ -1,0 +1,62 @@
+{
+  "experiment_id": "QC4-P1",
+  "stream": "QC Stream 4 — Le Quantum Optimise par Frustration (Piste 3 · Niveau 1 : Astrolabe-QEC E8 Temporel 8 Tranches)",
+  "date_utc": "2026-12-14T21:14:00Z",
+  "gate_authorization": "H-GO-3 opened by owner via explicit Piste 3 Niveau 1 build-and-verify specification (2026-12-14)",
+  "target_tiers": {
+    "formal_lean4_piste3_and_temporal8_e8": "Tier A (unconditional Lean 4.34.1 kernel verification, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound})",
+    "rust_nostd_e8_core": "Tier B / N (exact integer arithmetic #![no_std] crate, 0 floats, 0 multipliers, bit-exact parity with Lean 4 model + ns latency benchmark)",
+    "cat_qubit_temporal8_benchmark": "Tier B / N (Tier X Microscope v2: seeded 2-photon Lindblad cat-qubit IQ readout benchmark with mandatory temporal-permutation negative control)"
+  },
+  "hypotheses": [
+    {
+      "id": "H-QC4-P1-A",
+      "claim": "The Conway-Sloane multiplier-free integer E8 decoder decodeE8Int (comparing D8 and D8 + 1/2*1 via the 5-entry bounded residual square LUT {0,1,4,9,16} at scale S = 4) always outputs a valid point of 2*E8 and minimizes Euclidean squared distance distSqHalf(y, w) over all w in 2*E8."
+    },
+    {
+      "id": "H-QC4-P1-B",
+      "claim": "On an 8-slice single-qubit cat-qubit homodyne IQ readout, any valid 2*E8 eigenstate trajectory affected by an isolated single-slice transient glitch |delta| <= 2 is restored intact by decodeE8Int, whereas a persistent mid-measurement jump produces a separable domain-wall E8 root signature (|temporalHalfDiff| = 8, temporalVariation = 2)."
+    },
+    {
+      "id": "H-QC4-P1-C",
+      "claim": "On simulated noisy 2-photon dissipative cat-qubit IQ trajectories (Alice & Bob Boson-4 / Felis physical regime: 2-photon pump + kappa_2 dissipation + phase/bit jumps + transient readout spikes + AWGN), 8-slice Astrolabe-QEC E8 soft decoding outperforms 8-slice mean + binary hard thresholding on glitch immunity and mid-measurement jump detection while executing in < 1000 ns (<< 1 us budget) in #![no_std] Rust without floating-point or integer multiply instructions."
+    }
+  ],
+  "metrics_and_acceptance": {
+    "lean_build_and_axioms": "lake build & lean exit 0 on both QuantumFrustration_Piste3_E8_QEC.lean and AstrolabeQEC_Temporal8_E8.lean; sorry_grep = 0 hits; axiom_audit subset of {propext, Classical.choice, Quot.sound}",
+    "rust_nostd_latency_ns": "cargo test --release passes 100% of unit & exhaustive/randomized equivalence vectors; single-decode median/mean latency < 1000 ns on CPU (0 floats, 0 multiply ops in core decoder)",
+    "glitch_regime_error_reduction": "Logical readout error rate under single-slice transient glitches reduced strictly relative to mean + hard thresholding",
+    "mid_measurement_jump_detection_auc_or_f1": "Jump-detection F1 on contiguous 8-slice mid-measurement cat-qubit jumps >= 0.80 at operational SNR"
+  },
+  "mandatory_negative_controls": [
+    {
+      "id": "NC-QC4-01",
+      "description": "4He thick-film thermal Kosterlitz-Thouless negative control (Bras 0: BosonCondensate <-> ClassicalPlasma => forcesMirrorTransition = false in Lean 4)."
+    },
+    {
+      "id": "NC-QC4-02",
+      "description": "Temporal-order permutation negative control: randomly shuffling the 8 time slices before Astrolabe-QEC E8 decoding preserves the slice mean (leaving mean + hard thresholding strictly invariant) while collapsing the mid-measurement contiguous domain-wall jump-detection gain toward chance/baseline."
+    },
+    {
+      "id": "NC-QC4-03",
+      "description": "Zero-signal / pure-noise negative control (alpha = 0 or identical state preparation): decoder logical accuracy must remain at 50% chance (within binomial 3-sigma) with zero spurious classification advantage."
+    },
+    {
+      "id": "NC-QC4-04",
+      "description": "Gate harness counterfactual self-test: sorry_grep.py and axiom_audit.py must detect injected sorry / non-standard axiom on synthetic probe."
+    }
+  ],
+  "stop_criteria": [
+    "Any remaining sorry, sorryAx, or Lean.ofReduceBool (native_decide) in either Lean 4 module blocks the pipeline immediately.",
+    "Any single-vector discrepancy between the Lean 4 specification of decodeE8Int and the Rust #![no_std] decode_e8_int implementation stops execution and logs in LL.md.",
+    "Failure of the temporal-permutation negative control NC-QC4-02 to degrade mid-measurement jump detection stops any claim of temporal jump sensitivity."
+  ],
+  "pinned_upstream_sources": {
+    "SocrateAI-Scientific-Agora-LeanMaster": "79758248fbd710272dd4f0d05906dcee1c99c0c1",
+    "triangular-universal-optimality-lean": "8d591d7201c356fabdfb3f76e1251cc181e5cdfb",
+    "SocrateAI-Scientific-QuantumFluids": "bc28e1e151fff7101839fd81a2eeb26d3fdefe30",
+    "rust-linux-mini-kernel": "f0ba6a2759003ac87674c3a55ed02a734b07cc54",
+    "Conway_Sloane_1982_E8_Decoding": "IEEE Trans. Inf. Theory 28(2):211-226 (1982), doi:10.1109/TIT.1982.1056484",
+    "Alice_Bob_Cat_Qubit_2Photon_Model": "Mirrahimi et al., New J. Phys. 16:045014 (2014); Lescanne et al., Nature Physics 16:509-513 (2020); Reglade et al., Nature 629:778-783 (2024)"
+  }
+}
