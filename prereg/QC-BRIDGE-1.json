@@ -1,0 +1,48 @@
+{
+  "experiment_id": "QC-BRIDGE-1",
+  "title": "Epistemic & Arithmetic Frustration Bridge (A2, D4, E8, Leech & 24 Niemeier Lattices), Frustration Mobius Defect, Certified Zero-False-Rejection Quantum Branch Pruning, and E8 Trajectory Grouping",
+  "date": "2026-12-15",
+  "stream": "Cross-Stream Bridge (QC1 Energy Floors + QC2 Symplectic/Lindblad + QC3 Pre-Oracle Pruning + QC4 Astrolabe-QEC E8)",
+  "milestones_covered": ["QB-01", "QB-02", "QB-03", "QB-04"],
+  "privacy_and_external_gate": "STRICT INTERNAL DRAFT ONLY ('Rien n'est envoye a un tiers'): zero external GitHub writes, zero Zenodo uploads, zero cloud GPU spend; H-EXT, H-PUB, H-GCP, H-TIER strictly closed.",
+  "target_tiers": {
+    "QB-01_lean4_bridge_pruning_and_niemeier": "proposed tier A (Lean 4.34.1 kernel, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound} — awaiting H-TIER)",
+    "QB-02_arb_sigma_star_and_24_niemeier_zeros": "proposed tier B (256-bit Arb ball arithmetic with Deligne Ramanujan-Petersson tail bound + independent mpmath 100-dps replay + Argument-Principle zero certification in Re s > 12 — awaiting H-TIER)",
+    "QB-03_frozen_4vector_and_frustration_mobius": "proposed tier B / L / C (exact rational/integer Euler defect delta(L) & Dirichlet-inverse Mobius defect mu_L on A2, D4, E8, Leech & 23 rooted Niemeier lattices; Conway-Sloane G(L) literature table; self-dual curvature kappa(L) indicative only — awaiting H-TIER)",
+    "QB-04_certified_quantum_pruning_and_e8_grouping": "proposed tier B / N (exact rational & Arb certified branch pruning wired to QC1-P4 VQE floors + QC3 conservation pre-filter, and Astrolabe-QEC E8 Voronoi trajectory grouping on contractive CPTP / L-Lipschitz maps with mandatory negative controls — awaiting H-TIER)"
+  },
+  "frozen_definitions_before_computation": {
+    "three_distinct_frustrations_never_conflated": {
+      "scale_minimax_Phi_d": "Functional minimax scale-regret Phi_d(Lambda) = inf_theta sup_{alpha in Lambda} [log C_alpha(theta) - log m_alpha] (frustopt / QC2-W1 / QC2-W2; Phi_2(A2) = Phi_8(E8) = Phi_24(Leech) = 0 by CKMRV, whereas Phi_6^{amb,Sp} >= 0.48461653 > 0).",
+      "arithmetic_epstein_phi_L": "Arithmetic Epstein-zeta zero-escape phi(L) = sup_{Z_L(rho)=0} Re(rho) - d/2. Under GRH, phi(A2) = phi(E8) = -1/2; for Leech (d=24), phi(Leech) > 0.",
+      "dual_scale_ir_uv_k3_t2": "Tier C conjecture comparing IR trapping (766 roots) vs UV attractor (924 roots) on K3 x T^2; sole established overlap is the appearance of A2 in both — NO theorem links phi(L) or kappa(L) to 766/924."
+    },
+    "delta_L_euler_defect": "For a lattice L whose theta series without constant term is sum_{n >= 1} a_L(n) q^n: if a_L(1) > 0, define the first-shell normalized sequence a_hat_L(n) = a_L(n) / a_L(1) (so a_hat_L(1) = 1), and freeze delta_N(L) = max_{1 <= m, n <= N, gcd(m,n)=1} |a_hat_L(m*n) - a_hat_L(m)*a_hat_L(n)|. If a_L(1) = 0 (specifically Leech Lambda_24, where sigma_11(1) - tau(1) = 0 cancels the norm-2 shell), a_L is non-invertible in the standard Dirichlet ring (structural cusp-cancellation defect) and we also record the shift- free pairwise defect max_{2 <= m, n <= N, gcd(m,n)=1} |a_L(2)*a_L(2*m*n) - a_L(2*m)*a_L(2*n)| / a_L(2)^2.",
+    "mu_L_frustration_mobius": "For every lattice L with a_L(1) > 0, freeze mu_L as the unique exact rational Dirichlet inverse of a_hat_L(n) = a_L(n)/a_L(1) satisfying sum_{d | n} a_hat_L(d) * mu_L(n/d) = [n == 1], and measure its multiplicativity defect mu_defect_N(L) = max_{1 <= m, n <= N, gcd(m,n)=1} |mu_L(m*n) - mu_L(m)*mu_L(n)|.",
+    "kappa_L_indicative_self_dual_curvature": "For level-ell self-dual theta series Theta_L(t) satisfying t^{d/2} Theta_L(ell^{-1/2} t) = t^{-d/2} Theta_L(ell^{-1/2} / t) (ell=1 for Z, E8, Niemeier/Leech; ell=3 for A2; ell=2 for D4), define F_L(u) = e^{u d / 4} Theta_L(ell^{-1/2} e^u) (even in u: F_L(u) = F_L(-u)) and kappa(L) = F_L''(0) / F_L(0). Explicitly labeled normalization-dependent and indicative only (never presented as a standalone theorem).",
+    "G_L_voronoi_quantizer_second_moment": "Dimensionless normalized Voronoi second moment G(L) = (1 / (d * Vol(V)^(1 + 2/d))) * integral_V ||x||^2 dx from Conway & Sloane (1982, 1984, SPLAG Table 2.3): exact rationals/algebraics G(Z)=1/12, G(A2)=5/(36*sqrt(3)), G(D4)=13/(120*sqrt(2)), G(E8)=929/12960, and Conway-Sloane (1984) Monte-Carlo estimate G(Lambda_24) = 0.065771 +- 0.000007."
+  },
+  "hypotheses": [
+    "H1 (Arb vs mpmath Leech Dominance Bound sigma*): Using Deligne's Ramanujan-Petersson bound |tau(n)| <= d(n)*n^(11/2) <= 2*n^6 to bound the tail sum_{n > N} |tau(n)| n^{-sigma} <= 2*N^(7-sigma)/(sigma-7) in 256-bit Arb ball arithmetic, the unique root sigma* of Z_Leech(sigma) = 2*a(2)*2^{-sigma} (and sigma_P* of P_Leech(sigma) = 2*a(2)*2^{-sigma}) agrees with independent 100-dps mpmath root-finding to < 1e-12 (strictly below the 1e-6 kill criterion), certifying phi(Lambda_24) <= sigma* - 12.",
+    "H2 (Falsifiable Conjecture C on All 24 Niemeier Lattices): In weight 12 level 1, Theta_{L_k} = E_12 + (N_roots - 65520/691)*Delta has non-zero cusp coefficient for every integer N_roots (691 * N_roots != 65520); rigorous 256-bit Arb Argument-Principle contour integration certifies at least one zero rho_k with Re(rho_k) > 12 (hence phi(L_k) > 0) across all 24 Niemeier lattices (all 18 distinct root counts N_roots = 24*h).",
+    "H3 (Exact Arithmetic Euler Defect delta(L) & Frustration Mobius mu_L): In exact rational arithmetic up to N = 512, A2 and E8 have identically zero Euler defect (delta(A2) = delta(E8) = 0) and identically zero Mobius multiplicativity defect (mu_defect(A2) = mu_defect(E8) = 0), whereas all 23 rooted Niemeier lattices have strictly positive Euler defect delta(L_k) > 0 and strictly non-multiplicative Dirichlet inverse mu_defect(L_k) > 0 (and Leech has structural non-invertibility a(1)=0 plus positive shell defect).",
+    "H4 (Lean 4 & Arb Certified Quantum Branch Pruning + E8 Trajectory Grouping): When |H_hat - H| <= eps (or H_floor <= H_exact with measurement uncertainty eps), pruning branches with |H_hat - E0| > eps (or H_hat < H_floor - eps) yields provably 0 false rejections on both the 20,000-branch rational harmonic-oscillator benchmark and a 2-stage exact-symmetry + QC1-P4 Anderson-floor quantum circuit pruning benchmark; and s*E8 Astrolabe-QEC Voronoi cell grouping obeys ||f^t(x) - f^t(y)|| <= L^t * (2*s) across contractive CPTP Lindblad channels (L <= 1) and L-Lipschitz maps with 0 violations."
+  ],
+  "negative_controls": [
+    "NC-QB-01 (Arb vs mpmath Discrepancy Kill Criterion): Kill if |sigma*_arb - sigma*_mpmath| > 1e-6 or if Arb interval sign-change fails to bracket 0.",
+    "NC-QB-02 (Niemeier Conjecture Kill Criterion & Eigenform Control): Kill Conjecture C if any of the 24 Niemeier lattices exhibits no zero in Re s > 12 (phi <= 0); conversely, pure Eisenstein E8 zeta 240*zeta(s)*zeta(s-3) on the same Arb contour harness in Re s > 4 must certify 0 zeros.",
+    "NC-QB-03 (Frustration Mobius Kill Criterion): Kill §4 bis hypothesis if mu_defect(A2) != 0 or mu_defect(E8) != 0, or if any rooted Niemeier lattice has mu_defect == 0.",
+    "NC-QB-04 (Underestimated Pruning Error Bound eps/10): Replacing certified error bound eps by eps/10 on the 20,000-branch rational pruning benchmark and on the quantum VQE floor benchmark must produce > 0 false rejections of valid physical branches.",
+    "NC-QB-05 (Linear Dilation False-Lipschitz Negative Control): Under a linear dilating map with ||W|| = 1.6 (avoiding tanh saturation), claiming L = 1 for s*E8 cell trajectory grouping must produce > 0 bound violations."
+  ],
+  "stop_criteria": [
+    "Any sorry, admit, or native_decide in Lean 4 -> immediate halt and LL.md entry.",
+    "Any violation of §6-§7 epistemic limits (presenting kappa(L) or Alpoge/Frobenius reading as proven theorems, citing G(Leech) from memory, or claiming LLM Lipschitz guarantees) -> immediate halt.",
+    "Zero external writes ('Rien n'est envoye a un tiers')."
+  ],
+  "fixed_seeds": {
+    "certified_pruning_seed": 2026121511,
+    "quantum_vqe_pruning_seed": 2026121512,
+    "e8_trajectory_grouping_seed": 2026121513
+  }
+}

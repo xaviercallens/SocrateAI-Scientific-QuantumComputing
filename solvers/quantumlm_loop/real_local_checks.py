@@ -276,6 +276,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_qc4_p3)
 
+    # 11. QC-BRIDGE-1 256-bit Arb Leech/Niemeier zeros, Frustration Mobius & certified quantum pruning suite (`solvers/frustration_bridge/`)
+    r_bridge = _run_check(
+        "python_frustration_bridge_arb_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_frustration_bridge.py"],
+        repo_root / "solvers" / "frustration_bridge",
+        timeout_s=120.0,
+    )
+    receipts.append(r_bridge)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0
