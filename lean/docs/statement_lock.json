@@ -1,4 +1,22 @@
 {
+  "CatCircuits/A2TriangleBracket.lean": {
+    "AllValid": "d76b0983413c9afe",
+    "AllZero": "57ac564e7c144180",
+    "IsSpin": "75d5c8dfa633645e",
+    "PlaquetteTerm": "6f0ac4ff99376c9a",
+    "PlaquetteTerm.Valid": "1b0c401d6301c00c",
+    "a2_triangle_dual_lower_bound": "205d976d3a702dbd",
+    "a2_two_sided_energy_bracket": "38101dc47816d916",
+    "antiferro_ising_triangle_floor_attained": "668567f11f663852",
+    "antiferro_ising_triangle_frustration_floor": "e7b7e89a9c866424",
+    "dark_state_zero_escape_rate": "9345326bc890362b",
+    "dualLowerBound": "20bd7b19c0284a8e",
+    "jumpEscapeRateSq": "6dcfec9b785a8c98",
+    "mul_le_mul_of_nonneg_left_int": "7f4c4880ee231a86",
+    "totalExpectation": "8f4a5ca7b3247c20",
+    "triangleBondEnergy": "33cdc67f54f19465",
+    "wrong_jump_operator_positive_leakage": "0f2416690e5a15e0"
+  },
   "CatCircuits/AstrolabeQEC_Temporal8_E8.lean": {
     "InD8EvenHalf": "ff1fa3eb306968b9",
     "InD8OddHalf": "8f5bf3a21920eb1e",

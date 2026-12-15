@@ -1,0 +1,55 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Frustration-Optimized Quantum Computing & Astrolabe-QEC E8: Kernel-Checked Lean 4 Proofs, Zero-Multiplier Sub-Microsecond FPGA Decoding, and Dual-Scale Bosonic Verification / Le Quantum Optimise par Frustration & Astrolabe-QEC E8",
+  "creators": [
+    {
+      "name": "Callens, Xavier",
+      "affiliation": "SocrateAI Lab (Association Loi 1901), France"
+    }
+  ],
+  "description": "Bilingual (French and English) research preprint presenting the verified Wave 1-4 results of the SocrateAI-Scientific-QuantumComputing programme across four streams: (1) Astrolabe-QEC E8 soft-decision temporal and syndrome decoding formally checked in the Lean 4.34.1 kernel (60 theorems in QC Stream 4 plus DelayedMBU and GatedImageCM, zero sorry, depending only on propext, Classical.choice, and Quot.sound), lowered to a zero-float zero-multiplier #![no_std] Rust core and open-FPGA Lattice ECP5 RTL (0 MULT18X18D DSP blocks, sub-microsecond deterministic latency), and evaluated on 2-photon dissipative cat-qubit readout models with temporal-permutation negative controls; (2) Dual-Scale Minimax architecture estimation for cat qubits (LDPC-cat and Elevator codes), hybrid ordered-Schur / 256-bit Arb trajectory bounds, and 6D Siegel symplectic GKP scale-frustration lower bounds; (3) single-plane gated Riesz/Coulomb operating envelopes in 256-bit Arb ball arithmetic and neutral-atom A2 frustration benchmarks; and (4) falsifiable particle-vortex duality rules motivated by 2D helium-4 films on graphite together with strict epistemic tiering and negative controls. Staged locally; not uploaded without explicit H-PUB authorization.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "quantum error correction",
+    "E8 lattice",
+    "Conway-Sloane decoder",
+    "Lean 4 formal verification",
+    "FPGA sub-microsecond decoding",
+    "cat qubits",
+    "dissipative quantum computing",
+    "frustrated optimality",
+    "triangular lattice A2",
+    "ball arithmetic Arb",
+    "2D quantum fluids helium-4"
+  ],
+  "notes": "Epistemic protocol: Microscope Epistemique v2 (Tiers A, A-cond, B, L, N/X, C) with independent Producer != Verifier audits and mandatory negative controls. Bilingual manuscript included in French (astrolabe_frustration_quantum_fr.pdf) and English (astrolabe_frustration_quantum_en.pdf).",
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.23295142",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24539567",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24868986",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

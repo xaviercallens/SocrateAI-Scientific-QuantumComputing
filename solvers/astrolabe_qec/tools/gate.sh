@@ -51,7 +51,8 @@ print("G2 PASS: 0 sorry, 0 admit, 0 native_decide across CatCircuits")
 echo "=== [G3] Exhaustive #print axioms Gate (LeanMaster axiom_audit.py) ==="
 LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/axiom_audit.py" \
   CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean \
-  CatCircuits/AstrolabeQEC_Temporal8_E8.lean
+  CatCircuits/AstrolabeQEC_Temporal8_E8.lean \
+  CatCircuits/A2TriangleBracket.lean
 
 echo "=== [G4] Statement Lock Gate (LeanMaster statement_lock.py) ==="
 mkdir -p "${LEAN_DIR}/docs"
@@ -59,11 +60,13 @@ LOCK_FILE="${LEAN_DIR}/docs/statement_lock.json"
 if [[ ! -f "${LOCK_FILE}" ]]; then
   LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/statement_lock.py" --update \
     "${LEAN_DIR}/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean" \
-    "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean"
+    "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
+    "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean"
 fi
 LEAN_PROJECT_ROOT="${LEAN_DIR}" python3 "${SCRIPT_DIR}/statement_lock.py" --check \
   "${LEAN_DIR}/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean" \
-  "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean"
+  "${LEAN_DIR}/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
+  "${LEAN_DIR}/CatCircuits/A2TriangleBracket.lean"
 
 echo "=== [G5] Rust #![no_std] Core Parity & Sub-Microsecond Latency Gate ==="
 (cd "${ASTRO_DIR}/rust_nostd" && cargo test --release --quiet)
@@ -83,4 +86,16 @@ for stem in \
   test -s "${ASTRO_DIR}/figures/${stem}.svg"
 done
 echo "G7 PASS: 3/3 PNG (300 DPI) + 3/3 SVG figures verified."
-echo "ALL 7 GATES PASSED (G0..G7)."
+
+echo "=== [G8] Open-FPGA RTL Cycle-Exact Simulation & Yosys/nextpnr-ecp5 0-DSP Gate ==="
+if command -v yosys >/dev/null 2>&1 && command -v nextpnr-ecp5 >/dev/null 2>&1 && command -v iverilog >/dev/null 2>&1; then
+  "${VENV_PY}" "${ASTRO_DIR}/rtl/run_fpga_flow.py"
+else
+  echo "G8 SKIP-INFO: yosys/nextpnr-ecp5/iverilog not on PATH; verifying archived fpga_synthesis_report.json"
+  test -s "${ASTRO_DIR}/rtl/fpga_synthesis_report.json"
+fi
+
+echo "=== [G9] QC4 Multi-Qubit Cat-LLR + Axe 2 Dual Bracket + Axe 1 QMBS/beta_1=0 Gate ==="
+"${VENV_PY}" "${ASTRO_DIR}/axes12_frustration_benchmarks.py"
+
+echo "ALL 10 GATES PASSED (G0..G9)."

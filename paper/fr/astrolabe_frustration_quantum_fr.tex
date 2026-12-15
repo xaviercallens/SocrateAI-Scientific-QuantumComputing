@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Th\'eor\`eme}[section]
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{D\'efinition}
+
+\title{\textbf{Le Quantum Optimis\'e par Frustration et le D\'ecodeur \texttt{Astrolabe-QEC} $E_8$}\\[0.4em]
+\large Preuves au Noyau Lean~4.34.1, Synth\`ese FPGA Ouverte Sans Multiplieur Sous $50\,\mathrm{ns}$,\\
+Certification Dual-Scale Arb~256~Bits et Pont avec les Fluides Quantiques Bidimensionnels}
+
+\author{\textbf{Xavier Callens}\\
+SocrateAI Lab (Association Loi 1901), France\\
+\texttt{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}
+
+\date{15 d\'ecembre 2026 \quad$\cdot$\quad Prépublication mise en attente hors-ligne (porte \texttt{H-PUB} verrouill\'ee)}
+
+\begin{document}
+\shorthandoff{:;!?}
+\maketitle
+
+\begin{abstract}
+Les architectures quantiques tol\'erantes aux pannes affrontent simultan\'ement deux contraintes antagonistes : d'une part, un système trop isol\'e ou fig\'e par le d\'esordre ne relaxe plus vers un attracteur utile, tandis qu'un couplage dissipatif non structur\'e d\'etruit la coh\'erence ; d'autre part, le flux continu de lectures analogiques $(I,Q)$ issues des r\'esonateurs micro-ondes doit \^etre d\'ecod\'e en moins d'une microseconde sans sacrifier l'information souple par un seuillage binaire brutal. Dans cet article, nous pr\'esentons l'architecture v\'erifi\'ee des Vagues~1 \`a~4 du programme \emph{SocrateAI-Scientific-QuantumComputing}, structur\'ee selon six registres \'epist\'emiques stricts (\textbf{Tiers A, A-cond, B, L, N/X, C}) et une s\'eparation syst\'ematique \emph{Producteur $\neq$ V\'erificateur}.
+
+Au c\oe ur du Volet~\texttt{QC4} (\emph{Le Quantum Optimis\'e par Frustration}), nous formalisons dans le noyau \textbf{Lean~4.34.1} (\texttt{0 sorry}, d\'ependant uniquement des trois axiomes standards \texttt{propext}, \texttt{Classical.choice} et \texttt{Quot.sound}) soixante th\'eor\`emes couvrant : (i)~une r\`egle constructive falsifiable de dualit\'e particule--vortex inspir\'ee des films bidimensionnels d'$^4\mathrm{He}$ sur graphite (\emph{Bras~V} quantique contre \emph{Bras~0} thermique de Kosterlitz--Thouless) ; (ii)~la triade alg\'ebrique reliant le code de Hamming \'etendu auto-dual $H_8=[8,4,4]$, le code quantique CSS de Steane $[[7,1,3]]$ (dual du pavage triangulaire $A_2$) et les $240$~racines minimales du r\'eseau $E_8$ par la Construction~A ; (iii)~l'optimalit\'e euclidienne globale du d\'ecodeur entier sans multiplication \texttt{Astrolabe-QEC} $E_8$ fond\'e sur une table de cinq carr\'es $\{0,1,4,9,16\}$, ainsi que la restauration exacte d'un \'etat propre sous parasite isol\'e d'une tranche temporelle ; et (iv)~un double encadrement \'energ\'etique dual $[E_{\mathrm{bas}},E_{\mathrm{haut}}]$ par d\'ecomposition en triangles \'el\'ementaires sur $A_2$. Abaiss\'e en Rust \texttt{\#![no\_std]} (\texttt{0}~op\'eration flottante, \texttt{0}~multiplieur, latence m\'ediane $99{,}43\,\mathrm{ns}$) puis synth\'etis\'e en Verilog-2005 pipelin\'e sur FPGA ouvert \textbf{Lattice ECP5} (\texttt{Yosys~0.33 + nextpnr-ecp5~0.6}, $2\,247/2\,247$ vecteurs exacts au cycle pr\`es), le d\'ecodeur n'utilise \textbf{aucun bloc DSP} (\texttt{MULT18X18D = 0}), $4\,775$~\texttt{LUT4} et atteint une latence d\'eterministe de \textbf{$45{,}79\,\mathrm{ns}$} \`a $F_{\max}=43{,}68\,\mathrm{MHz}$ ($21{,}84\times$ sous le budget de $1\,\mu\mathrm{s}$). Sur un mod\`ele Lindblad \`a deux photons de qubit de chat (\texttt{QuTiP~5.3.1}, $8\times 100\,\mathrm{ns}$), le d\'ecodage temporel $E_8$ r\'eduit d'un facteur \textbf{$652\times$} l'erreur de lecture sous parasites d'une tranche ($0{,}05\,\%$ contre $32{,}60\,\%$) et d\'etecte les sauts de phase \`a mi-mesure avec un score $F_1=0{,}9977$, qui s'effondre \`a $0{,}0531$ sous le contr\^ole n\'egatif de permutation temporelle. Nous r\'esumons enfin les r\'esultats compl\'ementaires des Volets~\texttt{QC1}--\texttt{QC3} : commutation formelle \texttt{DelayedMBU} (\texttt{schar-code}), estimation \emph{Dual-Scale Minimax} des codes chat-LDPC et Elevator, obstruction symplectique GKP \`a trois modes certifi\'ee en arithm\'etique de boules Arb~256~bits ($\Phi_6^{\mathrm{amb,Sp}}([1/40,40])\ge 0{,}48461653$), enveloppes sous grille m\'etallique et boucle quotidienne automatis\'ee avec extinction obligatoire des machines virtuelles CPU et GPU.
+\end{abstract}
+
+\section{Introduction et Discipline \'Epist\'emique}
+
+L'ing\'enierie des processeurs quantiques contemporains repose de plus en plus sur une exploitation fine de la g\'eom\'etrie et de la dissipation plut\^ot que sur la seule isolation passive. Les qubits de chat bosoniques stabilis\'es par dissipation \`a deux photons~\cite{mirrahimi2014,lescanne2020,regent2023,ruiz2024ldpccat} illustrent ce changement de paradigme : une perte d'\'energie sculpt\'ee supprime exponentiellement les retournements de bit avec le nombre moyen de photons $|\alpha|^2$, concentrant l'effort de correction sur les erreurs de phase au prix d'une frustration d'\'echelle entre taux de bit-flip $p_X$ et taux de phase-flip $p_Z$. Simultan\'ement, la lecture continue des r\'esonateurs produit des trajectoires homodynes bruit\'ees devant \^etre interpr\'et\'ees en temps r\'eel par une logique mat\'erielle d\'eterministe en moins d'une microseconde.
+
+Pour \'eviter tout glissement entre analogie heuristique, simulation flottante et preuve formelle, l'ensemble de ce travail applique le protocole \emph{Microscope \'Epist\'emique~v2} du dépôt \texttt{SocrateAI-Scientific-QuantumComputing} :
+\begin{enumerate}
+  \item \textbf{Tier~A (Noyau Lean~4 inconditionnel)} : th\'eor\`emes compil\'es par \texttt{lean v4.34.1} (\texttt{lake build}), \texttt{0 sorry}, \texttt{0 native\_decide}, dont l'empreinte \texttt{\#print axioms} est incluse dans $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, avec verrouillage cryptographique des \'enonc\'es (\texttt{statement\_lock.json}).
+  \item \textbf{Tier~A-cond (Noyau Lean~4 conditionnel)} : preuves Lean~4 mentionnant explicitement dans leur \'enonc\'e une hypoth\`ese math\'ematique amont non encore relue par des pairs (telle que la minimalit\'e universelle planaire sur $A_2$ dans \texttt{QC1}).
+  \item \textbf{Tier~B (Arithm\'etique exacte ou de boules)} : certificats rigoureux en arithm\'etique de boules Arb~256--512~bits (\texttt{python-flint} / MPFR) avec queues analytiques born\'ees, ou tests combinatoires exhaustifs reproductibles scell\'es par SHA-256.
+  \item \textbf{Tier~L (Litt\'erature v\'erifi\'ee)} : r\'esultats publi\'es ou pr\'epublications lus et cit\'es avec identifiant et \'equations exacts.
+  \item \textbf{Tier~N / Tier~X (Prototypes num\'eriques, RTL FPGA et bancs physiques)} : simulations \`a graines scell\'ees (\texttt{QuTiP}, \texttt{Qiskit}, \texttt{Stim}, \texttt{Julia}), synth\`ese RTL (\texttt{Yosys + nextpnr-ecp5}) et contrôles n\'egatifs int\'egralement publi\'es.
+  \item \textbf{Tier~C (Conjectures et mod\`eles param\'etriques)} : hypoth\`eses de travail accompagn\'ees d'un crit\`ere explicite de r\'efutation (\emph{kill criterion}).
+\end{enumerate}
+
+Chaque artefact produit par un agent producteur a \'et\'e rejou\'e et audit\'e par un second chemin ind\'ependant (\texttt{T1-Verifier}, rapports dans \texttt{verification/QC*-audit.md}), et toute promotion de tier demeure soumise \`a validation humaine (\texttt{H-TIER}).
+
+\subsection*{Ce que cet article ne revendique pas (Registre de quarantaine)}
+Cet article ne revendique aucun avantage quantique exp\'erimental ni aucune r\'esolution universelle de la tol\'erance aux pannes sur bruit non markovien r\'eel. Les th\'eor\`emes Lean~4 du Volet~\texttt{QC4} certifient des propri\'et\'es alg\'ebriques, g\'eom\'etriques et arithm\'etiques exactes d'un d\'ecodeur entier en dimension~8 et de bornes duales locales (Tier~A) ; le comportement sur traces physiques de laboratoire (\texttt{Boson~4}) rel\`eve exclusivement de futures campagnes falsifiables Tier~N/X soumises aux portes \texttt{H-GCP} et \texttt{H-EXT}. Conform\'ement au registre de quarantaine de SocrateAI Lab, les anciennes conjectures internes r\'efut\'ees (\texttt{QU-1}, enveloppe de Bogoliubov sur l'$^4\mathrm{He}$ et lien direct entre minimum de roton et g\'eom\'etrie \texttt{K3}) sont strictement exclues de tout argumentaire scientifique. De m\^eme, nous distinguons rigoureusement le compromis asym\'etrique $(p_X,p_Z)$ d'un qubit de chat (qui ne poss\`ede pas d'involution exacte $|\alpha|^2 \leftrightarrow |\alpha|^{-2}$ \`a cause du plancher $p_X^{\mathrm{sat}}$) de la dualit\'e symplectique de Poisson propre aux r\'eseaux bosoniques GKP multimodes.
+
+\section{Pont avec les Fluides Quantiques Bidimensionnels et Triade $H_8 \leftrightarrow \mathrm{Steane} \leftrightarrow E_8$}
+
+\subsection{R\`egle de dualit\'e falsifiable issue des films d'$^4\mathrm{He}$ sur graphite}
+Les travaux exp\'erimentaux de r\'ef\'erence sur les films bidimensionnels d'h\'elium-4 adsorb\'es sur substrat de graphite (notamment ceux d'Henri Godfrin et collaborateurs \`a l'Institut N\'eel~\cite{crowell1996he4,godfrin2026note}) offrent un garde-fou conceptuel pr\'ecis contre les invocations abusives de l'auto-dualit\'e. Un point auto-dual \'echangeant deux r\'egimes d'\'echelle n'impose une transition avec signature miroir des observables que lorsque les deux c\^ot\'es condensent deux objets duaux distincts :
+\begin{itemize}
+  \item \textbf{Bras~V (contr\^ole positif attendu --- deuxi\`eme couche d'$^4\mathrm{He}$ sur graphite)} : syst\`eme bosonique 2D neutre sur substrat triangulaire $A_2$, o\`u la transition quantique superfluide $\leftrightarrow$ solide commensurable met en regard un condensat de bosons et un condensat de vortex.
+  \item \textbf{Bras~0 (contr\^ole n\'egatif obligatoire --- transition thermique de Kosterlitz--Thouless~\cite{kosterlitz1973} en film \'epais)} : du c\^ot\'e normal, les vortex constituent un plasma thermique classique et non un condensat quantique ; aucune sym\'etrie miroir forc\'ee n'est attendue.
+\end{itemize}
+
+Dans \texttt{lean/CatCircuits/QuantumFrustration\_Piste3\_E8\_QEC.lean} (Bloc~1), cette distinction binaire est formalis\'ee par le type inductif \texttt{PhaseCondensate} et les th\'eor\`emes \texttt{dual\_rule\_brasV\_forced}, \texttt{dual\_rule\_bras0\_negative\_control} et \texttt{dual\_rule\_same\_phase\_trivial}, compl\'et\'es par le plancher alg\'ebrique \texttt{dual\_scale\_u\_floor} ($2Rl \le R^2 + l^2$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/03_triade_H8_Steane_E8_et_dualite_He4.png}
+  \caption{Vue d'ensemble reliant le pont falsifiable des films 2D d'$^4\mathrm{He}$ sur graphite (\emph{Bras~0} thermique contre \emph{Bras~V} quantique), le pavage triangulaire $A_2$, le code quantique CSS de Steane $[[7,1,3]]$, le code de Hamming \'etendu auto-dual $H_8=[8,4,4]$ et les $240$~voisins minimaux du r\'eseau $E_8$.}
+  \label{fig:triade}
+\end{figure}
+
+\subsection{Certification au noyau Lean~4 de la triade $H_8=[8,4,4]$, Steane $[[7,1,3]]$ et $E_8$}
+La Figure~\ref{fig:triade} synth\'etise l'unit\'e alg\'ebrique certifi\'ee dans les Blocs~2 et~3 de \texttt{QuantumFrustration\_Piste3\_E8\_QEC.lean} :
+\begin{enumerate}
+  \item \textbf{Code de Hamming \'etendu $H_8=[8,4,4]$} : \`a partir de la matrice g\'en\'eratrice syst\'ematique $G_{H_8}=[I_4 \mid J_4 - I_4]$ sur $\mathbb{F}_2$, le noyau Lean~4 v\'erifie l'auto-orthogonalit\'e $G_{H_8}G_{H_8}^\top \equiv 0 \pmod 2$ (\texttt{h8\_self\_orthogonal}), le caract\`ere doublement pair des $16$~mots de code dont les poids appartiennent \`a $\{0,4,8\}$ (\texttt{h8\_doubly\_even}), la distance minimale $d=4$ (\texttt{h8\_min\_distance\_4}), le d\'enombrement exact de $14$~mots de poids~$4$ (\texttt{h8\_weight4\_count\_14}) et l'identifiabilit\'e de toute erreur sur un bit (\texttt{h8\_single\_error\_syndromes\_distinct}).
+  \item \textbf{Construction~A du r\'eseau $E_8$~\cite{conway1982fast,conway1999splag}} : le rel\`evement $L=\{x\in\mathbb{Z}^8 \mid x\bmod 2 \in H_8\}$ (mis \`a l'\'echelle $1/\sqrt{2}$) compte exactement $2\times 8 + 14\times 2^4 = 240$ vecteurs minimaux (\texttt{e8\_constructionA\_kissing\_240}), r\'ealisant l'empilement et l'optimalit\'e universelle en dimension~$8$~\cite{viazovska2017e8,ckmrv2022universal}.
+  \item \textbf{Code quantique CSS de Steane $[[7,1,3]]$~\cite{calderbank1996css,steane1996error}} : le poin\c{c}onnage de $H_8$ donne la matrice de parit\'e $3\times 7$ de la plaquette minimale des Color Codes sur le dual de $A_2$, pour laquelle Lean~4 certifie la commutation exacte $H_X H_Z^\top \equiv 0 \pmod 2$ (\texttt{steane\_css\_commutation}), le poids~$4$ de chaque stabilisateur (\texttt{steane\_stabilizer\_weight\_4}) et l'unicit\'e des syndromes \`a 3~bits pour toute erreur $X$ ou $Z$ sur un qubit (\texttt{steane\_single\_qubit\_error\_identifiable}).
+\end{enumerate}
+
+\section{D\'ecodeur Sans Multiplication \texttt{Astrolabe-QEC} $E_8$ : Preuves Lean~4 et Niveau~1 Temporel}
+
+\subsection{Algorithme entier exact de Conway--Sloane via table de 5 carr\'es}
+Consid\'erons une fen\^etre de huit \'echantillons analogiques $(y_0,\dots,y_7)\in\mathbb{Z}^8$ quantifi\'es en virgule fixe \`a l'\'echelle enti\`ere $S=4$ (de sorte qu'un pas entier du r\'eseau correspond \`a $4$~LSB et un demi-pas \`a $2$~LSB). Dans cette \'echelle demi-enti\`ere ($u = 2w \in 2E_8$), la caract\'erisation $E_8 = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$ s'\'ecrit (\texttt{inE8Half\_iff\_cosets} dans \texttt{AstrolabeQEC\_Temporal8\_E8.lean}) :
+\begin{equation}
+  u \in 2E_8 \iff \Bigl(\forall i,\; u_i \equiv 0 \pmod 2 \;\text{et}\; \sum_{i=0}^7 \frac{u_i}{2} \equiv 0 \pmod 2\Bigr) \;\lor\; \Bigl(\forall i,\; u_i \equiv 1 \pmod 2 \;\text{et}\; \sum_{i=0}^7 \frac{u_i-1}{2} \equiv 0 \pmod 2\Bigr).
+\end{equation}
+
+Pour projeter $y\in\mathbb{Z}^8$ sur le sous-r\'eseau pair $D_8$, l'op\'erateur \texttt{roundDiv4} calcule l'arrondi entier au multiple de~$4$ le plus proche par simple addition et d\'ecalage binaire, avec un r\'esidu $e_i = y_i - 4 q_i \in [-2,2]$ (\texttt{roundErr4\_bounds}). Si $\sum_i q_i$ est impair, on bascule d'une unit\'e ($\pm 1$ selon le signe de $e_{i^\star}$) l'unique coordonn\'ee $i^\star = \arg\max_i |e_i|$ dont le r\'esidu est maximal en valeur absolue. Point crucial pour l'implantation mat\'erielle : pour le candidat retenu $q' = \texttt{decodeD8Int}(y)$, chaque \'ecart divis\'e par deux $|y_i - 4 q'_i|$ (et m\^eme chaque \'ecart $|y_i - 2 u_i|$) est born\'e de telle sorte que la comparaison de distance euclidienne carr\'ee entre le coset pair $u_{\mathrm{pair}} = 2\,\texttt{decodeD8Int}(y)$ et le coset impair $u_{\mathrm{impair}} = 2\,\texttt{decodeD8Int}(y - 2\mathbf{1}) + \mathbf{1}$ s'\'evalue \textbf{exactement} au moyen d'une table mat\'erielle constante de cinq valeurs (\texttt{sqLut5Hw}) :
+\begin{equation}
+  \mathrm{LUT}_{\mathrm{sq}}(d) \in \{0, 1, 4, 9, 16\} \quad\text{pour}\quad |d| \in \{0,1,2,3,4\}, \qquad \text{avec } 0 \text{ multiplication entière ou flottante.}
+\end{equation}
+
+\begin{theoreme}[Optimalit\'e euclidienne globale et immunit\'e aux parasites 1-tranche --- Tier~A, Lean~4.34.1]
+Dans le module autonome \texttt{lean/CatCircuits/AstrolabeQEC\_Temporal8\_E8.lean} ($35$~th\'eor\`emes v\'erifi\'es, \texttt{0 sorry}) :
+\begin{enumerate}
+  \item \textbf{Appartenance et optimalit\'e globale (\texttt{decodeE8Int\_in\_E8}, \texttt{decodeE8Int\_optimal})} : pour toute entr\'ee $y\in\mathbb{Z}^8$, $\hat{u}=\texttt{decodeE8Int}(y)\in 2E_8$, et pour tout point $w\in 2E_8$,
+  \[
+    \sum_{i=0}^{7} (y_i - 2\hat{u}_i)^2 \;\le\; \sum_{i=0}^{7} (y_i - 2w_i)^2.
+  \]
+  \item \textbf{Restauration universelle d'un parasite sur une tranche (\texttt{decodeE8Int\_restores\_single\_slice\_glitch})} : pour tout point valide $u\in 2E_8$, toute tranche $k\in\{0,\dots,7\}$ et toute perturbation enti\`ere $|\delta|\le 2$ (\'echelle $S=4$), $\texttt{decodeE8Int}(2u + \delta\,e_k) = u$.
+  \item \textbf{S\'eparabilit\'e temporelle et contr\^ole de permutation (\texttt{temporal\_glitch\_vs\_persistent\_jump\_separable}, \texttt{temporal\_permutation\_destroys\_jump\_signature})} : les \'etats propres continus du qubit de chat ($\pm\tfrac{1}{2}\mathbf{1}\in E_8$) et les sauts de phase persistants \`a mi-mesure $(\mp\tfrac{1}{2},\mp\tfrac{1}{2},\mp\tfrac{1}{2},\mp\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2})\in E_8$ sont strictement s\'epar\'es dans $E_8$, tandis qu'une permutation temporelle d\'etruit la signature contigu\"e de saut tout en laissant invariante la moyenne scalaire.
+\end{enumerate}
+\end{theoreme}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/01_niveau1_8_tranches_temporelles.png}
+  \caption{Niveau~1 temporel ($8$~tranches de $100\,\mathrm{ns}$ dans une mesure micro-onde de $0{,}8\,\mu\mathrm{s}$) : comparaison entre le seuillage binaire dur sur la moyenne scalaire et la projection souple \texttt{Astrolabe-QEC} $E_8$ face \`a un parasite transitoire isol\'e (gauche) et \`a un saut de phase persistant en cours de lecture (droite).}
+  \label{fig:temporal8}
+\end{figure}
+
+\section{Abaissement Mat\'eriel : C\oe ur Rust \texttt{\#![no\_std]} et Synth\`ese FPGA Ouverte ECP5}
+
+\subsection{ Crate Rust \texttt{\#![no\_std]} et pipeline RTL Verilog-2005 \`a 2 \'etages}
+Le mod\`ele Lean~4 a \'et\'e traduit bit pour bit dans deux cibles d'ex\'ecution d\'eterministes :
+\begin{enumerate}
+  \item \textbf{C\oe ur embarqu\'e \texttt{solvers/astrolabe\_qec/rust\_nostd/}} (\texttt{\#![no\_std]}, compatible micro-noyau \texttt{RunuX}) : aucun type flottant (\texttt{f32}/\texttt{f64}) et aucun op\'erateur \texttt{*} dans le chemin de d\'ecodage. Sur $5\,000$ vecteurs al\'eatoires scell\'es, la sortie co\"incide \`a $100\,\%$ avec un oracle de recherche exhaustive sur les coquilles de $E_8$. Sur $200\,000$ it\'erations compil\'ees en mode \texttt{--release}, la latence mesur\'ee sur CPU est de \textbf{$99{,}43\,\mathrm{ns}$ en m\'ediane} ($108{,}88\,\mathrm{ns}$ en moyenne, $224{,}11\,\mathrm{ns}$ au centile~$99$, contre $95{,}81\,\mathrm{ns}$ lors du premier audit ind\'ependant \texttt{QC4-P1}), soit environ dix fois sous le plafond de $1\,000\,\mathrm{ns}$.
+  \item \textbf{Pipeline RTL Verilog-2005 \texttt{solvers/astrolabe\_qec/rtl/astrolabe\_e8\_decoder.v}} (Figure~\ref{fig:fpga}) : architecture en \emph{tapis roulant \`a 8 cases} traitant en parall\`ele les deux cosets $D_8$ et $D_8 + \tfrac{1}{2}\mathbf{1}$ en deux cycles d'horloge (registres d'\'etage~1 après calcul combinatoire des candidats $D_8$ et de leurs coûts LUT $\{0,1,4,9,16\}$, puis comparateur entier $d_{\mathrm{impair}} < d_{\mathrm{pair}}$ et d\'etecteur structurel de saut \`a mi-mesure en \'etage~2, d\'ebit de $1$~vecteur~8D par cycle).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/02_pipeline_fpga_tapis_roulant_e8.png}
+  \caption{Architecture mat\'erielle FPGA ouverte d'\texttt{Astrolabe-QEC} $E_8$ : registre \`a d\'ecalage 8~tranches $\to$ double d\'ecodeur $D_8$ parall\`ele sans multiplication (arrondi par d\'ecalage, parit\'e XOR, arbre \texttt{argmaxAbsErr} et LUT 5-entr\'ees $\{0,1,4,9,16\}$) $\to$ comparateur entier en 2~cycles ($45{,}79\,\mathrm{ns}$ rout\'es sur Lattice ECP5, \texttt{0~DSP}).}
+  \label{fig:fpga}
+\end{figure}
+
+\subsection{R\'esultats de simulation exacte au cycle et de placement-routage Lattice ECP5}
+Le banc \texttt{run\_fpga\_flow.py} soumet le module RTL \`a $2\,247$ vecteurs de test sous \texttt{Icarus Verilog 12.0} ($240$~racines minimales de $E_8$, $2\,000$ vecteurs bruit\'es al\'eatoires et cas limites de parit\'e ou d'\'egalit\'e de distance) : \textbf{$0$~divergence} est observ\'ee vis-\`a-vis du mod\`ele Lean~4 et du crate Rust \texttt{\#![no\_std]}, tandis que le contr\^ole n\'egatif d'injection de faute \texttt{NC-QC4-05} (d\'esactivation de la bascule de parit\'e $D_8$) est imm\'ediatement rejet\'e. La synth\`ese \texttt{Yosys 0.33} et le placement-routage hors-contexte \texttt{nextpnr-ecp5 0.6} sur cible \textbf{Lattice ECP5 (\texttt{LFE5U-25F-8BG381C}, graine \texttt{20261215})} donnent les m\'etriques du Tableau~\ref{tab:fpga}.
+
+\begin{table}[h]
+  \centering
+  \caption{M\'etriques v\'erifi\'ees d'abaissement mat\'eriel d'\texttt{Astrolabe-QEC} $E_8$ (\texttt{fpga\_synthesis\_report.json} \& \texttt{latency\_receipt.json}, Tier~B / Tier~N [Tier~X]).}
+  \label{tab:fpga}
+  \vspace{0.4em}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Indicateur mat\'eriel / v\'erification} & \textbf{Valeur mesur\'ee} & \textbf{Crit\`ere d'arr\^et / Budget} \\
+    \midrule
+    Blocs multiplieurs DSP (\texttt{MULT18X18D}) & \textbf{0} & $= 0$ obligatoire \\
+    Unit\'es en virgule flottante (FPU) & \textbf{0} & $= 0$ obligatoire \\
+    Cellules logiques \texttt{LUT4} / Cha\^ines \texttt{CCU2C} & $4\,775$ / $1\,768$ & ECP5-25K ($24\,288$ LUT4) \\
+    Bascules \texttt{TRELLIS\_FF} (pipeline 2 \'etages) & $462$ & --- \\
+    Concordance cycle-exacte \texttt{iverilog} vs Lean~4 / Rust & \textbf{$2\,247 / 2\,247$ ($0$ \'ecart)} & $0$ \'ecart autoris\'e \\
+    Fr\'equence maximale rout\'ee $F_{\max}$ (\texttt{nextpnr-ecp5}) & \textbf{$43{,}68\,\mathrm{MHz}$} ($T_{\min}=22{,}894\,\mathrm{ns}$) & --- \\
+    Latence pipeline d\'eterministe FPGA ($2$ cycles) & \textbf{$45{,}788\,\mathrm{ns}$} & $< 1\,000\,\mathrm{ns}$ (marge \textbf{$21{,}84\times$}) \\
+    Latence logicielle Rust \texttt{\#![no\_std]} (m\'ediane CPU) & \textbf{$99{,}428\,\mathrm{ns}$} & $< 1\,000\,\mathrm{ns}$ (marge \textbf{$10{,}06\times$}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Bancs Falsifiables Qubits de Chat, Multi-Qubits et Axes~1--2 de Frustration}
+
+\subsection{Lecture 8 tranches sur mod\`ele Lindblad \`a deux photons de qubit de chat (\texttt{Q4-03})}
+Le script scell\'e \texttt{run\_temporal8\_cat\_benchmark.py} (\texttt{QuTiP 5.3.1}, graine \texttt{20261214}, $6\,000$ tirages par bras, empreinte SHA-256 \texttt{f0d55b5f...}) int\`egre l'\'equation ma\^itresse de Lindblad \`a deux photons ($\alpha=2{,}0$, $\bar{n}_{\mathrm{fin}}=3{,}9995$, $\kappa_2=1{,}0\,\mathrm{MHz}$, $\kappa_1/\kappa_2=10^{-3}$, troncature de Fock $N=24$) sur une fen\^etre de mesure $T_{\mathrm{meas}}=0{,}8\,\mu\mathrm{s}$ d\'ecoup\'ee en $8$~tranches de $100\,\mathrm{ns}$ :
+\begin{itemize}
+  \item \textbf{Immunit\'e aux parasites transitoires} : sous bruit gaussien additionn\'e de $25\,\%$ de parasites isol\'es d'une tranche, le seuillage binaire sur la moyenne commet $7{,}92\,\%$ d'erreurs logiques contre \textbf{$0{,}00\,\%$} pour \texttt{Astrolabe-QEC} $E_8$ ; en r\'egime de stress \`a $100\,\%$ (un parasite isol\'e par lecture), l'erreur chute de $32{,}60\,\%$ \`a \textbf{$0{,}05\,\%$}, soit un gain d'un facteur \textbf{$652\times$}.
+  \item \textbf{D\'etection des sauts \`a mi-mesure et contr\^oles n\'egatifs} : les sauts de phase survenant en cours de lecture sont identifi\'es avec un score \textbf{$F_1 = 0{,}9977$} (pr\'ecision $1{,}0000$, rappel $0{,}9953$, contre $F_1 = 0{,}9046$ pour un d\'etecteur de moyenne proche de z\'ero). Lorsqu'on permute al\'eatoirement l'ordre des $8$~tranches (\texttt{NC-QC4-02}), le score $F_1$ d'$E_8$ tombe \`a \textbf{$0{,}0531$} ($\Delta F_1 = -0{,}9446$), confirmant que le gain provient bien de la structure temporelle ordonn\'ee ; \`a signal nul (\texttt{NC-QC4-03}), la pr\'ecision reste au niveau du hasard ($49{,}17\,\% \in 50\,\% \pm 1{,}94\,\%$).
+\end{itemize}
+
+\subsection{D\'ecodage multi-qubits \texttt{Astrolabe-Cat-LLR}, encadrement dual $A_2$ et contr\^ole $\beta_1(C_6=0)=0$}
+Le banc \texttt{axes12\_frustration\_benchmarks.py} (SHA-256 \texttt{56675b7f...}) compl\`ete les trois axes du Volet~\texttt{QC4} :
+\begin{enumerate}
+  \item \textbf{Multi-qubits \texttt{Astrolabe-Cat-LLR} et constellation bosonique 4-modes $E_8$ (\texttt{Q4-05}, $8\,000$ tirages)} : comme les $16$~mots binaires de $H_8=[8,4,4]$ plong\'es dans $(\pm 1)^8$ forment un sous-code d'indice~$8$ des $128$~vecteurs impairs du code de parit\'e $[8,7,2]$ de $2E_8$ (le\c{c}on consign\'ee dans \texttt{LL-18}), nous \'evaluons les deux r\'egimes dans leur domaine propre. Sur $8$~qubits de chat \`a fiabilit\'es h\'et\'erog\`enes encod\'es par $H_8$, la corr\'elation enti\`ere par d\'ecalages binaires \texttt{preweight\_cat\_llr\_shifts} (\texttt{0}~multiplication) abaisse le taux d'erreur bloc de $11{,}05\,\%$ (d\'ecodage syndromique dur \`a 1~bit) \`a \textbf{$0{,}9125\,\%$} (\textbf{gain $12{,}11\times$}, tandis que l'inversion des poids \texttt{NC-QC4-06} le d\'egrade \`a $18{,}91\,\%$). Sur une constellation bosonique \`a $4$~modes utilisant les $240$~racines de $E_8$, \texttt{decode\_e8\_temporal8} divise le taux d'erreur symbole par \textbf{$2{,}452\times$} face au tranchage coordonn\'ee par coordonn\'ee sur $\mathbb{Z}^8$ ($39{,}31\,\%$ contre $96{,}39\,\%$).
+  \item \textbf{Encadrement \'energ\'etique dual $[E_{\mathrm{bas}},E_{\mathrm{haut}}]$ et dissipation d'\'etat sombre sur $A_2$ (\texttt{Q4-06})} : le module Lean~4 \texttt{A2TriangleBracket.lean} ($7$~th\'eor\`emes v\'erifi\'es, \texttt{0 sorry}) certifie le plancher de frustration triangulaire d'Ising ($e_\triangle \ge -1$), l'encadrement global $\sum_k w_k e_{\min}(H_{\triangle_k}) \le E_{\mathrm{gs}} \le \langle\psi|H|\psi\rangle$ et l'annulation du taux de fuite sur un \'etat sombre $L_k|\psi_{\mathrm{cible}}\rangle=0$. Sur un losange frustr\'e de Heisenberg \`a $4$~qubits ($2$~triangles $A_2$ partageant l'ar\^ete centrale \`a poids~$1/2$), la borne duale atteint exactement $E_{\mathrm{bas}}=-7{,}0000 = E_{\mathrm{gs}}$, l'homotopie dissipative de Lindblad fournit $E_{\mathrm{haut}}=-5{,}3164$ (contre $+0{,}9367$ pour une rampe lin\'eaire sans dissipation et $+2{,}9787$ sous op\'erateur de saut d\'esalign\'e \texttt{NC-QC4-07}), et une sonde de Lanczos \`a $10$~pas accumul\'ee en sommation compens\'ee de Kahan converge vers $-7{,}0000$.
+  \item \textbf{Anneau de Rydberg sur $A_2$ et contr\^ole homologique $\beta_1$ (\texttt{Q4-07})} : le rapport de seconde couronne Riesz-$6$ sur $A_2$ vaut $(1/\sqrt{3})^6 = 1/27 \approx 0{,}03704$ contre $1/8 = 0{,}125$ sur $\mathbb{Z}^2$, donnant une fid\'elit\'e de premier retour QMBS de $0{,}7615$ ($A_2$) contre $0{,}7485$ ($\mathbb{Z}^2$ anisotrope). Le contr\^ole n\'egatif s\'eparable obligatoire \texttt{NC-QC4-08} ($C_6=0$) donne une information mutuelle quantique maximale de $5{,}69\times 10^{-15}\,\mathrm{bits}$ et un premier nombre de Betti persistant \textbf{$\beta_1 \equiv 0$} \`a tout seuil ($\beta_1=1$ en r\'egime coupl\'e).
+\end{enumerate}
+
+\section{Synth\`ese Int\'egr\'ee des Volets \texttt{QC1}--\texttt{QC3} et Boucle Quotidienne Automatis\'ee}
+
+Le Tableau~\ref{tab:synthese} r\'ecapitule l'ensemble des r\'esultats v\'erifi\'es sur les quatre volets du programme, reliant la v\'erification formelle des circuits de factorisation en qubits de chat (\texttt{DelayedMBU} pour \texttt{schar-code}~\cite{gouzien2023schar2610}), l'optimisation \emph{Dual-Scale Minimax} des architectures LDPC-chat~\cite{ruiz2024ldpccat} et Elevator~\cite{elevator2026}, la certification de trajectoires non hermitiennes par forme de Schur ordonn\'ee et arithm\'etique de boules Arb~256--512~bits, l'obstruction symplectique GKP \`a trois modes sur l'espace de Siegel $\mathbb{H}_3$~\cite{pooryuen2006,faulhuber2026a2} et l'enveloppe d'exploitation sous grille m\'etallique en arithm\'etique de boules.
+
+\begin{table}[h]
+  \centering
+  \caption{R\'ecapitulatif des r\'esultats v\'erifi\'es des Vagues~1 \`a~4 (\texttt{SocrateAI-Scientific-QuantumComputing}, tous audit\'es par \texttt{T1-Verifier}, en attente de revue humaine \texttt{H-TIER}).}
+  \label{tab:synthese}
+  \vspace{0.4em}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Volet / Jalon} & \textbf{Objet \& M\'ethode} & \textbf{R\'esultat quantitatif v\'erifi\'e} & \textbf{Registre} \\
+    \midrule
+    \texttt{QC4-P1/P2} (Lean~4) & Triade $H_8$/Steane/$E_8$, \texttt{decodeE8Int}, borne $A_2$ & $60/60$ th\'eor\`emes, \texttt{0 sorry}, axiomes std. & Tier~A \\
+    \texttt{QC4-P2} (FPGA ECP5) & RTL Verilog-2005 pipelin\'e 2 cycles (\texttt{Yosys/nextpnr}) & \textbf{0 DSP}, $4\,775$ LUT4, \textbf{$45{,}79\,\mathrm{ns}$} ($21{,}84\times < 1\,\mu\mathrm{s}$) & Tier~B / N (X) \\
+    \texttt{QC4-P1} (Chat 8 tr.) & Lecture Lindblad 2-photons + permutation \texttt{NC-02} & \textbf{$652\times$} r\'ed. parasites ; saut $F_1\!: 0{,}9977 \to 0{,}0531$ & Tier~B / N (X) \\
+    \texttt{QC4-P2} (\texttt{Cat-LLR}) & D\'ecodage souple par d\'ecalages binaires sur $H_8$ & LER bloc $0{,}91\,\%$ vs $11{,}05\,\%$ dur (\textbf{gain $12{,}11\times$}) & Tier~N (X) \\
+    \texttt{QC2-W4} (\texttt{schar-code}) & Commutation Lean~4 \texttt{DelayedMBU} + audit Qualtran & \texttt{0 sorry} ; $4{,}81\times$ r\'eduction portes \texttt{Phaseup} & Tier~A / B \\
+    \texttt{QC2-W1} (\texttt{cat\_minimax}) & Calibration RSA-2048/FeMoco \& regret $\Phi_{\mathrm{chip}}$ & \'Ecart $\le 0{,}09\,\%$ ($13$ pts) ; accord Rust/Py $4{,}25\cdot 10^{-10}$ & Tier~N / C \\
+    \texttt{QC2-W3} (\texttt{dislou\_schur}) & Schur ordonn\'e hybride + boules Arb \texttt{first\_passage} & Surco\^ut $1{,}20\,\%$ ; erreur EP $7{,}15\cdot 10^{-16}$ ; $15/15$ Arb & Tier~B / N \\
+    \texttt{QC2-W2} (Siegel $\mathbb{H}_3$) & Obstruction GKP 3-modes $\Phi_6^{\mathrm{amb,Sp}}$ \& puce $A_2$ & $\Phi_6^{\mathrm{amb,Sp}} \ge 0{,}48461653 > 0$ ; $-47{,}5\,\%$ regret vs $A_2^{\oplus 3}$ & Tier~B / N \\
+    \texttt{QC1-P1..P4} (Riesz/Grille) & Lean \texttt{GatedImageCM} + enveloppe Arb~256~bits & $E_{A_2}(d) < E_{\mathbb{Z}^2}(d) < E_{\mathrm{hex}}(d)$ ($30/30$ Arb) & Tier~A / B / N \\
+    \texttt{QC3} + Boucle 24h & $9/9$ suites locales CPU + shards scell\'es SHA-256 & $64$ t\^aches + $40$ traces 2-tours (\texttt{difflib} $\le 0{,}482$) & Tier~N \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Boucle quotidienne automatis\'ee et staging Zenodo hors-ligne.}
+Afin de maintenir la non-r\'egression de ces preuves et certificats au fil des extensions de la feuille de route, le script \texttt{scripts/daily\_roadmap\_loop.sh} (doubl\'e du workflow quotidien \texttt{06:00~UTC} \texttt{.github/workflows/daily\_verification\_loop.yml}) ex\'ecute chaque jour les $9/9$~suites de v\'erification locales sur CPU sous la garde d'extinction automatique \texttt{scripts/vm\_autostop\_guard.sh}, v\'erifie les verrous d'\'enonc\'es Lean~4 et les contrôles lexicaux bilingues, met \`a jour l'archive bilingue pr\'epar\'ee pour Zenodo en mode strictement hors-ligne (\texttt{paper/zenodo\_stage\_and\_deposit.py --stage-only}, avec prise en charge de la variable d'environnement \texttt{ZENODO\_TOKEN} verrouill\'ee derri\`ere la porte humaine \texttt{H-PUB}), et scelle un re\c{c}u SHA-256 dat\'e dans \texttt{verification/daily/}.
+
+\begin{thebibliography}{99}
+\bibitem{mirrahimi2014} M.~Mirrahimi \emph{et al.}, ``Dynamically protected cat-qubits: a new paradigm for universal quantum computation,'' \emph{New J.\ Phys.}\ \textbf{16}, 045014 (2014).
+\bibitem{lescanne2020} R.~Lescanne \emph{et al.}, ``Exponential suppression of bit-flips in a qubit encoded in an oscillator,'' \emph{Nature Physics}\ \textbf{16}, 509--513 (2020).
+\bibitem{regent2023} F.-M.~Le~R\'egent \emph{et al.}, ``High-performance repetition cat code using fast noisy operations,'' \emph{Quantum}\ \textbf{7}, 1198 (2023).
+\bibitem{ruiz2024ldpccat} D.~Ruiz, J.~Guillaud, A.~Leverrier, M.~Mirrahimi, and C.~Vuillot, ``LDPC-cat codes for low-overhead quantum computing in 2D,'' \texttt{arXiv:2401.09541} / \emph{Nature Communications} (2024--2025).
+\bibitem{gouzien2023schar2610} \'E.~Gouzien \emph{et al.} (Alice \& Bob), ``Performance analysis of a repetition cat code architecture for factoring and elliptic-curve discrete logarithms (\texttt{schar-code}),'' r\'ef\'erence logicielle \texttt{Alice-Bob-SW/schar-code} \& \texttt{arXiv:2610.37839} (2026).
+\bibitem{elevator2026} Alice \& Bob Quantum Architecture Team, ``Elevator codes for low-threshold concatenated cat qubits,'' \texttt{arXiv:2601.10786} (2026).
+\bibitem{conway1982fast} J.~H.~Conway and N.~J.~A.~Sloane, ``Fast quantizing and decoding algorithms for lattice quantizers and codes,'' \emph{IEEE Trans.\ Inf.\ Theory}\ \textbf{28}(2), 227--232 (1982).
+\bibitem{conway1999splag} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd~ed., Springer (1999).
+\bibitem{calderbank1996css} A.~R.~Calderbank and P.~W.~Shor, ``Good quantum error-correcting codes exist,'' \emph{Phys.\ Rev.\ A}\ \textbf{54}, 1098 (1996).
+\bibitem{steane1996error} A.~M.~Steane, ``Error correcting codes in quantum theory,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{77}, 793 (1996).
+\bibitem{viazovska2017e8} M.~S.~Viazovska, ``The sphere packing problem in dimension~8,'' \emph{Annals of Mathematics}\ \textbf{185}(3), 991--1015 (2017).
+\bibitem{ckmrv2022universal} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, ``Universal optimality of the $E_8$ and Leech lattices and interpolation formulas,'' \emph{Annals of Mathematics}\ \textbf{196}(3), 983--1082 (2022).
+\bibitem{faulhuber2026a2} M.~Faulhuber and H.~Petersen, ``Periodic uniqueness and universal optimality on the triangular lattice $A_2$,'' \texttt{arXiv:2611.06278} (2026).
+\bibitem{pooryuen2006} C.~Poor and D.~S.~Yuen, ``The Berg\'e--Martinet constant for degree~6,'' \emph{Bull.\ London Math.\ Soc.}\ \textbf{38}(6), 913--924 (2006).
+\bibitem{kosterlitz1973} J.~M.~Kosterlitz and D.~J.~Thouless, ``Ordering, metastability and phase transitions in two-dimensional systems,'' \emph{J.\ Phys.\ C}\ \textbf{6}, 1181 (1973).
+\bibitem{crowell1996he4} P.~A.~Crowell and J.~D.~Reppy, `` Reentrant superfluidity in $^4\mathrm{He}$ films adsorbed on graphite,'' \emph{Phys.\ Rev.\ B}\ \textbf{53}, 2701 (1996) ; H.~Godfrin \emph{et al.}, \'etudes thermodynamiques des couches 2D d'h\'elium sur graphite, Institut N\'eel / CNRS.
+\bibitem{godfrin2026note} X.~Callens, ``Note falsifiable sur la dualit\'e particule--vortex dans les films bidimensionnels d'$^4\mathrm{He}$ sur graphite (\emph{Bras~V} vs \emph{Bras~0}),'' SocrateAI Lab, d\'ecembre 2026.
+\end{thebibliography}
+
+\end{document}

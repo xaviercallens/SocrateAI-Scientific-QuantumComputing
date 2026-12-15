@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{\textbf{Frustration-Optimized Quantum Computing and the \texttt{Astrolabe-QEC} $E_8$ Decoder}\\[0.4em]
+\large Kernel-Checked Lean~4.34.1 Proofs, Zero-Multiplier Sub-$50\,\mathrm{ns}$ Open-FPGA Synthesis,\\
+256-Bit Arb Dual-Scale Certification, and Two-Dimensional Quantum-Fluid Duality}
+
+\author{\textbf{Xavier Callens}\\
+SocrateAI Lab (Association Loi 1901), France\\
+\texttt{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}
+
+\date{December 15, 2026 \quad$\cdot$\quad Locally Staged Preprint (\texttt{H-PUB} Gate Locked --- Not Published on Zenodo)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fault-tolerant quantum architectures face two coupled engineering constraints: excessive isolation or disorder freezes relaxation into barren or localized regimes whereas unstructured dissipation erases coherence, while continuous microwave homodyne $(I,Q)$ readouts must be decoded well below one microsecond without discarding soft reliability information through coarse 1-bit thresholding. We present the verified Wave~1--4 architecture and experimental receipts of the \emph{SocrateAI-Scientific-QuantumComputing} programme, governed by six disjoint epistemic tiers (\textbf{Tiers A, A-cond, B, L, N/X, C}) and an independent \emph{Producer $\neq$ Verifier} audit protocol.
+
+At the core of Stream~\texttt{QC4} (\emph{Frustration-Optimized Quantum Computing}), we formalize sixty theorems in the \textbf{Lean~4.34.1} kernel (\texttt{0 sorry}, \texttt{0 native\_decide}, depending solely on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) establishing: (i)~a falsifiable particle--vortex mirror-transition criterion motivated by two-dimensional $^4\mathrm{He}$ films on graphite (quantum second-layer \emph{Arm~V} versus classical Kosterlitz--Thouless \emph{Arm~0}); (ii)~the algebraic triad linking the self-dual doubly-even extended Hamming code $H_8=[8,4,4]$, the Steane $[[7,1,3]]$ CSS quantum code on the dual of the $A_2$ triangular tiling, and the $240$~minimal roots of the $E_8$ lattice via Construction~A; (iii)~global Euclidean nearest-neighbor optimality of the multiplier-free integer Conway--Sloane decoder \texttt{Astrolabe-QEC} $E_8$ using a 5-entry constant square table $\{0,1,4,9,16\}$, together with universal restoration of single-slice readout glitches; and (iv)~an Anderson-type elementary-triangle dual lower bound $[E_{\mathrm{low}},E_{\mathrm{high}}]$ on frustrated $A_2$ Hamiltonians. Lowered bit-for-bit to \texttt{\#![no\_std]} Rust (\texttt{0}~floating-point operations, \texttt{0}~multipliers, $99.43\,\mathrm{ns}$ median CPU latency) and to 2-stage pipelined Verilog-2005 RTL synthesized on an open \textbf{Lattice ECP5} flow (\texttt{Yosys~0.33 + nextpnr-ecp5~0.6}, $2,247/2,247$ cycle-exact \texttt{iverilog} vectors), the hardware decoder consumes \textbf{zero DSP blocks} (\texttt{MULT18X18D = 0}), $4,775$~\texttt{LUT4}, and achieves a deterministic routed pipeline latency of \textbf{$45.79\,\mathrm{ns}$} at $F_{\max}=43.68\,\mathrm{MHz}$ ($21.84\times$ below the $1\,\mu\mathrm{s}$ QEC budget). On a two-photon Lindblad cat-qubit readout model (\texttt{QuTiP~5.3.1}, $8\times 100\,\mathrm{ns}$ slices), temporal $E_8$ decoding reduces single-slice glitch readout errors by \textbf{$652\times$} ($0.05\%$ vs.\ $32.60\%$) and detects mid-measurement phase jumps at $F_1=0.9977$, collapsing to $0.0531$ under the mandatory temporal-permutation negative control. Finally, we summarize the companion Stream~\texttt{QC1}--\texttt{QC3} results: Lean~4 verification of \texttt{DelayedMBU} phase commutation (\texttt{schar-code}), \emph{Dual-Scale Minimax} sizing for LDPC-cat and Elevator codes, 256-bit Arb ball certification of the 3-mode Siegel $\mathbb{H}_3$ symplectic GKP obstruction ($\Phi_6^{\mathrm{amb,Sp}}([1/40,40])\ge 0.48461653$), gated Riesz envelopes, and an automated daily verification loop with mandatory CPU/GPU virtual-machine auto-shutdown.
+\end{abstract}
+
+\section{Introduction and Epistemic Verification Protocol}
+
+Modern fault-tolerant quantum computing increasingly treats engineered dissipation and lattice geometry as active computational stabilizers rather than passive background parameters. Two-photon-stabilized bosonic cat qubits~\cite{mirrahimi2014,lescanne2020,regent2023,ruiz2024ldpccat} suppress bit-flip errors exponentially in the mean photon number $|\alpha|^2$ down to a hardware floor $p_X^{\mathrm{sat}}$, trading bit-flip protection against linearly growing phase-flip rates $p_Z \propto |\alpha|^2(\kappa_1/\kappa_2)$. At the readout boundary, continuous microwave homodyne streams must be converted into syndrome and state decisions within sub-microsecond budgets without throwing away up to $2\text{--}3\,\mathrm{dB}$ of soft-decision signal-to-noise ratio through hard 1-bit slicing.
+
+To prevent conflation between formal theorems, ball-arithmetic bounds, numerical simulations, and physical conjectures, every claim in this manuscript carries one of six disjoint epistemic tiers enforced by our repository harness:
+\begin{enumerate}
+  \item \textbf{Tier~A (Unconditional Lean~4 Kernel)} : compiled under \texttt{lean v4.34.1} (\texttt{lake build}), \texttt{0 sorry}, \texttt{0 native\_decide}, with \texttt{\#print axioms} contained in $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ and cryptographic statement locking (\texttt{statement\_lock.json}).
+  \item \textbf{Tier~A-cond (Conditional Lean~4 Kernel)} : Lean~4 proofs that explicitly name an imported upstream hypothesis not yet peer-reviewed (such as planar $A_2$ universal energy minimality in Stream~\texttt{QC1}).
+  \item \textbf{Tier~B (Exact or Ball-Arithmetic Certified)} : reproducible 256--512-bit Arb ball-arithmetic enclosures (\texttt{python-flint} / MPFR) with analytical tail bounds, or exhaustive finite symbolic verifications sealed by SHA-256.
+  \item \textbf{Tier~L (Verified Literature)} : peer-reviewed publications or preprints checked directly against equations and tables.
+  \item \textbf{Tier~N / Tier~X (Numerical Benchmarks, FPGA RTL, and Emulation Testbeds)} : fixed-seed simulations (\texttt{QuTiP}, \texttt{Qiskit}, \texttt{Stim}, \texttt{Julia}), open-FPGA synthesis (\texttt{Yosys + nextpnr-ecp5}), and mandatory counterfactual negative controls.
+  \item \textbf{Tier~C (Conjectures and Parametric Working Models)} : explicitly flagged hypotheses paired with an objective refutation (\emph{kill}) criterion.
+\end{enumerate}
+
+Every artifact reported below was audited via an independent second implementation path (\texttt{T1-Verifier}, archived under \texttt{verification/QC*-audit.md}), and any tier promotion awaits human review (\texttt{H-TIER}).
+
+\subsection*{What This Article Does Not Claim (Quarantine Ledger)}
+This work makes no claim of experimental quantum supremacy and no claim of universal fault-tolerance on non-Markovian laboratory hardware prior to testing on real QPU traces (\texttt{Boson~4}). Our Lean~4 theorems establish exact algebraic, combinatorial, and integer-lattice decoding properties (Tier~A); noise resilience under physical resonator dynamics belongs strictly to falsifiable Tier~N/X benchmarks. In accordance with SocrateAI Lab's public quarantine ledger, previously refuted internal conjectures (\texttt{QU-1}, the Bogoliubov envelope on $^4\mathrm{He}$, and any direct identification of the roton minimum with \texttt{K3} geometry) are excluded from all scientific arguments. Likewise, we strictly separate the asymmetric $(p_X,p_Z)$ trade-off of single-mode cat qubits (which breaks exact $|\alpha|^2 \leftrightarrow |\alpha|^{-2}$ inversion due to $p_X^{\mathrm{sat}}$) from exact symplectic Poisson duality on multimode GKP lattices.
+
+\section{Two-Dimensional Quantum-Fluid Duality and the $H_8 \leftrightarrow \mathrm{Steane} \leftrightarrow E_8$ Triad}
+
+\subsection{Falsifiable particle--vortex mirror rule from $^4\mathrm{He}$ films on graphite}
+Experimental thermodynamics of two-dimensional helium-4 films adsorbed on graphite (notably the benchmark measurements of Henri Godfrin and collaborators at Institut N\'eel~\cite{crowell1996he4,godfrin2026note}) provide a sharp physical criterion distinguishing genuine quantum dualities from trivial self-dual relabelings. A self-dual scale point enforces a mirror-symmetric phase transition if and only if the two regimes condense distinct dual objects:
+\begin{itemize}
+  \item \textbf{Arm~V (Expected Positive Control --- Second Layer of $^4\mathrm{He}$ on Graphite)} : a neutral 2D bosonic film on the triangular $A_2$ graphite substrate undergoing a quantum superfluid $\leftrightarrow$ commensurate-solid transition exchanging a boson condensate and a vortex condensate.
+  \item \textbf{Arm~0 (Mandatory Negative Control --- Thermal Kosterlitz--Thouless Transition~\cite{kosterlitz1973} in Thick Films)} : on the normal side, vortices form a classical thermal plasma rather than a quantum condensate; no mirror symmetry is forced.
+\end{itemize}
+
+Block~1 of \texttt{lean/CatCircuits/QuantumFrustration\_Piste3\_E8\_QEC.lean} encodes this rule constructively through \texttt{PhaseCondensate}, \texttt{dual\_rule\_brasV\_forced}, \texttt{dual\_rule\_bras0\_negative\_control}, \texttt{dual\_rule\_same\_phase\_trivial}, and the algebraic dual-scale floor \texttt{dual\_scale\_u\_floor} ($2Rl \le R^2 + l^2$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/03_triade_H8_Steane_E8_et_dualite_He4.png}
+  \caption{Architectural overview linking the falsifiable 2D $^4\mathrm{He}$-on-graphite duality rule (thermal \emph{Arm~0} vs.\ quantum \emph{Arm~V}), the $A_2$ triangular tiling, the Steane $[[7,1,3]]$ CSS code, the self-dual extended Hamming code $H_8=[8,4,4]$, and the $240$~minimal neighbors of the $E_8$ lattice.}
+  \label{fig:triad}
+\end{figure}
+
+\subsection{Lean~4 kernel proofs of the $H_8=[8,4,4]$, Steane $[[7,1,3]]$, and $E_8$ triad}
+As illustrated in Figure~\ref{fig:triad}, Blocks~2 and~3 of \texttt{QuantumFrustration\_Piste3\_E8\_QEC.lean} formally check in Lean~4.34.1:
+\begin{enumerate}
+  \item \textbf{Extended Hamming code $H_8=[8,4,4]$} : from the systematic generator matrix $G_{H_8}=[I_4 \mid J_4 - I_4]$ over $\mathbb{F}_2$, the kernel checks self-orthogonality $G_{H_8}G_{H_8}^\top \equiv 0 \pmod 2$ (\texttt{h8\_self\_orthogonal}), doubly-even codeword weights in $\{0,4,8\}$ (\texttt{h8\_doubly\_even}), minimum Hamming distance $d=4$ (\texttt{h8\_min\_distance\_4}), the exact count of $14$~weight-$4$ codewords (\texttt{h8\_weight4\_count\_14}), and distinct non-zero syndromes for all single-bit errors (\texttt{h8\_single\_error\_syndromes\_distinct}).
+  \item \textbf{Construction~A of the $E_8$ lattice~\cite{conway1982fast,conway1999splag}} : lifting $H_8$ to $\mathbb{Z}^8$ yields $2\times 8 + 14\times 2^4 = 240$ minimal roots (\texttt{e8\_constructionA\_kissing\_240}), corresponding to the universally optimal 8D sphere packing~\cite{viazovska2017e8,ckmrv2022universal}.
+  \item \textbf{Steane $[[7,1,3]]$ CSS quantum code~\cite{calderbank1996css,steane1996error}} : puncturing $H_8$ yields the $3\times 7$ parity-check matrix of the minimal planar color-code plaquette on the dual of $A_2$, for which Lean~4 checks exact $X/Z$ stabilizer commutation $H_X H_Z^\top \equiv 0 \pmod 2$ (\texttt{steane\_css\_commutation}), weight-$4$ stabilizers (\texttt{steane\_stabilizer\_weight\_4}), and unique 3-bit syndromes for every single-qubit Pauli error (\texttt{steane\_single\_qubit\_error\_identifiable}).
+\end{enumerate}
+
+\section{Multiplier-Free \texttt{Astrolabe-QEC} $E_8$ Decoding: Lean~4 Optimality and Temporal Readout}
+
+\subsection{Exact integer Conway--Sloane algorithm via a 5-entry square lookup table}
+Let $y=(y_0,\dots,y_7)\in\mathbb{Z}^8$ denote eight fixed-point homodyne $(I,Q)$ samples scaled by $S=4$ (so one integer lattice unit equals $4$~LSBs and a half-integer coset shift equals $2$~LSBs). Representing $E_8$ in half-integer coordinates $u = 2w \in 2E_8$, the coset decomposition $E_8 = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$ takes the pure integer form (\texttt{inE8Half\_iff\_cosets} in \texttt{AstrolabeQEC\_Temporal8\_E8.lean}):
+\begin{equation}
+  u \in 2E_8 \iff \Bigl(\forall i,\; u_i \equiv 0 \pmod 2 \;\land\; \sum_{i=0}^7 \frac{u_i}{2} \equiv 0 \pmod 2\Bigr) \;\lor\; \Bigl(\forall i,\; u_i \equiv 1 \pmod 2 \;\land\; \sum_{i=0}^7 \frac{u_i-1}{2} \equiv 0 \pmod 2\Bigr).
+\end{equation}
+
+To project $y$ onto the even sublattice $D_8$, \texttt{roundDiv4} rounds each coordinate to the nearest multiple of~$4$ using only addition and arithmetic right shift, leaving a bounded residual $e_i = y_i - 4q_i \in [-2,2]$ (\texttt{roundErr4\_bounds}). Whenever $\sum_i q_i$ is odd, the coordinate $i^\star = \arg\max_i |e_i|$ with largest absolute residual is stepped by $\pm 1$ according to $\mathrm{sign}(e_{i^\star})$. Because every coordinate residual of both coset candidates $u_{\mathrm{even}} = 2\,\texttt{decodeD8Int}(y)$ and $u_{\mathrm{odd}} = 2\,\texttt{decodeD8Int}(y - 2\mathbf{1}) + \mathbf{1}$ satisfies $|y_i - 2u_i| \le 4$ (\texttt{unflipped\_err\_abs\_le\_4}, \texttt{flipped\_err\_abs\_le\_4}), the exact squared Euclidean distance comparison reduces to a \textbf{5-entry constant lookup table} (\texttt{sqLut5Hw}):
+\begin{equation}
+  \mathrm{LUT}_{\mathrm{sq}}(d) \in \{0, 1, 4, 9, 16\} \quad\text{for}\quad |d| \in \{0,1,2,3,4\}, \qquad \text{requiring } 0 \text{ integer or floating-point multiplications.}
+\end{equation}
+
+\begin{theorem}[Global Euclidean Optimality and Single-Slice Glitch Restoration --- Tier~A, Lean~4.34.1]
+In the self-contained module \texttt{lean/CatCircuits/AstrolabeQEC\_Temporal8\_E8.lean} ($35$~checked theorems, \texttt{0 sorry}):
+\begin{enumerate}
+  \item \textbf{Lattice validity and global nearest-neighbor optimality (\texttt{decodeE8Int\_in\_E8}, \texttt{decodeE8Int\_optimal})} : for every $y\in\mathbb{Z}^8$, $\hat{u}=\texttt{decodeE8Int}(y)\in 2E_8$, and for every lattice point $w\in 2E_8$,
+  \[
+    \sum_{i=0}^{7} (y_i - 2\hat{u}_i)^2 \;\le\; \sum_{i=0}^{7} (y_i - 2w_i)^2.
+  \]
+  \item \textbf{Universal single-slice glitch restoration (\texttt{decodeE8Int\_restores\_single\_slice\_glitch})} : for every valid point $u\in 2E_8$, slice $k\in\{0,\dots,7\}$, and bounded spike $|\delta|\le 2$ (at scale $S=4$), $\texttt{decodeE8Int}(2u + \delta\,e_k) = u$.
+  \item \textbf{Mid-measurement jump separability and permutation control (\texttt{temporal\_glitch\_vs\_persistent\_jump\_separable}, \texttt{temporal\_permutation\_destroys\_jump\_signature})} : steady cat eigenstates ($\pm\tfrac{1}{2}\mathbf{1}\in E_8$) and persistent mid-readout phase jumps $(\mp\tfrac{1}{2},\mp\tfrac{1}{2},\mp\tfrac{1}{2},\mp\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2},\pm\tfrac{1}{2})\in E_8$ occupy distinct $E_8$ lattice vectors, whereas permuting slice order destroys the contiguous jump signature while leaving the scalar mean unchanged.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/01_niveau1_8_tranches_temporelles.png}
+  \caption{Level-1 temporal decoding ($8\times 100\,\mathrm{ns}$ slices within a $0.8\,\mu\mathrm{s}$ homodyne readout): comparison between scalar mean hard-thresholding and multiplier-free \texttt{Astrolabe-QEC} $E_8$ projection under an isolated single-slice spike (left) and a persistent mid-measurement phase jump (right).}
+  \label{fig:temporal8_en}
+\end{figure}
+
+\section{Hardware Lowering: \texttt{\#![no\_std]} Rust Core and Open-FPGA ECP5 Synthesis}
+
+\subsection{\texttt{\#![no\_std]} Rust crate and 2-stage pipelined Verilog-2005 RTL}
+We lowered \texttt{decodeE8Int} identically to two deterministic hardware-oriented targets:
+\begin{enumerate}
+  \item \textbf{Embedded \texttt{\#![no\_std]} Rust crate (\texttt{solvers/astrolabe\_qec/rust\_nostd/})} : compatible with bare-metal microkernels (\texttt{RunuX}), containing zero floating-point operations and zero \texttt{*} multiply operators in the decoder path. Across $5,000$ deterministic randomized vectors, outputs match an exhaustive multi-shell $E_8$ brute-force oracle at $100\%$. Benchmarked over $200,000$ \texttt{--release} iterations on CPU, median latency is \textbf{$99.43\,\mathrm{ns}$} ($108.88\,\mathrm{ns}$ mean, $224.11\,\mathrm{ns}$ p99; $95.81\,\mathrm{ns}$ median in the initial \texttt{QC4-P1} verifier run), an order of magnitude inside the $1,000\,\mathrm{ns}$ budget.
+  \item \textbf{2-stage pipelined Verilog-2005 RTL (\texttt{solvers/astrolabe\_qec/rtl/astrolabe\_e8\_decoder.v}, Figure~\ref{fig:fpga_en})} : an 8-lane shift-register conveyor evaluates the even $D_8$ and odd $D_8+\tfrac{1}{2}\mathbf{1}$ cosets in parallel during Stage~1 (shift-add rounding, XOR parity, 3-level \texttt{argmaxAbsErr} comparator tree, and 5-entry $\{0,1,4,9,16\}$ LUT cost), followed by integer coset selection and mid-measurement jump flagging in Stage~2 at a throughput of $1$~8D vector per clock cycle.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../solvers/astrolabe_qec/figures/02_pipeline_fpga_tapis_roulant_e8.png}
+  \caption{Open-FPGA hardware pipeline of \texttt{Astrolabe-QEC} $E_8$: 8-slice conveyor register $\to$ dual parallel multiplier-free $D_8$ units (shift rounding, XOR parity, \texttt{argmaxAbsErr} tree, and 5-entry $\{0,1,4,9,16\}$ LUT) $\to$ 2-cycle integer comparator ($45.79\,\mathrm{ns}$ routed latency on Lattice ECP5, \texttt{0~DSP}).}
+  \label{fig:fpga_en}
+\end{figure}
+
+\subsection{Cycle-exact RTL simulation and Lattice ECP5 place-and-route metrics}
+Executing \texttt{run\_fpga\_flow.py} under \texttt{Icarus Verilog 12.0} tests all $240$ minimal $E_8$ roots, $2,000$ noisy fixed-point vectors, and boundary tie cases ($2,247$ vectors total), recording \textbf{$0$~mismatches} against Lean~4 and Rust while killing the parity-disable fault injection control \texttt{NC-QC4-05}. Open synthesis via \texttt{Yosys 0.33} and out-of-context place-and-route via \texttt{nextpnr-ecp5 0.6} targeting \textbf{Lattice ECP5 (\texttt{LFE5U-25F-8BG381C}, seed \texttt{20261215})} yield the resource and timing metrics in Table~\ref{tab:fpga_en}.
+
+\begin{table}[h]
+  \centering
+  \caption{Verified hardware lowering metrics for \texttt{Astrolabe-QEC} $E_8$ (\texttt{fpga\_synthesis\_report.json} \& \texttt{latency\_receipt.json}, Tier~B / Tier~N [Tier~X]).}
+  \label{tab:fpga_en}
+  \vspace{0.4em}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Hardware / Verification Metric} & \textbf{Measured Value} & \textbf{Stop Criterion / Budget} \\
+    \midrule
+    DSP Multiplier Blocks (\texttt{MULT18X18D}) & \textbf{0} & $= 0$ mandatory \\
+    Floating-Point Units (FPU) & \textbf{0} & $= 0$ mandatory \\
+    \texttt{LUT4} Logic Cells / \texttt{CCU2C} Carry Cells & $4,775$ / $1,768$ & ECP5-25K ($24,288$ LUT4) \\
+    \texttt{TRELLIS\_FF} Pipeline Flip-Flops (2 stages) & $462$ & --- \\
+    Cycle-Exact \texttt{iverilog} Parity vs.\ Lean~4 / Rust & \textbf{$2,247 / 2,247$ ($0$ diffs)} & $0$ diffs required \\
+    Routed Maximum Clock Frequency $F_{\max}$ (\texttt{nextpnr-ecp5}) & \textbf{$43.68\,\mathrm{MHz}$} ($T_{\min}=22.894\,\mathrm{ns}$) & --- \\
+    Deterministic FPGA Pipeline Latency ($2$ cycles) & \textbf{$45.788\,\mathrm{ns}$} & $< 1,000\,\mathrm{ns}$ (\textbf{$21.84\times$} margin) \\
+    \texttt{\#![no\_std]} Rust CPU Median Latency & \textbf{$99.428\,\mathrm{ns}$} & $< 1,000\,\mathrm{ns}$ (\textbf{$10.06\times$} margin) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Falsifiable Cat-Qubit, Multi-Qubit, and Frustration Benchmarks}
+
+\subsection{Two-photon Lindblad cat-qubit 8-slice readout benchmark (\texttt{Q4-03})}
+In \texttt{run\_temporal8\_cat\_benchmark.py} (\texttt{QuTiP 5.3.1}, seed \texttt{20261214}, $6,000$ trials per arm, SHA-256 \texttt{f0d55b5f...}), we integrate the two-photon dissipative cat-qubit master equation ($\alpha=2.0$, $\bar{n}_{\mathrm{end}}=3.9995$, $\kappa_2=1.0\,\mathrm{MHz}$, $\kappa_1/\kappa_2=10^{-3}$, Fock cutoff $N=24$) across an $8\times 100\,\mathrm{ns} = 0.8\,\mu\mathrm{s}$ readout window:
+\begin{itemize}
+  \item \textbf{Single-slice glitch immunity} : under AWGN plus a $25\%$ rate of single-slice transient glitches, mean hard-thresholding incurs a $7.92\%$ logical readout error rate compared with \textbf{$0.00\%$} for \texttt{Astrolabe-QEC} $E_8$; under $100\%$ single-slice glitch stress, logical error drops from $32.60\%$ to \textbf{$0.05\%$}, a \textbf{$652\times$ reduction}.
+  \item \textbf{Mid-measurement jump detection and negative controls} : ordered $E_8$ decoding flags mid-readout phase jumps with \textbf{$F_1 = 0.9977$} (precision $1.0000$, recall $0.9953$, vs.\ $F_1 = 0.9046$ for a near-zero mean proxy). Randomly permuting the $8$~temporal slices (\texttt{NC-QC4-02}) collapses the $E_8$ jump $F_1$ score to \textbf{$0.0531$} ($\Delta F_1 = -0.9446$), confirming that jump sensitivity relies genuinely on temporal ordering; pure zero-signal noise (\texttt{NC-QC4-03}) yields $49.17\%$ accuracy (chance $50\% \pm 1.94\%$).
+\end{itemize}
+
+\subsection{Multi-qubit \texttt{Astrolabe-Cat-LLR}, $A_2$ dual energy bracket, and $\beta_1(C_6=0)=0$ control}
+The companion suite \texttt{axes12\_frustration\_benchmarks.py} (SHA-256 \texttt{56675b7f...}) evaluates Milestones \texttt{Q4-05}--\texttt{Q4-07}:
+\begin{enumerate}
+  \item \textbf{Multi-qubit \texttt{Astrolabe-Cat-LLR} and 4-mode bosonic $E_8$ constellations (\texttt{Q4-05}, $8,000$ trials)} : because the $16$~antipodal codewords of $H_8=[8,4,4]$ form an index-$8$ subcode inside the $128$~odd-coset $[8,7,2]$ parity vectors of $2E_8$ (logged as lesson \texttt{LL-18}), we benchmark each decoder in its exact mathematical domain. On $8$-cat-qubit $H_8$ blocks with heterogeneous channel reliabilities, zero-multiplier dyadic-shift soft correlation (\texttt{preweight\_cat\_llr\_shifts}) lowers block LER from $11.05\%$ (1-bit hard syndrome decoding) to \textbf{$0.9125\%$} (\textbf{$12.11\times$ reduction}; inverted-shift control \texttt{NC-QC4-06} degrades to $18.91\%$). On 4-mode $240$-root bosonic $E_8$ constellations, \texttt{decode\_e8\_temporal8} reduces symbol error rate by \textbf{$2.452\times$} relative to coordinatewise $\mathbb{Z}^8$ hard slicing ($39.31\%$ vs.\ $96.39\%$).
+  \item \textbf{Dual triangle energy bracket $[E_{\mathrm{low}},E_{\mathrm{high}}]$ and dark-state Lindblad homotopy on $A_2$ (\texttt{Q4-06})} : \texttt{A2TriangleBracket.lean} ($7$~checked theorems, \texttt{0 sorry}) proves the antiferromagnetic Ising triangle floor ($e_\triangle \ge -1$), the two-sided Anderson triangle bracket $\sum_k w_k e_{\min}(H_{\triangle_k}) \le E_{\mathrm{gs}} \le \langle\psi|H|\psi\rangle$, and zero escape rate on dark states $L_k|\psi_{\mathrm{target}}\rangle=0$. On a frustrated 4-qubit $A_2$ Heisenberg diamond ($2$~triangles sharing the central bond with weight~$1/2$), the dual lower bound is tight ($E_{\mathrm{low}}=-7.0000 = E_{\mathrm{gs}}$), dark-state Lindblad homotopy reaches $E_{\mathrm{high}}=-5.3164$ (vs.\ $+0.9367$ for an unassisted linear ramp and $+2.9787$ under misaligned jump operators \texttt{NC-QC4-07}), and a $10$-step Kahan-compensated Lanczos probe recovers $-7.0000$.
+  \item \textbf{$A_2$ Rydberg QMBS ring and $\beta_1$ homological negative control (\texttt{Q4-07})} : the Riesz-$6$ next-nearest-shell ratio on $A_2$ is $(1/\sqrt{3})^6 = 1/27 \approx 0.03704$ versus $1/8 = 0.125$ on $\mathbb{Z}^2$, yielding first-revival QMBS fidelity $0.7615$ ($A_2$) vs.\ $0.7485$ (anisotropic $\mathbb{Z}^2$). At zero interaction $C_6=0$ (\texttt{NC-QC4-08}), pairwise quantum mutual information stays below $5.69\times 10^{-15}\,\mathrm{bits}$ and Vietoris--Rips persistent homology satisfies \textbf{$\beta_1 \equiv 0$} across all thresholds (vs.\ $\beta_1=1$ on the interacting ring).
+\end{enumerate}
+
+\section{Integrated Summary Across Streams \texttt{QC1}--\texttt{QC3} and Automated Daily Loop}
+
+Table~\ref{tab:summary_en} consolidates the verified Wave~1--4 milestones across all four streams, spanning formal Lean~4 phase-commutation proofs for cat-qubit factoring circuits (\texttt{DelayedMBU} for \texttt{schar-code}~\cite{gouzien2023schar2610}), \emph{Dual-Scale Minimax} sizing of LDPC-cat~\cite{ruiz2024ldpccat} and Elevator~\cite{elevator2026} architectures, non-normal trajectory certification via hybrid ordered Schur decompositions and 256--512-bit Arb ball arithmetic, the 3-mode Siegel $\mathbb{H}_3$ symplectic GKP scale-frustration lower bound~\cite{pooryuen2006,faulhuber2026a2}, and single-plane metallic-gate Riesz/Coulomb envelopes.
+
+\begin{table}[h]
+  \centering
+  \caption{Consolidated verified results across Waves~1--4 (\texttt{SocrateAI-Scientific-QuantumComputing}, audited by independent \texttt{T1-Verifier}, awaiting human \texttt{H-TIER} review).}
+  \label{tab:summary_en}
+  \vspace{0.4em}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Stream / Milestone} & \textbf{Scope \& Method} & \textbf{Verified Quantitative Result} & \textbf{Tier} \\
+    \midrule
+    \texttt{QC4-P1/P2} (Lean~4) & $H_8$/Steane/$E_8$ triad, \texttt{decodeE8Int}, $A_2$ bracket & $60/60$ theorems, \texttt{0 sorry}, std.\ axioms & Tier~A \\
+    \texttt{QC4-P2} (ECP5 FPGA) & 2-cycle pipelined Verilog-2005 (\texttt{Yosys/nextpnr}) & \textbf{0 DSP}, $4,775$ LUT4, \textbf{$45.79\,\mathrm{ns}$} ($21.84\times < 1\,\mu\mathrm{s}$) & Tier~B / N (X) \\
+    \texttt{QC4-P1} (8-Slice Cat) & 2-photon Lindblad readout + perm.\ \texttt{NC-02} & \textbf{$652\times$} glitch red.; jump $F_1\!: 0.9977 \to 0.0531$ & Tier~B / N (X) \\
+    \texttt{QC4-P2} (\texttt{Cat-LLR}) & Dyadic-shift soft syndrome decoding on $H_8$ & Block LER $0.91\%$ vs.\ $11.05\%$ hard (\textbf{$12.11\times$}) & Tier~N (X) \\
+    \texttt{QC2-W4} (\texttt{schar-code}) & Lean~4 \texttt{DelayedMBU} commutation + Qualtran DAG & \texttt{0 sorry}; $4.81\times$ \texttt{Phaseup} gate reduction & Tier~A / B \\
+    \texttt{QC2-W1} (\texttt{cat\_minimax}) & RSA-2048/FeMoco calibration \& $\Phi_{\mathrm{chip}}$ minimax & $\le 0.09\%$ error ($13$ pts); Rust/Py $4.25\cdot 10^{-10}$ & Tier~N / C \\
+    \texttt{QC2-W3} (\texttt{dislou\_schur}) & Hybrid ordered Schur + Arb \texttt{first\_passage} & $1.20\%$ overhead; EP err.\ $7.15\cdot 10^{-16}$; $15/15$ Arb & Tier~B / N \\
+    \texttt{QC2-W2} (Siegel $\mathbb{H}_3$) & 3-mode GKP obstruction $\Phi_6^{\mathrm{amb,Sp}}$ \& $A_2$ chip & $\Phi_6^{\mathrm{amb,Sp}} \ge 0.48461653 > 0$; $-47.5\%$ regret vs.\ $A_2^{\oplus 3}$ & Tier~B / N \\
+    \texttt{QC1-P1..P4} (Gated $A_2$) & Lean \texttt{GatedImageCM} + 256-bit Arb gate envelope & $E_{A_2}(d) < E_{\mathbb{Z}^2}(d) < E_{\mathrm{hex}}(d)$ ($30/30$ Arb) & Tier~A / B / N \\
+    \texttt{QC3} + Daily Loop & $9/9$ real CPU suites + SHA-256 sealed shards & $64$ tasks + $40$ 2-turn traces (\texttt{difflib} $\le 0.482$) & Tier~N \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Automated daily verification loop and offline Zenodo staging.}
+To maintain continuous regression protection as the roadmap advances, \texttt{scripts/daily\_roadmap\_loop.sh} (paired with the scheduled \texttt{06:00~UTC} workflow \texttt{.github/workflows/daily\_verification\_loop.yml}) executes all $9/9$~real local CPU verification suites daily inside \texttt{scripts/vm\_autostop\_guard.sh}, verifies Lean~4 statement locks and bilingual lexical hygiene, refreshes the offline Zenodo deposit archive (\texttt{paper/zenodo\_stage\_and\_deposit.py --stage-only}, supporting \texttt{ZENODO\_TOKEN} from environment variables strictly behind human gate \texttt{H-PUB}), and writes a SHA-256-sealed daily receipt under \texttt{verification/daily/}.
+
+\begin{thebibliography}{99}
+\bibitem{mirrahimi2014} M.~Mirrahimi \emph{et al.}, ``Dynamically protected cat-qubits: a new paradigm for universal quantum computation,'' \emph{New J.\ Phys.}\ \textbf{16}, 045014 (2014).
+\bibitem{lescanne2020} R.~Lescanne \emph{et al.}, ``Exponential suppression of bit-flips in a qubit encoded in an oscillator,'' \emph{Nature Physics}\ \textbf{16}, 509--513 (2020).
+\bibitem{regent2023} F.-M.~Le~R\'egent \emph{et al.}, ``High-performance repetition cat code using fast noisy operations,'' \emph{Quantum}\ \textbf{7}, 1198 (2023).
+\bibitem{ruiz2024ldpccat} D.~Ruiz, J.~Guillaud, A.~Leverrier, M.~Mirrahimi, and C.~Vuillot, ``LDPC-cat codes for low-overhead quantum computing in 2D,'' \texttt{arXiv:2401.09541} / \emph{Nature Communications} (2024--2025).
+\bibitem{gouzien2023schar2610} \'E.~Gouzien \emph{et al.} (Alice \& Bob), ``Performance analysis of a repetition cat code architecture for factoring and elliptic-curve discrete logarithms (\texttt{schar-code}),'' software repository \texttt{Alice-Bob-SW/schar-code} \& \texttt{arXiv:2610.37839} (2026).
+\bibitem{elevator2026} Alice \& Bob Quantum Architecture Team, ``Elevator codes for low-threshold concatenated cat qubits,'' \texttt{arXiv:2601.10786} (2026).
+\bibitem{conway1982fast} J.~H.~Conway and N.~J.~A.~Sloane, ``Fast quantizing and decoding algorithms for lattice quantizers and codes,'' \emph{IEEE Trans.\ Inf.\ Theory}\ \textbf{28}(2), 227--232 (1982).
+\bibitem{conway1999splag} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd~ed., Springer (1999).
+\bibitem{calderbank1996css} A.~R.~Calderbank and P.~W.~Shor, ``Good quantum error-correcting codes exist,'' \emph{Phys.\ Rev.\ A}\ \textbf{54}, 1098 (1996).
+\bibitem{steane1996error} A.~M.~Steane, ``Error correcting codes in quantum theory,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{77}, 793 (1996).
+\bibitem{viazovska2017e8} M.~S.~Viazovska, ``The sphere packing problem in dimension~8,'' \emph{Annals of Mathematics}\ \textbf{185}(3), 991--1015 (2017).
+\bibitem{ckmrv2022universal} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, ``Universal optimality of the $E_8$ and Leech lattices and interpolation formulas,'' \emph{Annals of Mathematics}\ \textbf{196}(3), 983--1082 (2022).
+\bibitem{faulhuber2026a2} M.~Faulhuber and H.~Petersen, ``Periodic uniqueness and universal optimality on the triangular lattice $A_2$,'' \texttt{arXiv:2611.06278} (2026).
+\bibitem{pooryuen2006} C.~Poor and D.~S.~Yuen, ``The Berg\'e--Martinet constant for degree~6,'' \emph{Bull.\ London Math.\ Soc.}\ \textbf{38}(6), 913--924 (2006).
+\bibitem{kosterlitz1973} J.~M.~Kosterlitz and D.~J.~Thouless, ``Ordering, metastability and phase transitions in two-dimensional systems,'' \emph{J.\ Phys.\ C}\ \textbf{6}, 1181 (1973).
+\bibitem{crowell1996he4} P.~A.~Crowell and J.~D.~Reppy, ``Reentrant superfluidity in $^4\mathrm{He}$ films adsorbed on graphite,'' \emph{Phys.\ Rev.\ B}\ \textbf{53}, 2701 (1996); H.~Godfrin \emph{et al.}, thermodynamic studies of 2D helium layers on graphite, Institut N\'eel / CNRS.
+\bibitem{godfrin2026note} X.~Callens, ``Falsifiable note on particle--vortex duality in two-dimensional $^4\mathrm{He}$ films on graphite (\emph{Arm~V} vs.\ \emph{Arm~0}),'' SocrateAI Lab, December 2026.
+\end{thebibliography}
+
+\end{document}

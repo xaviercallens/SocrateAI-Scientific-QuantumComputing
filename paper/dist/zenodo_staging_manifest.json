@@ -1,0 +1,85 @@
+{
+  "bundle_directory": "paper/dist/zenodo_staged_bundle_v1",
+  "bundle_id": "socrateai_qc_bilingual_article_v1",
+  "files": [
+    {
+      "filename": "astrolabe_frustration_quantum_fr.pdf",
+      "relative_source": "paper/fr/astrolabe_frustration_quantum_fr.pdf",
+      "sha256": "e07ba1c4d15d879353c550f3948ad580d6c07f8681e9288cbc5b9f6ed0dd9073",
+      "size_bytes": 1161492
+    },
+    {
+      "filename": "astrolabe_frustration_quantum_fr.tex",
+      "relative_source": "paper/fr/astrolabe_frustration_quantum_fr.tex",
+      "sha256": "ca56d4e2c8df34a4bc4d27bedab604aa0f620dbbab5677d05da38a86ca5d2b9a",
+      "size_bytes": 34670
+    },
+    {
+      "filename": "ARTICLE_FR.md",
+      "relative_source": "paper/fr/ARTICLE_FR.md",
+      "sha256": "fc34abe1c29b0c8ab9e3e0769d96e40397058bcb5fcef1eda59952f35c93a63f",
+      "size_bytes": 7275
+    },
+    {
+      "filename": "astrolabe_frustration_quantum_en.pdf",
+      "relative_source": "paper/en/astrolabe_frustration_quantum_en.pdf",
+      "sha256": "ac7ebbfb0339f0034e6f7f9e29496f77e6fb6d9f77c62575ea2c2508cdaecadb",
+      "size_bytes": 1158592
+    },
+    {
+      "filename": "astrolabe_frustration_quantum_en.tex",
+      "relative_source": "paper/en/astrolabe_frustration_quantum_en.tex",
+      "sha256": "ecb5345082ad6767f6dce8c2faeb9da48af1940b81f55f17b4eadba38d3a46fe",
+      "size_bytes": 31598
+    },
+    {
+      "filename": "ARTICLE_EN.md",
+      "relative_source": "paper/en/ARTICLE_EN.md",
+      "sha256": "4a05944cda86ffa1d2e3b6dc5a79f436c4501d8ab9104ac4eccff5f2714c88e6",
+      "size_bytes": 6894
+    },
+    {
+      "filename": ".zenodo.json",
+      "relative_source": "paper/.zenodo.json",
+      "sha256": "d4a5aaa10f3d3e12f517332938c82134835986822e31ea5c3605781f0c09561b",
+      "size_bytes": 3114
+    },
+    {
+      "filename": "01_niveau1_8_tranches_temporelles.png",
+      "relative_source": "solvers/astrolabe_qec/figures/01_niveau1_8_tranches_temporelles.png",
+      "sha256": "ada494a3dfa80a5a6d8632f1e8fd961f57e3faac3b8a31942b725264daf8b757",
+      "size_bytes": 339247
+    },
+    {
+      "filename": "02_pipeline_fpga_tapis_roulant_e8.png",
+      "relative_source": "solvers/astrolabe_qec/figures/02_pipeline_fpga_tapis_roulant_e8.png",
+      "sha256": "6b97bdc2edadb8e31d7cc5076dc4f431d7ee5420abc59d06c65ed80f26327d94",
+      "size_bytes": 402840
+    },
+    {
+      "filename": "03_triade_H8_Steane_E8_et_dualite_He4.png",
+      "relative_source": "solvers/astrolabe_qec/figures/03_triade_H8_Steane_E8_et_dualite_He4.png",
+      "sha256": "7fe471ab4650b310542e5761ad03e008211b291331bc834741f49429a56e9209",
+      "size_bytes": 515831
+    }
+  ],
+  "human_gate_required_for_upload": "H-PUB (SOCRATE_HPUB_APPROVED=1)",
+  "license": "cc-by-4.0",
+  "local_owner_commands_when_ready": {
+    "upload_unpublished_draft_production": "SOCRATE_HPUB_APPROVED=1 python3 paper/zenodo_stage_and_deposit.py --upload-draft",
+    "upload_unpublished_draft_sandbox": "SOCRATE_HPUB_APPROVED=1 python3 paper/zenodo_stage_and_deposit.py --upload-draft --sandbox",
+    "verify_offline_bundle": "python3 paper/zenodo_stage_and_deposit.py --stage-only"
+  },
+  "mode": "offline_staged_only",
+  "network_requests_performed": 0,
+  "published_to_zenodo": false,
+  "sha256sums_digest": "c7e3cdda297c834acfae5847d5ecc1b35e0f81fd77605b4b162d9b62709f3c1e",
+  "sha256sums_file": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt",
+  "title": "Frustration-Optimized Quantum Computing & Astrolabe-QEC E8: Kernel-Checked Lean 4 Proofs, Zero-Multiplier Sub-Microsecond FPGA Decoding, and Dual-Scale Bosonic Verification / Le Quantum Optimise par Frustration & Astrolabe-QEC E8",
+  "zenodo_token_env_candidates": [
+    "ZENODO_TOKEN",
+    "ZENODO_ACCESS_TOKEN",
+    "ZENODO_SANDBOX_TOKEN"
+  ],
+  "zenodo_token_env_detected_in_current_shell": null
+}

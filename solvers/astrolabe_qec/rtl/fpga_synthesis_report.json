@@ -1,0 +1,31 @@
+{
+  "all_q4_04_gates_passed": true,
+  "experiment_id": "QC4-P2-Q4-04-OPEN-FPGA-SYNTHESIS",
+  "iverilog_cycle_exact_verification": {
+    "mismatches_vs_lean4_and_rust": 0,
+    "negative_control_NC_QC4_05_parity_fault_killed": true,
+    "pipeline_latency_cycles": 2,
+    "throughput_vectors_per_cycle": 1,
+    "vectors_tested": 2247
+  },
+  "nextpnr_ecp5_timing": {
+    "deterministic_pipeline_latency_ns": 45.788,
+    "fmax_mhz": 43.68,
+    "min_clock_period_ns": 22.894,
+    "pipeline_cycles": 2,
+    "qec_budget_ns": 1000.0,
+    "seed": 20261215,
+    "speedup_margin_vs_1us_budget": 21.84
+  },
+  "rtl_module": "solvers/astrolabe_qec/rtl/astrolabe_e8_decoder.v",
+  "rtl_sha256": "e9c588dbed09fd92631ca73cc86efdc72d65bcf260c89f4ce0b14d174ec1ad67",
+  "tier": "proposed tier B / N (Tier X Microscope v2 \u2014 awaiting H-TIER)",
+  "yosys_ecp5_synthesis": {
+    "CCU2C_carry_chains": 1768,
+    "LUT4": 4775,
+    "MULT18X18D_dsp_multipliers": 0,
+    "TRELLIS_FF_flipflops": 462,
+    "floating_point_units": 0,
+    "target_family": "Lattice ECP5 (LFE5U-25F-8BG381C)"
+  }
+}

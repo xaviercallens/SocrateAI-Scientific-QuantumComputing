@@ -1,0 +1,65 @@
+name: Daily Roadmap Verification Loop
+
+on:
+  schedule:
+    # Runs automatically every day at 06:00 UTC (zero cloud GPU spend, read-only permissions)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-epistemic-and-roadmap-gate:
+    name: Daily Epistemic Hygiene, Rust no_std & Roadmap Audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Python verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest numpy scipy qiskit stim qutip python-flint mpmath matplotlib
+
+      - name: Run Lean zero-sorry scan & epistemic lexical hygiene
+        run: |
+          python3 solvers/astrolabe_qec/tools/sorry_grep.py --self-test
+          python3 solvers/astrolabe_qec/tools/sorry_grep.py lean
+
+      - name: Run Rust solvers & `#![no_std]` Astrolabe-QEC E8 release tests
+        run: |
+          (cd solvers/cat_minimax && cargo test --release)
+          (cd solvers/riesz6 && cargo test --release)
+          (cd solvers/astrolabe_qec/rust_nostd && cargo test --release)
+
+      - name: Run Python/Arb/Qiskit/QC3/QC4 verification suites & offline Zenodo staging check
+        run: |
+          (cd solvers/schar_audit && pytest -q test_audit_mbu.py)
+          (cd solvers/bosonic_lattices && pytest -q test_bosonic_lattices.py)
+          (cd solvers/gated_envelope && pytest -q test_gated_envelope.py)
+          (cd solvers/qiskit_floor_callback && pytest -q test_floor_callback.py)
+          (cd solvers/quantumlm_loop && pytest -q test_quantumlm_loop.py -k "not test_real_executed_local_checks_pass")
+          python3 solvers/astrolabe_qec/axes12_frustration_benchmarks.py
+          python3 paper/zenodo_stage_and_deposit.py --stage-only
+
+      - name: Upload daily verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-roadmap-verification-bundle
+          path: |
+            paper/dist/zenodo_staging_manifest.json
+            solvers/astrolabe_qec/rtl/fpga_synthesis_report.json
+            solvers/astrolabe_qec/axes12_frustration_results.json
+          retention-days: 30

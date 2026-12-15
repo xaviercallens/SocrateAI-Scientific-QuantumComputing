@@ -1,0 +1,41 @@
+{
+  "all_axes_gates_passed": true,
+  "experiment_id": "QC4-P2-AXES-1-2-3-BENCHMARKS",
+  "q4_05_multiqubit_cat_llr": {
+    "astrolabe_cat_llr_soft_block_ler": 0.009125,
+    "bosonic_4mode_240root_astrolabe_e8_ser": 0.393125,
+    "bosonic_4mode_240root_z8_hard_slicer_ser": 0.963875,
+    "bosonic_e8_vs_z8_ser_reduction_factor": 2.452,
+    "hard_1bit_syndrome_block_ler": 0.1105,
+    "negative_control_NC_QC4_06_inverted_shifts_ler": 0.189125,
+    "negative_control_NC_QC4_06_passed": true,
+    "soft_vs_hard_ler_reduction_factor": 12.11,
+    "trials": 8000
+  },
+  "q4_06_a2_dual_bracket_and_lindblad_homotopy": {
+    "certified_bracket_valid_E_bas_le_E_gs_le_E_haut": true,
+    "dark_state_escape_rate_sq": 2.439716880940143e-32,
+    "dual_triangle_lower_bound_E_bas": -7.0,
+    "exact_ground_energy_E_gs": -7.0,
+    "homotopy_dark_state_upper_E_haut": -5.316446,
+    "initial_energy": 4.345212,
+    "kahan_lanczos_10step_probe_energy": -7.0,
+    "linear_unassisted_energy_end": 0.93667,
+    "negative_control_NC_QC4_07_passed": true,
+    "negative_control_NC_QC4_07_wrong_jump_energy": 2.978741,
+    "negative_control_NC_QC4_07_wrong_jump_leakage": 2.89
+  },
+  "q4_07_a2_rydberg_qmbs_and_beta1_control": {
+    "a2_riesz6_shell_ratio_second_to_first": 0.037037,
+    "interacting_ring_max_beta1": 1,
+    "negative_control_NC_QC4_08_C6_zero": {
+      "control_passed": true,
+      "max_pairwise_mutual_information_bits": 5.685252235951844e-15,
+      "max_persistent_homology_beta1": 0
+    },
+    "qmbs_first_revival_fidelity_a2": 0.761462,
+    "qmbs_first_revival_fidelity_z2_aniso": 0.748491,
+    "z2_riesz6_diagonal_to_axial_ratio": 0.125
+  },
+  "tier": "proposed tier B / N (Tier X Microscope v2 \u2014 awaiting H-TIER)"
+}
