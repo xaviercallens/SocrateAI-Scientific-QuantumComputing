@@ -1,0 +1,162 @@
+[
+  {
+    "task_id": "ood5_felis_cat_bias_ratio",
+    "split": "validation",
+    "domain": "felis_cat",
+    "title": "Analytical two-photon cat qubit Z/X error bias ratio p_Z / p_X",
+    "prompt": "Write `cat_bias_ratio(nbar, kappa_ratio, c_supp=2.0)` returning `(p_x, p_z, bias)` where `p_x = kappa_ratio * math.exp(-c_supp * nbar)`, `p_z = kappa_ratio * nbar`, and `bias = p_z / p_x`.",
+    "reference_code": "def cat_bias_ratio(nbar: float, kappa_ratio: float, c_supp: float = 2.0) -> tuple[float, float, float]:\n    import math\n    p_x = float(kappa_ratio) * math.exp(-float(c_supp) * float(nbar))\n    p_z = float(kappa_ratio) * float(nbar)\n    bias = p_z / p_x\n    return (p_x, p_z, bias)\n",
+    "wrong_code": "def cat_bias_ratio(nbar: float, kappa_ratio: float, c_supp: float = 2.0) -> tuple[float, float, float]:\n    import math\n    p_x = float(kappa_ratio) * math.exp(+float(c_supp) * float(nbar))\n    p_z = float(kappa_ratio) / float(nbar)\n    bias = p_x / p_z\n    return (p_x, p_z, bias)\n",
+    "test_harness": "px4, pz4, b4 = cat_bias_ratio(4.0, 1e-3, 2.0)\npx8, pz8, b8 = cat_bias_ratio(8.0, 1e-3, 2.0)\nassert px8 < px4 and pz8 > pz4\nassert abs(b8 / b4 - 2.0 * 2980.9579870417283) < 1e-5\n"
+  },
+  {
+    "task_id": "ood5_felis_xbasis_rep3_circuit",
+    "split": "test_ext",
+    "domain": "felis_cat",
+    "title": "Bias-preserving 3-cat X-basis phase-flip syndrome circuit for Felis PhysicalCatProcessor",
+    "prompt": "Write `build_cat_rep3_x_syndrome(err_qubit=None)` returning a 5-qubit Qiskit `QuantumCircuit(5, 2)` using ONLY native Felis physical-cat primitives (`initialize('+')`, optional test `z`, `cx`): prepare all 5 cat qubits in `'+'`, if `err_qubit is not None` apply `qc.z(err_qubit)`, then apply CNOTs with ancillas `3, 4` as controls into data `(0,1)` and `(1,2)` so X-basis ancillas detect `Z` errors via phase kickback.",
+    "reference_code": "def build_cat_rep3_x_syndrome(err_qubit: int | None = None):\n    from qiskit import QuantumCircuit\n    qc = QuantumCircuit(5, 2)\n    for q in range(5):\n        qc.initialize(\"+\", q)\n    if err_qubit is not None:\n        qc.z(int(err_qubit))\n    qc.cx(3, 0)\n    qc.cx(3, 1)\n    qc.cx(4, 1)\n    qc.cx(4, 2)\n    return qc\n",
+    "wrong_code": "def build_cat_rep3_x_syndrome(err_qubit: int | None = None):\n    from qiskit import QuantumCircuit\n    qc = QuantumCircuit(5, 2)\n    for q in range(5):\n        qc.initialize(\"+\", q)\n    if err_qubit is not None:\n        qc.z(int(err_qubit))\n    qc.cx(0, 3)\n    qc.cx(1, 3)\n    qc.cx(1, 4)\n    qc.cx(2, 4)\n    return qc\n",
+    "test_harness": "from qiskit.quantum_info import Statevector, Pauli\nqc0 = build_cat_rep3_x_syndrome(None)\nassert \"h\" not in [inst.operation.name for inst in qc0.data]\nsv0 = Statevector(qc0)\nassert abs(sv0.expectation_value(Pauli(\"IXIII\")) - 1.0) < 1e-9\nassert abs(sv0.expectation_value(Pauli(\"XIIII\")) - 1.0) < 1e-9\nsv1 = Statevector(build_cat_rep3_x_syndrome(1))\nassert abs(sv1.expectation_value(Pauli(\"IXIII\")) + 1.0) < 1e-9\nassert abs(sv1.expectation_value(Pauli(\"XIIII\")) + 1.0) < 1e-9\n"
+  },
+  {
+    "task_id": "ood5_felis_dyadic_llr_shift",
+    "split": "validation",
+    "domain": "felis_cat",
+    "title": "Zero-multiplier dyadic shift soft-LLR quantizer for heterogeneous cat channels",
+    "prompt": "Write `dyadic_cat_llr_weight(iq_int, p_z)` mapping channel phase-error probability `p_z in (0, 0.5)` to a multiplier-free shift weight: shift `<< 2` if `p_z < 0.03`, `<< 1` if `p_z < 0.12`, else `<< 0`, returning `iq_int << shift` using bitwise shifts only (no `*` operator).",
+    "reference_code": "def dyadic_cat_llr_weight(iq_int: int, p_z: float) -> int:\n    if p_z <= 0.0 or p_z >= 0.5:\n        raise ValueError(\"p_z out of range (0, 0.5)\")\n    if p_z < 0.03:\n        shift = 2\n    elif p_z < 0.12:\n        shift = 1\n    else:\n        shift = 0\n    return int(iq_int) << shift\n",
+    "wrong_code": "def dyadic_cat_llr_weight(iq_int: int, p_z: float) -> int:\n    if p_z <= 0.0 or p_z >= 0.5:\n        raise ValueError(\"p_z out of range (0, 0.5)\")\n    if p_z < 0.03:\n        shift = 0\n    elif p_z < 0.12:\n        shift = 1\n    else:\n        shift = 2\n    return int(iq_int) >> shift\n",
+    "test_harness": "assert dyadic_cat_llr_weight(5, 0.01) == 20\nassert dyadic_cat_llr_weight(-3, 0.08) == -6\nassert dyadic_cat_llr_weight(7, 0.25) == 7\n"
+  },
+  {
+    "task_id": "ood5_felis_minimax_nbar_opt_r5",
+    "split": "test_ext",
+    "domain": "felis_cat",
+    "title": "Closed-form Dual-Scale cat-qubit total error minimizer nbar*",
+    "prompt": "Write `optimal_cat_nbar(c_supp, kappa_ratio, p_sat=0.0)` minimizing total single-step error `E(n) = exp(-c_supp * n) + p_sat + kappa_ratio * n` for `n > 0` (`c_supp > kappa_ratio > 0`), returning `(n_star, min_error)`.",
+    "reference_code": "def optimal_cat_nbar(c_supp: float, kappa_ratio: float, p_sat: float = 0.0) -> tuple[float, float]:\n    import math\n    n_star = math.log(float(c_supp) / float(kappa_ratio)) / float(c_supp)\n    err_min = math.exp(-float(c_supp) * n_star) + float(p_sat) + float(kappa_ratio) * n_star\n    return (n_star, err_min)\n",
+    "wrong_code": "def optimal_cat_nbar(c_supp: float, kappa_ratio: float, p_sat: float = 0.0) -> tuple[float, float]:\n    import math\n    n_star = math.log(float(kappa_ratio) / float(c_supp)) * float(c_supp)\n    err_min = math.exp(-float(c_supp) * n_star) - float(p_sat) + float(kappa_ratio) * n_star\n    return (abs(n_star), err_min)\n",
+    "test_harness": "ns, em = optimal_cat_nbar(2.0, 1e-5, 1e-12)\nimport math\nfor delta in (-0.2, -0.05, 0.05, 0.2):\n    n_try = ns + delta\n    e_try = math.exp(-2.0 * n_try) + 1e-12 + 1e-5 * n_try\n    assert em < e_try\n"
+  },
+  {
+    "task_id": "ood5_gudhi_h0_merge_scale_r3",
+    "split": "validation",
+    "domain": "gudhi_topology",
+    "title": "GUDHI Vietoris-Rips H0 maximum finite merge filtration value",
+    "prompt": "Write `max_finite_h0_death(dist_matrix)` using `gudhi.RipsComplex(distance_matrix=dist_matrix, max_edge_length=10.0)` to return the largest FINITE death value among `H_0` persistence intervals (`0.0` if <= 1 point).",
+    "reference_code": "def max_finite_h0_death(dist_matrix: list[list[float]]) -> float:\n    import math\n    import gudhi\n    if len(dist_matrix) <= 1:\n        return 0.0\n    rips = gudhi.RipsComplex(distance_matrix=dist_matrix, max_edge_length=10.0)\n    st = rips.create_simplex_tree(max_dimension=1)\n    st.persistence(persistence_dim_max=True)\n    finite_deaths = [float(d) for b, d in st.persistence_intervals_in_dimension(0) if math.isfinite(d)]\n    return max(finite_deaths) if finite_deaths else 0.0\n",
+    "wrong_code": "def max_finite_h0_death(dist_matrix: list[list[float]]) -> float:\n    import math\n    import gudhi\n    if len(dist_matrix) <= 1:\n        return 0.0\n    rips = gudhi.RipsComplex(distance_matrix=dist_matrix, max_edge_length=10.0)\n    st = rips.create_simplex_tree(max_dimension=1)\n    st.persistence(persistence_dim_max=True)\n    finite_deaths = [float(b) for b, d in st.persistence_intervals_in_dimension(1) if math.isfinite(d)]\n    return min(finite_deaths) if finite_deaths else 0.0\n",
+    "test_harness": "dm = [[0.0, 0.4, 2.5], [0.4, 0.0, 2.1], [2.5, 2.1, 0.0]]\nassert abs(max_finite_h0_death(dm) - 2.1) < 1e-9\n"
+  },
+  {
+    "task_id": "ood5_gudhi_square_ring_h1",
+    "split": "test_ext",
+    "domain": "gudhi_topology",
+    "title": "GUDHI Vietoris-Rips H1 birth and death interval of a 4-site quantum ring",
+    "prompt": "Write `ring4_h1_interval(side_d, diag_d)` building the 4x4 distance matrix of a 4-site cycle (adjacent distance `side_d`, diagonal chord distance `diag_d > side_d`), computing Vietoris-Rips up to `max_dimension=2` with `persistence_dim_max=True`, and returning `(birth, death)` of the `H_1` loop.",
+    "reference_code": "def ring4_h1_interval(side_d: float, diag_d: float) -> tuple[float, float]:\n    import gudhi\n    dm = [\n        [0.0, side_d, diag_d, side_d],\n        [side_d, 0.0, side_d, diag_d],\n        [diag_d, side_d, 0.0, side_d],\n        [side_d, diag_d, side_d, 0.0],\n    ]\n    st = gudhi.RipsComplex(distance_matrix=dm, max_edge_length=diag_d + 1.0).create_simplex_tree(max_dimension=2)\n    st.persistence(persistence_dim_max=True)\n    bars = st.persistence_intervals_in_dimension(1)\n    assert len(bars) == 1\n    return (float(bars[0][0]), float(bars[0][1]))\n",
+    "wrong_code": "def ring4_h1_interval(side_d: float, diag_d: float) -> tuple[float, float]:\n    import gudhi\n    dm = [\n        [0.0, diag_d, side_d, diag_d],\n        [diag_d, 0.0, diag_d, side_d],\n        [side_d, diag_d, 0.0, diag_d],\n        [diag_d, side_d, diag_d, 0.0],\n    ]\n    st = gudhi.RipsComplex(distance_matrix=dm, max_edge_length=diag_d + 1.0).create_simplex_tree(max_dimension=1)\n    st.persistence(persistence_dim_max=False)\n    bars = st.persistence_intervals_in_dimension(0)\n    return (float(bars[0][0]), float(bars[0][1]))\n",
+    "test_harness": "b, d = ring4_h1_interval(1.0, 1.41421356)\nassert abs(b - 1.0) < 1e-7 and abs(d - 1.41421356) < 1e-7\n"
+  },
+  {
+    "task_id": "ood5_frank_disclination_charge_r7",
+    "split": "validation",
+    "domain": "gudhi_topology",
+    "title": "Topological Frank disclination charge audit on A2 5-7 defect dipole",
+    "prompt": "Write `audit_frank_dipole(coordinations)` given interior site coordination numbers `z_v` on a perturbed `A_2` patch (`q_v = 6 - z_v`), returning `(total_charge, n_pentagons, n_heptagons, is_neutral_57_dipole)` where `is_neutral_57_dipole` holds iff `total_charge == 0` and `n_pentagons == 1` and `n_heptagons == 1`.",
+    "reference_code": "def audit_frank_dipole(coordinations: list[int]) -> tuple[int, int, int, bool]:\n    charges = [6 - int(z) for z in coordinations]\n    total_q = sum(charges)\n    n_pent = sum(1 for z in coordinations if int(z) == 5)\n    n_hept = sum(1 for z in coordinations if int(z) == 7)\n    ok = (total_q == 0) and (n_pent == 1) and (n_hept == 1)\n    return (total_q, n_pent, n_hept, ok)\n",
+    "wrong_code": "def audit_frank_dipole(coordinations: list[int]) -> tuple[int, int, int, bool]:\n    charges = [4 - int(z) for z in coordinations]\n    total_q = sum(charges)\n    n_pent = sum(1 for z in coordinations if int(z) == 7)\n    n_hept = sum(1 for z in coordinations if int(z) == 5)\n    ok = (total_q == 0) or (n_pent == 1)\n    return (total_q, n_pent, n_hept, ok)\n",
+    "test_harness": "assert audit_frank_dipole([6, 6, 5, 7, 6]) == (0, 1, 1, True)\nassert audit_frank_dipole([6, 5, 6, 6])[3] is False\nassert audit_frank_dipole([6, 6, 6, 6])[3] is False\n"
+  },
+  {
+    "task_id": "ood5_aubry_andre_ipr_selfdual_r7",
+    "split": "test_ext",
+    "domain": "gudhi_topology",
+    "title": "Single-particle Aubry-Andre self-dual lambda = 2J ground-state IPR transition",
+    "prompt": "Write `aubry_andre_ground_ipr(n_sites, j_hop, lam)` building the 1D tight-binding Hamiltonian `H_{k,k+1} = H_{k+1,k} = -j_hop` and `H_{k,k} = lam * cos(2*pi*beta*k)` (`beta = (sqrt(5)-1)/2`), returning the ground-state Inverse Participation Ratio `sum_k |psi_k|^4`.",
+    "reference_code": "def aubry_andre_ground_ipr(n_sites: int, j_hop: float, lam: float) -> float:\n    import math\n    import numpy as np\n    beta = 0.5 * (math.sqrt(5.0) - 1.0)\n    h = np.zeros((n_sites, n_sites), dtype=float)\n    for k in range(n_sites):\n        h[k, k] = float(lam) * math.cos(2.0 * math.pi * beta * k)\n        if k + 1 < n_sites:\n            h[k, k + 1] = -float(j_hop)\n            h[k + 1, k] = -float(j_hop)\n    _, vecs = np.linalg.eigh(h)\n    gs = vecs[:, 0]\n    return float(np.sum(np.abs(gs) ** 4))\n",
+    "wrong_code": "def aubry_andre_ground_ipr(n_sites: int, j_hop: float, lam: float) -> float:\n    import math\n    import numpy as np\n    beta = 0.5 * (math.sqrt(4.0) - 1.0)\n    h = np.zeros((n_sites, n_sites), dtype=float)\n    for k in range(n_sites):\n        h[k, k] = float(j_hop) * math.cos(2.0 * math.pi * beta * k)\n        if k + 1 < n_sites:\n            h[k, k + 1] = -float(lam)\n            h[k + 1, k] = -float(lam)\n    _, vecs = np.linalg.eigh(h)\n    gs = vecs[:, 0]\n    return float(np.sum(np.abs(gs) ** 2))\n",
+    "test_harness": "ipr_ext = aubry_andre_ground_ipr(55, 1.0, 0.5)\nipr_loc = aubry_andre_ground_ipr(55, 1.0, 4.5)\nassert ipr_ext < 0.12 and ipr_loc > 0.45\n"
+  },
+  {
+    "task_id": "ood5_stim_422_css_detector_r3",
+    "split": "validation",
+    "domain": "stim_biased_qec",
+    "title": "Stim 1.16 [[4,2,2]] CSS error-detecting code MPP and DETECTOR circuit",
+    "prompt": "Write `stim_422_detect_z(p_z)` building a `stim.Circuit` that prepares the 4-qubit GHZ/[[4,2,2]] stabilizer state (`H 0`, `CX 0 1 0 2 0 3`, stabilized by `XXXX` and `ZZZZ`), injects `Z_ERROR(p_z) 0 1 2 3`, measures `MPP X0*X1*X2*X3` and `MPP Z0*Z1*Z2*Z3`, and declares `DETECTOR rec[-2]` and `DETECTOR rec[-1]`.",
+    "reference_code": "def stim_422_detect_z(p_z: float):\n    import stim\n    c = stim.Circuit()\n    c.append(\"H\", [0])\n    c.append(\"CX\", [0, 1, 0, 2, 0, 3])\n    if p_z > 0.0:\n        c.append(\"Z_ERROR\", [0, 1, 2, 3], float(p_z))\n    c.append_from_stim_program_text(\"MPP X0*X1*X2*X3\\nMPP Z0*Z1*Z2*Z3\\nDETECTOR rec[-2]\\nDETECTOR rec[-1]\\n\")\n    return c\n",
+    "wrong_code": "def stim_422_detect_z(p_z: float):\n    import stim\n    c = stim.Circuit()\n    c.append(\"H\", [0, 1, 2, 3])\n    c.append(\"CX\", [0, 1, 2, 3])\n    if p_z > 0.0:\n        c.append(\"X_ERROR\", [0, 1, 2, 3], float(p_z))\n    c.append_from_stim_program_text(\"MPP X0*X1*X2*X3\\nMPP Z0*Z1*Z2*Z3\\nDETECTOR rec[-2]\\nDETECTOR rec[-1]\\n\")\n    return c\n",
+    "test_harness": "import numpy as np\nc0 = stim_422_detect_z(0.0)\ns0 = c0.compile_detector_sampler().sample(64)\nassert int(np.sum(s0)) == 0\nc1 = stim_422_detect_z(0.15)\ns1 = c1.compile_detector_sampler().sample(512)\nassert int(np.sum(s1[:, 0])) > 40 and int(np.sum(s1[:, 1])) == 0\n"
+  },
+  {
+    "task_id": "ood5_stim_spacetime_rep_cat_r5",
+    "split": "test_ext",
+    "domain": "stim_biased_qec",
+    "title": "Two-round Stim repetition-cat circuit with space-time difference DETECTOR",
+    "prompt": "Write `stim_rep3_two_round(p_z)` building a 2-round X-basis 3-data-qubit (`0,1,2`) + 2-ancilla (`3,4`) `stim.Circuit`: initialize data with `RX 0 1 2`, in each round run `RX 3 4`, `CX 3 0 3 1 4 1 4 2`, `Z_ERROR(p_z) 0 1 2`, `MX 3 4`, with round-1 detectors `rec[-2], rec[-1]` and round-2 difference detectors `DETECTOR rec[-2] rec[-4]` and `DETECTOR rec[-1] rec[-3]`.",
+    "reference_code": "def stim_rep3_two_round(p_z: float):\n    import stim\n    c = stim.Circuit()\n    c.append(\"RX\", [0, 1, 2])\n    for rnd in range(2):\n        c.append(\"RX\", [3, 4])\n        c.append(\"CX\", [3, 0, 3, 1, 4, 1, 4, 2])\n        if p_z > 0.0:\n            c.append(\"Z_ERROR\", [0, 1, 2], float(p_z))\n        c.append(\"MX\", [3, 4])\n        if rnd == 0:\n            c.append_from_stim_program_text(\"DETECTOR rec[-2]\\nDETECTOR rec[-1]\\n\")\n        else:\n            c.append_from_stim_program_text(\"DETECTOR rec[-2] rec[-4]\\nDETECTOR rec[-1] rec[-3]\\n\")\n    return c\n",
+    "wrong_code": "def stim_rep3_two_round(p_z: float):\n    import stim\n    c = stim.Circuit()\n    c.append(\"RZ\", [0, 1, 2])\n    for rnd in range(2):\n        c.append(\"RZ\", [3, 4])\n        c.append(\"CX\", [0, 3, 1, 3, 1, 4, 2, 4])\n        if p_z > 0.0:\n            c.append(\"Z_ERROR\", [0, 1, 2], float(p_z))\n        c.append(\"MZ\", [3, 4])\n        if rnd == 0:\n            c.append_from_stim_program_text(\"DETECTOR rec[-2]\\nDETECTOR rec[-1]\\n\")\n        else:\n            c.append_from_stim_program_text(\"DETECTOR rec[-2] rec[-4]\\nDETECTOR rec[-1] rec[-3]\\n\")\n    return c\n",
+    "test_harness": "import numpy as np\ns0 = stim_rep3_two_round(0.0).compile_detector_sampler().sample(64)\nassert int(np.sum(s0)) == 0\ndem = stim_rep3_two_round(0.05).detector_error_model()\nassert dem.num_detectors == 4 and dem.num_errors >= 3\n"
+  },
+  {
+    "task_id": "ood5_stim_steane_commutation",
+    "split": "validation",
+    "domain": "stim_biased_qec",
+    "title": "Stim PauliString CSS commutation verifier on Steane [[7,1,3]] generators",
+    "prompt": "Write `verify_css_pauli_commutation(h_rows)` taking binary parity rows (list of 0/1 lists of length `n`), building `stim.PauliString` X-generators and Z-generators, and returning `True` iff all X-generators commute with all Z-generators (`gx.commutes(gz)`).",
+    "reference_code": "def verify_css_pauli_commutation(h_rows: list[list[int]]) -> bool:\n    import stim\n    x_gens = [stim.PauliString(\"\".join(\"X\" if b else \"_\" for b in row)) for row in h_rows]\n    z_gens = [stim.PauliString(\"\".join(\"Z\" if b else \"_\" for b in row)) for row in h_rows]\n    for gx in x_gens:\n        for gz in z_gens:\n            if not gx.commutes(gz):\n                return False\n    return True\n",
+    "wrong_code": "def verify_css_pauli_commutation(h_rows: list[list[int]]) -> bool:\n    import stim\n    x_gens = [stim.PauliString(\"\".join(\"X\" if b else \"Z\" for b in row)) for row in h_rows]\n    z_gens = [stim.PauliString(\"\".join(\"Z\" if b else \"X\" for b in row)) for row in h_rows]\n    for gx in x_gens:\n        for gz in z_gens:\n            if gx.commutes(gz):\n                return False\n    return True\n",
+    "test_harness": "steane = [[1,0,0,1,1,0,1],[0,1,0,1,0,1,1],[0,0,1,0,1,1,1]]\nbad = [[1,1,0],[0,1,1]]\nassert verify_css_pauli_commutation(steane) is True\nassert verify_css_pauli_commutation(bad) is False\n"
+  },
+  {
+    "task_id": "ood5_stim_biased_logical_obs_r1",
+    "split": "test_ext",
+    "domain": "stim_biased_qec",
+    "title": "Stim logical X observable flip probability under physical Z_ERROR on 3-cat code",
+    "prompt": "Write `rep3_majority_logical_error(p_z, shots=4000, seed=7)` building a noiseless `RX 0 1 2`, `Z_ERROR(p_z) 0 1 2`, `MX 0 1 2` `stim.Circuit`, decoding by 3-bit majority vote on the sampled `MX` bits, and returning empirical logical failure rate.",
+    "reference_code": "def rep3_majority_logical_error(p_z: float, shots: int = 4000, seed: int = 7) -> float:\n    import numpy as np\n    import stim\n    c = stim.Circuit()\n    c.append(\"RX\", [0, 1, 2])\n    if p_z > 0.0:\n        c.append(\"Z_ERROR\", [0, 1, 2], float(p_z))\n    c.append(\"MX\", [0, 1, 2])\n    samples = c.compile_sampler(seed=seed).sample(shots)\n    failures = np.sum(samples, axis=1) >= 2\n    return float(np.mean(failures))\n",
+    "wrong_code": "def rep3_majority_logical_error(p_z: float, shots: int = 4000, seed: int = 7) -> float:\n    import numpy as np\n    import stim\n    c = stim.Circuit()\n    c.append(\"RX\", [0, 1, 2])\n    if p_z > 0.0:\n        c.append(\"X_ERROR\", [0, 1, 2], float(p_z))\n    c.append(\"MX\", [0, 1, 2])\n    samples = c.compile_sampler(seed=seed).sample(shots)\n    failures = np.sum(samples, axis=1) >= 1\n    return float(np.mean(failures))\n",
+    "test_harness": "p = 0.10\ntheory = 3 * (p ** 2) * (1 - p) + (p ** 3)\nemp = rep3_majority_logical_error(p, shots=8000, seed=11)\nassert abs(emp - theory) < 0.012\n"
+  },
+  {
+    "task_id": "ood5_arb_certified_floor_prune",
+    "split": "validation",
+    "domain": "arb_bridge",
+    "title": "256-bit Arb zero-false-rejection energy-floor branch pruner (QC-BRIDGE-1)",
+    "prompt": "Write `arb_prune_below_floor(h_hats, e_floor, eps)` using `flint.arb` (`ctx.prec = 256`) to return a list of booleans where `True` means the branch is certifiably non-physical (`arb(h_hat, eps) < arb(e_floor)`).",
+    "reference_code": "def arb_prune_below_floor(h_hats: list[float], e_floor: float, eps: float) -> list[bool]:\n    from flint import arb, ctx\n    ctx.prec = 256\n    floor_b = arb(str(e_floor))\n    rad_s = str(eps)\n    out: list[bool] = []\n    for val in h_hats:\n        ball = arb(str(val), rad_s)\n        out.append(bool(ball < floor_b))\n    return out\n",
+    "wrong_code": "def arb_prune_below_floor(h_hats: list[float], e_floor: float, eps: float) -> list[bool]:\n    from flint import arb, ctx\n    ctx.prec = 256\n    floor_b = arb(str(e_floor))\n    rad_s = str(eps / 10.0)\n    out: list[bool] = []\n    for val in h_hats:\n        ball = arb(str(val), rad_s)\n        out.append(bool(ball > floor_b))\n    return out\n",
+    "test_harness": "res = arb_prune_below_floor([-2.35, -2.08, -2.00, -1.50], -2.0, 0.15)\nassert res == [True, False, False, False]\n"
+  },
+  {
+    "task_id": "ood5_arb_kraus_cptp_audit",
+    "split": "test_ext",
+    "domain": "arb_bridge",
+    "title": "256-bit acb_mat ball-arithmetic CPTP completeness audit for amplitude damping",
+    "prompt": "Write `arb_verify_amp_damping_cptp(gamma_str)` constructing `K_0 = [[1, 0], [0, sqrt(1-g)]]` and `K_1 = [[0, sqrt(g)], [0, 0]]` in 256-bit `flint.acb_mat` and returning `True` iff every entry of `K_0^H K_0 + K_1^H K_1 - I_2` contains `0`.",
+    "reference_code": "def arb_verify_amp_damping_cptp(gamma_str: str) -> bool:\n    from flint import acb, acb_mat, arb, ctx\n    ctx.prec = 256\n    g = arb(gamma_str)\n    s0 = acb((arb(1) - g).sqrt())\n    s1 = acb(g.sqrt())\n    k0 = acb_mat([[acb(1), acb(0)], [acb(0), s0]])\n    k1 = acb_mat([[acb(0), s1], [acb(0), acb(0)]])\n    diff = k0.conjugate().transpose() * k0 + k1.conjugate().transpose() * k1 - acb_mat([[1, 0], [0, 1]])\n    return all(acb(0) in diff[r, c] for r in range(2) for c in range(2))\n",
+    "wrong_code": "def arb_verify_amp_damping_cptp(gamma_str: str) -> bool:\n    from flint import acb, acb_mat, arb, ctx\n    ctx.prec = 256\n    g = arb(gamma_str)\n    s0 = acb(arb(1) - g)\n    s1 = acb(g)\n    k0 = acb_mat([[acb(1), acb(0)], [acb(0), s0]])\n    k1 = acb_mat([[acb(0), s1], [acb(0), acb(0)]])\n    diff = k0.conjugate().transpose() * k0 + k1.conjugate().transpose() * k1 - acb_mat([[1, 0], [0, 1]])\n    return all(acb(0) in diff[r, c] for r in range(2) for c in range(2))\n",
+    "test_harness": "assert arb_verify_amp_damping_cptp(\"0.25\") is True\nassert arb_verify_amp_damping_cptp(\"0.73\") is True\n"
+  },
+  {
+    "task_id": "ood5_dirichlet_mobius_defect",
+    "split": "validation",
+    "domain": "arb_bridge",
+    "title": "Exact Fraction Dirichlet inverse and coprime multiplicativity defect (Frustration Mobius)",
+    "prompt": "Write `dirichlet_mobius_defect_2_3(a1, a2, a3, a6)` using `fractions.Fraction` (`a1 == 1`) to compute the Dirichlet inverse values `(mu1, mu2, mu3, mu6)` of `[0, 1, a2, a3, 0, 0, a6]` on divisors of `6`, returning `(float(mu2), float(mu3), float(mu6), float(abs(mu6 - mu2 * mu3)))`.",
+    "reference_code": "def dirichlet_mobius_defect_2_3(a1: int, a2: int, a3: int, a6: int) -> tuple[float, float, float, float]:\n    from fractions import Fraction\n    if a1 != 1:\n        raise ValueError(\"a1 must equal 1\")\n    mu1 = Fraction(1, 1)\n    mu2 = -Fraction(a2, 1) * mu1\n    mu3 = -Fraction(a3, 1) * mu1\n    mu6 = -(Fraction(a2, 1) * mu3 + Fraction(a3, 1) * mu2 + Fraction(a6, 1) * mu1)\n    return (float(mu2), float(mu3), float(mu6), float(abs(mu6 - mu2 * mu3)))\n",
+    "wrong_code": "def dirichlet_mobius_defect_2_3(a1: int, a2: int, a3: int, a6: int) -> tuple[float, float, float, float]:\n    from fractions import Fraction\n    if a1 != 1:\n        raise ValueError(\"a1 must equal 1\")\n    mu1 = Fraction(1, 1)\n    mu2 = +Fraction(a2, 1) * mu1\n    mu3 = +Fraction(a3, 1) * mu1\n    mu6 = -(Fraction(a2, 1) * mu3 + Fraction(a3, 1) * mu2 + Fraction(a6, 1) * mu1)\n    return (float(mu2), float(mu3), float(mu6), float(abs(mu6 - mu2 * mu3)))\n",
+    "test_harness": "assert dirichlet_mobius_defect_2_3(1, 9, 28, 252) == (-9.0, -28.0, 252.0, 0.0)\nassert dirichlet_mobius_defect_2_3(1, 9, 28, 250) == (-9.0, -28.0, 254.0, 2.0)\n"
+  },
+  {
+    "task_id": "ood5_e8_lipschitz_cell_bound_r2",
+    "split": "test_ext",
+    "domain": "arb_bridge",
+    "title": "Certified s*E8 Voronoi covering-radius trajectory bound L^t * (2*s)",
+    "prompt": "Write `verify_e8_cell_trajectory_bound(dists_t, scale_s, lip_l)` where `dists_t[t]` (`t = 0..T`) is the Euclidean distance at step `t` between two trajectories starting in the same `s * E_8` Voronoi cell (`R_cov(E_8) = 1`), returning `True` iff `dists_t[t] <= (lip_l ** t) * (2.0 * scale_s) + 1e-12` for all `t`.",
+    "reference_code": "def verify_e8_cell_trajectory_bound(dists_t: list[float], scale_s: float, lip_l: float) -> bool:\n    two_s = 2.0 * float(scale_s)\n    for t, dt in enumerate(dists_t):\n        bound = (float(lip_l) ** t) * two_s\n        if float(dt) > bound + 1e-12:\n            return False\n    return True\n",
+    "wrong_code": "def verify_e8_cell_trajectory_bound(dists_t: list[float], scale_s: float, lip_l: float) -> bool:\n    two_s = 0.5 * float(scale_s)\n    for t, dt in enumerate(dists_t):\n        bound = (float(lip_l) ** (t + 1)) * two_s\n        if float(dt) < bound - 1e-12:\n            return False\n    return True\n",
+    "test_harness": "assert verify_e8_cell_trajectory_bound([0.42, 0.38, 0.35], 0.25, 0.92) is True\nassert verify_e8_cell_trajectory_bound([0.40, 0.68], 0.25, 1.0) is False\n"
+  }
+]

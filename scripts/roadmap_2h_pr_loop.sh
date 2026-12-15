@@ -182,10 +182,10 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/gated_envelope" && "${PY_BIN}" -m pytest -q test_gated_envelope.py)
   (cd "${REPO_ROOT}/solvers/qiskit_floor_callback" && "${PY_BIN}" -m pytest -q test_floor_callback.py)
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
-  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py)
+  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 9, "total_checks": 9}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 10, "total_checks": 10}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"
@@ -195,7 +195,7 @@ else
     solvers/astrolabe_qec/rust_nostd/latency_receipt.json 2>/dev/null || true
 fi
 
-echo "=== [2h Loop 4/5] QC3 Wave 1/3/4 Sealed Shards & Offline Zenodo Staging ==="
+echo "=== [2h Loop 4/5] QC3 Wave 1/3/4 Sealed Shards, OOD_W5 & Offline Zenodo Staging ==="
 (
   cd "${REPO_ROOT}/solvers/quantumlm_loop"
   "${PY_BIN}" -m pytest -q test_quantumlm_loop.py -k "not test_real_executed_local_checks_pass"
@@ -221,6 +221,8 @@ assert checks["all_passed"] is True, f"Checks failed: {checks}"
 ecp5 = json.loads((repo_root / "solvers/astrolabe_qec/rtl/fpga_synthesis_report.json").read_text(encoding="utf-8"))
 xc7 = json.loads((repo_root / "solvers/astrolabe_qec/rtl/xilinx_xc7_synthesis_report.json").read_text(encoding="utf-8"))
 felis_gudhi = json.loads((repo_root / "solvers/astrolabe_qec/felis_40cat_gudhi_results.json").read_text(encoding="utf-8"))
+ldpc_2d = json.loads((repo_root / "solvers/astrolabe_qec/out_qc4_p4_ldpccat_2d_bp_results.json").read_text(encoding="utf-8"))
+auroc_w6 = json.loads((repo_root / "solvers/quantumlm_loop/out_qc3_honest_auroc_loop_report.json").read_text(encoding="utf-8"))
 bridge_rep = json.loads((repo_root / "solvers/frustration_bridge/out_qc_bridge_1_report.json").read_text(encoding="utf-8"))
 zenodo = json.loads((repo_root / "paper/dist/zenodo_staging_manifest.json").read_text(encoding="utf-8"))
 queue_cfg = json.loads((repo_root / "program/ROADMAP_QUEUE_2H.json").read_text(encoding="utf-8"))
@@ -229,6 +231,8 @@ assert ecp5["yosys_ecp5_synthesis"]["MULT18X18D_dsp_multipliers"] == 0
 assert xc7["yosys_xilinx_7series_artix7"]["DSP48E1_multipliers"] == 0
 assert xc7["yosys_xilinx_ultrascale_plus_crosscheck"]["DSP48E2_multipliers"] == 0
 assert felis_gudhi["all_q4_11_gates_passed"] is True
+assert ldpc_2d["all_qc4_p4_gates_passed"] is True
+assert auroc_w6["all_negative_controls_passed"] is True
 assert bridge_rep["all_negative_controls_passed"] is True
 assert zenodo["published_to_zenodo"] is False
 

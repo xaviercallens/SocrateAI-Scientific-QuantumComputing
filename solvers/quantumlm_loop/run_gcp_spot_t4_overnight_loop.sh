@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+# solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh
+# Turnkey Cost-Optimized (< $1.00 typical, hard-refused >= $12.00 << 15 EUR / $15)
+# Ephemeral GCP Spot NVIDIA T4 Overnight Training & Auto-Deletion Launcher (`QC3-T4-Q1`).
+#
+# Triple Cost & Auto-Stop Protection (`AGENTS.md` Rule 9 & Rule 10):
+#   1. Hard pre-flight budget fuse (`NC-GCP-01`): computes worst-case Spot T4 + 50 GB disk spend
+#      before any `gcloud` call and aborts (`exit 2`) if `--max-hours` or `--max-usd` could exceed $12.00.
+#   2. VM-side kernel shutdown timer (`sudo shutdown -P +<MAX_MIN+10>`) armed at VM creation +
+#      `--provisioning-model=SPOT --instance-termination-action=DELETE --boot-disk-auto-delete`,
+#      so EVEN IF SSH / local controller disconnects overnight, the VM deletes itself automatically
+#      with $0.00 lingering compute or SSD storage charges.
+#   3. Controller `EXIT / INT / TERM` trap (`gcloud compute instances delete --quiet`) +
+#      `scripts/vm_autostop_guard.sh` wrapper.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+
+DEFAULT_VENV_PY="/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/699a246b-0081-4e91-a444-5e940da4e0c4/scratch/qc_venv/bin/python"
+if [[ -n "${SOCRATE_PYTHON:-}" && -x "${SOCRATE_PYTHON}" ]]; then
+  PY_BIN="${SOCRATE_PYTHON}"
+elif [[ -x "${DEFAULT_VENV_PY}" ]]; then
+  PY_BIN="${DEFAULT_VENV_PY}"
+else
+  PY_BIN="python3"
+fi
+
+PROJECT_ID="${GCP_PROJECT_ID:-}"
+MAX_HOURS="2.5"
+MAX_USD="3.00"
+MAX_CYCLES="3"
+DRY_RUN_SMOKE="0"
+ZONES=("us-central1-a" "us-central1-b" "us-east1-d" "europe-west4-a" "europe-west1-b")
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --project)
+      PROJECT_ID="$2"
+      shift 2
+      ;;
+    --max-hours)
+      MAX_HOURS="$2"
+      shift 2
+      ;;
+    --max-usd)
+      MAX_USD="$2"
+      shift 2
+      ;;
+    --max-cycles)
+      MAX_CYCLES="$2"
+      shift 2
+      ;;
+    --dry-run-smoke)
+      DRY_RUN_SMOKE="1"
+      shift
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 2
+      ;;
+  esac
+done
+
+echo "=== [Spot T4 1/4] Pre-Flight Budget Fuse (< \$12.00 << 15 EUR / \$15) & CPU Smoke Check ==="
+"${PY_BIN}" "${SCRIPT_DIR}/train_ker_v0_t4_overnight.py" \
+  --dry-run-cpu-smoke \
+  --max-hours "${MAX_HOURS}" \
+  --max-usd "${MAX_USD}" \
+  --max-cycles "${MAX_CYCLES}" > /tmp/t4_preflight_smoke.json
+
+EST_USD="$("${PY_BIN}" -c 'import json; r=json.load(open("/tmp/t4_preflight_smoke.json")); print(r["budget_fuse"]["estimated_worst_case_usd"])')"
+echo "[Spot T4] Pre-flight smoke PASS — estimated worst-case Spot T4 spend: \$${EST_USD} USD (cap \$${MAX_USD} <= \$12.00)."
+
+if [[ "${DRY_RUN_SMOKE}" == "1" ]]; then
+  echo "[Spot T4] --dry-run-smoke requested; stopping cleanly before cloud VM provisioning."
+  exit 0
+fi
+
+echo "=== [Spot T4 2/4] Verifying Google Cloud Authentication ==="
+if ! GCLOUD_AUTH_OUT="$(gcloud auth list 2>&1)"; then
+  echo "================================================================================" >&2
+  echo "[Spot T4 BLOCKED ON GCLOUD AUTH] gcloud returned:" >&2
+  echo "${GCLOUD_AUTH_OUT}" >&2
+  echo "--------------------------------------------------------------------------------" >&2
+  echo "Action requise (1 clic) :" >&2
+  echo "  1. Dans Antigravity : Settings > Environment > Connect Google Cloud (compte Google personnel)" >&2
+  echo "     OU lancez depuis votre terminal authentifié :" >&2
+  echo "     cd ~/xdev/SocrateAI-Scientific-QuantumComputing && ./solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh --project <VOTRE_GCP_PROJECT_ID>" >&2
+  echo "================================================================================" >&2
+  exit 3
+fi
+
+if [[ -z "${PROJECT_ID}" ]]; then
+  PROJECT_ID="$(gcloud config get-value project 2>/dev/null || true)"
+fi
+if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
+  echo "ERROR: Pass --project <GCP_PROJECT_ID> or set GCP_PROJECT_ID." >&2
+  exit 2
+fi
+
+VM_NAME="socrate-jepa-qlm-spot-t4-$(date -u +%Y%m%d-%H%M%S)"
+CHOSEN_ZONE=""
+MAX_MINUTES="$("${PY_BIN}" -c "import math; print(int(math.ceil(float('${MAX_HOURS}') * 60.0)) + 10)")"
+
+cleanup_spot_vm() {
+  local rc=$?
+  if [[ -n "${CHOSEN_ZONE}" ]]; then
+    echo "[Spot T4 Auto-Delete Trap] Deleting ephemeral Spot T4 VM ${VM_NAME} in ${CHOSEN_ZONE} (rc=${rc})..."
+    gcloud compute instances delete "${VM_NAME}" \
+      --project="${PROJECT_ID}" \
+      --zone="${CHOSEN_ZONE}" \
+      --quiet || true
+  fi
+}
+trap cleanup_spot_vm EXIT INT TERM
+
+echo "=== [Spot T4 3/4] Provisioning Ephemeral Spot n1-standard-4 + 1x T4 (Auto-Delete Fuse ${MAX_MINUTES} min) ==="
+for z in "${ZONES[@]}"; do
+  echo "[Spot T4] Trying zone ${z}..."
+  if gcloud compute instances create "${VM_NAME}" \
+      --project="${PROJECT_ID}" \
+      --zone="${z}" \
+      --machine-type="n1-standard-4" \
+      --accelerator="type=nvidia-tesla-t4,count=1" \
+      --provisioning-model=SPOT \
+      --instance-termination-action=DELETE \
+      --maintenance-policy=TERMINATE \
+      --image-family="pytorch-2-4-cu124-ubuntu-2204-nvidia-550" \
+      --image-project="deeplearning-platform-release" \
+      --boot-disk-size="50GB" \
+      --boot-disk-type="pd-balanced" \
+      --boot-disk-auto-delete \
+      --metadata="install-nvidia-driver=True,startup-script=#!/bin/bash
+shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &" ; then
+    CHOSEN_ZONE="${z}"
+    break
+  fi
+done
+
+if [[ -z "${CHOSEN_ZONE}" ]]; then
+  echo "ERROR: Could not allocate Spot T4 across candidate zones (${ZONES[*]})." >&2
+  exit 4
+fi
+
+echo "=== [Spot T4 4/4] Uploading Verified Shards, Running Overnight ker(V_0) Loop & Fetching Receipt ==="
+for _attempt in $(seq 1 18); do
+  if gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}" --command="nvidia-smi" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 10
+done
+
+TAR_BUNDLE="/tmp/${VM_NAME}_payload.tar.gz"
+tar -czf "${TAR_BUNDLE}" -C "${REPO_ROOT}" \
+  scripts/vm_autostop_guard.sh \
+  solvers/quantumlm_loop
+
+gcloud compute scp "${TAR_BUNDLE}" "${VM_NAME}:/tmp/payload.tar.gz" \
+  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+
+gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}" --command="
+  set -euo pipefail
+  mkdir -p ~/qc_run && tar -xzf /tmp/payload.tar.gz -C ~/qc_run
+  python3 -m pip install --quiet bitsandbytes transformers accelerate scipy
+  cd ~/qc_run
+  ./scripts/vm_autostop_guard.sh --role gpu --dry-run --receipt ~/qc_run/gpu_autostop_receipt.json -- \
+    python3 solvers/quantumlm_loop/train_ker_v0_t4_overnight.py \
+      --max-hours '${MAX_HOURS}' \
+      --max-usd '${MAX_USD}' \
+      --max-cycles '${MAX_CYCLES}' \
+      --out-dir ~/qc_run/t4_artifacts
+"
+
+mkdir -p "${SCRIPT_DIR}/t4_artifacts"
+gcloud compute scp --recurse "${VM_NAME}:~/qc_run/t4_artifacts/*" "${SCRIPT_DIR}/t4_artifacts/" \
+  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+gcloud compute scp "${VM_NAME}:~/qc_run/gpu_autostop_receipt.json" "${SCRIPT_DIR}/t4_artifacts/gpu_autostop_receipt.json" \
+  --project="${PROJECT_ID}" --zone="${CHOSEN_ZONE}"
+
+echo "[Spot T4] Artifacts fetched to ${SCRIPT_DIR}/t4_artifacts/. Triggering immediate VM deletion via EXIT trap."
