@@ -5,7 +5,8 @@
   ],
   "cadence": "0 */2 * * *",
   "completed_slices": [
-    "QC4-P3"
+    "QC4-P3",
+    "QC-BRIDGE-1"
   ],
   "next_local_slice": {
     "acceptance_gate": "cargo test --release + Felis 5x8 2D parity-check benchmark beating 1-bit hard BP + negative control (shuffled parity graph) + independent T1-Verifier audit",

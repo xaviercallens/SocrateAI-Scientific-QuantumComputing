@@ -154,6 +154,6 @@ def test_real_executed_local_checks_pass() -> None:
     res = run_real_executed_local_checks()
     assert res["replaces_legacy_static_dir_presence"] is True
     assert res["all_passed"] is True
-    assert res["passed_checks"] == 10
-    assert res["total_checks"] == 10
+    assert res["passed_checks"] == 11
+    assert res["total_checks"] == 11
     assert res["honest_local_pass_rate"] == 1.0

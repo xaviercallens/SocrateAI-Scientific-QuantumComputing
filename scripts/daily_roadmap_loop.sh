@@ -20,6 +20,8 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 DAILY_DIR="${REPO_ROOT}/verification/daily"
 DATE_UTC="$(date -u +%Y-%m-%d)"
 
+bash "${SCRIPT_DIR}/ensure_xdev_folder.sh" >/dev/null 2>&1 || true
+
 export PATH="/home/antigravity/.elan/bin:/opt/cargo/bin:${PATH}"
 export CUDA_VISIBLE_DEVICES=""
 

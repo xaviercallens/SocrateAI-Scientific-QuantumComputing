@@ -16,6 +16,16 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-BRIDGE-1",
+      "milestones": ["QB-01", "QB-02", "QB-03", "QB-04"],
+      "title": "Epistemic & Arithmetic Frustration Bridge (A2, D4, E8, Leech & 24 Niemeier), Frustration Mobius Defect, Certified Quantum Branch Pruning & Astrolabe-QEC E8 Trajectory Grouping",
+      "prereg_file": "prereg/QC-BRIDGE-1.json",
+      "prereg_tag": "prereg/qc-bridge-1",
+      "branch": "wave5/qc-bridge-1-frustration-vector-and-pruning",
+      "human_gate_required": null,
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC4-P4",
       "milestones": ["Q4-12"],
       "title": "2D LDPC-Cat Cellular/Belief-Propagation + Astrolabe-Cat-LLR Hybrid Pre-Decoder on 5x8 Felis Physical-Cat Grid (CPU-Only)",

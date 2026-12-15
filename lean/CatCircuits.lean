@@ -4,3 +4,4 @@ import CatCircuits.QuantumFrustration_Piste3_E8_QEC
 import CatCircuits.AstrolabeQEC_Temporal8_E8
 import CatCircuits.A2TriangleBracket
 import CatCircuits.SteaneSoftCapacity
+import CatCircuits.FrustrationBridgePruning

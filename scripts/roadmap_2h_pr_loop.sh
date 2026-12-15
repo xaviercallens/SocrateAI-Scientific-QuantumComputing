@@ -25,6 +25,8 @@ LOOP_DIR="${REPO_ROOT}/verification/loop_2h"
 TS_UTC="$(date -u +%Y-%m-%dT%H-%MZ)"
 DATE_UTC="$(date -u +%Y-%m-%d)"
 
+bash "${SCRIPT_DIR}/ensure_xdev_folder.sh" >/dev/null 2>&1 || true
+
 export PATH="/home/antigravity/.elan/bin:/opt/cargo/bin:${PATH}"
 export CUDA_VISIBLE_DEVICES=""
 export OPENBLAS_NUM_THREADS="1"
@@ -122,14 +124,15 @@ if [[ "${SOCRATE_2H_INNER:-0}" != "1" ]]; then
     -- "$0" "${EXTRA_ARGS[@]}"
 fi
 
-echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 4-Module Statement-Lock Gate ==="
+echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 5-Module Statement-Lock Gate ==="
 python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/sorry_grep.py" "${REPO_ROOT}/lean"
 if command -v lean >/dev/null 2>&1; then
   LEAN_PROJECT_ROOT="${REPO_ROOT}/lean" python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/statement_lock.py" --check \
     "${REPO_ROOT}/lean/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean" \
     "${REPO_ROOT}/lean/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
     "${REPO_ROOT}/lean/CatCircuits/A2TriangleBracket.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/SteaneSoftCapacity.lean"
+    "${REPO_ROOT}/lean/CatCircuits/SteaneSoftCapacity.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/FrustrationBridgePruning.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
@@ -180,8 +183,9 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/qiskit_floor_callback" && "${PY_BIN}" -m pytest -q test_floor_callback.py)
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
   (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py)
+  (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 8, "total_checks": 8}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 9, "total_checks": 9}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"
@@ -217,6 +221,7 @@ assert checks["all_passed"] is True, f"Checks failed: {checks}"
 ecp5 = json.loads((repo_root / "solvers/astrolabe_qec/rtl/fpga_synthesis_report.json").read_text(encoding="utf-8"))
 xc7 = json.loads((repo_root / "solvers/astrolabe_qec/rtl/xilinx_xc7_synthesis_report.json").read_text(encoding="utf-8"))
 felis_gudhi = json.loads((repo_root / "solvers/astrolabe_qec/felis_40cat_gudhi_results.json").read_text(encoding="utf-8"))
+bridge_rep = json.loads((repo_root / "solvers/frustration_bridge/out_qc_bridge_1_report.json").read_text(encoding="utf-8"))
 zenodo = json.loads((repo_root / "paper/dist/zenodo_staging_manifest.json").read_text(encoding="utf-8"))
 queue_cfg = json.loads((repo_root / "program/ROADMAP_QUEUE_2H.json").read_text(encoding="utf-8"))
 
@@ -224,6 +229,7 @@ assert ecp5["yosys_ecp5_synthesis"]["MULT18X18D_dsp_multipliers"] == 0
 assert xc7["yosys_xilinx_7series_artix7"]["DSP48E1_multipliers"] == 0
 assert xc7["yosys_xilinx_ultrascale_plus_crosscheck"]["DSP48E2_multipliers"] == 0
 assert felis_gudhi["all_q4_11_gates_passed"] is True
+assert bridge_rep["all_negative_controls_passed"] is True
 assert zenodo["published_to_zenodo"] is False
 
 completed_slices = [s["slice_id"] for s in queue_cfg["slices"] if s["status"] == "completed_in_pr"]
