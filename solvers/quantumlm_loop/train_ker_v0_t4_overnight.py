@@ -492,11 +492,17 @@ def main() -> int:
         action="store_true",
         help="Run deterministic CPU smoke test verifying budget fuses, shard SHA-256, ker(V_0) math & honest AUROC",
     )
+    parser.add_argument(
+        "--smoke-receipt-out",
+        type=Path,
+        default=DEFAULT_RECEIPT_PATH,
+        help="Output path for CPU smoke receipt JSON",
+    )
     args = parser.parse_args()
 
     if args.dry_run_cpu_smoke:
         rec = run_dry_run_cpu_smoke(args.max_hours, args.max_usd, args.max_cycles)
-        DEFAULT_RECEIPT_PATH.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+        args.smoke_receipt_out.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(rec, indent=2))
         return 0
 

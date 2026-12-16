@@ -71,9 +71,10 @@ done
 echo "=== [Spot T4 1/4] Pre-Flight Budget Fuse (< \$12.00 << 15 EUR / \$15) & CPU Smoke Check ==="
 "${PY_BIN}" "${SCRIPT_DIR}/train_ker_v0_t4_overnight.py" \
   --dry-run-cpu-smoke \
+  --smoke-receipt-out /tmp/t4_preflight_smoke.json \
   --max-hours "${MAX_HOURS}" \
   --max-usd "${MAX_USD}" \
-  --max-cycles "${MAX_CYCLES}" > /tmp/t4_preflight_smoke.json
+  --max-cycles "${MAX_CYCLES}" > /dev/null
 
 EST_USD="$("${PY_BIN}" -c 'import json; r=json.load(open("/tmp/t4_preflight_smoke.json")); print(r["budget_fuse"]["estimated_worst_case_usd"])')"
 echo "[Spot T4] Pre-flight smoke PASS — target project: ${PROJECT_ID}, worst-case Spot T4 spend: \$${EST_USD} USD (cap \$${MAX_USD} <= \$12.00)."
