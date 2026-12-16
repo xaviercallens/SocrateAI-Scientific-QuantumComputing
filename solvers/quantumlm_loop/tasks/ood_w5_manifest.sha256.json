@@ -1,0 +1,29 @@
+{
+  "milestone": "Q3-08",
+  "catalog_file": "ood_w5_tasks.json",
+  "catalog_sha256": "a4942dcbb4fd0e955c02314c1ef26ebf049cb92bfbbec4aea6e67f8ccdf63ceb",
+  "total_tasks": 16,
+  "splits": {
+    "train": 0,
+    "validation": 8,
+    "test_ext": 8
+  },
+  "oracle_passes": 16,
+  "oracle_hard_negative_rejections": 16,
+  "length_confounding_audit": {
+    "auroc_char_length": 0.501953,
+    "auroc_line_count": 0.505859,
+    "auroc_token_count": 0.503906,
+    "max_allowed_deviation_from_0_50": 0.08,
+    "length_deconfounded": true
+  },
+  "leakage_audit": {
+    "max_similarity_vs_historical_test": 0.5436,
+    "max_similarity_vs_amendment_q1": 0.5304,
+    "max_similarity_vs_wave3_wave4": 0.4131,
+    "max_similarity_any_ood_pair": 0.4856,
+    "threshold": 0.85
+  },
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0
+}

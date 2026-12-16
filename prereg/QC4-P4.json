@@ -1,0 +1,27 @@
+{
+  "experiment_id": "QC4-P4",
+  "title": "Wave 6 — 2D LDPC-Cat Cellular/Min-Sum Belief-Propagation + Zero-Multiplier Astrolabe-Cat-LLR Hybrid Decoder & Honest Soft-Reliability AUROC on 5x8 Felis Physical-Cat Grid (CPU-Only)",
+  "date": "2026-12-15",
+  "stream": "QC Stream 4 (Wave 6 / Q4-12)",
+  "milestones_covered": ["Q4-12"],
+  "target_tiers": {
+    "Q4-12_2d_ldpccat_bp_astrolabe_felis_5x8": "proposed tier B / N (Tier X Microscope v2: 2D product/cellular parity-check code [8,4,4] x [5,1,5] on 40 physical cat qubits calibrated on real Alice & Bob Felis EMU:40Q:PHYSICAL_CATS, zero-multiplier dyadic Astrolabe-Cat-LLR Min-Sum BP + OSD-0, and exact Mann-Whitney honest AUROC with 95% stratified bootstrap CI — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (2D LDPC-Cat Logical Phase-Error Reduction): On the 40-qubit 5x8 2D product code H_8 [8,4,4] (rows) x Rep_5 [5,1,5] (columns) under heterogeneous phase-flip channels calibrated from real Felis EMU:40Q:PHYSICAL_CATS, zero-multiplier dyadic Astrolabe-Cat-LLR Min-Sum BP strictly reduces block logical error rate (LER) compared to 1-bit hard syndrome Min-Sum BP.",
+    "H2 (Honest Soft-Reliability AUROC for Qubit Error Localization & Post-Decoding Failure Detection): Evaluated on a strictly disjoint held-out test set of 3,000 noisy 40-qubit blocks (never used to calibrate dyadic LLR shift weights), exact Mann-Whitney U trapezoidal AUROC with tie-handling 0.5 shows: (a) Astrolabe-Cat-LLR + BP posterior reliability achieves strictly higher physical phase-error localization AUROC than 1-bit hard channel signs, and (b) post-BP soft margin achieves honest block-level residual-logical-error detection AUROC > 0.70 (enabling certified post-selection pruning) while shuffled-score negative control stays within [0.46, 0.54]."
+  ],
+  "negative_controls": [
+    "NC-QC4-12 (Shuffled 2D Parity-Check Graph Control): Randomly permuting variable-to-check incidences of the 5x8 2D parity graph must destroy the Astrolabe-BP logical error reduction (degrading LER worse than uncoded / 1-bit hard baseline).",
+    "NC-QC4-13 (Shuffled Reliability Score AUROC Control): Randomly permuting soft reliability scores across blocks/qubits on the held-out test set must yield honest Mann-Whitney AUROC inside [0.46, 0.54] (~0.50 random baseline)."
+  ],
+  "stop_criteria": [
+    "Any floating-point multiplication inside the core dyadic Astrolabe-Cat-LLR integer quantizer or any train/test leakage in LLR threshold calibration -> immediate halt and LL.md entry.",
+    "Any disagreement > 1e-12 between two independent AUROC implementations (exact Mann-Whitney U rank-sum vs exact tie-aware ROC curve trapezoidal integration) -> immediate halt and LL.md entry."
+  ],
+  "fixed_seeds": {
+    "calibration_seed": 2026121521,
+    "heldout_test_seed": 2026121522,
+    "bootstrap_ci_seed": 2026121523
+  }
+}

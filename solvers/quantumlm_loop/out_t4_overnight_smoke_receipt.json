@@ -1,0 +1,63 @@
+{
+  "mode": "dry_run_cpu_smoke_verified",
+  "spec_id": "QC3-Q1-T4-TRAINER-SPEC",
+  "h_gcp_authorized_by_owner": true,
+  "max_cycles": 3,
+  "budget_fuse": {
+    "max_hours": 2.5,
+    "pessimistic_hourly_usd": 0.19,
+    "estimated_worst_case_usd": 0.5567,
+    "hard_usd_ceiling": 3.0
+  },
+  "verified_inputs": {
+    "q1_sha256": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+    "ood_w5_sha256": "a4942dcbb4fd0e955c02314c1ef26ebf049cb92bfbbec4aea6e67f8ccdf63ceb",
+    "verified_shards": [
+      "q1_cpu_bootstrap_shard.jsonl",
+      "wave3_qc1_qc2_expansion_2turn_cpu.jsonl",
+      "wave4_qc4_frustration_2turn_cpu.jsonl"
+    ],
+    "total_2turn_records": 48
+  },
+  "t4_hardware_profile_checked": {
+    "nf4": true,
+    "fp16_grad_scaler": true,
+    "bf16": false,
+    "vram_ceiling_gb": 13.5,
+    "target_layers": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "ker_v0_12layer_projection_smoke": {
+    "max_unprojected_bav0t_fro": 0.11043661,
+    "max_projected_bav0t_fro": 7.421324520537537e-17,
+    "threshold": 1e-05,
+    "passed": true
+  },
+  "ood_w5_length_baseline_honest_auroc": {
+    "n_samples": 32,
+    "n_pos": 16,
+    "n_neg": 16,
+    "auroc_mann_whitney": 0.501953,
+    "auroc_roc_trapezoid": 0.501953,
+    "dual_path_discrepancy": 0.0,
+    "ci95_low": 0.313135,
+    "ci95_high": 0.680713,
+    "brier_score": null,
+    "ece_10bin": null,
+    "shuffled_label_auroc_control": 0.469766
+  },
+  "elapsed_smoke_seconds": 0.174,
+  "sha256_payload": "29267520aa8d9dec6dec9d39f502f3b1ef977589ce4e2b2404c08df7fb10000a"
+}

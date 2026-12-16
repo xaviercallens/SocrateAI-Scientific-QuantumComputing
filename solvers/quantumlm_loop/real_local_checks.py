@@ -285,6 +285,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_bridge)
 
+    # 12. QC4-P4 2D LDPC-Cat Integer Min-Sum BP + Astrolabe-Cat-LLR & Honest QEC AUROC suite (`solvers/astrolabe_qec/`)
+    r_qc4_p4 = _run_check(
+        "python_qc4_p4_ldpccat_2d_bp_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_qc4_p4_ldpccat_2d_bp.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=120.0,
+    )
+    receipts.append(r_qc4_p4)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

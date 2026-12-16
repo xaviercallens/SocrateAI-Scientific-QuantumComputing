@@ -1,0 +1,36 @@
+{
+  "experiment_id": "QC3-W5-AUROC-T4",
+  "title": "Wave 6 — 16-Task Disjoint OOD Benchmark (Q3-08), Length-Deconfounded Honest AUROC Closed-Loop ker(V_0) JEPA Verifier on CPU, and Cost-Capped (<$2 / <<$15) Ephemeral GCP Spot NVIDIA T4 Overnight Trainer (H-GCP Authorized)",
+  "date": "2026-12-15",
+  "stream": "QC Stream 3 (Q3-08 + Q3-03..Q3-05 Ephemeral GCP Spot T4 Overnight Loop)",
+  "milestones_covered": ["Q3-08", "Q3-03", "Q3-04"],
+  "human_gate_authorization": "H-GCP explicitly authorized by owner on 2026-12-15 for ephemeral cost-optimized GCP Spot NVIDIA T4 overnight execution strictly capped below 15 EUR / 15 USD (target ~$0.35-$1.25 via Spot T4 + triple auto-delete/shutdown fuse). H-EXT, H-PUB, H-TIER remain strictly closed.",
+  "target_tiers": {
+    "Q3-08_16task_disjoint_ood_benchmark": "proposed tier N (16/16 deterministic subprocess oracle PASS + 16/16 length-matched oracle-rejected hard negatives across Felis 40Q, GUDHI 3.13, Stim 1.16 biased-cat, 256-bit Arb, and QC-BRIDGE-1 pruning; difflib < 0.85 against all train/val/test_ext/historical tasks — awaiting H-TIER)",
+    "QC3_length_deconfounded_honest_auroc_loop": "proposed tier B / N (exposes raw Amendment Q1 length confounding AUROC(len)=0.996 in LL-21, constructs strictly length-matched oracle-verified semantic mutation benchmark where AUROC(len) in [0.45, 0.55], and runs a validation-only closed-loop ker(V_0) prompt-code alignment + quantum AST/conservation scorer evaluated blindly on test_ext and OOD_W5 with exact Mann-Whitney AUROC + 1,000-resample stratified bootstrap 95% CI — awaiting H-TIER)",
+    "Q3-03_ephemeral_gcp_spot_t4_overnight_package": "proposed tier N (turnkey GCP Spot T4 launcher + PyTorch NF4/FP16 ker(V_0) Stage A/B/C trainer + triple auto-stop/auto-delete cost fuse <= $3.00 default / hard-refusal >= $12.00 << $15.00, verified locally via --dry-run-cpu-smoke; live cloud VM provisioning awaits Antigravity Settings > Environment Google Cloud token — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Exposure & Elimination of Code-Length Confounding in AUROC): On raw Amendment Q1 (reference_code, wrong_code) pairs, trivial character length len(code) achieves AUROC > 0.98 due to short wrong_code stubs. On our strictly length-matched semantic mutation & OOD benchmark (verified 100% by real Qiskit/Stim/QuTiP/Arb/Felis subprocess execution), trivial heuristics len(code), line_count, and token_count all collapse to honest random-chance AUROC in [0.44, 0.56].",
+    "H2 (Validation-Selected Goal Loop with Honest Blind Held-Out AUROC): An iterative closed-loop optimizer training an orthogonal null-space projected (||W V_0^T||_F < 1e-5) prompt-to-code bilinear JEPA + quantum operator/symmetry/API-hygiene scorer strictly on `train` (selecting hyperparameters strictly on `validation`, 0 peeks at `test_ext` or `OOD_W5`) achieves honest blind AUROC >= 0.70 on `test_ext` and >= 0.65 on `OOD_W5`, strictly beating length/token baselines by >= +0.18 AUROC points without fake 1.00 saturation.",
+    "H3 (Qubit/Identifier Relabeling Symmetry Invariance): Applying local register/variable relabeling View A' changes predicted probabilities by < 0.05 mean absolute drift and shifts held-out AUROC by < 0.03.",
+    "H4 (Ephemeral GCP Spot T4 Cost & Auto-Deletion Safety): Ephemeral Spot n1-standard-4 + 1x nvidia-tesla-t4 (~$0.14/h) with 50 GB auto-deleting standard disk, VM-level `shutdown -P` fuse, and `vm_autostop_guard.sh --role gpu` + `gcloud compute instances delete --quiet` trap caps worst-case overnight spend below $2.00 (hard ceiling $12.00 < $15.00 / 15 EUR) with $0.00 lingering disk charges."
+  ],
+  "negative_controls": [
+    "NC-AUROC-01 (Trivial Length / Verbosity Shortcut Audit): Report exact Mann-Whitney AUROC of `len(code)`, `line_count`, and `token_count` on every split; fail closed if `|AUROC(len(code)) - 0.50| > 0.08` on the length-deconfounded benchmark.",
+    "NC-AUROC-02 (Shuffled-Label Permutation Control): Randomly permuting oracle PASS/FAIL labels on `validation`, `test_ext`, and `OOD_W5` must yield AUROC inside [0.43, 0.57] (~0.50).",
+    "NC-AUROC-03 (Null-Space Orthogonality Violation Guard): Unprojected weights violating `||W V_0^T||_F >= 1e-5` against the general-prose subspace `V_0` must be rejected fail-closed by the loop gate.",
+    "NC-QC3-05 (OOD_W5 Leakage Guard): Any OOD_W5 task with difflib similarity >= 0.85 against historical HiveMind tests, Amendment Q1, Wave 3, or Wave 4 tasks must fail closed.",
+    "NC-GCP-01 (Over-Budget & Missing-Autostop Refusal): Passing `--max-hours` or `--cycles` whose estimated cost exceeds $12.00 (safety margin below 15 EUR / $15) must fail closed with non-zero exit code before any `gcloud` call."
+  ],
+  "stop_criteria": [
+    "Any leakage from `test_ext` or `OOD_W5` into feature vocabulary, IDF weights, `V_0` basis, or hyperparameter selection -> immediate halt and LL.md entry.",
+    "2 consecutive loop iterations without validation AUROC improvement -> automatic loop convergence stop (no test-set tuning).",
+    "Any attempt to bypass Antigravity `gcloud` auth guard -> forbidden; report exact `Settings > Environment` step."
+  ],
+  "fixed_seeds": {
+    "mutation_benchmark_seed": 2026121531,
+    "jepa_loop_seed": 2026121532,
+    "bootstrap_auroc_seed": 2026121533
+  }
+}

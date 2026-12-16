@@ -150,10 +150,53 @@ def test_wave4_qc4_additive_shard_and_zero_leakage(tmp_path: Path) -> None:
     assert verify_sealed_shard_integrity(tmp_path / "test_wave4_qc4.jsonl") is True
 
 
+def test_honest_auroc_dual_path_and_ood_w5_hygiene() -> None:
+    import hashlib
+    from honest_auroc import audit_code_length_confounding, dual_verified_auroc, evaluate_honest_auroc
+    from jepa_ker_v0_auroc_goal_loop import OUT_REPORT_PATH
+    from train_ker_v0_t4_overnight import enforce_budget_fuse, run_dry_run_cpu_smoke
+
+    # 1. Exact tie-handling equivalence between Mann-Whitney U and ROC trapezoidal area
+    y = [1, 0, 1, 1, 0, 0, 1, 0]
+    s = [0.8, 0.2, 0.5, 0.5, 0.5, 0.1, 0.9, 0.5]
+    mw, roc, gap = dual_verified_auroc(y, s)
+    assert gap < 1e-13
+    rep = evaluate_honest_auroc(y, s, probs=s, n_boot=200)
+    assert rep.auroc_mann_whitney == rep.auroc_roc_trapezoid
+
+    # 2. Verify OOD_W5 sealed manifest & length-deconfounding (`NC-AUROC-01`, `NC-QC3-05`)
+    ood_man = json.loads((TASKS_DIR / "ood_w5_manifest.sha256.json").read_text(encoding="utf-8"))
+    ood_raw = (TASKS_DIR / "ood_w5_tasks.json").read_bytes()
+    assert hashlib.sha256(ood_raw).hexdigest() == ood_man["catalog_sha256"]
+    assert ood_man["total_tasks"] == 16
+    assert ood_man["splits"] == {"train": 0, "validation": 8, "test_ext": 8}
+    assert ood_man["length_confounding_audit"]["length_deconfounded"] is True
+    assert ood_man["leakage_audit"]["max_similarity_vs_amendment_q1"] < 0.85
+
+    # 3. Verify sealed closed-loop honest AUROC receipt (`out_qc3_honest_auroc_loop_report.json`)
+    auroc_rep = json.loads(OUT_REPORT_PATH.read_text(encoding="utf-8"))
+    saved_sha = auroc_rep.pop("sha256_payload")
+    assert hashlib.sha256(json.dumps(auroc_rep, indent=2, sort_keys=True).encode("utf-8")).hexdigest() == saved_sha
+    assert auroc_rep["all_negative_controls_passed"] is True
+    assert auroc_rep["nullspace_orthogonality_ker_v0"]["selected_bav0t_norm"] < 1e-5
+    assert auroc_rep["blind_heldout_results"]["ood_w5_selected_honest_auroc"]["auroc_mann_whitney"] >= 0.70
+
+    # 4. Verify `< $12.00 << 15 EUR / $15` Spot T4 budget fuse (`NC-GCP-01`)
+    b_ok = enforce_budget_fuse(max_hours=2.5, max_usd_cap=3.00)
+    assert b_ok["estimated_worst_case_usd"] < 1.00
+    with pytest.raises(ValueError, match="exceeds hard safety fuse"):
+        enforce_budget_fuse(max_hours=2.5, max_usd_cap=15.50)
+    with pytest.raises(ValueError, match="NC-GCP-01 REFUSAL"):
+        enforce_budget_fuse(max_hours=30.0, max_usd_cap=3.00)
+
+    smoke = run_dry_run_cpu_smoke(max_hours=2.5, max_usd=3.00, max_cycles=3)
+    assert smoke["ker_v0_12layer_projection_smoke"]["passed"] is True
+
+
 def test_real_executed_local_checks_pass() -> None:
     res = run_real_executed_local_checks()
     assert res["replaces_legacy_static_dir_presence"] is True
     assert res["all_passed"] is True
-    assert res["passed_checks"] == 11
-    assert res["total_checks"] == 11
+    assert res["passed_checks"] == 12
+    assert res["total_checks"] == 12
     assert res["honest_local_pass_rate"] == 1.0

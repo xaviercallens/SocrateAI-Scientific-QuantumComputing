@@ -1,0 +1,98 @@
+{
+  "experiment_id": "QC4-P4",
+  "milestone": "Q4-12",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER)",
+  "code_parameters": {
+    "family": "2D_Product_LDPC_Cat_H8_x_Rep5",
+    "n_physical_cats": 40,
+    "k_logical_cats": 4,
+    "d_phase": 20,
+    "num_2d_checks": 60,
+    "floating_point_multiplies_in_bp_core": 0,
+    "integer_multiplies_in_bp_core": 0
+  },
+  "felis_40q_calibration": {
+    "backend": "EMU:40Q:PHYSICAL_CATS",
+    "calibration_shots": 1024,
+    "raw_felis_mean_pz": 0.109448,
+    "raw_felis_min_pz": 0.035156,
+    "raw_felis_max_pz": 0.24707,
+    "stress_mean_pz": 0.228503,
+    "shift_quantile_cutoffs": [
+      0.170219,
+      0.256629
+    ]
+  },
+  "heldout_logical_error_rates_3000_blocks": {
+    "n_test_blocks": 3000,
+    "hard_1bit_rowcol_ler": 0.145333,
+    "hard_1bit_minsum_bp_ler": 0.082333,
+    "astrolabe_cat_llr_soft_minsum_bp_ler": 0.022333,
+    "nc_qc4_12_shuffled_parity_graph_ler": 0.840333,
+    "ler_reduction_vs_1bit_bp_factor": 3.6866,
+    "ler_reduction_vs_1bit_rowcol_factor": 6.5075
+  },
+  "honest_auroc_physical_error_localization_16k_qubits": {
+    "hard_1bit_bp_auroc": {
+      "n_samples": 16000,
+      "n_pos": 3645,
+      "n_neg": 12355,
+      "auroc_mann_whitney": 0.986704,
+      "auroc_roc_trapezoid": 0.986704,
+      "dual_path_discrepancy": 4.773959005888173e-15,
+      "ci95_low": 0.984945,
+      "ci95_high": 0.988368,
+      "brier_score": null,
+      "ece_10bin": null,
+      "shuffled_label_auroc_control": 0.499472
+    },
+    "astrolabe_soft_bp_auroc": {
+      "n_samples": 16000,
+      "n_pos": 3645,
+      "n_neg": 12355,
+      "auroc_mann_whitney": 0.998122,
+      "auroc_roc_trapezoid": 0.998122,
+      "dual_path_discrepancy": 5.551115123125783e-16,
+      "ci95_low": 0.997688,
+      "ci95_high": 0.998522,
+      "brier_score": null,
+      "ece_10bin": null,
+      "shuffled_label_auroc_control": 0.499451
+    },
+    "soft_over_hard_auroc_gain": 0.011418
+  },
+  "honest_auroc_post_decoding_logical_failure_detection": {
+    "hard_1bit_risk_auroc": {
+      "n_samples": 3000,
+      "n_pos": 67,
+      "n_neg": 2933,
+      "auroc_mann_whitney": 0.823117,
+      "auroc_roc_trapezoid": 0.823117,
+      "dual_path_discrepancy": 1.3322676295501878e-14,
+      "ci95_low": 0.7842,
+      "ci95_high": 0.861914,
+      "brier_score": null,
+      "ece_10bin": null,
+      "shuffled_label_auroc_control": 0.501918
+    },
+    "astrolabe_soft_risk_auroc": {
+      "n_samples": 3000,
+      "n_pos": 67,
+      "n_neg": 2933,
+      "auroc_mann_whitney": 0.971284,
+      "auroc_roc_trapezoid": 0.971284,
+      "dual_path_discrepancy": 1.2212453270876722e-15,
+      "ci95_low": 0.961692,
+      "ci95_high": 0.979763,
+      "brier_score": null,
+      "ece_10bin": null,
+      "shuffled_label_auroc_control": 0.500246
+    }
+  },
+  "negative_controls": {
+    "nc_qc4_12_shuffled_graph_degrades_ler": true,
+    "nc_qc4_13_shuffled_score_auroc_near_0_50": true
+  },
+  "all_qc4_p4_gates_passed": true,
+  "sha256_payload": "b356e4c57932b3ac2e54840eb681c96a7438fe5bf12848992cd23301e7d4042b"
+}

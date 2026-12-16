@@ -28,15 +28,15 @@
     {
       "slice_id": "QC4-P4",
       "milestones": ["Q4-12"],
-      "title": "2D LDPC-Cat Cellular/Belief-Propagation + Astrolabe-Cat-LLR Hybrid Pre-Decoder on 5x8 Felis Physical-Cat Grid (CPU-Only)",
+      "title": "2D LDPC-Cat Cellular/Belief-Propagation + Astrolabe-Cat-LLR Hybrid Pre-Decoder & Honest QEC AUROC on 5x8 Felis Physical-Cat Grid (CPU-Only)",
       "prereg_file": "prereg/QC4-P4.json",
       "prereg_tag": "prereg/qc4-P4",
-      "branch": "wave5/qc4-p4-ldpccat-bp-astrolabe",
+      "branch": "wave6/qc4-p4-ldpccat-qc3-honest-auroc-t4-loop",
       "human_gate_required": null,
       "producer_role": "T1-FPGA-NoStd",
       "verifier_role": "T1-Verifier",
-      "acceptance_gate": "cargo test --release + Felis 5x8 2D parity-check benchmark beating 1-bit hard BP + negative control (shuffled parity graph) + independent T1-Verifier audit",
-      "status": "queued_local"
+      "acceptance_gate": "0-multiplier Min-Sum BP + Astrolabe-Cat-LLR beating 1-bit hard BP (2.23% vs 8.23%, 3.69x) + honest residual failure AUROC 0.9713 + shuffled parity graph negative control + T1-Verifier Pass 2 PASS",
+      "status": "completed_in_pr"
     },
     {
       "slice_id": "QC2-P5",
@@ -67,21 +67,24 @@
     {
       "slice_id": "QC3-W5",
       "milestones": ["Q3-08"],
-      "title": "16-Task Disjoint Out-of-Distribution Validation Expansion (Felis 40Q, GUDHI Rips, Stim Biased-Cat, 256-Bit Arb) on CPU",
-      "prereg_file": "prereg/QC3-W5.json",
-      "prereg_tag": "prereg/qc3-W5",
-      "branch": "wave5/qc3-w5-ood-val16-cpu",
+      "title": "16-Task Disjoint Length-Deconfounded Out-of-Distribution Benchmark (Felis 40Q, GUDHI Rips, Stim Biased-Cat, 256-Bit Arb) & Honest Dual-Path AUROC ker(V_0) Loop on CPU",
+      "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
+      "prereg_tag": "prereg/qc3-W5-auroc-t4",
+      "branch": "wave6/qc4-p4-ldpccat-qc3-honest-auroc-t4-loop",
       "human_gate_required": null,
       "producer_role": "T1-Oracle-Harvester",
       "verifier_role": "T1-Verifier",
-      "acceptance_gate": "16/16 deterministic oracle checks + difflib < 0.85 against all train/historical tasks + 0.0 GPU hours",
-      "status": "queued_local"
+      "acceptance_gate": "16/16 deterministic oracle checks + AUROC(len(code)) = 0.5020 + difflib <= 0.5436 < 0.85 + dual-path Mann-Whitney == ROC trapezoid (< 1e-13) + blind OOD_W5 AUROC 0.7422 + T1-Verifier Pass 2 PASS",
+      "status": "completed_in_pr"
     },
     {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Ephemeral GCP Spot T4/L4 ker(V_0) Training & 5-Seed Blind CPU Evaluation (Auto-Stop GPU & CPU VMs)",
-      "human_gate_required": "H-GCP",
+      "title": "Ephemeral GCP Spot T4 (< $1.00 << 15 EUR/$15) ker(V_0) Overnight Training & 5-Seed Blind CPU Evaluation (H-GCP Authorized; Awaiting gcloud Connect)",
+      "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
+      "prereg_tag": "prereg/qc3-W5-auroc-t4",
+      "launcher": "solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh",
+      "human_gate_required": "H-GCP (authorized < 15 EUR/$15; connect gcloud in Settings > Environment > Connect Google Cloud)",
       "status": "blocked_human_gate"
     },
     {
