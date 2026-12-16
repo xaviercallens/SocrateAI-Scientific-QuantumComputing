@@ -1,0 +1,43 @@
+{
+  "experiment_id": "QC2-P6",
+  "title": "Wave 8 — Comprehensive Reproduction & Analytical Cross-Verification of Classic Alice & Bob SDK Tutorials (Felis All 7 Local Emulators + PyMatching + Qiskit-Algorithms + Dynamiqs CPU)",
+  "date": "2026-12-16",
+  "stream": "QC Stream 2 & QC Stream 4 (Wave 8 / Q2-18 & Q4-13)",
+  "milestones_covered": ["Q2-18", "Q4-13"],
+  "target_tiers": {
+    "Q2-18_felis_classic_tutorials_baselines": "proposed tier N [Tier X] / B (7 official Alice-Bob-SW Felis & Dynamiqs classic tutorial baselines reproduced on CPU with sealed seeds and cross-checked against closed-form analytical / QuTiP master-equation formulas — awaiting H-TIER)",
+    "Q4-13_dynamiqs_cpu_2photon_cat_and_helium_qir": "proposed tier N [Tier X] / B (Dynamiqs 0.3.7 CPU 2-photon cat stabilization & single-photon parity-jump rate cross-checked against QuTiP 5.3.1 mesolve + EMU:18Q:HELIUM_NOISELESS QIR compilation & bias-preserving validation — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Tutorial 1 — Lescanne 2020 Hardware Digital Twin on EMU:1Q:LESCANNE_2020): Across average photon numbers nbar in {1, 2, 3, 4, 5, 6, 7}, fitted bit-flip lifetime T_bf(nbar) reproduces exponential pre-saturation multiplication (T_bf(3) / T_bf(1) >= 10.0, tracking the ~4.2x/photon line from ~31 us toward ~1 ms) followed by experimental saturation T_bf in [600, 1500] us for nbar in {5, 6, 7} (directly anchoring p_X^sat in QC2-P2), while fitted phase-flip rate Gamma_pf/(2*pi) = 0.5/T_pf grows linearly with nbar from ~0.15-0.22 MHz (nbar=1) to ~0.95-1.10 MHz (nbar=7) with Pearson R^2 >= 0.98.",
+    "H2 (Tutorial 2 — Physical Cat R_Z(theta) Phase-Flip & Gate-Duration Scaling on EMU:6Q/40Q:PHYSICAL_CATS): On initialize('+') -> rz(theta) -> measure_x at kappa_1=100 Hz, kappa_2=10,000 Hz across nbar in {9, 16, 25} and theta in [0, 12*pi], scheduled circuit duration scales inversely as nbar^{-3/2} (t(theta, 9) / t(theta, 25) = (25/9)^{3/2} = 125/27 within <= 1% discretization error) and empirical phase-flip fraction decreases monotonically with photon number (mean P(|->) at nbar=25 strictly below nbar=16 and nbar=9, agreeing with analytical p_Z(theta) within +-3*sigma_shot).",
+    "H3 (Tutorial 3 — Multi-Round Bias-Preserving Repetition Code & PyMatching Threshold Crossover on EMU:6Q & EMU:40Q:PHYSICAL_CATS): Running d-round X-basis ancilla syndrome extraction (2d-1 physical cat qubits, nbar=16, kappa_1=100 Hz) decoded by PyMatching 2.4.0 MWPM across d in {3, 5, 7, 9} exhibits sub-threshold exponential logical phase-flip suppression at kappa_1/kappa_2 = 1e-4 (LER(d=9) < LER(d=7) < LER(d=5) < LER(d=3)) and above-threshold distance inversion at kappa_1/kappa_2 = 5e-3 (LER(d=9) > LER(d=3)).",
+    "H4 (Tutorial 4 — Grover Search & 3-SAT Amplification on Logical Cat Processors): Executing both the official 5-clause 3-SAT instance ({'000','011','101'} satisfying states, 1 Grover iteration) and unique-target 3-qubit Grover amplification ('111', 2 Grover iterations, theoretical 121/128 = 0.9453125) via native Toffoli ccx on EMU:40Q:LOGICAL_NOISELESS, EMU:40Q:LOGICAL_TARGET (d=15, nbar=19), EMU:15Q:LOGICAL_EARLY (d=13, nbar=7), and degraded (d=5, nbar=4) yields P_win(NOISELESS) >= P_win(LOGICAL_TARGET) > P_win(LOGICAL_EARLY) > P_win(degraded), with |P_win(NOISELESS) - 121/128| <= 0.02 and P_win(LOGICAL_TARGET) >= 0.90.",
+    "H5 (Tutorial 5 — Dynamic-Circuit Quantum Teleportation Tomography on Logical Cat Qubits): 3-qubit dynamic teleportation with mid-circuit measure_x(0), measure(1), and Qiskit 2.6 classical feed-forward if_test across {|0>, |1>, |+>, |->} achieves >= 99.5% fidelity on EMU:40Q:LOGICAL_TARGET and reproduces the 2D (d in {3,5,7,9,11}, nbar in {4,8,12,16,20}) error landscape at kappa_1/kappa_2 = 1e-3: teleportation bit-flip error decreases monotonically with nbar while phase-flip error exhibits sub-threshold suppression with d at nbar=4.",
+    "H6 (Tutorial 6 — Logical Processor SWAP-Test Benchmarking & Dual-Scale Optimal Photon Curve nbar*(d)): Solovay-Kitaev SKSynthesisPlugin transpilation of the continuous-rotation SWAP test yields P(0) >= 0.99 for equal states and P(0) in [0.46, 0.54] for orthogonal states on LOGICAL_NOISELESS, and sweeping (d in {3,5,7,9,11,13}, nbar in {4,6,8,10,12,14,16}) at kappa_1/kappa_2 = 1e-4 reproduces the U-shaped circuit error valley with optimal photon number nbar*(d) non-decreasing with code distance (nbar*(13) > nbar*(3)).",
+    "H7 (Tutorial 7 — Dynamiqs 0.3.7 CPU Two-Photon Cat Stabilization & Helium 18Q QIR Validation): On CPU (JAX_PLATFORMS=cpu), Dynamiqs mesolve vacuum-to-cat pumping under L_2 = sqrt(kappa_2)(a^2 - alpha^2 I) (alpha=2.0, Na=24) reaches even-cat fidelity >= 0.999 with exact photon-parity conservation (<(-1)^{a^dag a}> >= 0.9999) and agrees with QuTiP 5.3.1 mesolve to <= 1e-5 trace distance (both with and without single-photon loss L_1 = sqrt(kappa_1) a); on EMU:18Q:HELIUM_NOISELESS, bias-preserving Bell preparation compiles cleanly to QIR with 0 bias-breaking Q-gate warnings and P(00)+P(11) == 1.0."
+  ],
+  "negative_controls": [
+    "NC-AB-TUT-01 (Above-Threshold Repetition Code Inversion): Increasing kappa_1/kappa_2 above the 1D repetition code threshold (5e-3 at nbar=16) must invert the distance ordering so LER(d=9) > LER(d=3).",
+    "NC-AB-TUT-02 (Teleportation Feed-Forward Removal Control): Omitting the classical X/Z feed-forward corrections if_test in Tutorial 5 must collapse teleportation fidelity across {|0>, |1>, |+>, |->} from >99% down to ~50% random-bit guessing ([0.45, 0.55]).",
+    "NC-AB-TUT-03 (Orthogonal SWAP-Test Control): Replacing equal states |psi>=|phi> by orthogonal states <psi|phi>=0 in Tutorial 6 must drop P(ctrl=0) from ~1.0 down to ~0.50 ([0.46, 0.54]).",
+    "NC-AB-TUT-04 (Odd-Parity Fock |1> Cat Pumping & Single-Photon Parity Decay): Initializing Dynamiqs 2-photon stabilization in odd Fock state |1> instead of vacuum |0> must converge to the orthogonal odd cat state |C_alpha^-> (overlap with even cat <= 1e-6), while turning on kappa_1 > 0 must decay parity exponentially at rate ~ 2 * kappa_1 * |alpha|^2.",
+    "NC-AB-TUT-05 (Helium QIR Refusal & Bias-Breaking Q-Gate Warning Control): Submitting an untranspiled unsupported gate directly to EMU:18Q:HELIUM_NOISELESS.run must raise ProgramRefusedError / QIR validation refusal, and inserting an sx gate must trigger Felis's bias-breaking Q-gate UserWarning."
+  ],
+  "stop_criteria": [
+    "Any discrepancy > 3.5*sigma_shot (or > 5% relative on fitted rates) between Felis emulation and closed-form PhysicalCatProcessor / LogicalCatProcessor / Lescanne-2020 analytical formulas -> immediate halt and diagnostic in LL.md.",
+    "Any trace-distance discrepancy > 1e-4 between Dynamiqs 0.3.7 CPU mesolve and independent QuTiP 5.3.1 / SciPy Lindblad integration -> immediate halt and diagnostic in LL.md.",
+    "Any call to AliceBobRemoteProvider or GPU allocation (CUDA_VISIBLE_DEVICES must remain empty, JAX_PLATFORMS='cpu') -> immediate halt."
+  ],
+  "literature_sources": [
+    "R. Lescanne et al., Nature Physics 16, 509-513 (2020), arXiv:1907.11729 (Exponential suppression of bit-flips in a qubit encoded in an oscillator)",
+    "C. Chamberland et al., PRX Quantum 3, 010329 (2022), arXiv:2012.04108; J. Guillaud et al., Les Houches Lecture Notes arXiv:2203.03222",
+    "É. Gouzien, D. Ruiz, F. Le Régent, J. Guillaud, N. Sangouard, PRL 131, 040602 (2023), arXiv:2302.06639 (Performance Analysis of a Repetition Cat Code Architecture)",
+    "Official Alice & Bob Felis SDK Sample Notebooks: github.com/Alice-Bob-SW/felis/tree/main/samples (1_hardware_experiments #1, #3, #4 & 2_algorithms #1, #3, #4)",
+    "Official Alice & Bob Dynamiqs Tutorials: github.com/Alice-Bob-SW/alice-bob-eth-quantum-hackathon-2026/tree/main/challenge/resources (Tutorial__Introduction_to_Cats.ipynb & Tutorial__OpenQuantumSystems.ipynb; Guilmin et al., arXiv:2406.16585)"
+  ],
+  "fixed_seeds": {
+    "simulator_seed": 2026121608,
+    "transpiler_seed": 2026121609
+  }
+}
