@@ -32,7 +32,12 @@ MAX_HOURS="2.5"
 MAX_USD="3.00"
 MAX_CYCLES="3"
 DRY_RUN_SMOKE="0"
-ZONES=("us-central1-a" "us-central1-b" "us-east1-d" "europe-west4-a" "europe-west1-b")
+ZONES=(
+  "us-central1-a" "us-central1-b" "us-central1-c" "us-central1-f"
+  "us-east1-c" "us-east1-d" "us-east4-a" "us-east4-b"
+  "us-west1-a" "us-west1-b"
+  "europe-west4-a" "europe-west4-b" "europe-west1-b" "europe-west1-d"
+)
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -85,9 +90,9 @@ if ! GCLOUD_AUTH_OUT="$(gcloud projects list --limit=1 --format=json --quiet 2>&
   echo "${GCLOUD_AUTH_OUT}" >&2
   echo "--------------------------------------------------------------------------------" >&2
   echo "Action requise (1 clic) :" >&2
-  echo "  1. Dans Antigravity : Settings > Environment > Connect Google Cloud (même compte Google personnel)" >&2
-  echo "     OU lancez depuis votre terminal authentifié :" >&2
-  echo "     cd ~/xdev/SocrateAI-Scientific-QuantumComputing && GCP_PROJECT=${PROJECT_ID} ./solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh" >&2
+  echo "  1. Dans Antigravity : Plugins -> Connect 'Google Cloud: Antigravity Apps' (compte Google personnel)" >&2
+  echo "     OU lancez depuis Google Cloud Shell / votre terminal authentifié :" >&2
+  echo "     cd ~/socrate-qc-t4 && git pull && GCP_PROJECT=${PROJECT_ID} ./solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh" >&2
   echo "================================================================================" >&2
   exit 3
 fi
@@ -123,26 +128,62 @@ cleanup_spot_vm() {
 }
 trap cleanup_spot_vm EXIT INT TERM
 
-echo "=== [Spot T4 3/4] Provisioning Ephemeral Spot n1-standard-4 + 1x T4 in ${PROJECT_ID} (Auto-Delete Fuse ${MAX_MINUTES} min) ==="
-DLVM_FAMILY=""
-for fam in \
-  "pytorch-2-7-cu128-ubuntu-2204-nvidia-570" \
-  "pytorch-2-4-cu124-ubuntu-2204-nvidia-550" \
-  "pytorch-latest-gpu" \
-  "common-cu124-ubuntu-2204-nvidia-550" \
-  "common-gpu" ; do
-  if gcloud compute images describe-from-family "${fam}" \
-      --project="deeplearning-platform-release" \
-      "${BILLING_ARGS[@]}" \
-      --format="value(name)" --quiet >/dev/null 2>&1; then
-    DLVM_FAMILY="${fam}"
-    break
-  fi
-done
+echo "=== [Spot T4 3/4] Discovering Active GCP GPU Image & Provisioning Spot n1-standard-4 + 1x T4 (Fuse ${MAX_MINUTES} min) ==="
+IMAGE_PROJECT="deeplearning-platform-release"
+DLVM_FAMILY="$(gcloud compute images list \
+  --project="${IMAGE_PROJECT}" \
+  "${BILLING_ARGS[@]}" \
+  --no-standard-images \
+  --filter="family ~ ^pytorch-.*ubuntu.*nvidia" \
+  --sort-by="~creationTimestamp" \
+  --limit=1 \
+  --format="value(family)" \
+  --quiet 2>/dev/null | head -n 1 || true)"
+
 if [[ -z "${DLVM_FAMILY}" ]]; then
-  DLVM_FAMILY="pytorch-latest-gpu"
+  DLVM_FAMILY="$(gcloud compute images list \
+    --project="${IMAGE_PROJECT}" \
+    "${BILLING_ARGS[@]}" \
+    --no-standard-images \
+    --filter="family ~ ^common-cu12.*ubuntu.*nvidia" \
+    --sort-by="~creationTimestamp" \
+    --limit=1 \
+    --format="value(family)" \
+    --quiet 2>/dev/null | head -n 1 || true)"
 fi
-echo "[Spot T4] Selected Deep Learning VM image family: ${DLVM_FAMILY}"
+
+if [[ -z "${DLVM_FAMILY}" ]]; then
+  for fam in \
+    "pytorch-2-9-cu129-ubuntu-2204-nvidia-580" \
+    "pytorch-2-9-cu129-ubuntu-2404-nvidia-580" \
+    "common-cu129-ubuntu-2204-nvidia-580" \
+    "common-cu129-ubuntu-2404-nvidia-580" ; do
+    if gcloud compute images describe-from-family "${fam}" \
+        --project="${IMAGE_PROJECT}" \
+        "${BILLING_ARGS[@]}" \
+        --format="value(name)" --quiet >/dev/null 2>&1; then
+      DLVM_FAMILY="${fam}"
+      break
+    fi
+  done
+fi
+
+if [[ -z "${DLVM_FAMILY}" ]]; then
+  echo "ERROR: Could not discover an active PyTorch/CUDA GPU image family in ${IMAGE_PROJECT}." >&2
+  echo "Ensure Compute Engine API is enabled: gcloud services enable compute.googleapis.com --project=${PROJECT_ID}" >&2
+  exit 4
+fi
+
+IMG_DISK_GB="$(gcloud compute images describe-from-family "${DLVM_FAMILY}" \
+  --project="${IMAGE_PROJECT}" \
+  "${BILLING_ARGS[@]}" \
+  --format="value(diskSizeGb)" \
+  --quiet 2>/dev/null || echo "100")"
+if [[ -z "${IMG_DISK_GB}" || ! "${IMG_DISK_GB}" =~ ^[0-9]+$ ]]; then
+  IMG_DISK_GB=100
+fi
+BOOT_DISK_GB=$(( IMG_DISK_GB > 100 ? IMG_DISK_GB : 100 ))
+echo "[Spot T4] Resolved live GPU image family: ${IMAGE_PROJECT}/${DLVM_FAMILY} (boot disk: ${BOOT_DISK_GB}GB auto-delete)"
 
 for z in "${ZONES[@]}"; do
   echo "[Spot T4] Trying zone ${z}..."
@@ -156,30 +197,46 @@ for z in "${ZONES[@]}"; do
       --instance-termination-action=DELETE \
       --maintenance-policy=TERMINATE \
       --image-family="${DLVM_FAMILY}" \
-      --image-project="deeplearning-platform-release" \
-      --boot-disk-size="50GB" \
+      --image-project="${IMAGE_PROJECT}" \
+      --boot-disk-size="${BOOT_DISK_GB}GB" \
       --boot-disk-type="pd-balanced" \
       --boot-disk-auto-delete \
       --metadata="install-nvidia-driver=True,startup-script=#!/bin/bash
 shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &" \
       --quiet ; then
     CHOSEN_ZONE="${z}"
+    echo "[Spot T4] Provisioned ${VM_NAME} in ${CHOSEN_ZONE}!"
     break
   fi
 done
 
 if [[ -z "${CHOSEN_ZONE}" ]]; then
   echo "ERROR: Could not allocate Spot T4 across candidate zones (${ZONES[*]})." >&2
+  echo "Check GPU quota (Compute Engine API -> GPUs all regions >= 1) or Spot availability." >&2
   exit 4
 fi
 
-echo "=== [Spot T4 4/4] Uploading Verified Shards, Running Overnight ker(V_0) Loop & Fetching Receipt ==="
-for _attempt in $(seq 1 24); do
-  if gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --command="nvidia-smi" --quiet >/dev/null 2>&1; then
+echo "=== [Spot T4 4/4] Waiting for NVIDIA Driver, Uploading Shards & Running Overnight ker(V_0) Loop ==="
+NVIDIA_READY=0
+for _attempt in $(seq 1 36); do
+  if gcloud compute ssh "${VM_NAME}" \
+      --project="${PROJECT_ID}" \
+      "${BILLING_ARGS[@]}" \
+      --zone="${CHOSEN_ZONE}" \
+      --ssh-flag="-o ConnectTimeout=10" \
+      --command="nvidia-smi -L" \
+      --quiet 2>/dev/null; then
+    NVIDIA_READY=1
     break
   fi
+  echo "[Spot T4] Waiting for SSH & first-boot NVIDIA driver on ${VM_NAME} (attempt ${_attempt}/36)..."
   sleep 10
 done
+
+if [[ "${NVIDIA_READY}" != "1" ]]; then
+  echo "ERROR: NVIDIA GPU driver did not become ready within 6 minutes; auto-deleting VM." >&2
+  exit 5
+fi
 
 TAR_BUNDLE="/tmp/${VM_NAME}_payload.tar.gz"
 tar -czf "${TAR_BUNDLE}" -C "${REPO_ROOT}" \
@@ -189,16 +246,31 @@ tar -czf "${TAR_BUNDLE}" -C "${REPO_ROOT}" \
 gcloud compute scp "${TAR_BUNDLE}" "${VM_NAME}:/tmp/payload.tar.gz" \
   --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
 
-gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet --command="
+gcloud compute ssh "${VM_NAME}" \
+  --project="${PROJECT_ID}" \
+  "${BILLING_ARGS[@]}" \
+  --zone="${CHOSEN_ZONE}" \
+  --ssh-flag="-o ServerAliveInterval=30 -o ServerAliveCountMax=20" \
+  --quiet \
+  --command="
   set -euo pipefail
   mkdir -p ~/qc_run && tar -xzf /tmp/payload.tar.gz -C ~/qc_run
-  if [[ -x /opt/conda/bin/python3 ]]; then
-    PY_GPU=/opt/conda/bin/python3
-  else
-    PY_GPU=python3
+  PY_BASE=''
+  for cand in /opt/conda/bin/python3 /opt/deeplearning/conda/bin/python3 /opt/pytorch/bin/python3 /usr/local/bin/python3 /usr/bin/python3 python3; do
+    if command -v \"\${cand}\" >/dev/null 2>&1 && \"\${cand}\" -c 'import torch; assert torch.cuda.is_available()' >/dev/null 2>&1; then
+      PY_BASE=\"\${cand}\"
+      break
+    fi
+  done
+  if [[ -z \"\${PY_BASE}\" ]]; then
+    PY_BASE=\"\$(command -v /opt/conda/bin/python3 || command -v python3)\"
   fi
+  echo \"[Spot T4] Base Python selected: \${PY_BASE}\"
+  \"\${PY_BASE}\" -m venv --system-site-packages ~/qc_venv_gpu
+  PY_GPU=~/qc_venv_gpu/bin/python
+  \"\${PY_GPU}\" -m pip install --quiet --upgrade pip
   \"\${PY_GPU}\" -c 'import torch' 2>/dev/null || \"\${PY_GPU}\" -m pip install --quiet torch
-  \"\${PY_GPU}\" -m pip install --quiet bitsandbytes transformers accelerate scipy numpy
+  \"\${PY_GPU}\" -m pip install --quiet 'bitsandbytes>=0.43.0' 'transformers>=4.44.0' 'accelerate>=0.33.0' scipy numpy
   cd ~/qc_run
   ./scripts/vm_autostop_guard.sh --role gpu --dry-run --receipt ~/qc_run/gpu_autostop_receipt.json -- \
     \"\${PY_GPU}\" solvers/quantumlm_loop/train_ker_v0_t4_overnight.py \
@@ -214,4 +286,8 @@ gcloud compute scp --recurse "${VM_NAME}:~/qc_run/t4_artifacts/*" "${SCRIPT_DIR}
 gcloud compute scp "${VM_NAME}:~/qc_run/gpu_autostop_receipt.json" "${SCRIPT_DIR}/t4_artifacts/gpu_autostop_receipt.json" \
   --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
 
+echo "================================================================================"
+echo "[Spot T4] Overnight Training Receipt (${SCRIPT_DIR}/t4_artifacts/out_t4_overnight_training_receipt.json):"
+cat "${SCRIPT_DIR}/t4_artifacts/out_t4_overnight_training_receipt.json" || true
+echo "================================================================================"
 echo "[Spot T4] Artifacts fetched to ${SCRIPT_DIR}/t4_artifacts/. Triggering immediate VM deletion via EXIT trap."

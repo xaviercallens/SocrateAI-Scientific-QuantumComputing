@@ -247,7 +247,9 @@ def run_live_cuda_t4_training(
     tokenizer = AutoTokenizer.from_pretrained(base_id)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    print(f"[Spot T4] Loading {base_id} in 4-bit NF4 on {torch.cuda.get_device_name(0)}...", flush=True)
     model = AutoModelForCausalLM.from_pretrained(base_id, quantization_config=bnb_cfg, device_map={"": 0})
+    model.config.use_cache = False
     if hasattr(model, "enable_input_require_grads"):
         model.enable_input_require_grads()
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -255,12 +257,8 @@ def run_live_cuda_t4_training(
     # Load validation & blind test splits
     q1_tasks = json.loads((TASKS_DIR / "amendment_q1_tasks.json").read_text(encoding="utf-8"))
     ood_tasks = json.loads(OOD_W5_CATALOG_PATH.read_text(encoding="utf-8"))
-    val_tasks = [t for t in q1_tasks if t["split"] == "validation"] + [
-        t for t in ood_tasks if t["split"] == "validation"
-    ]
-    blind_tasks = [t for t in q1_tasks if t["split"] == "test_ext"] + [
-        t for t in ood_tasks if t["split"] == "test_ext"
-    ]
+    ood_val_tasks = [t for t in ood_tasks if t["split"] == "validation"]
+    ood_test_tasks = [t for t in ood_tasks if t["split"] == "test_ext"]
 
     def score_code_mean_logprob(prompt_txt: str, code_txt: str) -> float:
         full_txt = f"{prompt_txt.rstrip()}\n```python\n{code_txt.rstrip()}\n```"
@@ -275,7 +273,7 @@ def run_live_cuda_t4_training(
             code_lp = tok_lp[0, max(0, p_len - 1) :]
             return float(code_lp.mean().item()) if code_lp.numel() > 0 else -20.0
 
-    # Evaluate frozen base model honest log-prob AUROC on length-deconfounded validation & blind splits
+    # Evaluate frozen base model honest log-prob AUROC on length-deconfounded OOD splits
     def eval_split_auroc(task_list: list[dict[str, Any]]) -> dict[str, Any]:
         scores: list[float] = []
         labels: list[int] = []
@@ -286,7 +284,13 @@ def run_live_cuda_t4_training(
             labels.append(0)
         return asdict(evaluate_honest_auroc(labels, scores, n_boot=1000))
 
-    base_val_auroc = eval_split_auroc([t for t in ood_tasks if t["split"] == "validation"])
+    base_val_auroc = eval_split_auroc(ood_val_tasks)
+    base_blind_ood_auroc = eval_split_auroc(ood_test_tasks)
+    print(
+        f"[Spot T4] Frozen Base Honest AUROC — OOD_val: {base_val_auroc['auroc_mann_whitney']:.4f} "
+        f"(ROC-trap: {base_val_auroc['auroc_roc_trapezoid']:.4f})",
+        flush=True,
+    )
 
     # Attach lightweight rank-16 `ker(V_0)` LoRA matrices to `q_proj, v_proj` of layers `16..27`
     target_layers = spec["adapter_architecture"]["target_layers_mid_top12"]
@@ -302,6 +306,7 @@ def run_live_cuda_t4_training(
         "Describe how relational databases index B-trees for transaction processing.",
     ]
 
+    print(f"[Spot T4] Extracting orthonormal V_0 prose basis across mid_top12 layers {target_layers}...", flush=True)
     lora_modules: list[tuple[str, Any, torch.nn.Parameter, torch.nn.Parameter, torch.Tensor]] = []
     for l_idx in target_layers:
         layer = model.model.layers[l_idx].self_attn
@@ -311,7 +316,9 @@ def run_live_cuda_t4_training(
             d_out = mod.out_features
             # Capture `V_0` on frozen input hidden states
             captured: list[torch.Tensor] = []
-            hook = mod.register_forward_pre_hook(lambda _m, inp, buf=captured: buf.append(inp[0].detach().float().reshape(-1, inp[0].shape[-1])))
+            hook = mod.register_forward_pre_hook(
+                lambda _m, inp, buf=captured: buf.append(inp[0].detach().float().reshape(-1, inp[0].shape[-1]))
+            )
             with torch.no_grad():
                 for pp in prose_prompts:
                     ids = tokenizer(pp, return_tensors="pt").input_ids.to(model.device)
@@ -339,10 +346,26 @@ def run_live_cuda_t4_training(
 
     params = [p for _, _, la, lb, _ in lora_modules for p in (la, lb)]
     opt = torch.optim.AdamW(params, lr=1.5e-4, weight_decay=0.01)
-    scaler = torch.cuda.amp.GradScaler(enabled=True)
+    if hasattr(torch, "amp") and hasattr(torch.amp, "GradScaler"):
+        scaler = torch.amp.GradScaler("cuda", enabled=True)
+        autocast_fn = lambda: torch.amp.autocast("cuda", dtype=torch.float16)
+    else:
+        scaler = torch.cuda.amp.GradScaler(enabled=True)
+        autocast_fn = lambda: torch.cuda.amp.autocast(dtype=torch.float16)
 
     # Load verified 2-turn `(prompt, pass_code, fail_code)` training triples via shared schema loader
     _, train_triples = load_verified_shard_triples()
+
+    def encode_prompt_masked(p_txt: str, c_txt: str) -> tuple[torch.Tensor, torch.Tensor]:
+        prefix = f"{p_txt.rstrip()}\n```python\n"
+        full = f"{prefix}{c_txt.rstrip()}\n```"
+        p_len = tokenizer(prefix, return_tensors="pt")["input_ids"].shape[1]
+        ids = tokenizer(full, return_tensors="pt", truncation=True, max_length=1536)["input_ids"].to(model.device)
+        lbl = ids.clone()
+        mask_upto = min(p_len, lbl.shape[1] - 1)
+        if mask_upto > 0:
+            lbl[:, :mask_upto] = -100
+        return ids, lbl
 
     best_val = base_val_auroc["auroc_mann_whitney"]
     best_state = {name: (la.detach().cpu().clone(), lb.detach().cpu().clone()) for name, _, la, lb, _ in lora_modules}
@@ -353,26 +376,17 @@ def run_live_cuda_t4_training(
         if time.time() >= deadline:
             break
         losses: list[float] = []
-        for p_txt, pos_c, neg_c in train_triples:
+        print(f"[Spot T4] Starting Cycle {cyc}/{max_cycles} on {len(train_triples)} verified 2-turn triples...", flush=True)
+        for step_idx, (p_txt, pos_c, neg_c) in enumerate(train_triples, 1):
             if time.time() >= deadline:
                 break
             opt.zero_grad()
-            with torch.cuda.amp.autocast(dtype=torch.float16):
-                pos_ids = tokenizer(
-                    f"{p_txt.rstrip()}\n```python\n{pos_c.rstrip()}\n```",
-                    return_tensors="pt",
-                    truncation=True,
-                    max_length=1536,
-                ).input_ids.to(model.device)
-                neg_ids = tokenizer(
-                    f"{p_txt.rstrip()}\n```python\n{neg_c.rstrip()}\n```",
-                    return_tensors="pt",
-                    truncation=True,
-                    max_length=1536,
-                ).input_ids.to(model.device)
-                out_pos = model(input_ids=pos_ids, labels=pos_ids)
-                out_neg = model(input_ids=neg_ids, labels=neg_ids)
-                # SFT anchor + margin preference (`out_pos.loss` is NLL, lower is better)
+            with autocast_fn():
+                pos_ids, pos_lbl = encode_prompt_masked(p_txt, pos_c)
+                neg_ids, neg_lbl = encode_prompt_masked(p_txt, neg_c)
+                out_pos = model(input_ids=pos_ids, labels=pos_lbl)
+                out_neg = model(input_ids=neg_ids, labels=neg_lbl)
+                # SFT anchor + margin preference on code tokens (`out_pos.loss` is NLL, lower is better)
                 margin_loss = torch.nn.functional.softplus((out_pos.loss - out_neg.loss) + 0.35)
                 loss = 0.25 * out_pos.loss + 0.75 * margin_loss
             scaler.scale(loss).backward()
@@ -383,6 +397,11 @@ def run_live_cuda_t4_training(
                 for _, _, la, _, v0_t in lora_modules:
                     la.sub_((la @ v0_t.T) @ v0_t)
             losses.append(float(loss.item()))
+            if step_idx % 16 == 0 or step_idx == len(train_triples):
+                print(
+                    f"[Spot T4]   Cycle {cyc} step {step_idx}/{len(train_triples)} — loss={losses[-1]:.4f}",
+                    flush=True,
+                )
 
         max_res = 0.0
         with torch.no_grad():
@@ -392,16 +411,24 @@ def run_live_cuda_t4_training(
         if max_res >= 1e-5:
             raise RuntimeError(f"ker(V_0) orthogonality violated on T4: {max_res} >= 1e-5")
 
-        val_auroc_rep = eval_split_auroc([t for t in ood_tasks if t["split"] == "validation"])
+        val_auroc_rep = eval_split_auroc(ood_val_tasks)
         cur_v = val_auroc_rep["auroc_mann_whitney"]
         improved = cur_v > best_val + 1e-6
         if improved:
             best_val = cur_v
-            best_state = {name: (la.detach().cpu().clone(), lb.detach().cpu().clone()) for name, _, la, lb, _ in lora_modules}
+            best_state = {
+                name: (la.detach().cpu().clone(), lb.detach().cpu().clone()) for name, _, la, lb, _ in lora_modules
+            }
             stagnant = 0
         else:
             stagnant += 1
 
+        print(
+            f"[Spot T4] Cycle {cyc} summary — mean_loss={np.mean(losses):.4f}, "
+            f"OOD_val AUROC={cur_v:.4f} (best={best_val:.4f}, improved={improved}), "
+            f"max ||BAV_0^T||_F={max_res:.3e} < 1e-5",
+            flush=True,
+        )
         cycle_logs.append(
             {
                 "cycle": cyc,
@@ -412,6 +439,7 @@ def run_live_cuda_t4_training(
             }
         )
         if stagnant >= 2:
+            print("[Spot T4] Early stop after 2 stagnant validation cycles (anti-overfitting rule).", flush=True)
             break
 
     # Restore best validation-selected checkpoint and run single blind evaluation on OOD test_ext
@@ -421,16 +449,26 @@ def run_live_cuda_t4_training(
             la.copy_(ca.to(la.device))
             lb.copy_(cb.to(lb.device))
 
-    blind_ood_test_auroc = eval_split_auroc([t for t in ood_tasks if t["split"] == "test_ext"])
+    blind_ood_test_auroc = eval_split_auroc(ood_test_tasks)
+    print(
+        f"[Spot T4] Single Blind OOD_W5 test_ext Honest AUROC — "
+        f"base={base_blind_ood_auroc['auroc_mann_whitney']:.4f} -> "
+        f"ker(V_0)={blind_ood_test_auroc['auroc_mann_whitney']:.4f} "
+        f"(95% CI [{blind_ood_test_auroc['ci95_low']:.4f}, {blind_ood_test_auroc['ci95_high']:.4f}], "
+        f"shuffled={blind_ood_test_auroc['shuffled_label_auroc_control']:.4f})",
+        flush=True,
+    )
     adapter_path = out_dir / "jepa_quantumlm_v2_ker_v0_t4.pt"
     torch.save(best_state, adapter_path)
 
     receipt = {
         "mode": "live_gcp_spot_t4_completed",
         "gpu_name": torch.cuda.get_device_name(0),
+        "peak_vram_allocated_gb": round(float(torch.cuda.max_memory_allocated(0)) / (1024.0**3), 3),
         "elapsed_hours": round((time.time() - t_start) / 3600.0, 4),
         "budget_fuse": budget,
         "base_ood_val_auroc": base_val_auroc,
+        "base_blind_ood_test_ext_auroc": base_blind_ood_auroc,
         "cycle_logs": cycle_logs,
         "blind_ood_test_ext_auroc": blind_ood_test_auroc,
         "adapter_file": adapter_path.name,
