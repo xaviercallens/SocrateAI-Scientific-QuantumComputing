@@ -8,28 +8,17 @@
     "QC4-P3",
     "QC-BRIDGE-1",
     "QC4-P4",
-    "QC3-W5"
+    "QC2-P5",
+    "QC1-P6",
+    "QC3-W5",
+    "QC3-W7-CPU-DAG"
   ],
-  "next_local_slice": {
-    "acceptance_gate": "< 25% memory footprint vs dense O(N^3) Layer-II at N >= 128 + agreement <= 1e-10 vs dense Schur on reference benchmark + independent Python/Arb check",
-    "branch": "wave5/qc2-p5-quantics-krylov-schur",
-    "human_gate_required": null,
-    "milestones": [
-      "Q2-17"
-    ],
-    "prereg_file": "prereg/QC2-P5.json",
-    "prereg_tag": "prereg/qc2-P5",
-    "producer_role": "T1-Julia-DiSLOU",
-    "slice_id": "QC2-P5",
-    "status": "queued_local",
-    "title": "Compressed Quantics-MPO / Krylov-Schur Trajectory Projection at High Photon Number |alpha|^2 in {20, 30} (CPU-Only)",
-    "verifier_role": "T1-Verifier"
-  },
+  "next_local_slice": null,
   "protocol": [
     "1. Write prereg/<slice_id>.json alone on dedicated branch and tag prereg/<slice_id>",
     "2. Implement producer artifacts with deterministic seeds and mandatory negative control",
     "3. Run independent T1-Verifier second-path audit -> verification/<slice_id>_audit.md",
     "4. Open PR targeting worktree-qc-stream1-prep (never cross H-TIER / H-GCP / H-EXT / H-PUB)"
   ],
-  "queued_local_count": 2
+  "queued_local_count": 0
 }

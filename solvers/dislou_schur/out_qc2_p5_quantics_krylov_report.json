@@ -1,0 +1,319 @@
+{
+  "experiment_id": "QC2-P5",
+  "milestone": "Q2-17",
+  "epistemic_tier": "proposed tier B / N (awaiting H-TIER)",
+  "cpu_only_enforced": true,
+  "cases": [
+    {
+      "case_id": "single_mode_cat_alpha2_20_d128",
+      "model_kind": "single_mode_2photon_kerr_cat",
+      "alpha_sq": 20.0,
+      "fock_dim": 128,
+      "quantics_bits_q": 7,
+      "quantics_mpo_bond_dims": [
+        1,
+        4,
+        10,
+        16,
+        31,
+        14,
+        4,
+        1
+      ],
+      "quantics_mpo_max_chi": 31,
+      "quantics_mpo_tt_svd_fro_bound": 2.3589374504046022e-11,
+      "krylov_schur_dim_m": 28,
+      "krylov_orthonormality_defect_fro": 1.3560178593288254e-14,
+      "dense_layer2_schur_bytes": 786432,
+      "quantics_mpo_bytes": 76416,
+      "combined_quantics_plus_krylov_bytes": 146304,
+      "quantics_mpo_vs_dense_op_ratio": 0.291504,
+      "combined_vs_dense_layer2_ratio": 0.186035,
+      "matvec_l2_discrepancy": 1.4555503460244005e-12,
+      "max_state_l2_err": 9.022333614442615e-12,
+      "max_apost_state_bound": 4.4830491550391705e-11,
+      "trajectory_points": [
+        {
+          "t": 0.1,
+          "n_substeps": 8,
+          "survival_quantics_krylov": 0.980137912274114,
+          "survival_dense_schur": 0.98013791227323,
+          "state_l2_err_vs_dense_schur": 4.744315484973598e-13,
+          "survival_abs_err_vs_dense_schur": 8.838485499040871e-13,
+          "certified_apost_state_bound": 2.305949162284776e-12,
+          "certified_apost_survival_bound": 4.61189832457487e-12
+        },
+        {
+          "t": 0.5,
+          "n_substeps": 40,
+          "survival_quantics_krylov": 0.962949157900774,
+          "survival_dense_schur": 0.962949157896615,
+          "state_l2_err_vs_dense_schur": 2.260142807737235e-12,
+          "survival_abs_err_vs_dense_schur": 4.158562383338449e-12,
+          "certified_apost_state_bound": 1.1424823657446973e-11,
+          "certified_apost_survival_bound": 2.2849647315024473e-11,
+          "arb_256bit_survival_mid": 0.9629491579000283,
+          "arb_256bit_survival_rad": 4.4287990092162613e-57,
+          "survival_abs_err_vs_arb_256bit": 7.451816941284051e-13
+        },
+        {
+          "t": 1.0,
+          "n_substeps": 80,
+          "survival_quantics_krylov": 0.941962200763537,
+          "survival_dense_schur": 0.941962200755291,
+          "state_l2_err_vs_dense_schur": 4.535468774039792e-12,
+          "survival_abs_err_vs_dense_schur": 8.2457374261935e-12,
+          "certified_apost_state_bound": 2.2719752298142704e-11,
+          "certified_apost_survival_bound": 4.5439504596801595e-11
+        },
+        {
+          "t": 2.0,
+          "n_substeps": 160,
+          "survival_quantics_krylov": 0.901350515942715,
+          "survival_dense_schur": 0.901350515926686,
+          "state_l2_err_vs_dense_schur": 9.022333614442615e-12,
+          "survival_abs_err_vs_dense_schur": 1.602851185111831e-11,
+          "certified_apost_state_bound": 4.4830491550391705e-11,
+          "certified_apost_survival_bound": 8.966098310279319e-11,
+          "arb_256bit_survival_mid": 0.9013505159394691,
+          "arb_256bit_survival_rad": 3.134379704117233e-56,
+          "survival_abs_err_vs_arb_256bit": 3.245737012491645e-12
+        }
+      ]
+    },
+    {
+      "case_id": "single_mode_cat_alpha2_30_d256",
+      "model_kind": "single_mode_2photon_kerr_cat",
+      "alpha_sq": 30.0,
+      "fock_dim": 256,
+      "quantics_bits_q": 8,
+      "quantics_mpo_bond_dims": [
+        1,
+        5,
+        10,
+        19,
+        26,
+        45,
+        22,
+        6,
+        1
+      ],
+      "quantics_mpo_max_chi": 45,
+      "quantics_mpo_tt_svd_fro_bound": 1.7404968316284318e-10,
+      "krylov_schur_dim_m": 36,
+      "krylov_orthonormality_defect_fro": 1.9078476064167826e-14,
+      "dense_layer2_schur_bytes": 3145728,
+      "quantics_mpo_bytes": 194368,
+      "combined_quantics_plus_krylov_bytes": 362560,
+      "quantics_mpo_vs_dense_op_ratio": 0.185364,
+      "combined_vs_dense_layer2_ratio": 0.115255,
+      "matvec_l2_discrepancy": 9.617569248749685e-13,
+      "max_state_l2_err": 1.3653271399313413e-11,
+      "max_apost_state_bound": 3.355746444781636e-11,
+      "trajectory_points": [
+        {
+          "t": 0.1,
+          "n_substeps": 20,
+          "survival_quantics_krylov": 0.981041460092564,
+          "survival_dense_schur": 0.981041460091886,
+          "state_l2_err_vs_dense_schur": 7.95103420643051e-13,
+          "survival_abs_err_vs_dense_schur": 6.781242234410456e-13,
+          "certified_apost_state_bound": 1.773194438191548e-12,
+          "certified_apost_survival_bound": 3.5463888763862404e-12
+        },
+        {
+          "t": 0.5,
+          "n_substeps": 100,
+          "survival_quantics_krylov": 0.95357078559372,
+          "survival_dense_schur": 0.953570785591971,
+          "state_l2_err_vs_dense_schur": 4.191114240558473e-12,
+          "survival_abs_err_vs_dense_schur": 1.748490241482159e-12,
+          "certified_apost_state_bound": 8.776430369595783e-12,
+          "certified_apost_survival_bound": 1.755286073926859e-11
+        },
+        {
+          "t": 1.0,
+          "n_substeps": 200,
+          "survival_quantics_krylov": 0.920298100881619,
+          "survival_dense_schur": 0.920298100878353,
+          "state_l2_err_vs_dense_schur": 7.453484034111302e-12,
+          "survival_abs_err_vs_dense_schur": 3.266165116144748e-12,
+          "certified_apost_state_bound": 1.7184038342720047e-11,
+          "certified_apost_survival_bound": 3.4368076685735385e-11
+        },
+        {
+          "t": 2.0,
+          "n_substeps": 400,
+          "survival_quantics_krylov": 0.857195145957328,
+          "survival_dense_schur": 0.857195145951332,
+          "state_l2_err_vs_dense_schur": 1.3653271399313413e-11,
+          "survival_abs_err_vs_dense_schur": 5.995981489093083e-12,
+          "certified_apost_state_bound": 3.355746444781636e-11,
+          "certified_apost_survival_bound": 6.711492889675882e-11
+        }
+      ]
+    },
+    {
+      "case_id": "single_mode_cat_alpha2_30_d512",
+      "model_kind": "single_mode_2photon_kerr_cat",
+      "alpha_sq": 30.0,
+      "fock_dim": 512,
+      "quantics_bits_q": 9,
+      "quantics_mpo_bond_dims": [
+        1,
+        6,
+        10,
+        15,
+        22,
+        26,
+        49,
+        22,
+        6,
+        1
+      ],
+      "quantics_mpo_max_chi": 49,
+      "quantics_mpo_tt_svd_fro_bound": 1.8434892206439395e-09,
+      "krylov_schur_dim_m": 40,
+      "krylov_orthonormality_defect_fro": 2.2316233707530996e-14,
+      "dense_layer2_schur_bytes": 12582912,
+      "quantics_mpo_bytes": 230912,
+      "combined_quantics_plus_krylov_bytes": 584192,
+      "quantics_mpo_vs_dense_op_ratio": 0.055054,
+      "combined_vs_dense_layer2_ratio": 0.046427,
+      "matvec_l2_discrepancy": 9.833984275625665e-13,
+      "max_state_l2_err": 8.089638285230896e-12,
+      "max_apost_state_bound": 6.247123996200561e-11,
+      "trajectory_points": [
+        {
+          "t": 0.1,
+          "n_substeps": 40,
+          "survival_quantics_krylov": 0.981041460092448,
+          "survival_dense_schur": 0.981041460092993,
+          "state_l2_err_vs_dense_schur": 3.6218417725274876e-13,
+          "survival_abs_err_vs_dense_schur": 5.448974604860268e-13,
+          "certified_apost_state_bound": 3.4541494958252145e-12,
+          "certified_apost_survival_bound": 6.90829899166236e-12
+        },
+        {
+          "t": 0.5,
+          "n_substeps": 200,
+          "survival_quantics_krylov": 0.953570785594176,
+          "survival_dense_schur": 0.953570785597353,
+          "state_l2_err_vs_dense_schur": 2.2193449540809736e-12,
+          "survival_abs_err_vs_dense_schur": 3.1771252295698105e-12,
+          "certified_apost_state_bound": 1.696204093214319e-11,
+          "certified_apost_survival_bound": 3.392408186457409e-11
+        },
+        {
+          "t": 1.0,
+          "n_substeps": 400,
+          "survival_quantics_krylov": 0.920298100881545,
+          "survival_dense_schur": 0.920298100888742,
+          "state_l2_err_vs_dense_schur": 4.0645427393043725e-12,
+          "survival_abs_err_vs_dense_schur": 7.196909734830115e-12,
+          "certified_apost_state_bound": 3.240176784289154e-11,
+          "certified_apost_survival_bound": 6.480353568683296e-11
+        },
+        {
+          "t": 2.0,
+          "n_substeps": 800,
+          "survival_quantics_krylov": 0.857195145956258,
+          "survival_dense_schur": 0.857195145970685,
+          "state_l2_err_vs_dense_schur": 8.089638285230896e-12,
+          "survival_abs_err_vs_dense_schur": 1.4426682071189134e-11,
+          "certified_apost_state_bound": 6.247123996200561e-11,
+          "certified_apost_survival_bound": 1.249424799279139e-10
+        }
+      ]
+    },
+    {
+      "case_id": "two_mode_detuned_cat_2610_36067_Na64_Nb4_d256",
+      "model_kind": "two_mode_detuned_memory_buffer_cat",
+      "alpha_sq": 20.0,
+      "fock_dim": 256,
+      "quantics_bits_q": 8,
+      "quantics_mpo_bond_dims": [
+        1,
+        5,
+        10,
+        19,
+        32,
+        73,
+        18,
+        12,
+        1
+      ],
+      "quantics_mpo_max_chi": 73,
+      "quantics_mpo_tt_svd_fro_bound": 1.7878763406165592e-12,
+      "krylov_schur_dim_m": 32,
+      "krylov_orthonormality_defect_fro": 1.8891799306456744e-14,
+      "dense_layer2_schur_bytes": 3145728,
+      "quantics_mpo_bytes": 302784,
+      "combined_quantics_plus_krylov_bytes": 450240,
+      "quantics_mpo_vs_dense_op_ratio": 0.288757,
+      "combined_vs_dense_layer2_ratio": 0.143127,
+      "matvec_l2_discrepancy": 6.914244837747342e-13,
+      "max_state_l2_err": 3.3674660024444474e-14,
+      "max_apost_state_bound": 1.823296207232082e-12,
+      "trajectory_points": [
+        {
+          "t": 0.1,
+          "n_substeps": 8,
+          "survival_quantics_krylov": 0.343117883205236,
+          "survival_dense_schur": 0.343117883205235,
+          "state_l2_err_vs_dense_schur": 3.3674660024444474e-14,
+          "survival_abs_err_vs_dense_schur": 8.881784197001252e-16,
+          "certified_apost_state_bound": 5.899533036126521e-13,
+          "certified_apost_survival_bound": 1.179906607225652e-12
+        },
+        {
+          "t": 0.5,
+          "n_substeps": 40,
+          "survival_quantics_krylov": 0.02561451481646,
+          "survival_dense_schur": 0.025614514816459,
+          "state_l2_err_vs_dense_schur": 3.352104738998035e-14,
+          "survival_abs_err_vs_dense_schur": 1.186550857568136e-15,
+          "certified_apost_state_bound": 1.473538361164613e-12,
+          "certified_apost_survival_bound": 2.9470767223313975e-12
+        },
+        {
+          "t": 1.0,
+          "n_substeps": 80,
+          "survival_quantics_krylov": 0.001335373643527,
+          "survival_dense_schur": 0.001335373643527,
+          "state_l2_err_vs_dense_schur": 1.1690245907755012e-14,
+          "survival_abs_err_vs_dense_schur": 5.659535340374333e-17,
+          "certified_apost_state_bound": 1.7495617602042534e-12,
+          "certified_apost_survival_bound": 3.499123520411568e-12
+        },
+        {
+          "t": 2.0,
+          "n_substeps": 160,
+          "survival_quantics_krylov": 2.103392596e-06,
+          "survival_dense_schur": 2.103392596e-06,
+          "state_l2_err_vs_dense_schur": 3.5066479206184e-15,
+          "survival_abs_err_vs_dense_schur": 8.300922883092143e-19,
+          "certified_apost_state_bound": 1.823296207232082e-12,
+          "certified_apost_survival_bound": 3.646592414467488e-12
+        }
+      ]
+    }
+  ],
+  "negative_controls": {
+    "NC_QC2_P5_01_chi1_mpo_truncation": {
+      "max_chi": 1,
+      "actual_state_l2_err_t1": 0.9593216879015906,
+      "apost_state_bound_t1": 0.9999999999999999,
+      "detected_and_rejected_by_1e10_gate": true
+    },
+    "NC_QC2_P5_01_m2_krylov_truncation": {
+      "krylov_m": 2,
+      "actual_state_l2_err_t1": 0.053415588539586945,
+      "apost_state_bound_t1": 1.9108781347009947,
+      "detected_and_rejected_by_1e10_gate": true
+    },
+    "NC_QC2_P5_02_max_orthonormality_defect": 2.2316233707530996e-14
+  },
+  "all_qc2_p5_gates_passed": true,
+  "sha256_payload": "2af020415a0b18b84819a766b22b9a34ff98b5b49095d7480a5c97d6000f47e7"
+}

@@ -294,6 +294,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_qc4_p4)
 
+    # 13. QC2-P5 (`Q2-17`) Real Quantics-MPO & Certified Krylov-Schur High-Photon suite (`solvers/dislou_schur/`)
+    r_qc2_p5 = _run_check(
+        "python_qc2_p5_quantics_krylov_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_quantics_krylov_p5.py"],
+        repo_root / "solvers" / "dislou_schur",
+        timeout_s=180.0,
+    )
+    receipts.append(r_qc2_p5)
+
+    # 14. QC1-P6 (`Q1-P6`) 256-Bit Arb A2 Monovacancy & 5-7 Defect Relaxation suite (`solvers/gated_envelope/`)
+    r_qc1_p6 = _run_check(
+        "python_qc1_p6_arb_defect_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_arb_a2_defect_relaxation.py"],
+        repo_root / "solvers" / "gated_envelope",
+        timeout_s=180.0,
+    )
+    receipts.append(r_qc1_p6)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0
