@@ -116,8 +116,19 @@ VM_NAME="socrate-jepa-qlm-spot-t4-$(date -u +%Y%m%d-%H%M%S)"
 CHOSEN_ZONE=""
 MAX_MINUTES="$("${PY_BIN}" -c "import math; print(int(math.ceil(float('${MAX_HOURS}') * 60.0)) + 10)")"
 
+# Ephemeral passphrase-free SSH keypair so Cloud Shell never prompts for ~/.ssh/google_compute_engine passphrase (LL-22)
+EPHEMERAL_SSH_KEY="/tmp/socrate_spot_ed25519_${VM_NAME}"
+SSH_USER="socrateai"
+ssh-keygen -t ed25519 -N "" -f "${EPHEMERAL_SSH_KEY}" -C "${SSH_USER}" -q
+chmod 600 "${EPHEMERAL_SSH_KEY}"
+EPHEMERAL_PUBKEY="$(cat "${EPHEMERAL_SSH_KEY}.pub")"
+
 cleanup_spot_vm() {
   local rc=$?
+  # Ignore Ctrl+Z (SIGTSTP) / repeat Ctrl+C while deletion is in flight so VM teardown cannot be suspended (LL-22)
+  trap '' TSTP INT TERM
+  unlink "${EPHEMERAL_SSH_KEY}" 2>/dev/null || true
+  unlink "${EPHEMERAL_SSH_KEY}.pub" 2>/dev/null || true
   if [[ -n "${CHOSEN_ZONE}" ]]; then
     echo "[Spot T4 Auto-Delete Trap] Deleting ephemeral Spot T4 VM ${VM_NAME} in ${CHOSEN_ZONE} (rc=${rc})..."
     gcloud compute instances delete "${VM_NAME}" \
@@ -186,6 +197,14 @@ fi
 BOOT_DISK_GB=$(( IMG_DISK_GB > 100 ? IMG_DISK_GB : 100 ))
 echo "[Spot T4] Resolved live GPU image family: ${IMAGE_PROJECT}/${DLVM_FAMILY} (boot disk: ${BOOT_DISK_GB}GB auto-delete)"
 
+STARTUP_FILE="/tmp/${VM_NAME}_startup.sh"
+cat <<EOF > "${STARTUP_FILE}"
+#!/bin/bash
+shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &
+EOF
+SSH_KEYS_FILE="/tmp/${VM_NAME}_ssh_keys.txt"
+printf "%s:%s\n" "${SSH_USER}" "${EPHEMERAL_PUBKEY}" > "${SSH_KEYS_FILE}"
+
 for z in "${ZONES[@]}"; do
   echo "[Spot T4] Trying zone ${z}..."
   if gcloud compute instances create "${VM_NAME}" \
@@ -202,14 +221,16 @@ for z in "${ZONES[@]}"; do
       --boot-disk-size="${BOOT_DISK_GB}GB" \
       --boot-disk-type="pd-balanced" \
       --boot-disk-auto-delete \
-      --metadata="install-nvidia-driver=True,startup-script=#!/bin/bash
-shutdown -P +${MAX_MINUTES} 'SocrateAI H-GCP hard budget auto-shutdown fuse' &" \
+      --metadata="enable-oslogin=FALSE,install-nvidia-driver=True" \
+      --metadata-from-file="startup-script=${STARTUP_FILE},ssh-keys=${SSH_KEYS_FILE}" \
       --quiet ; then
     CHOSEN_ZONE="${z}"
-    echo "[Spot T4] Provisioned ${VM_NAME} in ${CHOSEN_ZONE}!"
+    echo "[Spot T4] Provisioned ${VM_NAME} in ${CHOSEN_ZONE} (passphrase-free ephemeral SSH key wired)!"
     break
   fi
 done
+unlink "${STARTUP_FILE}" 2>/dev/null || true
+unlink "${SSH_KEYS_FILE}" 2>/dev/null || true
 
 if [[ -z "${CHOSEN_ZONE}" ]]; then
   echo "ERROR: Could not allocate Spot T4 across candidate zones (${ZONES[*]})." >&2
@@ -217,14 +238,15 @@ if [[ -z "${CHOSEN_ZONE}" ]]; then
   exit 4
 fi
 
-echo "=== [Spot T4 4/4] Waiting for NVIDIA Driver, Uploading Shards & Running Overnight ker(V_0) Loop ==="
+echo "=== [Spot T4 4/4] Waiting for NVIDIA Driver (0 Passphrase Prompt), Uploading Shards & Running ker(V_0) Loop ==="
 NVIDIA_READY=0
 for _attempt in $(seq 1 36); do
-  if gcloud compute ssh "${VM_NAME}" \
+  if gcloud compute ssh "${SSH_USER}@${VM_NAME}" \
       --project="${PROJECT_ID}" \
       "${BILLING_ARGS[@]}" \
       --zone="${CHOSEN_ZONE}" \
-      --ssh-flag="-o ConnectTimeout=10" \
+      --ssh-key-file="${EPHEMERAL_SSH_KEY}" \
+      --ssh-flag="-o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
       --command="nvidia-smi -L" \
       --quiet 2>/dev/null; then
     NVIDIA_READY=1
@@ -244,14 +266,21 @@ tar -czf "${TAR_BUNDLE}" -C "${REPO_ROOT}" \
   scripts/vm_autostop_guard.sh \
   solvers/quantumlm_loop
 
-gcloud compute scp "${TAR_BUNDLE}" "${VM_NAME}:/tmp/payload.tar.gz" \
-  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
-
-gcloud compute ssh "${VM_NAME}" \
+gcloud compute scp "${TAR_BUNDLE}" "${SSH_USER}@${VM_NAME}:/tmp/payload.tar.gz" \
   --project="${PROJECT_ID}" \
   "${BILLING_ARGS[@]}" \
   --zone="${CHOSEN_ZONE}" \
-  --ssh-flag="-o ServerAliveInterval=30 -o ServerAliveCountMax=20" \
+  --ssh-key-file="${EPHEMERAL_SSH_KEY}" \
+  --scp-flag="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+  --quiet
+unlink "${TAR_BUNDLE}" 2>/dev/null || true
+
+gcloud compute ssh "${SSH_USER}@${VM_NAME}" \
+  --project="${PROJECT_ID}" \
+  "${BILLING_ARGS[@]}" \
+  --zone="${CHOSEN_ZONE}" \
+  --ssh-key-file="${EPHEMERAL_SSH_KEY}" \
+  --ssh-flag="-o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=20 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
   --quiet \
   --command="
   set -euo pipefail
@@ -282,10 +311,20 @@ gcloud compute ssh "${VM_NAME}" \
 "
 
 mkdir -p "${SCRIPT_DIR}/t4_artifacts"
-gcloud compute scp --recurse "${VM_NAME}:~/qc_run/t4_artifacts/*" "${SCRIPT_DIR}/t4_artifacts/" \
-  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
-gcloud compute scp "${VM_NAME}:~/qc_run/gpu_autostop_receipt.json" "${SCRIPT_DIR}/t4_artifacts/gpu_autostop_receipt.json" \
-  --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet
+gcloud compute scp --recurse "${SSH_USER}@${VM_NAME}:~/qc_run/t4_artifacts/*" "${SCRIPT_DIR}/t4_artifacts/" \
+  --project="${PROJECT_ID}" \
+  "${BILLING_ARGS[@]}" \
+  --zone="${CHOSEN_ZONE}" \
+  --ssh-key-file="${EPHEMERAL_SSH_KEY}" \
+  --scp-flag="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+  --quiet
+gcloud compute scp "${SSH_USER}@${VM_NAME}:~/qc_run/gpu_autostop_receipt.json" "${SCRIPT_DIR}/t4_artifacts/gpu_autostop_receipt.json" \
+  --project="${PROJECT_ID}" \
+  "${BILLING_ARGS[@]}" \
+  --zone="${CHOSEN_ZONE}" \
+  --ssh-key-file="${EPHEMERAL_SSH_KEY}" \
+  --scp-flag="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+  --quiet
 
 echo "================================================================================"
 echo "[Spot T4] Overnight Training Receipt (${SCRIPT_DIR}/t4_artifacts/out_t4_overnight_training_receipt.json):"
