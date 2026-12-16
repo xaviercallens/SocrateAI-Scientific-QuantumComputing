@@ -213,10 +213,36 @@ def run_dry_run_cpu_smoke(max_hours: float, max_usd: float, max_cycles: int) -> 
     return receipt
 
 
+def _query_nvidia_smi_vram_mib() -> tuple[int, int]:
+    """Return `(free_mib, total_mib)` from `nvidia-smi`, or `(0, 0)` if unavailable."""
+    import shutil
+    import subprocess
+
+    if shutil.which("nvidia-smi") is None:
+        return 0, 0
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.free,memory.total", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=5,
+        ).strip()
+        parts = [int(float(x.strip())) for x in out.splitlines()[0].split(",")]
+        return parts[0], parts[1]
+    except Exception:
+        return 0, 0
+
+
 def run_live_cuda_t4_training(
-    max_hours: float, max_usd: float, max_cycles: int, out_dir: Path
+    max_hours: float,
+    max_usd: float,
+    max_cycles: int,
+    out_dir: Path,
+    *,
+    base_model_override: str = "auto",
+    max_gpu_mib: int = 4800,
+    min_free_headroom_mib: int = 4300,
 ) -> dict[str, Any]:
-    """Live PyTorch + Transformers + PEFT/NF4 `ker(V_0)` overnight training on GCP Spot NVIDIA T4."""
+    """Live PyTorch + Transformers + BitsAndBytes NF4 `ker(V_0)` training on GCP NVIDIA T4 (coexistence-safe)."""
     budget = enforce_budget_fuse(max_hours=max_hours, max_usd_cap=max_usd)
     inputs = verify_all_input_catalogs_and_shards()
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
@@ -226,18 +252,42 @@ def run_live_cuda_t4_training(
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     except ImportError as exc:
         raise RuntimeError(
-            "Live T4 training requires `torch`, `transformers`, and `bitsandbytes` on the GCP Spot T4 VM. "
-            "Use `run_gcp_spot_t4_overnight_loop.sh` to provision the Deep Learning VM."
+            "Live T4 NF4 training requires `torch`, `transformers`, and `bitsandbytes` on the GCP T4 VM."
         ) from exc
 
     if not torch.cuda.is_available():
-        raise RuntimeError("CUDA GPU not detected on target worker; refusing CPU fallback for live 7B NF4 run.")
+        raise RuntimeError("CUDA GPU not detected on target worker; refusing CPU fallback for live NF4 run.")
+
+    free_mib, total_mib = _query_nvidia_smi_vram_mib()
+    if total_mib <= 0:
+        free_b, total_b = torch.cuda.mem_get_info(0)
+        free_mib, total_mib = int(free_b // (1024**2)), int(total_b // (1024**2))
+
+    # Enforce AgoraSwarmHermes >= 4,300 MiB free VRAM guard (+ 250 MiB safety margin)
+    usable_mib = min(max_gpu_mib, free_mib - (min_free_headroom_mib + 250))
+    if usable_mib < 2200:
+        raise RuntimeError(
+            f"Refusing GPU admission: free VRAM {free_mib}/{total_mib} MiB leaves only {usable_mib} MiB "
+            f"above the {min_free_headroom_mib} MiB headroom guard."
+        )
+    mem_fraction = min(0.75, max(0.10, usable_mib / float(total_mib)))
+    torch.cuda.set_per_process_memory_fraction(mem_fraction, device=0)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
     deadline = t_start + 0.90 * max_hours * 3600.0
 
-    base_id = spec["base_model"]
+    if base_model_override == "auto":
+        # Auto-size model to fit strictly inside usable_mib without ever breaching >= 4,300 MiB free VRAM:
+        if usable_mib >= 7200:
+            base_id = spec["base_model"]  # Qwen/Qwen2.5-Coder-7B-Instruct
+        elif usable_mib >= 3800:
+            base_id = "Qwen/Qwen2.5-Coder-3B-Instruct"
+        else:
+            base_id = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    else:
+        base_id = base_model_override
+
     bnb_cfg = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -247,8 +297,17 @@ def run_live_cuda_t4_training(
     tokenizer = AutoTokenizer.from_pretrained(base_id)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    print(f"[Spot T4] Loading {base_id} in 4-bit NF4 on {torch.cuda.get_device_name(0)}...", flush=True)
-    model = AutoModelForCausalLM.from_pretrained(base_id, quantization_config=bnb_cfg, device_map={"": 0})
+    print(
+        f"[T4 Coexistence] Loading {base_id} in 4-bit NF4 on {torch.cuda.get_device_name(0)} "
+        f"(free={free_mib} MiB, cap={usable_mib} MiB, fraction={mem_fraction:.4f})...",
+        flush=True,
+    )
+    model = AutoModelForCausalLM.from_pretrained(
+        base_id,
+        quantization_config=bnb_cfg,
+        device_map={"": 0},
+        max_memory={0: f"{usable_mib}MiB"},
+    )
     model.config.use_cache = False
     if hasattr(model, "enable_input_require_grads"):
         model.enable_input_require_grads()
@@ -292,8 +351,9 @@ def run_live_cuda_t4_training(
         flush=True,
     )
 
-    # Attach lightweight rank-16 `ker(V_0)` LoRA matrices to `q_proj, v_proj` of layers `16..27`
-    target_layers = spec["adapter_architecture"]["target_layers_mid_top12"]
+    # Attach lightweight rank-16 `ker(V_0)` LoRA matrices to `q_proj, v_proj` of top-12 layers
+    n_total_layers = len(model.model.layers)
+    target_layers = list(range(max(0, n_total_layers - 12), n_total_layers))
     rank = int(spec["adapter_architecture"]["lora_rank"])
     alpha = float(spec["adapter_architecture"]["lora_alpha"])
     scale = alpha / rank
@@ -461,9 +521,15 @@ def run_live_cuda_t4_training(
     adapter_path = out_dir / "jepa_quantumlm_v2_ker_v0_t4.pt"
     torch.save(best_state, adapter_path)
 
+    post_free_mib, _ = _query_nvidia_smi_vram_mib()
     receipt = {
         "mode": "live_gcp_spot_t4_completed",
         "gpu_name": torch.cuda.get_device_name(0),
+        "base_model_loaded": base_id,
+        "target_layers": target_layers,
+        "pre_run_free_vram_mib": free_mib,
+        "post_run_free_vram_mib": post_free_mib,
+        "headroom_4300_mib_preserved": (post_free_mib == 0 or post_free_mib >= min_free_headroom_mib),
         "peak_vram_allocated_gb": round(float(torch.cuda.max_memory_allocated(0)) / (1024.0**3), 3),
         "elapsed_hours": round((time.time() - t_start) / 3600.0, 4),
         "budget_fuse": budget,
@@ -482,11 +548,29 @@ def run_live_cuda_t4_training(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Ephemeral GCP Spot T4 ker(V_0) Overnight Trainer")
+    parser = argparse.ArgumentParser(description="Ephemeral / Coexistence GCP Tesla T4 ker(V_0) Trainer")
     parser.add_argument("--max-hours", type=float, default=2.5, help="Hard wall-clock limit in hours (default 2.5h)")
     parser.add_argument("--max-usd", type=float, default=3.00, help="Hard USD cost ceiling (must be <= 12.00 < $15)")
     parser.add_argument("--max-cycles", type=int, default=3, help="Max overnight goal-loop cycles (default 3)")
     parser.add_argument("--out-dir", type=Path, default=HERE / "t4_artifacts", help="Output artifact directory")
+    parser.add_argument(
+        "--base-model",
+        type=str,
+        default="auto",
+        help="HF model ID or 'auto' (auto-selects 1.5B/3B/7B NF4 to fit strictly within --max-gpu-mib)",
+    )
+    parser.add_argument(
+        "--max-gpu-mib",
+        type=int,
+        default=4800,
+        help="Max CUDA VRAM budget in MiB (default 4800 MiB for AgoraSwarmHermes 10,071 MiB free coexistence)",
+    )
+    parser.add_argument(
+        "--min-free-headroom-mib",
+        type=int,
+        default=4300,
+        help="Minimum free VRAM headroom to preserve on Tesla T4 (default 4300 MiB)",
+    )
     parser.add_argument(
         "--dry-run-cpu-smoke",
         action="store_true",
@@ -506,7 +590,15 @@ def main() -> int:
         print(json.dumps(rec, indent=2))
         return 0
 
-    rec = run_live_cuda_t4_training(args.max_hours, args.max_usd, args.max_cycles, args.out_dir)
+    rec = run_live_cuda_t4_training(
+        args.max_hours,
+        args.max_usd,
+        args.max_cycles,
+        args.out_dir,
+        base_model_override=args.base_model,
+        max_gpu_mib=args.max_gpu_mib,
+        min_free_headroom_mib=args.min_free_headroom_mib,
+    )
     print(json.dumps(rec, indent=2))
     return 0
 

@@ -91,14 +91,27 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC2-P6",
+      "milestones": ["Q2-18", "Q4-13"],
+      "title": "Wave 8 — Reproduction & Analytical/Superoperator Cross-Verification of All 7 Classic Alice & Bob SDK Tutorials (Felis 7 Local Emulators + PyMatching + Qiskit-Algorithms + Dynamiqs 0.3.7 CPU + Helium 18Q QIR)",
+      "prereg_file": "prereg/QC2-P6.json",
+      "prereg_tag": "prereg/qc2-P6",
+      "branch": "wave8/alice-bob-sdk-classic-tutorials-baselines",
+      "human_gate_required": null,
+      "producer_role": "T1-Bosonic-Geometer + T1-FPGA-NoStd",
+      "verifier_role": "T1-Verifier",
+      "acceptance_gate": "7/7 official tutorials + 5/5 negative controls PASS + SHA-256 1fc67040... + Dynamiqs vs QuTiP <= 1.07e-8 & vs SciPy 576x576 expm <= 9.47e-9 + 15/15 real CPU verification suites PASS + T1-Verifier PASS",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Ephemeral GCP Spot T4 (< $1.00 << 15 EUR/$15) ker(V_0) Overnight Training & 5-Seed Blind CPU Evaluation (Passphrase-Free Ephemeral SSH & nvidia-580 Hardened in LL-22)",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
-      "launcher": "solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh",
-      "human_gate_required": "H-GCP (paused per user request while running on CPU; ready in Cloud Shell with passphrase-free ephemeral ed25519 SSH key)",
-      "status": "blocked_human_gate"
+      "launcher": "scripts/run_agora_t4_quantum_pr.sh",
+      "human_gate_required": "H-GCP (ready to execute on free AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#4 & QuantumComputing#11)",
+      "status": "ready_for_t4_dispatch"
     },
     {
       "slice_id": "QC4-BOSON4-OUTREACH",

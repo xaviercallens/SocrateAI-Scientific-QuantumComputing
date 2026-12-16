@@ -312,6 +312,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_qc1_p6)
 
+    # 15. QC2-P6 (`Q2-18` & `Q4-13`) Classic Alice & Bob SDK Tutorials (7 Felis Emulators + PyMatching + Dynamiqs CPU)
+    r_ab_tut = _run_check(
+        "python_alice_bob_sdk_tutorials_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_alice_bob_sdk_tutorials.py"],
+        repo_root / "solvers" / "alice_bob_sdk_tutorials",
+        timeout_s=180.0,
+    )
+    receipts.append(r_ab_tut)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0
