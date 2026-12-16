@@ -58,6 +58,6 @@
     "ece_10bin": null,
     "shuffled_label_auroc_control": 0.469766
   },
-  "elapsed_smoke_seconds": 0.065,
+  "elapsed_smoke_seconds": 0.152,
   "sha256_payload": "29267520aa8d9dec6dec9d39f502f3b1ef977589ce4e2b2404c08df7fb10000a"
 }

@@ -124,6 +124,26 @@ cleanup_spot_vm() {
 trap cleanup_spot_vm EXIT INT TERM
 
 echo "=== [Spot T4 3/4] Provisioning Ephemeral Spot n1-standard-4 + 1x T4 in ${PROJECT_ID} (Auto-Delete Fuse ${MAX_MINUTES} min) ==="
+DLVM_FAMILY=""
+for fam in \
+  "pytorch-2-7-cu128-ubuntu-2204-nvidia-570" \
+  "pytorch-2-4-cu124-ubuntu-2204-nvidia-550" \
+  "pytorch-latest-gpu" \
+  "common-cu124-ubuntu-2204-nvidia-550" \
+  "common-gpu" ; do
+  if gcloud compute images describe-from-family "${fam}" \
+      --project="deeplearning-platform-release" \
+      "${BILLING_ARGS[@]}" \
+      --format="value(name)" --quiet >/dev/null 2>&1; then
+    DLVM_FAMILY="${fam}"
+    break
+  fi
+done
+if [[ -z "${DLVM_FAMILY}" ]]; then
+  DLVM_FAMILY="pytorch-latest-gpu"
+fi
+echo "[Spot T4] Selected Deep Learning VM image family: ${DLVM_FAMILY}"
+
 for z in "${ZONES[@]}"; do
   echo "[Spot T4] Trying zone ${z}..."
   if gcloud compute instances create "${VM_NAME}" \
@@ -135,7 +155,7 @@ for z in "${ZONES[@]}"; do
       --provisioning-model=SPOT \
       --instance-termination-action=DELETE \
       --maintenance-policy=TERMINATE \
-      --image-family="pytorch-2-4-cu124-ubuntu-2204-nvidia-550" \
+      --image-family="${DLVM_FAMILY}" \
       --image-project="deeplearning-platform-release" \
       --boot-disk-size="50GB" \
       --boot-disk-type="pd-balanced" \
@@ -154,7 +174,7 @@ if [[ -z "${CHOSEN_ZONE}" ]]; then
 fi
 
 echo "=== [Spot T4 4/4] Uploading Verified Shards, Running Overnight ker(V_0) Loop & Fetching Receipt ==="
-for _attempt in $(seq 1 18); do
+for _attempt in $(seq 1 24); do
   if gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --command="nvidia-smi" --quiet >/dev/null 2>&1; then
     break
   fi
@@ -172,10 +192,16 @@ gcloud compute scp "${TAR_BUNDLE}" "${VM_NAME}:/tmp/payload.tar.gz" \
 gcloud compute ssh "${VM_NAME}" --project="${PROJECT_ID}" "${BILLING_ARGS[@]}" --zone="${CHOSEN_ZONE}" --quiet --command="
   set -euo pipefail
   mkdir -p ~/qc_run && tar -xzf /tmp/payload.tar.gz -C ~/qc_run
-  python3 -m pip install --quiet bitsandbytes transformers accelerate scipy
+  if [[ -x /opt/conda/bin/python3 ]]; then
+    PY_GPU=/opt/conda/bin/python3
+  else
+    PY_GPU=python3
+  fi
+  \"\${PY_GPU}\" -c 'import torch' 2>/dev/null || \"\${PY_GPU}\" -m pip install --quiet torch
+  \"\${PY_GPU}\" -m pip install --quiet bitsandbytes transformers accelerate scipy numpy
   cd ~/qc_run
   ./scripts/vm_autostop_guard.sh --role gpu --dry-run --receipt ~/qc_run/gpu_autostop_receipt.json -- \
-    python3 solvers/quantumlm_loop/train_ker_v0_t4_overnight.py \
+    \"\${PY_GPU}\" solvers/quantumlm_loop/train_ker_v0_t4_overnight.py \
       --max-hours '${MAX_HOURS}' \
       --max-usd '${MAX_USD}' \
       --max-cycles '${MAX_CYCLES}' \
