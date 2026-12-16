@@ -1,0 +1,27 @@
+{
+  "experiment_id": "QC3-W7-CPU-DAG",
+  "title": "Wave 7 — CPU-Only Qubit-Relabeling-Invariant Directed Wire-Causality DAG Kernel in ker(V_0): Overcoming the LL-21.2 Wire-Order Ceiling Without T4 GPU",
+  "date": "2026-12-16",
+  "stream": "QC Stream 3 (Wave 7 / Q3-09 CPU Fallback While T4 Paused)",
+  "milestones_covered": ["Q3-09"],
+  "target_tiers": {
+    "Q3-09_cpu_wire_dag_ker_v0_honest_auroc": "proposed tier B / N (exact dual-path Mann-Whitney == ROC-trapezoid honest AUROC on length-deconfounded splits with canonical qubit-relabeling-invariant wire-causality DAG features projected strictly onto ker(V_0), 0.0 GPU hours — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Strict Null-Space & Length-Deconfounding Invariants): Evaluated on the exact same 272 oracle-verified length-deconfounded programs and 32 blind OOD_W5 programs from Wave 6 (|AUROC(len(code)) - 0.50| <= 0.08 across all splits), fitting V_0 and classifier weights strictly on train with validation-only model selection satisfies ||W V_0^T||_2 < 1e-5 and exact qubit-relabeling invariance (|Delta AUROC| <= 0.02 under random wire permutations).",
+    "H2 (Overcoming the LL-21.2 Non-Commutative Wire-Order Bottleneck on CPU): Canonical directed wire-causality DAG transitions (ordered per-wire gate bigrams, control-vs-target asymmetry on CX/CZ/SWAP, and sign/phase polarity aligned with prompt target specifications) strictly improve validation AUROC over Wave 6's unordered bag-of-calls baseline (0.6401) and lift blind held-out test_ext honest AUROC above Wave 6's 0.6113 ceiling (targeting >= 0.72 combined blind honest AUROC across test_ext + OOD_W5 with 0.0 GPU hours)."
+  ],
+  "negative_controls": [
+    "NC-W7-DAG-01 (Wire-Direction Erasure Control): Symmetrizing control/target roles and erasing per-wire temporal gate order must collapse validation and test_ext AUROC back toward Wave 6's unordered baseline (~0.61-0.64), isolating the causal gain to non-commutative wire structure.",
+    "NC-W7-DAG-02 (Shuffled Label Permutation Control): Shuffling pass/fail labels on validation, test_ext, and OOD_W5 must yield honest Mann-Whitney AUROC inside [0.45, 0.55].",
+    "NC-W7-DAG-03 (Unprojected Weight Leakage Control): Omitting the P_0 = I - V_0^T V_0 projection must violate ||W V_0^T||_2 < 1e-5 and be rejected."
+  ],
+  "stop_criteria": [
+    "Any access to test_ext or OOD_W5 during V_0 construction, feature vocabulary fitting, hyperparameter tuning, or checkpoint selection -> immediate halt and LL.md entry.",
+    "Any dual-path AUROC discrepancy > 1e-12 or modification of Wave 6's sealed out_qc3_honest_auroc_loop_report.json -> immediate halt and LL.md entry."
+  ],
+  "fixed_seeds": {
+    "split_and_mutation_seed": 2026121531,
+    "bootstrap_ci_seed": 2026121603
+  }
+}

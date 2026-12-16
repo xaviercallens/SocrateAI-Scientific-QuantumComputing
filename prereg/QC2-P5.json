@@ -1,0 +1,30 @@
+{
+  "experiment_id": "QC2-P5",
+  "title": "Wave 7 — Real Quantics Tensor-Train / MPO Operator Compression & Certified Krylov-Schur Trajectory Projection at High Photon Number |alpha|^2 in {20, 30} (CPU-Only)",
+  "date": "2026-12-16",
+  "stream": "QC Stream 2 (Wave 7 / Q2-17)",
+  "milestones_covered": ["Q2-17"],
+  "target_tiers": {
+    "Q2-17_quantics_mpo_krylov_schur_high_photon": "proposed tier B / N (a posteriori Saad-Duhamel Krylov-Schur dissipative residual bound cross-checked against 256-bit python-flint Arb matrix exponential + actual Quantics-MPO / QTT-MPS contraction benchmark on |alpha|^2 in {20, 30} — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Sub-25% Actual Operator & Subspace Memory Footprint at N >= 128): On single-mode driven-dissipative 2-photon cat effective Hamiltonians H_eff at |alpha|^2 in {20, 30} (Fock dimensions d = 2^q in {128, 256, 512}) and the published 2-mode detuned memory-buffer cat model (arXiv:2610.36067 Eq. 24-25 at Na=64, Nb=4, d=256), actual materialized Quantics-MPO cores (SVD tolerance 1e-13) plus orthonormal partial Krylov-Schur basis (Q_m, T_m) consume < 25% of the dense Layer-II Schur footprint (H_eff, U, T = 3 * d^2 * 16 bytes) at d >= 128 and < 15% at d >= 256.",
+    "H2 (<= 1e-10 State & Survival Fidelity Certified by A Posteriori Bound & 256-Bit Arb): Across propagation times t in {0.1, 0.5, 1.0, 2.0}, both Quantics-MPO Runge-Kutta/Taylor contraction and Krylov-Schur orthonormal projection satisfy ||psi_proj(t) - psi_dense_schur(t)||_2 <= 1e-10 and |s_proj(t) - s_arb_256bit(t)| <= 1e-10, with the analytical dissipative Saad residual bound strictly enclosing the true state error (actual_err <= apost_bound <= 1e-10)."
+  ],
+  "negative_controls": [
+    "NC-QC2-P5-01 (Under-Truncated Rank-1 Quantics-MPO & m=2 Krylov Control): Forcing Quantics-MPO bond dimension chi = 1 or Krylov subspace dimension m = 2 at |alpha|^2 = 30 (d = 256) must violate the 1e-10 accuracy threshold and trigger the a posteriori residual bound detector (apost_bound > 1e-3 >> 1e-10).",
+    "NC-QC2-P5-02 (Orthonormality Preservation): Partial Krylov-Schur basis Q_m must maintain ||Q_m^H Q_m - I_m||_F < 1e-13 across all tested photon numbers (G = I without eigenvector condition-number amplification)."
+  ],
+  "stop_criteria": [
+    "Any memory footprint >= 25% of dense 3*d^2*16 bytes at d >= 128 or state/survival discrepancy > 1e-10 against dense Schur or 256-bit Arb -> immediate halt and diagnostic in LL.md.",
+    "Any violation of actual_err <= apost_bound + 1e-14 -> immediate halt and diagnostic in LL.md."
+  ],
+  "literature_sources": [
+    "Alice & Bob / DiSLOUTrajectories.jl, arXiv:2610.36067 (Section 5.2 Eqs. 24-25)",
+    "Quantics Tensor Cross Interpolation / Quantics-MPS for bosonic Fock spaces, arXiv:2605.27515",
+    "Y. Saad, SIAM J. Numer. Anal. 29(1), 209-228 (1992), Theorem 5.1 (Krylov matrix exponential residual bound)"
+  ],
+  "fixed_seeds": {
+    "benchmark_seed": 2026121601
+  }
+}

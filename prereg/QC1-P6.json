@@ -1,0 +1,30 @@
+{
+  "experiment_id": "QC1-P6",
+  "title": "Wave 7 — Finite-N A2 Monovacancy & Topological 5-7 Disclination Dipole Riesz-6 Relaxation Certificate in 256-Bit Arb Ball Arithmetic (CPU-Only)",
+  "date": "2026-12-16",
+  "stream": "QC Stream 1 (Wave 7 / Q1-P6)",
+  "milestones_covered": ["Q1-P6"],
+  "target_tiers": {
+    "Q1-P6_arb_a2_vacancy_and_57_dipole_certificate": "proposed tier B / N (256-bit python-flint Arb ball arithmetic energy & Hessian positivity certificates cross-checked at 100 decimal places in mpmath, with strict NOTE_C F8/F9/D3 fracton-elasticity hygiene — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Certified Monovacancy Elastic Relaxation & D3 vs Periodic Uniqueness Scaling): On periodic A2 rhombic supercells of N = L^2 in {36, 64, 100} sites at unit areal density rho = 1 under Riesz-6 repulsion V(r) = r^{-6}, 256-bit Arb ball arithmetic certifies: (a) strictly positive radial elastic relaxation gain Delta_E_vac = E_vac_unrel - E_vac_rel > 0 (disjoint Arb balls), (b) equilibrium gradient residual ||grad E(X_vac_rel)||_inf < 1e-22 and positive-definite translational-quotient Hessian (Cholesky/LDL^T pivots > 0 in 256-bit Arb), and (c) O(1) constant-density vacancy formation energy E_form_vac > 0 while excess energy per particle vanishes as O(1/N) in accordance with Lean corollary D3 and arXiv:2611.06278.",
+    "H2 (Certified Stone-Wales 5-7 Disclination Dipole Excitation & Relaxation on A2): Rotating an interior nearest-neighbor A2 bond by 90 degrees produces a zero-net-Frank-charge 5-7-5-7 disclination quadrupole (bound dislocation dipole with restricted glide mobility per Pretko-Radzihovsky fracton-elasticity duality NOTE_C F8, zero anyonic claim) whose relaxed local minimum satisfies E_A2_pristine < E_57_rel < E_57_unrel with strictly disjoint 256-bit Arb balls and < 1e-60 midpoint agreement against 100-dps mpmath."
+  ],
+  "negative_controls": [
+    "NC-QC1-P6-01 (Unrelaxed Vacancy Non-Equilibrium Control): The unrelaxed monovacancy configuration X_vac_unrel must exhibit strictly nonzero nearest-neighbor inward restoring force ||grad E(X_vac_unrel)||_inf > 0.1 in 256-bit Arb and be rejected by the equilibrium gradient gate.",
+    "NC-QC1-P6-02 (Square Lattice Z^2 Shear Instability & Energy Inferiority Control): At identical unit areal density rho = 1 and N = 100, pristine Z^2 must exhibit strictly higher Riesz-6 energy per particle than even the defective 5-7 A2 supercell (e_Z2 > E_57_rel(100)/100 > e_A2) and strictly negative minimum translational-quotient Hessian eigenvalue (shear saddle instability certified in 256-bit Arb)."
+  ],
+  "stop_criteria": [
+    "Any discrepancy > 1e-50 between 256-bit Arb ball midpoints and 100-dps mpmath independent evaluation -> immediate halt and diagnostic in LL.md.",
+    "Any overlapping Arb balls in E_A2 < E_57_rel < E_57_unrel or E_vac_rel < E_vac_unrel, or any violation of NOTE_C Rule 7 hygiene (never presenting crystal vacancies/disclinations as anyons) -> immediate halt and diagnostic in LL.md."
+  ],
+  "literature_sources": [
+    "docs/NOTE_C_QC1_LAYOUTS_AND_DEFECTS.md (Guardrails F7-F13, D3 vs arXiv:2611.06278)",
+    "M. Pretko & L. Radzihovsky, Phys. Rev. Lett. 120, 195301 (2018), arXiv:1711.11044 (Fracton-elasticity duality)",
+    "M. Faulhuber & L. Petersen (Nov 2026), arXiv:2611.06278 (Periodic uniqueness of A2)"
+  ],
+  "fixed_seeds": {
+    "relaxation_seed": 2026121602
+  }
+}
