@@ -117,13 +117,26 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC2-P8",
+      "milestones": ["Q2-20", "Q3-10"],
+      "title": "Wave 10 — Extended Alice-Bob-SW Ecosystem Examples (ETH Quantum Hackathon 2026 pi-Pulse & 75D 2-Mode Buffer-Memory Cat 4-Knob Drift Control, Devoxx France 2026 4 Corners, anb-estimator secp256k1 Dual-Scale) & 12-Task Length-Deconfounded CPU 2-Turn Shard",
+      "prereg_file": "prereg/QC2-P8.json",
+      "prereg_tag": "prereg/qc2-P8",
+      "branch": "wave10/alice-bob-hackathon-devoxx-anb-examples-and-qc3-shard",
+      "human_gate_required": null,
+      "producer_role": "T1-Bosonic-Geometer + T1-FPGA-NoStd + T1-Oracle-Harvester",
+      "verifier_role": "T1-Verifier",
+      "acceptance_gate": "T11 22958x drift suppression + T12 75D TD <= 2.32e-9 vs 5625x5625 expm_multiply & 23.24x 4-knob bias recovery + T13 4 corners & secp256k1 7.80% minimax + Q3-10 12-task shard SHA-256 b7fbc1be... (AUROC_len=0.5521) + 17/17 real CPU suites PASS",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
       "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute on free AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#4 & QuantumComputing#11)",
+      "human_gate_required": "H-GCP (ready to execute on free AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#4/#7/#8 & QuantumComputing#11/#13)",
       "status": "ready_for_t4_dispatch"
     },
     {

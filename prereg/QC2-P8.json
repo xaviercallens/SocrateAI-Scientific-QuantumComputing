@@ -1,0 +1,37 @@
+{
+  "experiment_id": "QC2-P8",
+  "title": "Wave 10 — Extended Alice & Bob Quantum Ecosystem Examples (ETH Hackathon 2026 Online Drift-Tracking Pulse & 2-Mode Buffer-Memory Cat Challenge, Devoxx France 2026 4-Regime Logical Map, anb-estimator secp256k1/ModExp Dual-Scale Cross-Check) & Wave 10 JEPA-QuantumLM 2-Turn Shard",
+  "date": "2026-12-17",
+  "stream": "QC Stream 2, QC Stream 3 & QC Stream 4 (Wave 10 / Q2-20 & Q3-10)",
+  "milestones_covered": ["Q2-20", "Q3-10"],
+  "target_tiers": {
+    "Q2-20_alice_bob_hackathon_devoxx_anb_examples": "proposed tier N [Tier X] / B (CPU-only reproduction & multi-solver cross-verification of Alice & Bob ETH Quantum Hackathon 2026 1-challenge.ipynb, Devoxx France 2026 logical landscape, and anb-estimator secp256k1/ModExp baselines — awaiting H-TIER)",
+    "Q3-10_wave10_sdk_examples_2turn_shard": "proposed tier N (12-task oracle-verified 2-turn CPU shard covering Wave 8-10 Alice & Bob SDK / QEC / Lean / Arb tasks with 0 leakage >= 0.85 and length-deconfounded negatives — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Tutorial T11 — ETH Quantum Hackathon 2026 Part 1: Online Pi-Pulse Calibration Under Sinusoidal Hardware Drift via Dynamiqs 0.3.7 dq.modulated + Diagonal CMA-ES): Simulating H(t) = (omega_q/2)*sigma_z + (1 + dA - dA_drift(e))*g_d*cos((omega_q + df - df_drift(e))*t)*sigma_x in double-precision Dynamiqs CPU across 80 drift epochs (dA_drift(e) = 0.65*sin(2*pi*0.02*e), df_drift(e) = 2.0*cos(2*pi*0.02*e) MHz), online diagonal CMA-ES knob tracking maintains post-calibration median pi-pulse infidelity <= 2e-3 and achieves >= 25x lower mean infidelity than uncalibrated static parameters (NC-AB-TUT-09).",
+    "H2 (Tutorial T12 — ETH Quantum Hackathon 2026 Part 2 & Core Challenge: Two-Mode Memory-Buffer Cat Stabilization & 4-Knob Complex Drift Compensation): Integrating the coupled 2-mode memory-buffer Lindblad master equation H = conj(g_2)*a^2*b^dag + g_2*(a^dag)^2*b - eps_d*b^dag - conj(eps_d)*b with L_b = sqrt(kappa_b)*b and L_a = sqrt(kappa_a)*a (N_a = 15, N_b = 5, dim = 75; kappa_b = 10 MHz, g_2 = 1 MHz, eps_d = 4 MHz) in Dynamiqs 0.3.7 CPU agrees with QuTiP 5.3.1 mesolve to <= 1e-5 trace distance, stabilizes even cat state |C_alpha^+> at kappa_a = 0 with fidelity >= 0.96 vs adiabatic alpha_est = 2.0, yields noise bias eta = T_Z / T_X >= 15.0 at kappa_a = 1.0 MHz, and online 4-knob complex (Re g_2, Im g_2, Re eps_d, Im eps_d) optimization under complex pump drift restores target bias eta within <= 12% while beating uncompensated drifted bias/coherence by >= 5x (NC-AB-TUT-10).",
+    "H3 (Tutorial T13 — Devoxx France 2026 4-Corner Logical Error Landscape & anb-estimator secp256k1 / ModExp Dual-Scale Cross-Check): Evaluating the logical SWAP/memory circuit failure rate across (nbar in {4, 8, 12, 16, 20}, d in {3, 7, 11, 15}, kappa_1/kappa_2 in {1e-5, 1e-4, 1e-3, 5e-3}) explicitly exhibits all 4 Devoxx physical failure regimes (low-nbar bit-flip floor, low-d phase-flip floor, high-d excess bit-flip linear growth d*(d-1)*exp(-2*nbar), high-nbar phase-flip overload), and cross-checking anb-estimator's published 256-bit elliptic-curve LogicalCounts (2,326 qubits, 417,567,787 CX, 324,369,067 CCX from arXiv:2302.06639 App. C.10-C.11) under our Dual-Scale Minimax model confirms multi-regime worst-case qubit reduction vs brittle single-regime tuning.",
+    "H4 (Milestone Q3-10 — Wave 10 Additive 12-Task 2-Turn CPU Shard): All 12 Turn-1 realistic SDK/physics negatives fail their deterministic subprocess oracle, all 12 Turn-2 repairs and symmetry-relabelled views A' pass 100%, maximum difflib similarity against historical held-out + Q1 validation/test_ext + OOD_W5 tasks is strictly < 0.85, and code-length confounding satisfies |AUROC(char_len) - 0.50| <= 0.08."
+  ],
+  "negative_controls": [
+    "NC-AB-TUT-09 (Frozen Uncalibrated Pi-Pulse Under Sinusoidal Drift in T11): Freezing (dA, df) = (0, 0) while hardware drift dA_drift(e), df_drift(e) evolves must degrade mean pi-pulse infidelity above 0.15 (>= 25x worse than online CMA-ES tracking).",
+    "NC-AB-TUT-10 (Quadrature Phase Mismatch arg(eps_d / conj(g_2)) = pi/2 in 2-Mode Buffer-Memory Cat T12): Rotating the buffer pump phase by pi/2 without updating g_2 rotates the stabilized cat lobes onto the imaginary axis (+-i*alpha), collapsing real-axis Z-basis expectation |<Z_real>| below 0.25.",
+    "NC-QC3-W10 (Shard Tampering & Leakage Hygiene Control in Q3-10): Corrupting 1 byte of the sealed Wave 10 JSONL shard must trigger a deterministic SHA-256 verification error, and every Turn-1 negative must be deterministically rejected by its oracle."
+  ],
+  "stop_criteria": [
+    "Any trace-distance discrepancy > 1e-5 between Dynamiqs 0.3.7 CPU and QuTiP 5.3.1 on the 75-dimensional 2-mode memory-buffer Lindblad master equation -> immediate halt and diagnostic in LL.md.",
+    "Any modification of sealed Wave 1-9 JSON/shard artifacts or any difflib similarity >= 0.85 against held-out validation/test splits -> immediate halt.",
+    "Any call to AliceBobRemoteProvider or GPU allocation in this CPU VM -> immediate halt."
+  ],
+  "literature_sources": [
+    "Alice & Bob x ETH Quantum Hackathon 2026 Official Challenge: github.com/Alice-Bob-SW/alice-bob-eth-quantum-hackathon-2026/blob/main/challenge/1-challenge.ipynb",
+    "Alice & Bob Devoxx France 2026 Demo: github.com/Alice-Bob-SW/devoxx-france-2026/blob/main/devoxx_demo.ipynb",
+    "Alice & Bob Resource Estimator Examples: github.com/Alice-Bob-SW/anb-estimator/blob/main/examples/getting_started.ipynb & É. Gouzien et al., PRL 131, 040602 (2023), arXiv:2302.06639 App. C.10-C.11",
+    "M. Mirrahimi et al., New J. Phys. 16, 045014 (2014), arXiv:1312.2017 & R. Lescanne et al., Nature Physics 16, 509-513 (2020), arXiv:1907.11729 (2-mode buffer-resonator two-photon dissipation)"
+  ],
+  "fixed_seeds": {
+    "simulator_seed": 2026121710,
+    "optimizer_seed": 2026121711
+  }
+}
