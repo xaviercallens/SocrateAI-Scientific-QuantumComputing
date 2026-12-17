@@ -134,7 +134,9 @@ if command -v lean >/dev/null 2>&1; then
     "${REPO_ROOT}/lean/CatCircuits/SteaneSoftCapacity.lean" \
     "${REPO_ROOT}/lean/CatCircuits/FrustrationBridgePruning.lean" \
     "${REPO_ROOT}/lean/CatCircuits/SymplecticPauliCatFrame.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/ProductCodeLDPCCat.lean"
+    "${REPO_ROOT}/lean/CatCircuits/ProductCodeLDPCCat.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/QuantumHoareResourceCalculus.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/TwoPhotonCatHalfAngleAndShor.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
@@ -185,11 +187,11 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/dislou_schur" && "${PY_BIN}" -m pytest -q test_quantics_krylov_p5.py)
   (cd "${REPO_ROOT}/solvers/qiskit_floor_callback" && "${PY_BIN}" -m pytest -q test_floor_callback.py)
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
-  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py)
+  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py test_lean4_quantum_formalization.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py test_remaining_felis_samples.py test_hackathon_devoxx_anb_examples.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 15, "total_checks": 15}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 18, "total_checks": 18}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"

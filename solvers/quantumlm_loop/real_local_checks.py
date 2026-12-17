@@ -339,6 +339,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_ab_w10)
 
+    # 18. QC-LEAN-W11A/W11B (`Q2-21`, `Q2-22`, `Q4-14`, `Q4-15`, `Q3-11`) 11-Module CatCircuits 316-Theorem Axiom & Statement-Lock Gate
+    r_lean_w11 = _run_check(
+        "python_lean4_quantum_formalization_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_lean4_quantum_formalization.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=180.0,
+    )
+    receipts.append(r_lean_w11)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

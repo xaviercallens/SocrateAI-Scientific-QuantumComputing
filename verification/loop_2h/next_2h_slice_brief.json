@@ -13,7 +13,9 @@
     "QC3-W7-CPU-DAG",
     "QC2-P6",
     "QC2-P7",
-    "QC2-P8"
+    "QC2-P8",
+    "QC-LEAN-W11A",
+    "QC-LEAN-W11B"
   ],
   "next_local_slice": null,
   "protocol": [
