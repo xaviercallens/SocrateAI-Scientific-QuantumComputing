@@ -132,7 +132,9 @@ if command -v lean >/dev/null 2>&1; then
     "${REPO_ROOT}/lean/CatCircuits/AstrolabeQEC_Temporal8_E8.lean" \
     "${REPO_ROOT}/lean/CatCircuits/A2TriangleBracket.lean" \
     "${REPO_ROOT}/lean/CatCircuits/SteaneSoftCapacity.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/FrustrationBridgePruning.lean"
+    "${REPO_ROOT}/lean/CatCircuits/FrustrationBridgePruning.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/SymplecticPauliCatFrame.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/ProductCodeLDPCCat.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
