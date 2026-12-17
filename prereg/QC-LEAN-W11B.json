@@ -1,0 +1,33 @@
+{
+  "experiment_id": "QC-LEAN-W11B",
+  "title": "Wave 11B — Lean 4 Classical-Quantum Hoare Resource & Noise-Aware Transpiler Calculus, Two-Photon Cat Quadratic Half-Angle & 4-Knob Drift Algebra, and Constructive Shor Order-Finding Soundness",
+  "date": "2026-12-17",
+  "stream": "QC Stream 2, QC Stream 3 & QC Stream 4 — Lean 4 Quantum Computer Formalization Wave 11B (Q2-22, Q4-15 & Q3-11)",
+  "milestones_covered": ["Q2-22", "Q4-15", "Q3-11"],
+  "target_tiers": {
+    "Q2-22_quantum_hoare_resource_transpiler_lean4": "proposed tier A (standalone Mathlib-free Lean v4.34.1 kernel verification in lean/CatCircuits/QuantumHoareResourceCalculus.lean, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound} — awaiting H-TIER)",
+    "Q4-15_twophoton_cat_halfangle_and_shor_lean4": "proposed tier A (standalone Mathlib-free Lean v4.34.1 kernel verification in lean/CatCircuits/TwoPhotonCatHalfAngleAndShor.lean, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound} — awaiting H-TIER)",
+    "Q3-11_lean4_catcircuits_full_axiom_suite18": "proposed tier B / N (Suite #18 in real_local_checks.py verifying 11-module CatCircuits axiom_audit.py and Python model cross-checks — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Classical-Quantum Hoare Resource Monoid, Parallel Frame Lemma, Gouzien Table IV & Boson-4 Transpiler Soundness in lean/CatCircuits/QuantumHoareResourceCalculus.lean): Over a structured classical-quantum program AST (prim, seq, par, repeatN, ifMeas), exact gate counts (cx, ccx, tGate, measX) are additive under seq and par, circuit depth satisfies max-composition without penalty under par (DeepMind arXiv:2611.09822 Frame Lemma analogue) and max-branch bound under classical feed-forward ifMeas, exact integer Bernoulli space-time inequality q^V - V*(q - p)*q^(V-1) <= p^V bounds logical survival probability, Gouzien et al. (arXiv:2302.06639 App. C.10-C.11 & Table IV) formulas 9*n + w_e + 4 and ceil(448*n^3/w_e), ceil(348*n^3/w_e) reproduce all Table IV anchors (8->85, 16->159, 128->1173, 256->2326), and while Z^(2k) = I noiselessly, noisy bit-flip retention (q - 2*e)^(2k) < q^(2k) for 0 < 2*e < q and k >= 1 proves Z^(2k) -> I transpiler folding is unsound for Boson-4 gate-error characterization (NC-LEAN-W11B-01).",
+    "H2 (Two-Photon Buffer-Memory Cat Quadratic Half-Angle Locus, 4-Knob Complex Drift Invariance & Constructive Shor Divisor Extraction in lean/CatCircuits/TwoPhotonCatHalfAngleAndShor.lean): Over exact Gaussian integers Z[i] and Gaussian rationals Q[i] (avoiding floating-point approximation), the steady-state cat locus alpha^2 * conj(g2) = eps_d satisfies quadratic half-angle rotation ((1 + i)^2 = 2i for pi/4 -> pi/2 and (2i)^2 = -4 for pi/2 -> pi, certifying Wave 10 NC-AB-TUT-10 where pump sign flip places lobes on the imaginary axis with Re(alpha) = 0, NC-LEAN-W11B-02), 4-knob pre-division (g2_cmd = g2 / m_g, eps_cmd = eps_d / m_e) cancels arbitrary nonzero complex multiplicative drifts (m_g, m_e) in Q[i] while naive multiplication fails (NC-LEAN-W11B-03), and Shor even-order difference-of-squares a^r - 1 = (a^(r/2) - 1)*(a^(r/2) + 1) yields non-trivial divisors (3, 5) of N = 15 for a = 2, r = 4 whereas trivial half-period root a^(r/2) = N - 1 yields only (1, N) (NC-LEAN-W11B-04).",
+    "H3 (Immutability of All 9 Prior CatCircuits Modules & 318 Locked Declarations): All 9 prior lean/CatCircuits/*.lean modules and all 318 existing hashes in lean/docs/statement_lock.json remain bit-for-bit intact."
+  ],
+  "negative_controls": [
+    "NC-LEAN-W11B-01 (Boson-4 Z^(2k) -> I Transpiler Folding Noise Distortion): Prove in Lean 4 that folding 2k noisy Z gates to 0 gates overestimates retention probability strictly whenever 0 < 2*eps < scale and k >= 1.",
+    "NC-LEAN-W11B-02 (Linear vs Quadratic Pump-Phase Misprediction): Prove in Lean 4 that under eps_d = -4 and g2 = 1, imaginary lobes alpha = +-2i satisfy alpha^2 * conj(g2) = eps_d with Re(alpha) = 0, whereas real lobe alpha = -2 gives alpha^2 = +4 != -4.",
+    "NC-LEAN-W11B-03 (Uninverted Multiplicative Drift Amplification): Prove in Lean 4 that multiplying controls by drift m != +-1 alters the stabilized cat amplitude squared by m^2 / |m|^2 or |m|^2 != 1.",
+    "NC-LEAN-W11B-04 (Shor Trivial Square Root a^(r/2) == -1 mod N): Prove in Lean 4 that for N = 15, a = 14, r = 2 (14^1 == 14 == -1 mod 15), gcd(a^(r/2)-1, N) and gcd(a^(r/2)+1, N) yield trivial factors (1, 15)."
+  ],
+  "stop_criteria": [
+    "Any sorry, admit, native_decide, or non-standard axiom outside {propext, Classical.choice, Quot.sound} across all 11 CatCircuits modules -> immediate halt.",
+    "Any mutation of any of the 9 prior lean/CatCircuits/*.lean modules or 318 prior hashes in lean/docs/statement_lock.json -> immediate halt."
+  ],
+  "literature_sources": [
+    "S. Shirobokov et al. (Google DeepMind), Discovering formally verified quantum programs with AI, arXiv:2611.09822v3 (2026), github.com/google-deepmind/formal-quantum-computation",
+    "É. Gouzien et al., Performance Analysis of a Repetition Cat Code Architecture: Computing 256-bit Elliptic Curve Logarithm in 9 Hours with 126 133 Cat Qubits, PRL 131, 040602 (2023), arXiv:2302.06639 App. C.10-C.11 & Table IV",
+    "M. Mirrahimi et al., Dynamically protected cat-qubits: a new paradigm for universal quantum computation, New J. Phys. 16, 045014 (2014), arXiv:1312.2017",
+    "P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, SIAM J. Comput. 26(5), 1484-1509 (1997), arXiv:quant-ph/9508027"
+  ]
+}
