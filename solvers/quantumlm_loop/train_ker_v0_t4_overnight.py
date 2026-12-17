@@ -4,7 +4,7 @@
 Implements the hardware-safe Turing SM 7.5 training & blind evaluation loop specified in
 `configs/t4_amendment_q1_spec.json` (`H-GCP` authorized 2026-12-15 under strict `< 15 EUR / $15` cap):
   1. Fail-closed SHA-256 verification of `amendment_q1_tasks.json`, `ood_w5_tasks.json`, and
-     the 3 sealed CPU 2-turn shards (`q1_cpu_bootstrap`, `wave3`, `wave4`).
+     all 5 sealed CPU 2-turn shards (`q1_cpu_bootstrap`, `wave3`, `wave4`, `wave10`, `wave12` = `76` triples).
   2. Strict Turing T4 VRAM & dtype profile (`NF4` 4-bit base `Qwen/Qwen2.5-Coder-7B-Instruct`,
      `bf16=False`, `fp16=True` + `GradScaler`, offline reference log-prob caching so only ONE
      7B model resides in 16 GB VRAM, `mid_top12` layers `16..27`, `rank=16, alpha=32`, `~40 MB`).
@@ -76,13 +76,15 @@ def enforce_budget_fuse(max_hours: float, max_usd_cap: float = HARD_USD_CEILING)
 
 
 def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]]:
-    """Verify SHA-256 of all 3 CPU shards and parse all 48 `(prompt, pos_code, neg_code)` triples
-    across Wave 1 (`chosen_code` / `rejected_hard_negative`) and Waves 3-4 (`chosen_code` / `rejected_turn1_code`).
+    """Verify SHA-256 of all 5 CPU shards and parse all 76 `(prompt, pos_code, neg_code)` triples
+    across Wave 1 (`32`), Wave 3 (`8`), Wave 4 (`8`), Wave 10 (`12`), and Wave 12 Lean 4 (`16`).
     """
     shard_names = [
         "q1_cpu_bootstrap_shard.jsonl",
         "wave3_qc1_qc2_expansion_2turn_cpu.jsonl",
         "wave4_qc4_frustration_2turn_cpu.jsonl",
+        "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl",
+        "wave12_lean4_quantum_constructive_2turn_cpu.jsonl",
     ]
     triples: list[tuple[str, str, str]] = []
     for sname in shard_names:
@@ -102,12 +104,12 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
             if not pos_c or not neg_c:
                 raise KeyError(f"Missing positive/negative code fields in {sname}: keys={list(rec.keys())}")
             triples.append((prompt, pos_c, neg_c))
-    assert len(triples) == 48, f"Expected 48 verified 2-turn triples, got {len(triples)}"
+    assert len(triples) == 76, f"Expected 76 verified 2-turn triples across 5 sealed shards, got {len(triples)}"
     return shard_names, triples
 
 
 def verify_all_input_catalogs_and_shards() -> dict[str, Any]:
-    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 48 CPU repair triples."""
+    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 76 CPU repair triples."""
     q1_man = json.loads((TASKS_DIR / "amendment_q1_manifest.sha256.json").read_text(encoding="utf-8"))
     q1_bytes = (TASKS_DIR / "amendment_q1_tasks.json").read_bytes()
     if hashlib.sha256(q1_bytes).hexdigest() != q1_man["catalog_sha256"]:
@@ -321,9 +323,15 @@ def run_live_cuda_t4_training(
     ood_val_tasks = [t for t in ood_tasks if t["split"] == "validation"]
     ood_test_tasks = [t for t in ood_tasks if t["split"] == "test_ext"]
 
+    def _fence_lang(prompt_txt: str, code_txt: str) -> str:
+        if "theorem " in code_txt or "mathlib-free lean 4" in prompt_txt.lower():
+            return "lean"
+        return "python"
+
     def score_code_mean_logprob(prompt_txt: str, code_txt: str) -> float:
-        full_txt = f"{prompt_txt.rstrip()}\n```python\n{code_txt.rstrip()}\n```"
-        enc_p = tokenizer(f"{prompt_txt.rstrip()}\n```python\n", return_tensors="pt")
+        fence = _fence_lang(prompt_txt, code_txt)
+        full_txt = f"{prompt_txt.rstrip()}\n```{fence}\n{code_txt.rstrip()}\n```"
+        enc_p = tokenizer(f"{prompt_txt.rstrip()}\n```{fence}\n", return_tensors="pt")
         enc_f = tokenizer(full_txt, return_tensors="pt", truncation=True, max_length=1536)
         p_len = enc_p["input_ids"].shape[1]
         input_ids = enc_f["input_ids"].to(model.device)
@@ -419,7 +427,8 @@ def run_live_cuda_t4_training(
     _, train_triples = load_verified_shard_triples()
 
     def encode_prompt_masked(p_txt: str, c_txt: str) -> tuple[torch.Tensor, torch.Tensor]:
-        prefix = f"{p_txt.rstrip()}\n```python\n"
+        fence = _fence_lang(p_txt, c_txt)
+        prefix = f"{p_txt.rstrip()}\n```{fence}\n"
         full = f"{prefix}{c_txt.rstrip()}\n```"
         p_len = tokenizer(prefix, return_tensors="pt")["input_ids"].shape[1]
         ids = tokenizer(full, return_tensors="pt", truncation=True, max_length=512)["input_ids"].to(model.device)

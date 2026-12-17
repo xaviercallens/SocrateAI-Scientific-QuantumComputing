@@ -9,3 +9,5 @@ import CatCircuits.SymplecticPauliCatFrame
 import CatCircuits.ProductCodeLDPCCat
 import CatCircuits.QuantumHoareResourceCalculus
 import CatCircuits.TwoPhotonCatHalfAngleAndShor
+import CatCircuits.AstrolabeFpgaPipelineEquiv
+import CatCircuits.BiasedCatMagicDistillation

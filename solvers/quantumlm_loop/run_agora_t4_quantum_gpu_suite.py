@@ -15,7 +15,7 @@ Disk-2 storage offload, CPU cores `2-7`, exclusive `gpu_lease.py`, `0` network d
        mean thresholding (+ time-permutation negative control).
   2. **GPU Workload 2 — CUDA `FP16 + GradScaler` `ker(V_0)` Orthogonal Null-Space Adapter Optimization
      & Honest Length-Deconfounded AUROC Evaluation**:
-     - Verifies SHA-256 of all 3 sealed 2-turn quantum shards (`48` triples) + `amendment_q1_tasks.json`
+     - Verifies SHA-256 of all 5 sealed 2-turn quantum shards (`76` triples) + `amendment_q1_tasks.json`
        + `ood_w5_tasks.json` (`16` length-deconfounded OOD tasks: Felis 40Q, GUDHI, Stim, Arb 256-bit).
      - Trains a 12-layer (`mid_top12`) rank-16 `P0 = I - V_0^T V_0` orthogonal null-space bilinear adapter
        on CUDA T4 using `torch.amp.autocast('cuda', dtype=torch.float16)` + `GradScaler` (`BF16` disabled
@@ -34,6 +34,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -42,6 +43,7 @@ from scipy.linalg import expm as scipy_expm
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
+DEFAULT_GPU_RECEIPT_PATH = HERE / "out_agora_t4_quantum_gpu_receipt.json"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO_ROOT / "solvers" / "astrolabe_qec" / "bench_alice_bob"))
 
@@ -50,14 +52,18 @@ import re
 
 from build_amendment_q1_tasks import TASKS_DIR  # noqa: E402
 from build_ood_w5_tasks import OOD_W5_CATALOG_PATH  # noqa: E402
-from honest_auroc import audit_code_length_confounding, evaluate_honest_auroc  # noqa: E402
+from honest_auroc import (  # noqa: E402
+    audit_code_length_confounding,
+    evaluate_honest_auroc,
+    pairwise_within_task_auroc,
+)
 from train_ker_v0_t4_overnight import (  # noqa: E402
     load_verified_shard_triples,
     verify_all_input_catalogs_and_shards,
 )
 
-PROMPT_DIM = 48
-CODE_DIM = 64
+PROMPT_DIM = 64
+CODE_DIM = 88
 
 _QUANTUM_PROMPT_TOKENS: tuple[str, ...] = (
     "bell", "psi", "phi", "ghz", "grover", "rx", "ry", "rz", "cx", "cz", "toffoli", "ccx",
@@ -65,6 +71,8 @@ _QUANTUM_PROMPT_TOKENS: tuple[str, ...] = (
     "hamming", "e8", "d8", "a2", "triangular", "riesz", "arb", "flint", "lindblad", "kraus", "cptp",
     "depolarizing", "amplitude", "phase", "cat", "felis", "physical_cats", "gudhi", "rips", "betti",
     "schur", "krylov", "quantics", "dislou", "niemeier", "mobius", "anderson",
+    "lean 4", "mathlib-free", "classical.choice", "symplectic", "mbu", "boson 4", "gouzien", "secp256k1",
+    "lut5", "cmppair", "reed-muller", "gaussint", "shor", "pruning", "pqc", "rounddiv4",
 )
 
 _QUANTUM_CODE_TOKENS: tuple[str, ...] = (
@@ -75,6 +83,16 @@ _QUANTUM_CODE_TOKENS: tuple[str, ...] = (
     "destroy", "coherent", "fock", "sigmax", "sigmaz", "dag()", "flint", "arb", "acb",
     "AliceBobLocalProvider", "RipsComplex", "gudhi", "scipy", "expm", "eigvalsh", "svd",
     " - ", " + ", " << ", " >> ", "% 2", "exp(-", "exp(+", "sqrt(2", "sqrt(3", "pi /", "-pi", "2 * pi",
+    "theorem ", "def ", "structure ", ":= by", "cases ", "rcases ", "omega", "decide",
+    "unfold ", "rw [", "simp", "xor ", "Nat.mul_", "Nat.max", "Int.pow_add", "Classical.em",
+)
+
+_LEAN4_DECL_RE = re.compile(
+    r"(?:^|\n)\s*(?:theorem|lemma|structure|inductive)\s+[A-Za-z_][A-Za-z0-9_']*|"
+    r"(?:^|\n)\s*def\s+[A-Za-z_][A-Za-z0-9_']*[^\n]*:=",
+)
+_LEAN4_TACTIC_RE = re.compile(
+    r"\b(?:cases|rcases|omega|decide|rfl|rw|simp|unfold|have|intro|exact|constructor|by_cases)\b"
 )
 
 
@@ -94,31 +112,56 @@ def extract_prompt_vec(text: str) -> np.ndarray:
 
 def extract_code_ast_vec(code: str) -> np.ndarray:
     vec = np.zeros(CODE_DIM, dtype=np.float32)
-    for idx, tok in enumerate(_QUANTUM_CODE_TOKENS[:56]):
+    for idx, tok in enumerate(_QUANTUM_CODE_TOKENS[:72]):
         cnt = code.count(tok)
         if cnt > 0:
             vec[idx] = math.log1p(float(cnt))
-    # AST structural & wire-order invariants in slots 56..63 (strictly length-normalized!)
-    try:
-        tree = ast.parse(code)
-        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
-        n_calls = max(1, len(calls))
-        cx_fwd = len(re.findall(r"\.cx\(\s*0\s*,\s*1\s*\)", code))
-        cx_rev = len(re.findall(r"\.cx\(\s*1\s*,\s*0\s*\)", code))
-        neg_angles = len(re.findall(r"\.r[xyz]\(\s*-", code))
-        vec[56] = cx_fwd / float(n_calls)
-        vec[57] = cx_rev / float(n_calls)
-        vec[58] = neg_angles / float(n_calls)
-        vec[59] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.USub)) / float(n_calls)
-        vec[60] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.BitXor)) / float(n_calls)
-        vec[61] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.MatMult)) / float(n_calls)
-    except SyntaxError:
-        vec[63] = -1.0
+
+    # Branch cleanly between Lean 4 kernel modules (`theorem ` / `def ... :=`) and Python AST (`ast.parse`)
+    if _LEAN4_DECL_RE.search(code):
+        n_decls = max(1, len(re.findall(r"\b(?:theorem|lemma|def|structure|inductive)\b", code)))
+        n_tactics = max(1, len(_LEAN4_TACTIC_RE.findall(code)))
+        n_rfl_exact = len(re.findall(r"\b(?:rfl|exact|rw)\b", code)) + code.count("<;>")
+        n_core_lemmas = len(re.findall(r"\b(?:Nat|Int)\.[A-Za-z0-9_]+\b", code))
+        n_or_branches = code.count(" ∨ ")
+        n_rel_cmp = len(re.findall(r"\b[a-zA-Z_][a-zA-Z0-9_.]*\s*(?:>|≤|<)\s*[a-zA-Z_]", code))
+        xor_sub_balance = (code.count("xor ") + code.count(" - ")) - (code.count(" || ") + code.count(" / 2"))
+        nonconstructive_or_mathlib = (
+            code.count("Classical.")
+            + len(re.findall(r"\bring\b", code))
+            + code.count("decide +revert")
+            + code.count("≥")
+        )
+
+        vec[80] = n_rfl_exact / float(n_tactics)
+        vec[81] = n_core_lemmas / float(n_tactics)
+        vec[82] = math.log1p(float(n_or_branches)) / float(n_decls)
+        vec[83] = n_rel_cmp / float(n_tactics)
+        vec[84] = xor_sub_balance / float(n_decls)
+        vec[85] = -nonconstructive_or_mathlib / float(n_decls)
+    else:
+        # Python AST structural & wire-order invariants in slots 72..77 (strictly length-normalized!)
+        try:
+            tree = ast.parse(code)
+            calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+            n_calls = max(1, len(calls))
+            cx_fwd = len(re.findall(r"\.cx\(\s*0\s*,\s*1\s*\)", code))
+            cx_rev = len(re.findall(r"\.cx\(\s*1\s*,\s*0\s*\)", code))
+            neg_angles = len(re.findall(r"\.r[xyz]\(\s*-", code))
+            vec[72] = cx_fwd / float(n_calls)
+            vec[73] = cx_rev / float(n_calls)
+            vec[74] = neg_angles / float(n_calls)
+            vec[75] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.USub)) / float(n_calls)
+            vec[76] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.BitXor)) / float(n_calls)
+            vec[77] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.MatMult)) / float(n_calls)
+        except SyntaxError:
+            vec[87] = -1.0
+
     nrm = float(np.linalg.norm(vec))
     if nrm > 0.0:
         vec /= nrm
     else:
-        vec[62] = 1.0
+        vec[86] = 1.0
     return vec
 
 
@@ -294,16 +337,23 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
     # Workload 2: CUDA FP16+GradScaler ker(V_0) 12-Layer Training & Honest AUROC
     # =========================================================================
     _, triples = load_verified_shard_triples()
+    assert len(triples) == 76, f"Expected 76 verified 2-turn triples across 5 shards, got {len(triples)}"
     q1_tasks = json.loads((TASKS_DIR / "amendment_q1_tasks.json").read_text(encoding="utf-8"))
     ood_tasks = json.loads(OOD_W5_CATALOG_PATH.read_text(encoding="utf-8"))
 
-    # Audit zero length-confounding on OOD_W5
+    # Audit zero length-confounding on OOD_W5 and Wave 12 Lean 4 pairs
     ood_codes = [t["reference_code"] for t in ood_tasks] + [t["wrong_code"] for t in ood_tasks]
     ood_labels = [1] * len(ood_tasks) + [0] * len(ood_tasks)
     len_audit = audit_code_length_confounding(ood_codes, ood_labels)
     assert len_audit["length_deconfounded"] is True
 
-    # Build prompt/code feature tensors on GPU for all 48 verified 2-turn triples + Q1 train tasks
+    w12_triples = triples[-16:]
+    w12_codes = [pos_c for _, pos_c, _ in w12_triples] + [neg_c for _, _, neg_c in w12_triples]
+    w12_labels = [1] * len(w12_triples) + [0] * len(w12_triples)
+    w12_len_audit = audit_code_length_confounding(w12_codes, w12_labels)
+    assert w12_len_audit["length_deconfounded"] is True
+
+    # Build prompt/code feature tensors on GPU for all 76 verified 2-turn triples + Q1 train tasks
     p_list: list[np.ndarray] = []
     c_pos_list: list[np.ndarray] = []
     c_neg_list: list[np.ndarray] = []
@@ -390,15 +440,18 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
         for b_l, a_l in zip(b_layers, a_layers):
             res = float(torch.linalg.matrix_norm((b_l @ a_l) @ v0.T, ord="fro").cpu().item())
             max_bav0t = max(max_bav0t, res)
-    assert max_bav0t < 1e-5
+    assert max_bav0t < 1e-6, f"Expected max ||B A V_0^T||_F < 1e-6, got {max_bav0t}"
 
     def eval_honest_split(tasks: list[dict[str, Any]]) -> dict[str, Any]:
         pts: list[np.ndarray] = []
         cts: list[np.ndarray] = []
         lbls: list[int] = []
-        for t in tasks:
+        tids: list[str] = []
+        for idx_t, t in enumerate(tasks):
+            tid = str(t.get("task_id", f"pair_{idx_t}"))
             pv = extract_prompt_vec(t["prompt"])
             pts.extend([pv, pv])
+            tids.extend([tid, tid])
             cts.append(extract_code_ast_vec(t["reference_code"]))
             lbls.append(1)
             cts.append(extract_code_ast_vec(t["wrong_code"]))
@@ -408,11 +461,23 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
                 torch.tensor(np.stack(pts), device=device, dtype=torch.float32),
                 torch.tensor(np.stack(cts), device=device, dtype=torch.float32),
             ).cpu().numpy().tolist()
-        return asdict(evaluate_honest_auroc(lbls, sc, n_boot=600))
+        rep_dict = asdict(evaluate_honest_auroc(lbls, sc, n_boot=600))
+        rep_dict["pairwise_within_task_auroc"] = pairwise_within_task_auroc(tids, lbls, sc)
+        return rep_dict
 
     ood_val_rep = eval_honest_split([t for t in ood_tasks if t["split"] == "validation"])
     ood_blind_rep = eval_honest_split([t for t in ood_tasks if t["split"] == "test_ext"])
     ood_all_rep = eval_honest_split(ood_tasks)
+    w12_lean4_rep = eval_honest_split(
+        [
+            {"task_id": f"w12_{i}", "prompt": p, "reference_code": pos_c, "wrong_code": neg_c}
+            for i, (p, pos_c, neg_c) in enumerate(w12_triples)
+        ]
+    )
+    assert ood_all_rep["dual_path_discrepancy"] <= 1e-12
+    assert w12_lean4_rep["dual_path_discrepancy"] <= 1e-12
+    assert w12_lean4_rep["auroc_mann_whitney"] >= 0.65
+    assert w12_lean4_rep["pairwise_within_task_auroc"] >= 0.85
 
     free_after, _, _ = _query_vram_mib()
     peak_mib = round(float(torch.cuda.max_memory_allocated(0)) / (1024.0**2), 3) if cuda_ok else 0.0
@@ -456,13 +521,16 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
         "workload_2_ker_v0_fp16_and_honest_auroc": {
             "layers_mid_top12": n_layers,
             "lora_rank": rank,
+            "verified_2turn_triples_trained": len(triples),
             "initial_loss": round(init_loss, 6),
             "final_loss": round(final_loss, 6),
             "max_bav0t_fro": max_bav0t,
             "ood_w5_length_deconfounded": len_audit["length_deconfounded"],
+            "wave12_lean4_length_deconfounded": w12_len_audit["length_deconfounded"],
             "ood_w5_validation_honest_auroc": ood_val_rep,
             "ood_w5_blind_test_ext_honest_auroc": ood_blind_rep,
             "ood_w5_full16_honest_auroc": ood_all_rep,
+            "wave12_lean4_16pair_honest_auroc": w12_lean4_rep,
             "checkpoint_file": ckpt_path.name,
             "checkpoint_sha256": hashlib.sha256(ckpt_path.read_bytes()).hexdigest(),
         },
@@ -478,18 +546,36 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=HERE / "agora_t4_artifacts")
+    parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--receipt-out", type=Path, default=DEFAULT_GPU_RECEIPT_PATH)
     parser.add_argument("--max-gpu-mib", type=int, default=2400)
     parser.add_argument("--min-free-headroom-mib", type=int, default=4300)
-    parser.add_argument("--cpu-smoke", action="store_true", help="Allow CPU smoke execution when CUDA is absent")
+    parser.add_argument(
+        "--cpu-smoke",
+        "--allow-cpu-fallback",
+        dest="cpu_smoke",
+        action="store_true",
+        help="Allow CPU fallback / smoke execution when CUDA is absent",
+    )
     args = parser.parse_args()
 
-    rep = run_suite(
-        out_dir=args.out_dir,
-        require_cuda=not bool(args.cpu_smoke),
-        max_gpu_mib=args.max_gpu_mib,
-        min_headroom_mib=args.min_free_headroom_mib,
-    )
+    if args.out_dir is not None:
+        rep = run_suite(
+            out_dir=args.out_dir,
+            require_cuda=not bool(args.cpu_smoke),
+            max_gpu_mib=args.max_gpu_mib,
+            min_headroom_mib=args.min_free_headroom_mib,
+        )
+    else:
+        with tempfile.TemporaryDirectory(prefix="agora_t4_smoke_") as tmp_dir:
+            rep = run_suite(
+                out_dir=Path(tmp_dir),
+                require_cuda=not bool(args.cpu_smoke),
+                max_gpu_mib=args.max_gpu_mib,
+                min_headroom_mib=args.min_free_headroom_mib,
+            )
+        args.receipt_out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+
     print(json.dumps(rep, indent=2))
     return 0
 

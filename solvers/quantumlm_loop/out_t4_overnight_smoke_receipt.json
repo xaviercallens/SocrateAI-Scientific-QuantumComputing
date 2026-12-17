@@ -15,9 +15,11 @@
     "verified_shards": [
       "q1_cpu_bootstrap_shard.jsonl",
       "wave3_qc1_qc2_expansion_2turn_cpu.jsonl",
-      "wave4_qc4_frustration_2turn_cpu.jsonl"
+      "wave4_qc4_frustration_2turn_cpu.jsonl",
+      "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl",
+      "wave12_lean4_quantum_constructive_2turn_cpu.jsonl"
     ],
-    "total_2turn_records": 48
+    "total_2turn_records": 76
   },
   "t4_hardware_profile_checked": {
     "nf4": true,
@@ -58,6 +60,6 @@
     "ece_10bin": null,
     "shuffled_label_auroc_control": 0.469766
   },
-  "elapsed_smoke_seconds": 0.174,
-  "sha256_payload": "29267520aa8d9dec6dec9d39f502f3b1ef977589ce4e2b2404c08df7fb10000a"
+  "elapsed_smoke_seconds": 0.492,
+  "sha256_payload": "5cc125f2d5afb55628474132ef3e795aaf010affd46c911322c0d7a8c9b510c8"
 }

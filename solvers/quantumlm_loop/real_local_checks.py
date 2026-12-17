@@ -339,7 +339,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_ab_w10)
 
-    # 18. QC-LEAN-W11A/W11B (`Q2-21`, `Q2-22`, `Q4-14`, `Q4-15`, `Q3-11`) 11-Module CatCircuits 316-Theorem Axiom & Statement-Lock Gate
+    # 18. QC-LEAN-W11A/W11B (`Q2-21`, `Q2-22`, `Q4-14`, `Q4-15`, `Q3-11`) 13-Module CatCircuits 378-Theorem Axiom & Statement-Lock Gate
     r_lean_w11 = _run_check(
         "python_lean4_quantum_formalization_pytest",
         [sys.executable, "-m", "pytest", "-q", "test_lean4_quantum_formalization.py"],
@@ -347,6 +347,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
         timeout_s=180.0,
     )
     receipts.append(r_lean_w11)
+
+    # 19. QC-W12 (`Q4-16`, `Q2-23`, `Q3-12`) Astrolabe 2-Stage RTL vs Lean 4, [[15,1,3]] Biased-Cat Distillation & Lean 4 Oracle 5-Shard (76-Triple) Suite
+    r_w12 = _run_check(
+        "python_wave12_rtl_distill_lean4_oracle_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave12_rtl_distill_and_lean4_oracle.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w12)
 
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
