@@ -1,8 +1,8 @@
 {
   "cadence": "every_2_hours (0 */2 * * *)",
   "date_utc": "2026-12-17",
-  "git_branch": "wave14/foundational-and-experimental-monographs-v2",
-  "git_head_at_run": "3ef5124097e0d316dd8b4bfa5dc9d4e514aaf59b",
+  "git_branch": "wave15/elevator-cosmic-burst-lean4-and-en-monographs-v21",
+  "git_head_at_run": "aea86bea743a603a88e1fdb29d6f9013c93babe5",
   "human_gates_respected": {
     "H-EXT_external_writes": 0,
     "H-GCP_cloud_gpu_hours_spent": 0.0,
@@ -11,15 +11,15 @@
   },
   "next_queued_local_slice_id": null,
   "next_queued_local_slice_title": null,
-  "receipt_sha256": "2084c69c143c4a2464da1aac4e1ef6c60640d5a38118f32bb82da2db577010e5",
+  "receipt_sha256": "bef426732ec4590cb54215a2219dac97d719fe8a62ba9ca26857ddd5b73df78f",
   "verification_summary": {
     "all_suites_passed": true,
     "ecp5_0dsp_latency_ns": 45.788,
     "felis_40q_active_qubits": 40,
     "gudhi_c6_zero_beta1": 0,
     "suites_mode": "fast_verify_ci_cpu",
-    "suites_passed": 22,
-    "suites_total": 22,
+    "suites_passed": 24,
+    "suites_total": 24,
     "xilinx_xc7_0dsp_gate_vectors": 747,
     "zenodo_published": false
   }

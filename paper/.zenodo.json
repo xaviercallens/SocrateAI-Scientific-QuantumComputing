@@ -1,14 +1,15 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
-  "title": "Frustration-Optimized Quantum Computing & Astrolabe-QEC E8: Kernel-Checked Lean 4 Proofs, Zero-Multiplier Sub-Microsecond FPGA Decoding, and Dual-Scale Bosonic Verification / Le Quantum Optimise par Frustration & Astrolabe-QEC E8",
+  "version": "2.1.0",
+  "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (431 Theorems), Dual-Vendor 0-DSP Sub-50 ns FPGA Decoding, Concatenated Elevator Cosmic-Ray Burst Immunity, and Closed-Loop Bosonic Validation / Fondements et Validation du Calcul Quantique Optimise par Frustration",
   "creators": [
     {
       "name": "Callens, Xavier",
       "affiliation": "SocrateAI Lab (Association Loi 1901), France"
     }
   ],
-  "description": "Bilingual (French and English) research preprint presenting the verified Wave 1-4 results of the SocrateAI-Scientific-QuantumComputing programme across four streams: (1) Astrolabe-QEC E8 soft-decision temporal and syndrome decoding formally checked in the Lean 4.34.1 kernel (60 theorems in QC Stream 4 plus DelayedMBU and GatedImageCM, zero sorry, depending only on propext, Classical.choice, and Quot.sound), lowered to a zero-float zero-multiplier #![no_std] Rust core and open-FPGA Lattice ECP5 RTL (0 MULT18X18D DSP blocks, sub-microsecond deterministic latency), and evaluated on 2-photon dissipative cat-qubit readout models with temporal-permutation negative controls; (2) Dual-Scale Minimax architecture estimation for cat qubits (LDPC-cat and Elevator codes), hybrid ordered-Schur / 256-bit Arb trajectory bounds, and 6D Siegel symplectic GKP scale-frustration lower bounds; (3) single-plane gated Riesz/Coulomb operating envelopes in 256-bit Arb ball arithmetic and neutral-atom A2 frustration benchmarks; and (4) falsifiable particle-vortex duality rules motivated by 2D helium-4 films on graphite together with strict epistemic tiering and negative controls. Staged locally; not uploaded without explicit H-PUB authorization.",
+  "description": "Bilingual (English and French) Foundational and Experimental Validation monographs (v2.1.0, Waves 1-15) of the SocrateAI-Scientific-QuantumComputing program: (1) standalone Mathlib-free Lean 4.34.1 formal library CatCircuits (16 modules, 8,943 lines, 431 audited public theorems, 659 locked declarations, zero sorry, zero native_decide, depending solely on subsets of propext, Classical.choice, and Quot.sound, including 7 purely constructive modules totaling 181 theorems without Classical.choice); (2) multiplierless Astrolabe-QEC E8 soft-decision decoding lowered bit-for-bit to #![no_std] Rust (95.81 ns median) and dual-vendor 0-DSP Verilog-2005 RTL (Lattice ECP5 at 45.79 ns in 2 cycles with 0 MULT18X18D, and Xilinx Artix-7/UltraScale+ with 0 DSP48E1/E2 and 3,248 LUTs); (3) 2D cellular-automaton LDPC-Cat [78,26,12] OPX1000/NVQLink streaming (0.1899 us/cycle), Beryllium dead-qubit XOR super-stabilizer detours (0/2,500 block errors), and concatenated CSS Rep_3 Elevator [234,26,(3,12)] achieving 0/200 failures across 100% of contiguous 2x2 cosmic-ray wafer bursts under stride-2 interleaving at 0.2014 us/cycle; (4) planar A2 universal optimality, 256-bit Arb symplectic 3-mode GKP obstruction, and complete 24-Niemeier zero certification; (5) 9/9 official Alice & Bob Felis SDK notebooks, Google Kaggle Kickmix compilation (-50.0% to -74.44% Toffolis, 873.06x 2D Unfolded 53q volume compression), and ETH25 Wigner spectraplex tomography under 50% missing pixels; and (6) 7 SHA-256-sealed length-deconfounded shards totaling 100 oracle-verified two-turn triples for orthogonal ker(V_0) learning. Staged strictly offline; external upload remains locked behind human gate H-PUB.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -19,13 +20,14 @@
     "Lean 4 formal verification",
     "FPGA sub-microsecond decoding",
     "cat qubits",
-    "dissipative quantum computing",
+    "LDPC-cat and Elevator codes",
+    "cosmic-ray burst interleaving",
     "frustrated optimality",
     "triangular lattice A2",
     "ball arithmetic Arb",
     "2D quantum fluids helium-4"
   ],
-  "notes": "Epistemic protocol: Microscope Epistemique v2 (Tiers A, A-cond, B, L, N/X, C) with independent Producer != Verifier audits and mandatory negative controls. Bilingual manuscript included in French (astrolabe_frustration_quantum_fr.pdf) and English (astrolabe_frustration_quantum_en.pdf).",
+  "notes": "Epistemic protocol: Microscope Epistemique v2 (Tiers A, A-cond, B, L, N/X, C) with independent Producer != Verifier audits and mandatory negative controls. Includes four compiled monographs: English Foundational (17 p.), English Experimental Validation (13 p.), French Foundational (17 p.), and French Experimental Validation (13 p.), plus bilingual summary preprints and 19 vector/300-DPI figures.",
   "related_identifiers": [
     {
       "scheme": "url",

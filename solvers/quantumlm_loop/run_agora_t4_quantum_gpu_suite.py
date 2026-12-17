@@ -62,8 +62,8 @@ from train_ker_v0_t4_overnight import (  # noqa: E402
     verify_all_input_catalogs_and_shards,
 )
 
-PROMPT_DIM = 64
-CODE_DIM = 88
+PROMPT_DIM = 80
+CODE_DIM = 96
 
 _QUANTUM_PROMPT_TOKENS: tuple[str, ...] = (
     "bell", "psi", "phi", "ghz", "grover", "rx", "ry", "rz", "cx", "cz", "toffoli", "ccx",
@@ -73,6 +73,7 @@ _QUANTUM_PROMPT_TOKENS: tuple[str, ...] = (
     "schur", "krylov", "quantics", "dislou", "niemeier", "mobius", "anderson",
     "lean 4", "mathlib-free", "classical.choice", "symplectic", "mbu", "boson 4", "gouzien", "secp256k1",
     "lut5", "cmppair", "reed-muller", "gaussint", "shor", "pruning", "pqc", "rounddiv4",
+    "elevator", "burst", "lindley", "feedforward", "coset", "kickmix", "unfolded", "wigner",
 )
 
 _QUANTUM_CODE_TOKENS: tuple[str, ...] = (
@@ -84,7 +85,7 @@ _QUANTUM_CODE_TOKENS: tuple[str, ...] = (
     "AliceBobLocalProvider", "RipsComplex", "gudhi", "scipy", "expm", "eigvalsh", "svd",
     " - ", " + ", " << ", " >> ", "% 2", "exp(-", "exp(+", "sqrt(2", "sqrt(3", "pi /", "-pi", "2 * pi",
     "theorem ", "def ", "structure ", ":= by", "cases ", "rcases ", "omega", "decide",
-    "unfold ", "rw [", "simp", "xor ", "Nat.mul_", "Nat.max", "Int.pow_add", "Classical.em",
+    "unfold ", "rw [", "simp", "xor ", "Nat.mul_", "Nat.max", "Int.pow_add", "Classical.",
 )
 
 _LEAN4_DECL_RE = re.compile(
@@ -112,7 +113,7 @@ def extract_prompt_vec(text: str) -> np.ndarray:
 
 def extract_code_ast_vec(code: str) -> np.ndarray:
     vec = np.zeros(CODE_DIM, dtype=np.float32)
-    for idx, tok in enumerate(_QUANTUM_CODE_TOKENS[:72]):
+    for idx, tok in enumerate(_QUANTUM_CODE_TOKENS[:80]):
         cnt = code.count(tok)
         if cnt > 0:
             vec[idx] = math.log1p(float(cnt))
@@ -133,14 +134,14 @@ def extract_code_ast_vec(code: str) -> np.ndarray:
             + code.count("≥")
         )
 
-        vec[80] = n_rfl_exact / float(n_tactics)
-        vec[81] = n_core_lemmas / float(n_tactics)
-        vec[82] = math.log1p(float(n_or_branches)) / float(n_decls)
-        vec[83] = n_rel_cmp / float(n_tactics)
-        vec[84] = xor_sub_balance / float(n_decls)
-        vec[85] = -nonconstructive_or_mathlib / float(n_decls)
+        vec[88] = n_rfl_exact / float(n_tactics)
+        vec[89] = n_core_lemmas / float(n_tactics)
+        vec[90] = math.log1p(float(n_or_branches)) / float(n_decls)
+        vec[91] = n_rel_cmp / float(n_tactics)
+        vec[92] = xor_sub_balance / float(n_decls)
+        vec[93] = -nonconstructive_or_mathlib / float(n_decls)
     else:
-        # Python AST structural & wire-order invariants in slots 72..77 (strictly length-normalized!)
+        # Python AST structural & wire-order invariants in slots 80..85 (strictly length-normalized!)
         try:
             tree = ast.parse(code)
             calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
@@ -148,20 +149,20 @@ def extract_code_ast_vec(code: str) -> np.ndarray:
             cx_fwd = len(re.findall(r"\.cx\(\s*0\s*,\s*1\s*\)", code))
             cx_rev = len(re.findall(r"\.cx\(\s*1\s*,\s*0\s*\)", code))
             neg_angles = len(re.findall(r"\.r[xyz]\(\s*-", code))
-            vec[72] = cx_fwd / float(n_calls)
-            vec[73] = cx_rev / float(n_calls)
-            vec[74] = neg_angles / float(n_calls)
-            vec[75] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.USub)) / float(n_calls)
-            vec[76] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.BitXor)) / float(n_calls)
-            vec[77] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.MatMult)) / float(n_calls)
+            vec[80] = cx_fwd / float(n_calls)
+            vec[81] = cx_rev / float(n_calls)
+            vec[82] = neg_angles / float(n_calls)
+            vec[83] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.USub)) / float(n_calls)
+            vec[84] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.BitXor)) / float(n_calls)
+            vec[85] = sum(1 for n in ast.walk(tree) if isinstance(n, ast.MatMult)) / float(n_calls)
         except SyntaxError:
-            vec[87] = -1.0
+            vec[95] = -1.0
 
     nrm = float(np.linalg.norm(vec))
     if nrm > 0.0:
         vec /= nrm
     else:
-        vec[86] = 1.0
+        vec[94] = 1.0
     return vec
 
 
@@ -337,7 +338,7 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
     # Workload 2: CUDA FP16+GradScaler ker(V_0) 12-Layer Training & Honest AUROC
     # =========================================================================
     _, triples = load_verified_shard_triples()
-    assert len(triples) == 88, f"Expected 88 verified 2-turn triples across 6 shards, got {len(triples)}"
+    assert len(triples) == 100, f"Expected 100 verified 2-turn triples across 7 shards, got {len(triples)}"
     q1_tasks = json.loads((TASKS_DIR / "amendment_q1_tasks.json").read_text(encoding="utf-8"))
     ood_tasks = json.loads(OOD_W5_CATALOG_PATH.read_text(encoding="utf-8"))
 

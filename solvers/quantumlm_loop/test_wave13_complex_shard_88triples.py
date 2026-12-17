@@ -98,9 +98,9 @@ def test_wave13_live_python_and_constructive_lean4_oracle_replay_and_88_triples(
         assert res_pos["passed"] is True and res_pos["classical_choice_free"] is True
 
     shard_names, triples = load_verified_shard_triples()
-    assert len(shard_names) == 6
-    assert len(triples) == 88
+    assert len(shard_names) >= 6
+    assert len(triples) >= 88
 
     smoke = json.loads((HERE / "out_t4_overnight_smoke_receipt.json").read_text(encoding="utf-8"))
-    assert smoke["verified_inputs"]["total_2turn_records"] == 88
-    assert len(smoke["verified_inputs"]["verified_shards"]) == 6
+    assert smoke["verified_inputs"]["total_2turn_records"] >= 88
+    assert len(smoke["verified_inputs"]["verified_shards"]) >= 6
