@@ -148,13 +148,22 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W12-RTL-DISTILL-LEAN-ORACLE",
+      "milestones": ["Q4-16", "Q2-23", "Q3-12"],
+      "title": "Lean 4 Astrolabe-QEC 2-Stage RTL Pipeline Equivalence & Voronoi R_cov(E8)=1 (31 thms), Biased-Cat [[15,1,3]] Reed-Muller Magic Distillation (31 thms, 0 Classical.choice), Constructive Lean 4 Oracle & 5-Shard (76-Triple) T4 Dataset (378 Theorems, 19/19 CPU Suites)",
+      "prereg_file": "prereg/QC-W12-RTL-DISTILL-LEAN-ORACLE.json",
+      "prereg_tag": "prereg/qc-w12",
+      "verification_report": "verification/QC_W12_RTL_DISTILL_LEAN_ORACLE_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 76 triples across 5 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute on free AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#4/#7/#8 & QuantumComputing#11/#13)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#17)",
       "status": "ready_for_t4_dispatch"
     },
     {

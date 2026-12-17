@@ -15,7 +15,8 @@
     "QC2-P7",
     "QC2-P8",
     "QC-LEAN-W11A",
-    "QC-LEAN-W11B"
+    "QC-LEAN-W11B",
+    "QC-W12-RTL-DISTILL-LEAN-ORACLE"
   ],
   "next_local_slice": null,
   "protocol": [
