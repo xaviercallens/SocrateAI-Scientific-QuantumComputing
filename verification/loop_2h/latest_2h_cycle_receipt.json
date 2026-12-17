@@ -1,8 +1,8 @@
 {
   "cadence": "every_2_hours (0 */2 * * *)",
   "date_utc": "2026-12-16",
-  "git_branch": "wave7/qc2-p5-quantics-krylov-qc1-p6-arb-defects-cpu",
-  "git_head_at_run": "412bdde256701d0150c379ae49c206b3b6a26cab",
+  "git_branch": "wave8/alice-bob-sdk-classic-tutorials-baselines",
+  "git_head_at_run": "f6b1a160331df74e686338cd8ca3cbbfdf3c9aae",
   "human_gates_respected": {
     "H-EXT_external_writes": 0,
     "H-GCP_cloud_gpu_hours_spent": 0.0,
@@ -11,15 +11,15 @@
   },
   "next_queued_local_slice_id": null,
   "next_queued_local_slice_title": null,
-  "receipt_sha256": "b17c4ff818eec696b67456bfa8c336959083b0e09f69b303fab877e9bc4ff712",
+  "receipt_sha256": "bd67119786bb02e85eb0be0c28cb0086e192bdabb612a18f28ebc789ff573754",
   "verification_summary": {
     "all_suites_passed": true,
     "ecp5_0dsp_latency_ns": 45.788,
     "felis_40q_active_qubits": 40,
     "gudhi_c6_zero_beta1": 0,
     "suites_mode": "real_executed_subprocess_checks",
-    "suites_passed": 14,
-    "suites_total": 14,
+    "suites_passed": 15,
+    "suites_total": 15,
     "xilinx_xc7_0dsp_gate_vectors": 747,
     "zenodo_published": false
   }

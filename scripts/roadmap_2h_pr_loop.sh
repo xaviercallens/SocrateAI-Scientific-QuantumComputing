@@ -185,8 +185,9 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
   (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
+  (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 12, "total_checks": 12}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 13, "total_checks": 13}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"
