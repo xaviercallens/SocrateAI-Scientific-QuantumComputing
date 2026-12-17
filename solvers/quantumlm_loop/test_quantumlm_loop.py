@@ -228,10 +228,34 @@ def test_qc3_w7_cpu_wire_dag_auroc_hygiene() -> None:
     assert nc1["directed_minus_erased_test_ext_gain"] > 0.02
 
 
+def test_wave10_sdk_examples_additive_shard_and_zero_leakage(tmp_path: Path) -> None:
+    from harvest_wave10_sdk_examples_cpu import harvest_wave10_sdk_examples_shard
+
+    rec = harvest_wave10_sdk_examples_shard(
+        shard_name="test_wave10_sdk.jsonl",
+        shards_dir=tmp_path,
+    )
+    assert rec["preserves_wave1_amendment_q1_untouched"] is True
+    assert rec["preserves_wave3_shard_untouched"] is True
+    assert rec["preserves_wave4_shard_untouched"] is True
+    assert rec["preserves_ood_w5_untouched"] is True
+    assert rec["cpu_only_enforced"] is True
+    assert rec["gpu_hours_used"] == 0.0
+    assert rec["tasks_evaluated"] == 12
+    assert rec["turn1_rejections"] == 12
+    assert rec["turn2_repairs"] == 12
+    assert rec["sealed_records_count"] == 12
+    assert rec["leakage_audit"]["max_similarity_vs_historical_test"] < 0.85
+    assert rec["leakage_audit"]["max_similarity_vs_q1_val_and_test_ext"] < 0.85
+    assert rec["leakage_audit"]["max_similarity_vs_ood_w5"] < 0.85
+    assert rec["leakage_audit"]["length_deconfounding_audit"]["length_deconfounded"] is True
+    assert verify_sealed_shard_integrity(tmp_path / "test_wave10_sdk.jsonl") is True
+
+
 def test_real_executed_local_checks_pass() -> None:
     res = run_real_executed_local_checks()
     assert res["replaces_legacy_static_dir_presence"] is True
     assert res["all_passed"] is True
-    assert res["passed_checks"] == 16
-    assert res["total_checks"] == 16
+    assert res["passed_checks"] == 17
+    assert res["total_checks"] == 17
     assert res["honest_local_pass_rate"] == 1.0

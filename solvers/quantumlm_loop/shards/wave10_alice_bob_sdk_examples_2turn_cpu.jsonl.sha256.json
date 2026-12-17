@@ -1,0 +1,29 @@
+{
+  "shard_file": "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl",
+  "shard_sha256": "b7fbc1be0f76e77739a47e562de3dc233579a83d302d3cc0399407e96566d0c4",
+  "wave": "wave10_alice_bob_sdk_examples",
+  "preserves_wave1_amendment_q1_untouched": true,
+  "preserves_wave3_shard_untouched": true,
+  "preserves_wave4_shard_untouched": true,
+  "preserves_ood_w5_untouched": true,
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0,
+  "tasks_evaluated": 12,
+  "turn1_rejections": 12,
+  "turn2_repairs": 12,
+  "sealed_records_count": 12,
+  "leakage_audit": {
+    "max_similarity_vs_historical_test": 0.5144,
+    "max_similarity_vs_q1_val_and_test_ext": 0.5179,
+    "max_similarity_vs_ood_w5": 0.4081,
+    "max_similarity_vs_wave3_wave4": 0.3557,
+    "max_similarity_internal": 0.4035,
+    "length_deconfounding_audit": {
+      "auroc_char_length": 0.552083,
+      "auroc_line_count": 0.527778,
+      "auroc_token_count": 0.527778,
+      "max_allowed_deviation_from_0_50": 0.08,
+      "length_deconfounded": true
+    }
+  }
+}
