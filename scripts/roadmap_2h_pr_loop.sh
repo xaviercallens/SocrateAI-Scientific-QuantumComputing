@@ -179,13 +179,14 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   git -C "${REPO_ROOT}" checkout -- solvers/astrolabe_qec/rust_nostd/latency_receipt.json 2>/dev/null || true
   (cd "${REPO_ROOT}/solvers/schar_audit" && "${PY_BIN}" -m pytest -q test_audit_mbu.py)
   (cd "${REPO_ROOT}/solvers/bosonic_lattices" && "${PY_BIN}" -m pytest -q test_bosonic_lattices.py)
-  (cd "${REPO_ROOT}/solvers/gated_envelope" && "${PY_BIN}" -m pytest -q test_gated_envelope.py)
+  (cd "${REPO_ROOT}/solvers/gated_envelope" && "${PY_BIN}" -m pytest -q test_gated_envelope.py test_arb_a2_defect_relaxation.py)
+  (cd "${REPO_ROOT}/solvers/dislou_schur" && "${PY_BIN}" -m pytest -q test_quantics_krylov_p5.py)
   (cd "${REPO_ROOT}/solvers/qiskit_floor_callback" && "${PY_BIN}" -m pytest -q test_floor_callback.py)
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
   (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 10, "total_checks": 10}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 12, "total_checks": 12}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"

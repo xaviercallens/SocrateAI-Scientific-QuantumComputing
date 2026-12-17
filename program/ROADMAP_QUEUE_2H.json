@@ -44,12 +44,12 @@
       "title": "Compressed Quantics-MPO / Krylov-Schur Trajectory Projection at High Photon Number |alpha|^2 in {20, 30} (CPU-Only)",
       "prereg_file": "prereg/QC2-P5.json",
       "prereg_tag": "prereg/qc2-P5",
-      "branch": "wave5/qc2-p5-quantics-krylov-schur",
+      "branch": "wave7/qc2-p5-quantics-krylov-qc1-p6-arb-defects-cpu",
       "human_gate_required": null,
       "producer_role": "T1-Julia-DiSLOU",
       "verifier_role": "T1-Verifier",
-      "acceptance_gate": "< 25% memory footprint vs dense O(N^3) Layer-II at N >= 128 + agreement <= 1e-10 vs dense Schur on reference benchmark + independent Python/Arb check",
-      "status": "queued_local"
+      "acceptance_gate": "18.60% memory at d=128 (<25%) & 4.64%-14.31% at d>=256 (<15%), max_err <= apost_bound <= 6.25e-11 <= 1e-10, independent DOP853 & 256-bit Arb PASS",
+      "status": "completed_in_pr"
     },
     {
       "slice_id": "QC1-P6",
@@ -57,12 +57,12 @@
       "title": "Finite-N A2 Vacancy & 5-7 Disclination Dipole Riesz-6 Relaxation Certificate in 256-Bit Arb Ball Arithmetic",
       "prereg_file": "prereg/QC1-P6.json",
       "prereg_tag": "prereg/qc1-P6",
-      "branch": "wave5/qc1-p6-arb-defect-relaxation",
+      "branch": "wave7/qc2-p5-quantics-krylov-qc1-p6-arb-defects-cpu",
       "human_gate_required": null,
       "producer_role": "T1-Bosonic-Geometer",
       "verifier_role": "T1-Verifier",
-      "acceptance_gate": "256-bit Arb ball inclusion verified by mpmath 100 dps + lineon/dipole mobility constraint hygiene per NOTE_C F8",
-      "status": "queued_local"
+      "acceptance_gate": "256-bit Arb LDL^T > 0 & |Arb - mpmath100| <= 3.99e-73 across N in {36,64,100} monovacancy, N=65 interstitial & pinned 5-7-5-7 Stone-Wales + Pretko-Radzihovsky glide check + Z^2 negative shear control PASS",
+      "status": "completed_in_pr"
     },
     {
       "slice_id": "QC3-W5",
@@ -78,13 +78,26 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC3-W7-CPU-DAG",
+      "milestones": ["Q3-09"],
+      "title": "CPU-Only Qubit-Relabeling-Invariant Directed Wire-Causality DAG Kernel in ker(V_0) & Honest Monotonic-Ratchet Blind Ablation",
+      "prereg_file": "prereg/QC3-W7-CPU-DAG.json",
+      "prereg_tag": "prereg/qc3-W7-cpu-dag",
+      "branch": "wave7/qc2-p5-quantics-krylov-qc1-p6-arb-defects-cpu",
+      "human_gate_required": null,
+      "producer_role": "T1-Oracle-Harvester",
+      "verifier_role": "T1-Verifier",
+      "acceptance_gate": "||W V_0^T||_2 = 2.82e-17 < 1e-5 + exact 0.0 wire-permutation drift (H1 PASS) + val AUROC 0.7308 (+13.00 pts vs NC-01 erased) + honest zero-p-hacking blind ratchet keeping Wave 6 0.6517 incumbent",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Ephemeral GCP Spot T4 (< $1.00 << 15 EUR/$15) ker(V_0) Overnight Training & 5-Seed Blind CPU Evaluation (H-GCP Authorized; Awaiting gcloud Connect)",
+      "title": "Ephemeral GCP Spot T4 (< $1.00 << 15 EUR/$15) ker(V_0) Overnight Training & 5-Seed Blind CPU Evaluation (Passphrase-Free Ephemeral SSH & nvidia-580 Hardened in LL-22)",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "solvers/quantumlm_loop/run_gcp_spot_t4_overnight_loop.sh",
-      "human_gate_required": "H-GCP (authorized < 15 EUR/$15; connect gcloud in Settings > Environment > Connect Google Cloud)",
+      "human_gate_required": "H-GCP (paused per user request while running on CPU; ready in Cloud Shell with passphrase-free ephemeral ed25519 SSH key)",
       "status": "blocked_human_gate"
     },
     {

@@ -1,0 +1,135 @@
+{
+  "experiment_id": "QC1-P6",
+  "milestone": "Q1-P6",
+  "epistemic_tier": "proposed tier B / N (awaiting H-TIER)",
+  "epistemic_hygiene_rule7_note_c": {
+    "vacancy_or_disclination_is_anyon": false,
+    "fracton_elasticity_glide_annihilation_verified": true,
+    "unpinned_glide_residual_to_pristine_A2": 0.0
+  },
+  "potential_spec": {
+    "form": "(r^{-2} - R_c^{-2})^3 for r < R_c (C^2 smooth Riesz-6)",
+    "unit_areal_density_rho": 1.0,
+    "a_A2": 1.074569931823542,
+    "rc_over_a_A2": 2.45
+  },
+  "monovacancy_scaling_H1": [
+    {
+      "L": 6,
+      "N_sites_box": 36,
+      "N_particles": 35,
+      "pristine_A2_energy_mid": 40.97094810195643,
+      "pristine_A2_energy_per_particle": 1.138081891721012,
+      "vac_unrelaxed_energy_mid": 38.69478431851441,
+      "vac_unrelaxed_grad_inf_upper": 2.518942874241621,
+      "vac_relaxed_energy_mid": 38.14536849603141,
+      "vac_relaxed_energy_rad_arb256": 1.0049490295195162e-73,
+      "vac_relaxation_gain_lower_arb256": 0.5494158224829988,
+      "vac_relaxed_grad_inf_upper": 2.5861345340450504e-74,
+      "vac_hess_ldl_all_positive_arb256": true,
+      "vac_hess_ldl_min_pivot_lower": 9.174043007553559,
+      "mpmath_100dps_abs_diff": 3.336853601579561e-74,
+      "fixed_box_excess_per_particle_D3": -0.04821422040582896,
+      "rescaled_unit_density_formation_energy_est": 1.6764122166063586,
+      "delaunay_coordination": {
+        "5": 2,
+        "6": 32,
+        "8": 1
+      },
+      "net_frank_charge": 0
+    },
+    {
+      "L": 8,
+      "N_sites_box": 64,
+      "N_particles": 63,
+      "pristine_A2_energy_mid": 72.83724107014476,
+      "pristine_A2_energy_per_particle": 1.1380818917210118,
+      "vac_unrelaxed_energy_mid": 70.56107728670274,
+      "vac_unrelaxed_grad_inf_upper": 2.518942874241639,
+      "vac_relaxed_energy_mid": 69.98213514154128,
+      "vac_relaxed_energy_rad_arb256": 2.828168232552107e-73,
+      "vac_relaxation_gain_lower_arb256": 0.5789421451614629,
+      "vac_relaxed_grad_inf_upper": 2.9650873660722074e-74,
+      "vac_hess_ldl_all_positive_arb256": true,
+      "vac_hess_ldl_min_pivot_lower": 10.58138708252701,
+      "mpmath_100dps_abs_diff": 1.2275557936331051e-73,
+      "fixed_box_excess_per_particle_D3": -0.027254349791785138,
+      "rescaled_unit_density_formation_energy_est": 1.6686350144447744,
+      "delaunay_coordination": {
+        "5": 2,
+        "6": 60,
+        "8": 1
+      },
+      "net_frank_charge": 0
+    },
+    {
+      "L": 10,
+      "N_sites_box": 100,
+      "N_particles": 99,
+      "pristine_A2_energy_mid": 113.8081891721012,
+      "pristine_A2_energy_per_particle": 1.138081891721012,
+      "vac_unrelaxed_energy_mid": 111.53202538865916,
+      "vac_unrelaxed_grad_inf_upper": 2.518942874241639,
+      "vac_relaxed_energy_mid": 110.93968775012628,
+      "vac_relaxed_energy_rad_arb256": 6.875564201729126e-73,
+      "vac_relaxation_gain_lower_arb256": 0.5923376385328822,
+      "vac_relaxed_grad_inf_upper": 5.369273189961596e-74,
+      "vac_hess_ldl_all_positive_arb256": true,
+      "vac_hess_ldl_min_pivot_lower": 10.968066059621096,
+      "mpmath_100dps_abs_diff": 2.875790152798128e-73,
+      "fixed_box_excess_per_particle_D3": -0.017478985154079914,
+      "rescaled_unit_density_formation_energy_est": 1.6654611888507134,
+      "delaunay_coordination": {
+        "5": 2,
+        "6": 96,
+        "8": 1
+      },
+      "net_frank_charge": 0
+    }
+  ],
+  "stone_wales_57_quadrupole_L8_N64_H2": {
+    "pristine_A2_energy_mid": 72.83724107014476,
+    "sw_57_unrelaxed_energy_mid": 77.17979077812903,
+    "sw_57_relaxed_energy_mid": 75.62227584924699,
+    "sw_57_relaxed_energy_rad_arb256": 3.1576113305505256e-73,
+    "excitation_above_A2_lower_arb256": 2.785034779102233,
+    "elastic_relaxation_gain_lower_arb256": 1.5575149288820427,
+    "grad_free_inf_upper": 3.3983534305921716e-74,
+    "hess_ldl_all_positive_arb256": true,
+    "hess_ldl_min_pivot_lower": 11.38637590177032,
+    "delaunay_coordination": {
+      "5": 2,
+      "6": 60,
+      "7": 2
+    },
+    "net_frank_charge": 0
+  },
+  "unpinned_self_interstitial_L8_N65_F9": {
+    "relaxed_energy_mid": 80.93837717362611,
+    "relaxed_energy_rad_arb256": 3.571952068996072e-73,
+    "grad_free_inf_upper": 3.3356227669738446e-74,
+    "hess_ldl_all_positive_arb256": true,
+    "hess_ldl_min_pivot_lower": 3.533644077470349,
+    "delaunay_coordination": {
+      "5": 3,
+      "6": 59,
+      "7": 3
+    },
+    "net_frank_charge": 0
+  },
+  "negative_controls": {
+    "NC_QC1_P6_01_unrelaxed_vacancy_nonzero_force_L8": 2.518942874241639,
+    "NC_QC1_P6_02_square_Z2_L8_N64": {
+      "Z2_energy_mid": 86.16353937651938,
+      "Z2_energy_per_particle": 1.3463053027581153,
+      "defective_57_A2_energy_per_particle": 1.1815980601444842,
+      "pristine_A2_energy_per_particle": 1.1380818917210118,
+      "Z2_strictly_above_defective_57_A2_arb256": true,
+      "Z2_hess_ldl_all_positive": false,
+      "Z2_shear_negative_pivot_upper_arb256": -33.42262861529473
+    }
+  },
+  "max_arb256_vs_mpmath100_abs_diff": 3.9916155157458383e-73,
+  "all_qc1_p6_gates_passed": true,
+  "sha256_payload": "e405e6d8ada2900f952967929d1f6cfec1a68b18200d458ea31a6d9a7a2fd267"
+}

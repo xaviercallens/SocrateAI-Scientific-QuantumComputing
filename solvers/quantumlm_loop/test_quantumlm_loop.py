@@ -193,10 +193,45 @@ def test_honest_auroc_dual_path_and_ood_w5_hygiene() -> None:
     assert smoke["ker_v0_12layer_projection_smoke"]["passed"] is True
 
 
+def test_qc3_w7_cpu_wire_dag_auroc_hygiene() -> None:
+    import hashlib
+    import numpy as np
+    from cpu_wire_dag_ker_v0_auroc import (
+        OUT_REPORT_PATH as W7_REPORT_PATH,
+        extract_wire_dag_feature_vector,
+        permute_qubit_wires,
+    )
+
+    # 1. Verify exact canonical qubit-relabeling invariance on entangling vs reversed-CNOT circuits
+    prompt = "Build a 2-qubit QuantumCircuit preparing the Bell state |Phi+> using H and CNOT."
+    c_good = "def f():\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n"
+    c_perm = permute_qubit_wires(c_good, seed=3)
+    c_bad = "def f():\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(1, 0)\n    return qc\n"
+    f_good = extract_wire_dag_feature_vector(prompt, c_good)
+    f_perm = extract_wire_dag_feature_vector(prompt, c_perm)
+    f_bad = extract_wire_dag_feature_vector(prompt, c_bad)
+    assert float(np.linalg.norm(f_good[8:] - f_perm[8:])) == 0.0
+    assert f_good[8] == 0.0 and f_bad[8] < 0.0  # vacuous control on |0> caught!
+
+    # 2. Verify sealed Wave 7 CPU wire-DAG AUROC receipt (honest blind evaluation, zero post-blind p-hacking)
+    rep = json.loads(W7_REPORT_PATH.read_text(encoding="utf-8"))
+    saved_sha = rep.pop("sha256_payload")
+    canonical = json.dumps(rep, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    assert hashlib.sha256(canonical).hexdigest() == saved_sha
+    assert rep["nullspace_orthogonality_ker_v0"]["selected_bav0t_norm"] < 1e-5
+    assert rep["negative_controls"]["NC_W7_DAG_03_unprojected_leakage_rejected"] is True
+    assert rep["qubit_wire_relabeling_invariance_H1"]["passed_H1_relabeling_invariance"] is True
+    assert rep["qubit_wire_relabeling_invariance_H1"]["abs_auroc_delta"] == 0.0
+    assert rep["selected_on_validation"]["gain_over_wave6_validation_0_6401"] > 0.05
+    nc1 = rep["negative_controls"]["NC_W7_DAG_01_wire_direction_erasure"]
+    assert nc1["directed_minus_erased_val_gain"] > 0.10
+    assert nc1["directed_minus_erased_test_ext_gain"] > 0.02
+
+
 def test_real_executed_local_checks_pass() -> None:
     res = run_real_executed_local_checks()
     assert res["replaces_legacy_static_dir_presence"] is True
     assert res["all_passed"] is True
-    assert res["passed_checks"] == 12
-    assert res["total_checks"] == 12
+    assert res["passed_checks"] == 14
+    assert res["total_checks"] == 14
     assert res["honest_local_pass_rate"] == 1.0
