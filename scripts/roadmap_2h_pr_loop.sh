@@ -196,8 +196,9 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py test_remaining_felis_samples.py test_hackathon_devoxx_anb_examples.py)
   (cd "${REPO_ROOT}/solvers/kickmix_kaggle_benchmarks" && "${PY_BIN}" -m pytest -q test_wave13_kickmix_nvqlink_wigner.py)
   (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py)
+  (cd "${REPO_ROOT}/paper" && "${PY_BIN}" -m pytest -q test_foundational_and_experimental_papers.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 21, "total_checks": 21}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 22, "total_checks": 22}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"
