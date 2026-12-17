@@ -93,7 +93,7 @@ if command -v nvidia-smi >/dev/null 2>&1; then
 fi
 
 if [[ -f "${LEASE_SCRIPT}" ]]; then
-  python3 "${LEASE_SCRIPT}" acquire --holder "socrate-quantum-pr11"
+  python3 "${LEASE_SCRIPT}" acquire --holder "socrate-quantum-pr11" --purpose "quantum-t4-suite" --ttl 3600 --pid "$$"
   LEASE_ACQUIRED="1"
 fi
 
