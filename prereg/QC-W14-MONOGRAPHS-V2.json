@@ -1,0 +1,27 @@
+{
+  "prereg_id": "QC-W14-MONOGRAPHS-V2",
+  "wave": "Wave 14 — v2.0.0 Foundational & Experimental Monographs and Release",
+  "date_utc": "2026-12-17",
+  "epistemic_scope": "Consolidation and publication-grade synthesis of Waves 1-13 (proposed tiers A, A-cond, B, L, N [Tier X], C — awaiting H-TIER; H-PUB offline lock strictly preserved)",
+  "deliverables": {
+    "foundational_monograph_tex": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.tex",
+    "foundational_monograph_pdf": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.pdf",
+    "experimental_monograph_tex": "paper/experimental/article_experimentation_resultats_e2e_fr.tex",
+    "experimental_monograph_pdf": "paper/experimental/article_experimentation_resultats_e2e_fr.pdf",
+    "figure_generator": "paper/generate_publication_figures.py",
+    "figures_manifest": "paper/figures/figures_manifest.sha256.json",
+    "verification_suite_22": "paper/test_foundational_and_experimental_papers.py"
+  },
+  "acceptance_gates": [
+    "G1: Zero modifications to any locked Lean 4 statement (623 locked declarations across 13 modules; 409 audited public theorems).",
+    "G2: Zero invented numbers — every figure and table value sourced directly from sealed solver receipts or Lean 4 modules.",
+    "G3: Clean pdflatex compilation of both monographs with 0 undefined citations/references and 0 forbidden lexical terms.",
+    "G4: 8 multi-panel publication figures generated deterministically in both vector PDF and 300-DPI PNG formats.",
+    "G5: Offline Zenodo bundle staging (--stage-only, 0 network requests, H-PUB locked) and 22/22 executed CPU suites green.",
+    "G6: Independent T1-Verifier subagent audit passed before merging PR #19 and cutting GitHub Release v2.0.0."
+  ],
+  "negative_controls": [
+    "NC-W14-01: Lexical gate must reject any occurrence of forbidden phrases (zero axioms / entièrement vérifié / prouve l'avantage quantique / garant*).",
+    "NC-W14-02: Offline Zenodo staging must perform 0 outbound network requests and hard-refuse upload without SOCRATE_HPUB_APPROVED=1."
+  ]
+}
