@@ -375,6 +375,15 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w13_shard)
 
+    # 22. QC-W14 (`v2.0.0`) Foundational & Experimental LaTeX/PDF Monographs, 8 Publication Figures & Offline H-PUB Suite
+    r_w14_papers = _run_check(
+        "python_monographs_v2_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_foundational_and_experimental_papers.py"],
+        repo_root / "paper",
+        timeout_s=120.0,
+    )
+    receipts.append(r_w14_papers)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

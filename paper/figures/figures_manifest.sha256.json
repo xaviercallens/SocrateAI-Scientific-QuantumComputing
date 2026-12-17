@@ -1,0 +1,61 @@
+{
+  "figure_count": 8,
+  "figures": [
+    {
+      "stem": "fig_F1_epistemic_architecture_and_lean4_15modules",
+      "pdf": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.pdf",
+      "png": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png",
+      "pdf_sha256": "96b632ff8ecb401bd09257a739f5fa81ba10df86afd55117bb66c7dee67e9dab",
+      "png_sha256": "507c61fd4e2c7c9a748dc134ab172b1c8d121db14e2ac42b659b8f361e8b7c46"
+    },
+    {
+      "stem": "fig_F2_dual_scale_lattices_and_symplectic_obstruction",
+      "pdf": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.pdf",
+      "png": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png",
+      "pdf_sha256": "6a56cffcb9dde5b03a025a7a83ce99bb677b94c6a03c12b9d9306c9eaf2ce80d",
+      "png_sha256": "feeec0f3618af51c76b59ad34c1c7bd637fd133aa6d85559c95d22665b305874"
+    },
+    {
+      "stem": "fig_F3_frustration_bridge_niemeier24_and_pruning",
+      "pdf": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.pdf",
+      "png": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.png",
+      "pdf_sha256": "642d0a0dc9e511ccc75501a2fabfbbcd6238c98e12227742af835fc517591483",
+      "png_sha256": "4b95cdee7bce58a77a425a8740382f7ab7a82507f08aa3c688709f86c0092be7"
+    },
+    {
+      "stem": "fig_F4_quantum_circuits_formal_triad_diagram",
+      "pdf": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.pdf",
+      "png": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png",
+      "pdf_sha256": "577e4e73c59365214e9445b59620dc7e8a1f0b49df394f633e6bb192d3d53bad",
+      "png_sha256": "8627cef1712104500e80c245170577ef25d7197f652fa05b9eba35812292afc4"
+    },
+    {
+      "stem": "fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream",
+      "pdf": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.pdf",
+      "png": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png",
+      "pdf_sha256": "1e98548d957cd84b7e536d2d5dd8d6a82dcc413472eff549521d340502c382d5",
+      "png_sha256": "684bcdf59869079b02659091d1e8e221b6fca6028283035c0b8a81d960e55537"
+    },
+    {
+      "stem": "fig_E2_anb_minimax_dislou_schur_and_quantics",
+      "pdf": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.pdf",
+      "png": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.png",
+      "pdf_sha256": "24570e5823c81c19ebb9a9642585be5d3efa896c6e9fed2a5c745e3dd675187d",
+      "png_sha256": "6015b181868a3c7187f6540b350569364311c18177af87200bbf86730edcd82a"
+    },
+    {
+      "stem": "fig_E3_kickmix_kaggle_and_eth25_wigner_tomography",
+      "pdf": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.pdf",
+      "png": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png",
+      "pdf_sha256": "8582c68259d43561831ca7f6fab894394e3c9c6017eca6db0035090dd366a419",
+      "png_sha256": "fdfcf2906b609f4a2d913f77655c63519aa30acb754074e42919fe993e6f23e2"
+    },
+    {
+      "stem": "fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop",
+      "pdf": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.pdf",
+      "png": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png",
+      "pdf_sha256": "b19e0594337731b0a8b9bf58fe4b3b2f4a46852f5adbdc5bcdebf3df4fd5bfbc",
+      "png_sha256": "74bd7d1a13e39986f079f250db3a673b11838bcc64f1decc26192de6bf3982f0"
+    }
+  ]
+}

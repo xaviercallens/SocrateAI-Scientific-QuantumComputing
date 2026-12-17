@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{definition}
+\newtheorem{protocole}{Protocole Exp\'erimental}[section]
+\newtheorem{constat}{Constat d'Audit}[section]
+
+\title{\textbf{Validation Exp\'erimentale, Mat\'erielle et Computationnelle de Bout en Bout du Programme \texttt{SocrateAI-Scientific-QuantumComputing} (Vagues~1 \`a~13)}\\[0.45em]
+\large Synth\`ese FPGA Bi-Fondeur \texttt{0-DSP} Sous $50\,\mathrm{ns}$, Flux Continu \texttt{OPX1000/NVQLink} \texttt{[78,26,12]},\\
+Bancs Bosoniques Alice~\&~Bob (\texttt{Felis~9/9}, \texttt{Dynamiqs}, Tomographie \texttt{ETH25}),\\
+D\'efi Kaggle \texttt{Kickmix} \& Distillation \emph{Unfolded} \texttt{53q}, et Boucle \texttt{JEPA-QuantumLM} dans $\ker(V_0)$}
+
+\author{\textbf{Xavier Callens}\\
+SocrateAI Lab (Association Loi 1901), France\\
+\texttt{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}
+
+\date{17 d\'ecembre 2026 \quad$\cdot$\quad Version~2.0.0 (Article compagnon d'exp\'erimentation $\cdot$ Porte \texttt{H-PUB} verrouill\'ee)}
+
+\begin{document}
+\shorthandoff{:;!?}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Cet article compagnon d'exp\'erimentation pr\'esente l'ensemble des protocoles, impl\'ementations, synth\`eses mat\'erielles, certifications par intervalles, contrôles n\'egatifs et audits ind\'ependants (\texttt{T1-Verifier}) produits au cours des Vagues~1 \`a~13 du programme \emph{SocrateAI-Scientific-QuantumComputing}, adoss\'es aux $409$~th\'eor\`emes Lean~4.34.1 de la monographie fondatrice. Chaque campagne est pr\'e-enregistr\'ee (\texttt{prereg/QC*.json}), ex\'ecut\'ee avec graines scell\'ees et empreintes cryptographiques SHA-256, et rejou\'ee par un second chemin algorithmique ind\'ependant.
+
+Nos r\'esultats exp\'erimentaux et computationnels majeurs s'articulent autour de six campagnes :
+(1)~\textbf{Abaissement mat\'eriel \texttt{Astrolabe-QEC} $E_8$ sans multiplieur} : latence CPU m\'ediane de $95{,}81\,\mathrm{ns}$ en Rust \texttt{\#![no\_std]} (\texttt{0}~flottant, \texttt{0}~multiplication), synth\`ese FPGA ouverte rout\'ee sur \textbf{Lattice ECP5} \`a \textbf{$45{,}79\,\mathrm{ns}$} en $2$~cycles ($F_{\max}=43{,}68\,\mathrm{MHz}$, \texttt{0~MULT18X18D}, $4\,775$~\texttt{LUT4}, $2\,247/2\,247$ vecteurs exacts au cycle pr\`es) et synth\`ese porte-logique sur \textbf{Xilinx Artix-7} et \textbf{UltraScale+} (\textbf{\texttt{0~DSP48E1 / 0~DSP48E2}} sans attribut de suppression, $3\,248$~\texttt{LUT}, $747/747$ vecteurs post-synth\`ese exacts), r\'eduisant de \textbf{$652\times$} l'erreur de lecture sous parasites d'une tranche ($0{,}05\,\%$ vs $32{,}60\,\%$) et d\'etectant les sauts de phase \`a mi-mesure avec $F_1 = 0{,}9977$ ($0{,}0531$ sous permutation temporelle) ;
+(2)~\textbf{D\'ecodage temps r\'eel LDPC-Cat 2D et d\'etours sur wafer \emph{Beryllium}} : sur \texttt{Felis EMU:40Q:PHYSICAL\_CATS}, le d\'ecodage souple dyadique \texttt{Astrolabe-Cat-LLR} abaisse le taux d'erreur logique par bloc du code produit $H_8\times\mathrm{Rep}_5$ ($[40,4,d_Z=20]$) de $14{,}53\,\%$ \`a \textbf{$2{,}23\,\%$} ; sur les automates cellulaires point\'es $3\times 3$ v\'erifi\'es exhaustivement sur $100\,\%$ des $2^k-1$ mots non nuls ($[20,10,5]$, $[55,22,9]$ et $[78,26,12]$ sur $67\,108\,863$~mots), un flux continu de $1\,008$~cycles \`a $p=1{,}5\times 10^{-3}$ franchit le mur de $1\,\mu\mathrm{s}$ en passant de $1{,}0790\,\mu\mathrm{s}/\mathrm{cycle}$ (mono-niveau, arri\'er\'e de Terhal $63{,}63\,\mu\mathrm{s}$) \`a \textbf{$0{,}1899\,\mu\mathrm{s}/\mathrm{cycle}$} en bi-niveau (\texttt{FPGA 95,24\,\% + NVQLink Relay-BP/OSD-0}, arri\'er\'e \textbf{$0{,}0\,\mu\mathrm{s}$}), tandis que la fusion XOR en super-stabilisateurs autour des qubits morts $(31,57)$ maintient $[76,26,10]$ avec \textbf{$0/2\,500$} erreur de bloc contre $9{,}04\,\%$ par abandon na\"if ;
+(3)~\textbf{Physique analogique planaire sur $A_2$ et pont arithm\'etique des 24 Niemeier} : certification Arb~256~bits de la relaxation de monolacunes et dip\^oles $5$--$7$ sur $A_2$, encadrement dual d'Anderson $E_{\mathrm{bas}}=-7{,}0 \le E_{\mathrm{gs}}=-7{,}0 \le E_{\mathrm{haut}}=-5{,}3164$, callback Qiskit~2.x ($3{,}5\times$ plus rapide et $4{,}35\times$ plus serr\'e qu'une relaxation 2-RDM LP \`a $36$~qubits), et certification Bohr--Rouch\'e / Krawczyk des $24$~r\'eseaux de Niemeier ($\sigma^*_{\mathrm{Leech}} = 13{,}41106971 \pm 10^{-19}$, \'ecart Arb/\texttt{mpmath} $4{,}16\times 10^{-54}$) ;
+(4)~\textbf{Estimation \emph{Dual-Scale Minimax} et dynamique ouverte non-normale \texttt{DiSLOU}} : reproduction \`a $0{,}00\,\%$ ($12/13$) et $0{,}09\,\%$ ($13/13$) des estimations Alice~\&~Bob~2026 (\texttt{RSA-2048}, \texttt{secp256k1}, \texttt{FeMoco-54}), audit DAG Qualtran complet de \texttt{schar-code} et \texttt{FeMoco-54}, suppression de l'effondrement non-normal pr\`es d'un point exceptionnel ($\kappa(V)=1{,}72\times 10^{16}$, erreur relative $97{,}3\,\% \to 7{,}15\times 10^{-16}$ par Schur ordonn\'e $G=I$) et compression \texttt{Quantics-MPS + Krylov-Schur} \`a $18{,}6\,\%$ de la m\'emoire dense ($|\alpha|^2=20, d=128$, erreur $L^2 = 9{,}02\times 10^{-12}$) ;
+(5)~\textbf{Campagne SDK Alice~\&~Bob (\texttt{Felis~9/9}), Kaggle \texttt{Kickmix} et Tomographie \texttt{ETH25}} : couverture de $9/9$ cahiers officiels \texttt{Felis} sur $7$~backends, compression de Toffolis de \textbf{$50{,}0\,\%$}, \textbf{$74{,}44\,\%$} et \textbf{$73{,}81\,\%$} sur les trois arch\'etypes Kaggle \texttt{Kickmix} (avec r\'eduction espace-temps de \textbf{$873{,}06\times$} par distillation 2D \emph{Unfolded} \texttt{53q} et mise en \'evidence d'un taux d'\'evasion de $97{,}0\,\%$ du test Fiat--Shamir \`a $128$~tirs sur un bug rare de retenue), et reconstruction tomographique de Wigner \texttt{ETH25} atteignant une fid\'elit\'e d'Uhlmann de \textbf{$0{,}9468$ \`a $0{,}9710$} sous \textbf{$50\,\%$ de pixels manquants} bruit\'es (+ gain de $+0{,}7137$ par recalage affine IQ) ;
+(6)~\textbf{Boucle ferm\'ee \texttt{JEPA-QuantumLM} dans $\ker(V_0)$} : constitution de $6$~lots scell\'es sans fuite (\texttt{difflib} $< 0{,}85$) totalisant \textbf{$88$~triplets 2-tours v\'erifi\'es par oracle} (Python + Lean~4.34.1 constructif), exposition et correction du biais de longueur (\texttt{LL-21} : $\mathrm{AUROC}$ brut $0{,}9961 \to 0{,}5020$ d\'esenchev\^etr\'e), orthogonalit\'e stricte $\|B A V_0^\top\|_F = 2{,}82\times 10^{-17} < 10^{-5}$ (\texttt{AUROC} intra-t\^ache aveugle $0{,}6563$, validation $0{,}7969$), et d\'emonstrateur chirurgical \`a $3$~cartes s'ex\'ecutant en \textbf{$57{,}12\,\mathrm{s} < 60\,\mathrm{s}$}.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Protocole Exp\'erimental, Reproductibilit\'e et Contr\^oles N\'egatifs}
+% =============================================================================
+
+\subsection{Architecture de validation par double chemin et hygi\`ene computationnelle}
+Toutes les exp\'erimentations rapport\'ees dans cet article ob\'eissent aux cinq contraintes op\'erationnelles codifi\'ees dans \texttt{AGENTS.md} :
+\begin{enumerate}
+  \item \textbf{Pr\'e-enregistrement scell\'e avant impl\'ementation} : chaque vague d\'efinit a priori ses hypoth\`eses quantitatives, ses seuils d'acceptation et ses crit\`eres de r\'efutation dans \texttt{prereg/QC*.json} (de \texttt{QC1-P2.json} et \texttt{QC2-P1.json} jusqu'\`a \texttt{QC-W13-COMPLEX-E2E.json}, tagu\'es dans \texttt{git}). Aucun re\c{c}u scell\'e ant\'erieur n'est r\'e\'ecrit lors des vagues suivantes.
+  \item \textbf{Double chemin algorithmique ind\'ependant (\emph{Producteur $\neq$ V\'erificateur})} : chaque solveur Rust, Julia, Verilog ou Python est recoup\'e par une r\'eimpl\'ementation ind\'ependante lors de l'audit \texttt{T1-Verifier} (par exemple \texttt{Dynamiqs~0.3.7} et \texttt{QuTiP~5.3.1} recoup\'es par exponentiation matricielle creuse \texttt{scipy.sparse.linalg.expm\_multiply} $6\,400\times 6\,400$ ; \texttt{python-flint} Arb~256~bits recoup\'e par \texttt{mpmath} \`a $100$~chiffres d\'ecimaux ; RTL Verilog-2005 recoup\'e par simulation porte-logique post-synth\`ese contre Lean~4.34.1 et Rust \texttt{\#![no\_std]}).
+  \item \textbf{Publication int\'egrale des contr\^oles n\'egatifs et des r\'efutations partielles} : chaque banc inclut au moins un contr\^ole n\'egatif structurel devant d\'eclencher l'\'echec lorsque l'invariant math\'ematique ou temporel est bris\'e (permutation des tranches temporelles, couplage nul $C_6=0$, graphe de parit\'e permut\'e, omission de correction $\mathrm{CZ}$ ou de repliement de fronti\`ere, borne d'intervalle sous-estim\'ee $\varepsilon/10$, matrice densit\'e non projet\'ee sur le spectraplexe). Lorsqu'une hypoth\`ese secondaire n'atteint pas son seuil pr\'e-enregistr\'e (telle la g\'en\'eralisation aveugle globale de \texttt{QC3-W7-CPU-DAG} malgr\'e son gain intra-t\^ache), le constat est consign\'e sans filtre dans \texttt{LL.md}.
+  \item \textbf{Ex\'ecution CPU d\'eterministe et garde-fou d'extinction automatique VM} : l'int\'egralit\'e des suites de v\'erification continue s'ex\'ecute sur CPU (\texttt{CUDA\_VISIBLE\_DEVICES=""}, \texttt{OPENBLAS\_NUM\_THREADS=1}) sous la garde \texttt{scripts/vm\_autostop\_guard.sh} (pi\`ege \texttt{EXIT/INT/TERM} scellant un re\c{c}u SHA-256 et coupant automatiquement toute VM cloud CPU ou GPU Spot T4 en fin de lot).
+\end{enumerate}
+
+\begin{table}[t!]
+  \centering
+  \caption{Vue synoptique des campagnes exp\'erimentales et computationnelles des Vagues~1 \`a~13 (\texttt{SocrateAI-Scientific-QuantumComputing}). Tous les artefacts cit\'es sont pr\'esents et v\'erifiables localement dans le d\'ep\^ot.}
+  \label{tab:overview_waves}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllr@{}}
+    \toprule
+    \textbf{Vague / ID} & \textbf{Domaine \& Banc exp\'erimental} & \textbf{Moteur / Cible} & \textbf{Contr\^ole n\'egatif cl\'e} & \textbf{Statut / Tier} \\
+    \midrule
+    W1--W2 $\cdot$ \texttt{QC1-P2..P4} & Riesz-6 Rydberg, enveloppe Arb \& callback VQE & Rust + Arb 256b + Qiskit & Rampe diabatique / incommens. & PASS (B / N) \\
+    W1 $\cdot$ \texttt{QC2-P1/P2} & Audit DAG \texttt{schar-code}/\texttt{FeMoco} \& Minimax chat & Python AST + Rust & Cible non-$Z$ / optimum fragile & PASS (A / N) \\
+    W2 $\cdot$ \texttt{QC2-P3/P4} & \texttt{DiSLOU} Schur/Krawczyk \& Obstruction GKP $d=6$ & Julia 1.11 + Arb 256b & Schur non ordonn\'e / $A_2,E_8$ $\Phi=0$ & PASS (B / N) \\
+    W3--W4 $\cdot$ \texttt{QC4-P1/P2} & \texttt{Astrolabe-QEC} $E_8$, Rust \texttt{no\_std} \& ECP5 FPGA & Yosys + nextpnr + QuTiP & Permut. tranches / faute parit\'e & PASS (A/B/X) \\
+    W5 $\cdot$ \texttt{QC4-P3} & Synth\`ese Xilinx Artix-7, \texttt{Felis 40Q} \& GUDHI $A_2$ & Yosys xc7 + Felis + GUDHI & Faute LUT INIT / $C_6=0 \Rightarrow \beta_1=0$ & PASS (B / X) \\
+    W5 $\cdot$ \texttt{QC-Bridge-1} & 24 Niemeier, Leech $\sigma^*$ \& \'elagage d'intervalles & Arb 256b + \texttt{mpmath} 100d & Borne $\varepsilon/10$ ($1\,075$ faux rejets) & PASS (A / B) \\
+    W6--W7 $\cdot$ \texttt{QC4-P4 / QC3} & Produit 2D $H_8\times\mathrm{Rep}_5$ BP \& \texttt{AUROC} Wire-DAG & Felis 40Q + $\ker(V_0)$ CPU & Graphe permut\'e / fuite $V_0$ & PASS (B / N) \\
+    W7 $\cdot$ \texttt{QC2-P5 / QC1-P6} & \texttt{Quantics-MPS} $|\alpha|^2\ge 20$ \& lacunes Arb $A_2$ & TT-SVD + Arb LDL$^\top$ & Coupure rang $\chi=1$ / glissement & PASS (B / N) \\
+    W8--W10 $\cdot$ \texttt{QC2-P6..P8} & \texttt{Felis 9/9}, \texttt{Boson~4} $Z^n$, Devoxx \& chat 75D 2-modes & Felis + Dynamiqs + Qrisp & Repliement \texttt{opt=2} / d\'erive pompe & PASS (B / X) \\
+    W11--W12 $\cdot$ \texttt{W11A..W12} & $279$~nouveaux thm Lean~4, oracle Lean \& T4 76 triplets & Lean 4.34.1 + PyTorch & $7$ mutations contre-factuelles & PASS (A / N) \\
+    W13 $\cdot$ \texttt{Q2-24 / Q4-17} & Kaggle \texttt{Kickmix}, Unfolded \texttt{53q} \& flux \texttt{NVQLink} & SIMD 64b + Relay-BP/OSD & Sans $\mathrm{CZ}$ / retenue $4095$ / wafer drop & PASS (A/B/X) \\
+    W13 $\cdot$ \texttt{Q2-25 / Q3-13} & Tomographie Wigner \texttt{ETH25} OOF \& $88$~triplets / D\'emo 60s & Dynamiqs + FISTA + Lean & Sans PSD $\lambda_{\min}<0$ / IQ non recal\'e & PASS (A/B/X) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Synth\`ese Mat\'erielle FPGA Bi-Fondeur \texttt{0-DSP} et Banc Temporel \`a 8 Tranches (\texttt{QC4-P1..P3})}
+% =============================================================================
+
+\subsection{Parit\'e bit-exacte Lean~4 $\to$ Rust \texttt{\#![no\_std]} $\to$ RTL Verilog-2005 (Lattice ECP5 \& Xilinx 7-Series)}
+Le d\'ecodeur entier sans multiplication \texttt{Astrolabe-QEC} $E_8$ (\'echelle $S=4$, table constante de cinq carr\'es $\{0,1,4,9,16\}$) a \'et\'e abaiss\'e vers trois cibles mat\'erielles et v\'erifi\'e sans aucun \'ecart vis-\`a-vis de la sp\'ecification Lean~4.34.1 (\texttt{AstrolabeQEC\_Temporal8\_E8.lean} et \texttt{AstrolabeFpgaPipelineEquiv.lean}, Tableau~\ref{tab:fpga_dual}) :
+\begin{itemize}
+  \item \textbf{Crate embarqu\'e \texttt{astrolabe\_qec\_nostd}} (\texttt{\#![no\_std]}, \texttt{0}~op\'eration flottante, \texttt{0}~multiplication dans le d\'ecodeur) : sur $200\,000$ ex\'ecutions compil\'ees en mode \texttt{--release} (\texttt{latency\_receipt.json}), la latence CPU s'\'etablit \`a \textbf{$95{,}81\,\mathrm{ns}$ en m\'ediane} ($102{,}28\,\mathrm{ns}$ en moyenne, $205{,}05\,\mathrm{ns}$ au centile~$99$, contre $99{,}43\,\mathrm{ns}$ lors du second rejeu de r\'egression), soit un facteur $\approx 10\times$ sous le budget de $1\,000\,\mathrm{ns}$.
+  \item \textbf{Placement-routage complet sur FPGA ouvert Lattice ECP5 (\texttt{LFE5U-25F-8BG381C})} : synth\'etis\'e par \texttt{Yosys~0.33} et rout\'e par \texttt{nextpnr-ecp5~0.6} (graine \texttt{20261215}, \texttt{fpga\_synthesis\_report.json}), le module \texttt{astrolabe\_e8\_decoder.v} (SHA-256 : \texttt{e9c588db...}) consomme \textbf{\texttt{0}~bloc DSP \texttt{MULT18X18D}}, $4\,775$~\texttt{LUT4}, $1\,768$~cha\^ines de retenue \texttt{CCU2C} et $462$~bascules \texttt{TRELLIS\_FF}. Cadenc\'e \`a $F_{\max} = 43{,}68\,\mathrm{MHz}$ ($T_{\min} = 22{,}894\,\mathrm{ns}$), le pipeline \`a $2$~cycles atteint une latence d\'eterministe rout\'ee de \textbf{$45{,}788\,\mathrm{ns}$} (\textbf{$21{,}84\times$} sous $1\,\mu\mathrm{s}$) avec un d\'ebit soutenu de $1$~vecteur~8D par cycle. La simulation \texttt{iverilog} valide $2\,247/2\,247$ vecteurs ($0$~divergence ; le contr\^ole n\'egatif \texttt{NC-QC4-05} injectant une faute de parit\'e est d\'etect\'e et tu\'e \`a $100\,\%$).
+  \item \textbf{Ind\'ependance fondeur sur Xilinx 7-Series Artix-7 (\texttt{xc7}) et UltraScale+ (\texttt{xcup})} : afin de v\'erifier que l'absence de bloc DSP ne provient d'aucun artifice d'outil (\texttt{dsp\_suppression\_flag\_used = false}), la synth\`ese \texttt{synth\_xilinx} (\texttt{xilinx\_xc7\_synthesis\_report.json}) produit \textbf{\texttt{0~DSP48E1}} sur Artix-7 et \textbf{\texttt{0~DSP48E2}} sur UltraScale+, pour seulement $3\,248$~\texttt{LUT} ($30$~\texttt{LUT1}, $910$~\texttt{LUT2}, $1\,280$~\texttt{LUT3}, $96$~\texttt{LUT4}, $335$~\texttt{LUT5}, $597$~\texttt{LUT6}), $673$~\texttt{CARRY4}, $462$~\texttt{FDRE} et \texttt{0~BRAM}. La simulation porte-logique post-synth\`ese sur primitives \texttt{cells\_sim.v} confirme $747/747$ sorties identiques au cycle pr\`es (\texttt{NC-QC4-09} sur masque \texttt{INIT} corrompu : tu\'e).
+\end{itemize}
+
+\begin{table}[t!]
+  \centering
+  \caption{Synth\`ese comparative des implantations mat\'erielles et bas niveau d'\texttt{Astrolabe-QEC} $E_8$ (sp\'ecification Lean~4.34.1 : $66$~th\'eor\`emes dans \texttt{AstrolabeQEC\_Temporal8\_E8.lean} et \texttt{AstrolabeFpgaPipelineEquiv.lean}).}
+  \label{tab:fpga_dual}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Cible d'ex\'ecution} & \textbf{Blocs DSP} & \textbf{Unit\'es float} & \textbf{Logique / Retenues} & \textbf{Bascules FF} & \textbf{Latence} & \textbf{Parit\'e vs Lean~4} \\
+    \midrule
+    Rust \texttt{\#![no\_std]} (\texttt{--release} CPU) & 0 mult. & 0 & Entiers \texttt{i32} + d\'ecalages & --- & $95{,}81\,\mathrm{ns}$ (m\'ed.) & $10\,000/10\,000$ ($100\,\%$) \\
+    FPGA Lattice ECP5 (\texttt{LFE5U-25F} rout\'e) & \textbf{0} \texttt{MULT18X18D} & 0 & $4\,775$ \texttt{LUT4} / $1\,768$ \texttt{CCU2C} & $462$ \texttt{TRELLIS\_FF} & \textbf{$45{,}79\,\mathrm{ns}$} ($2$~cyc.) & $2\,247/2\,247$ ($100\,\%$) \\
+    FPGA Xilinx Artix-7 (\texttt{xc7} portes) & \textbf{0} \texttt{DSP48E1} & 0 & $3\,248$ \texttt{LUT1--6} / $673$ \texttt{CARRY4} & $462$ \texttt{FDRE} & $2$~cycles ($1$~vec/cyc) & $747/747$ ($100\,\%$) \\
+    FPGA Xilinx UltraScale+ (\texttt{xcup} rec.) & \textbf{0} \texttt{DSP48E2} & 0 & Sans drapeau \texttt{-nodsp} & $462$ \texttt{FDRE} & $2$~cycles ($1$~vec/cyc) & Structurellement identique \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.94\textwidth]{../../solvers/astrolabe_qec/figures/01_niveau1_8_tranches_temporelles.png}
+  \caption{Banc Niveau~1 sur trajectoires homodynes de qubit de chat dissipatif \`a deux photons (\texttt{QuTiP~5.3.1}, $\alpha=2{,}0$, $\bar{n}=3{,}9995$, $8\times 100\,\mathrm{ns} = 0{,}8\,\mu\mathrm{s}$) : immunit\'e d'\texttt{Astrolabe-QEC} $E_8$ aux parasites transitoires d'une tranche (gauche, gain $652\times$) et s\'eparation g\'eom\'etrique des sauts de phase persistants \`a mi-mesure (droite, $F_1 = 0{,}9977$).}
+  \label{fig:e_temporal8}
+\end{figure}
+
+\subsection{R\'esultats sur lectures homodynes bruit\'ees \`a 8 tranches temporelles}
+Sur le banc physique Lindblad \`a deux photons (\texttt{temporal8\_cat\_benchmark\_results.json}, graine \texttt{20261214}, $6\,000$~trajectoires par bras, $\kappa_2 = 1{,}0\,\mathrm{MHz}$, $\kappa_1 = 1{,}0\,\mathrm{kHz}$, troncature de Fock $N=24$, Figure~\ref{fig:e_temporal8}) :
+\begin{itemize}
+  \item \emph{Immunit\'e aux parasites micro-ondes d'une tranche} : sous bruit AWGN propre, les deux bras affichent $0{,}00\,\%$ d'erreur ; sous $25\,\%$ de parasites transitoires d'une tranche, le seuillage dur sur la moyenne commet $7{,}92\,\%$ d'erreurs contre \textbf{$0{,}00\,\%$} pour \texttt{Astrolabe-QEC} $E_8$ ; en r\'egime de stress \`a $100\,\%$ de parasites isol\'es, le taux d'erreur passe de $32{,}60\,\%$ \`a \textbf{$0{,}05\,\%$}, soit un facteur de r\'eduction de \textbf{$652\times$}.
+  \item \emph{D\'etection des sauts de phase \`a mi-mesure et contr\^oles n\'egatifs} : la projection sur le sous-ensemble des racines de saut $(\mp\tfrac{1}{2}^4, \pm\tfrac{1}{2}^4) \in E_8$ identifie les bascules persistantes avec une pr\'ecision de $1{,}0000$, un rappel de $0{,}9953$ et un score \textbf{$F_1 = 0{,}9977$} (contre $F_1 = 0{,}9046$ pour un d\'etecteur scalaire de moyenne proche de z\'ero). Sous le contr\^ole n\'egatif \texttt{NC-QC4-02} de permutation al\'eatoire de l'ordre des $8$~tranches, le score $F_1$ s'effondre \`a \textbf{$0{,}0531$} ($\Delta F_1 = -0{,}9446$) tandis que la moyenne scalaire reste strictement invariante ($0$~divergence). Sous pur bruit sans signal (\texttt{NC-QC4-03}), la pr\'ecision retombe exactement au niveau du hasard ($49{,}17\,\% \in 50\,\% \pm 1{,}94\,\%$).
+\end{itemize}
+
+% =============================================================================
+\section{Codes LDPC-Cat 2D, Flux Continu \texttt{OPX1000/NVQLink} \`a $1\,008$ Cycles et D\'etours sur Wafer \emph{Beryllium}}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.pdf}
+  \caption{Performance temps r\'eel et taux d'erreur logique des architectures \texttt{Astrolabe-QEC} et LDPC-Cat 2D. \textbf{(a)}~Comparaison des latences par cycle syndromique face au plafond supraconducteur de $1\,000\,\mathrm{ns}$ : le flux bi-niveau (\texttt{FPGA + NVQLink Relay-BP/OSD-0}) ram\`ene le code \texttt{[78,26,12]} de $1\,079{,}0\,\mathrm{ns}$ \`a $189{,}9\,\mathrm{ns}/\mathrm{cycle}$. \textbf{(b)}~R\'eduction du taux d'erreur logique par bloc sur \texttt{Felis 40Q} ($H_8\times\mathrm{Rep}_5$) et sur wafer \emph{Beryllium} avec qubits morts $(31,57)$.}
+  \label{fig:e1_fpga_nvqlink}
+\end{figure}
+
+\subsection{Émulation simultan\'ee de 40 qubits de chat physiques (\texttt{Felis}) et Min-Sum BP sans multiplication}
+Sur le backend officiel \texttt{EMU:40Q:PHYSICAL\_CATS} de \texttt{Felis} (grille $5\times 8$ de $40$~qubits de chat physiques coupl\'es par $134$~ar\^etes orient\'ees, opérations natives \texttt{initialize}, \texttt{cx}, \texttt{delay}, \texttt{measure\_x}, $1\,024$~tirs de calibration), la pond\'eration souple dyadique \texttt{Astrolabe-Cat-LLR} ($w_i = 2^{s_i}$ avec $s_i \in \{0,1,2\}$, \texttt{0}~multiplication flottante ou enti\`ere) d\'emontre trois gains hi\'erarchiques (Figure~\ref{fig:e1_fpga_nvqlink}b) :
+\begin{enumerate}
+  \item Sur bloc $H_8=[8,4,4]$ h\'et\'erog\`ene ($8\,000$ essais, \texttt{axes12\_frustration\_results.json}) : r\'eduction d'un facteur \textbf{$12{,}11\times$} du taux d'erreur bloc ($11{,}05\,\% \to 0{,}9125\,\%$, contre $18{,}91\,\%$ sous le contr\^ole \texttt{NC-QC4-06} \`a poids invers\'es) et gain de $2{,}45\times$ en constellation bosonique \`a $4$~modes sur les $240$~racines de $E_8$ face \`a $\mathbb{Z}^8$.
+  \item Sur le code produit 2D $H_8 \times \mathrm{Rep}_5 = [40, 4, d_Z=20]$ ($60$~parit\'es locales, $3\,000$~blocs tenus \`a part sur \texttt{EMU:40Q:PHYSICAL\_CATS}, \texttt{out\_qc4\_p4\_ldpccat\_2d\_bp\_results.json}) : le d\'ecodage dur s\'equentiel ligne/colonne donne $14{,}53\,\%$, le Min-Sum BP 1-bit dur descend \`a $8{,}23\,\%$, et \textbf{\texttt{Astrolabe-Cat-LLR} Min-Sum BP souple atteint $2{,}23\,\%$} (gain $6{,}51\times$ sur ligne/colonne et $3{,}69\times$ sur BP dur ; le contr\^ole \texttt{NC-QC4-12} \`a graphe de Tanner permut\'e culmine \`a $84{,}03\,\%$).
+\end{enumerate}
+
+\subsection{Flux continu \`a $1\,008$ cycles (\texttt{OPX1000/NVQLink}) et d\'etours super-stabilisateurs sur wafer}
+Le Tableau~\ref{tab:w13_ca_stream} synth\'etise la validation de bout en bout (\texttt{out\_w13\_ca\_ldpccat\_nvqlink\_stream.json}, SHA-256 : \texttt{e77aa96b...}) des trois codes automates cellulaires point\'es de poids~$4$ de la Table~II de Ruiz \emph{et al.} (\texttt{arXiv:2401.09541}). Lors du premier passage d'audit, le v\'erificateur ind\'ependant \texttt{T1-Verifier} a intercept\'e le ph\'enom\`ene des mots en c\^one invers\'e (\texttt{FINDING-W13-CA-01}, consign\'e dans \texttt{LL-29}) : l'\'enum\'eration exhaustive \`a $100\,\%$ des $2^k-1$ mots non nuls (jusqu'\`a $67\,108\,863$~mots en $\approx 2{,}5\,\mathrm{s}$ CPU) confirme que les motifs stricts $3\times 3$ r\'ealisent exactement $[20,10,5]$, $[55,22,9]$ et $[78,26,12]$ ($kd/n \in \{2{,}5;\,3{,}6;\,4{,}0\}$). De m\^eme, trier les pivots d'\texttt{OSD-0} par LLR \emph{sign\'e} croissant (pla\c{c}ant les variables de forte croyance d'erreur $\mathrm{LLR} < 0$ en t\^ete des pivots plut\^ot qu'en queue fig\'ee \`a~$0$ sous tri par $|\mathrm{LLR}|$) avec amortissement temporel $0{,}5$ supprime toute erreur r\'esiduelle et tout glitch de cadre sur la voie bi-niveau ($4\times 1\,000$--$1\,008$ cycles \`a $p=1{,}0\cdot 10^{-3}$ et $6\times 1\,008 = 6\,048$ cycles engag\'es \`a $p=1{,}5\cdot 10^{-3}$, l\`a o\`u le d\'ecodage mono-niveau dur conserve encore $3$~glitches interm\'ediaires).
+
+\begin{table}[t!]
+  \centering
+  \caption{Validation exhaustive des codes automates cellulaires 2D LDPC-Cat et d\'ecodage en fen\^etre glissante continue sur $1\,000$--$1\,008$~cycles ($W=d$, engagement $C=d/2$ ; $4$~flux \`a $p_{\mathrm{phys}}=1{,}0\cdot 10^{-3}$ et $6$~flux soit $6\,048$~cycles \`a $p_{\mathrm{phys}}=1{,}5\cdot 10^{-3}$).}
+  \label{tab:w13_ca_stream}
+  \footnotesize
+  \setlength{\tabcolsep}{3.4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \textbf{Code CA 2D ($H\times L$)} & \textbf{Mots $2^k-1$ test\'es} & $p_{\mathrm{phys}}$ & \textbf{Mono-niv. ($\mu\mathrm{s}$/cyc)} & \textbf{Arri\'er\'e mono} & \textbf{Bi-niv. ($\mu\mathrm{s}$/cyc)} & \textbf{Voie FPGA} & \textbf{Glitches (Bi / Mono / Sans look. / NC-02b)} \\
+    \midrule
+    \texttt{code1} $[20,10,5]$ ($4\times 5$) & $1\,023$ ($100\,\%$) & $1{,}0\cdot 10^{-3}$ & $0{,}6519$ & $0{,}0\,\mu\mathrm{s}$ & \textbf{$0{,}0843$} & $99{,}38\,\%$ & \textbf{0} / 0 / 3 / $1\,976$ \\
+    \texttt{code2} $[55,22,9]$ ($5\times 11$) & $4\,194\,303$ ($100\,\%$) & $1{,}0\cdot 10^{-3}$ & $0{,}7759$ & $0{,}0\,\mu\mathrm{s}$ & \textbf{$0{,}1190$} & $97{,}99\,\%$ & \textbf{0} / 0 / 8 / $5\,547$ \\
+    \texttt{code3} $[78,26,12]$ ($6\times 13$) & $67\,108\,863$ ($100\,\%$) & $1{,}0\cdot 10^{-3}$ & \textcolor{red!70!black}{\textbf{$1{,}0429$}} ($>1\,\mu\mathrm{s}$) & \textcolor{red!70!black}{\textbf{$19{,}82\,\mu\mathrm{s}$}} & \textbf{$0{,}1593$} & $97{,}32\,\%$ & \textbf{0} / 0 / 11 / $5\,886$ \\
+    \texttt{code3} $[78,26,12]$ ($6\times 13$) & $67\,108\,863$ ($100\,\%$) & $1{,}5\cdot 10^{-3}$ & \textcolor{red!70!black}{\textbf{$1{,}0790$}} ($>1\,\mu\mathrm{s}$) & \textcolor{red!70!black}{\textbf{$63{,}63\,\mu\mathrm{s}$}} & \textbf{$0{,}1899$} & $95{,}24\,\%$ & \textbf{0} / 3 / 11 / $10\,205$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Sur une puce \emph{Beryllium} de $78$~qubits pr\'esentant deux qubits physiques morts en $(31, 57)$ ($76$~qubits actifs) :
+\begin{itemize}
+  \item L'abandon na\"if des $7$~stabilisateurs incidents (\texttt{NC-W13-02a}) laisse $3$~qubits de bord sup\'erieur totalement orphelins (distance effondr\'ee \`a $d_Z = 1$, $4$~fautes non d\'etect\'ees de poids~$2$) et produit un taux d'erreur bloc de \textbf{$9{,}04\,\%$} ($226/2\,500$~blocs).
+  \item La fusion XOR en \textbf{super-stabilisateurs} ($50$~parit\'es actives de poids maximal~$6$) conserve une distance minimale exacte certifi\'ee exhaustivement sur les $67\,108\,863$~mots de \textbf{$[76, 26, 10]$} ($0$~faute de poids~$1$ ou~$2$, $A_{10}=1$) et obtient \textbf{$0 / 2\,500$ erreur logique de bloc} \`a $p_Z = 1{,}5\times 10^{-2}$.
+\end{itemize}
+
+% =============================================================================
+\section{Physique Analogique sur $A_2$, Planchers VQE et Pont des 24 R\'eseaux de Niemeier (\texttt{QC1} \& \texttt{Bridge-1})}
+% =============================================================================
+
+\begin{enumerate}
+  \item \textbf{Cristaux de Rydberg Riesz-6, d\'efauts topologiques Arb~256~bits et callback Qiskit~2.x (\texttt{QC1-P2..P6})} :
+  \begin{itemize}
+    \item \emph{Relaxation certifi\'ee de monolacunes et dip\^oles $5$--$7$ (\texttt{out\_qc1\_p6\_arb\_defect\_relaxation.json})} : pour le potentiel lisse $C^2$ $(r^{-2} - R_c^{-2})^3$ ($R_c/a_{A_2}=2{,}45$, densit\'e $\rho=1$), l'arithm\'etique de boules Arb~256~bits certifie sur bo\^ite $6\times 6$ ($35$~particules) un gain d'\'energie de relaxation de monolacune $\Delta E \ge 0{,}54941582$ (rayon de boule $1{,}00\times 10^{-73}$, r\'esidu de gradient $\le 2{,}59\times 10^{-74}$) et une factorisation de Cholesky/LDL$^\top$ de la hessienne \`a pivots tous strictement positifs ($\lambda_{\min}^{\mathrm{LDL}} \ge 9{,}1740$), tout en confirmant la mobilit\'e par glissement sans barri\`ere d'annihilation d'un dip\^ole non \'epingl\'e (r\'esidu $0{,}0$ vers $A_2$ parfait, conform\'ement \`a la dualit\'e fracton-\'elasticit\'e).
+    \item \emph{Plancher VQE temps r\'eel sous Qiskit~2.x (\texttt{out\_qc1\_p4\_floor\_report.json})} : \`a $N=9$ excitations sur $K=36$~qubits commensurables avec $A_2$, le plancher continu compl\`etement monotone certifie $E \ge 18{,}610091143$ face \`a l'\'energie exacte du sous-r\'eseau $A_2$ $18{,}610091149$ en \textbf{$21{,}99\,\mathrm{ms}$}, soit $3{,}51\times$ plus vite et $4{,}35\times$ plus serr\'e que la relaxation lin\'eaire discr\`ete 2-RDM ($4{,}2750$ en $77{,}18\,\mathrm{ms}$).
+    \item \emph{Homotopie dissipative $\sigma(t)$, sonde de Lanczos--Kahan et homologie persistante GUDHI (\texttt{axes12\_frustration\_results.json}, \texttt{felis\_40cat\_gudhi\_results.json})} : sur triangle/amas frustr\'e $A_2$ ($E_{\mathrm{gs}} = -7{,}0$), la borne inf\'erieure duale par triangles donne $E_{\mathrm{bas}} = -7{,}0$, la relaxation de Lindblad \`a \'etat sombre atteint $E_{\mathrm{haut}} = -5{,}3164$ (taux d'\'echappement de l'\'etat sombre $2{,}44\times 10^{-32}$, contre $+0{,}9367$ en rampe lin\'eaire non assist\'ee et $+2{,}9787$ sous op\'erateur de saut erron\'e \texttt{NC-QC4-07}), et $10$~pas de Lanczos compens\'es de Kahan convergent exactement \`a $-7{,}0000$. Sur graphe d'information mutuelle quantique GUDHI, le contr\^ole n\'egatif s\'eparable $C_6 = 0$ annule identiquement la persistance homologique $\beta_1 \equiv 0$.
+  \end{itemize}
+  \item \textbf{Pont arithm\'etique des 24 r\'eseaux de Niemeier et \'elagage d'intervalles (\texttt{out\_qc\_bridge\_1\_report.json})} :
+  \begin{itemize}
+    \item \emph{Abscisse de dominance de Leech $\Lambda_{24}$ (\texttt{QB-01})} : avec $N_{\mathrm{trunc}}=1\,800$ coefficients exacts et majoration de Deligne de la queue ($\le 4{,}58\times 10^{-22}$ \`a $\sigma=13{,}4$), Arb~256~bits et \texttt{mpmath} 100~dps co\"incident \`a \textbf{$4{,}16\times 10^{-54}$} pr\`es sur $\sigma^*(Z_{\Lambda_{24}}) = 13{,}4110697056610186655 \pm 10^{-19}$, encadrant $\varphi(\Lambda_{24}) \in [0{,}458999,\, 1{,}411070]$.
+    \item \emph{Certification compl\`ete des 24 Niemeier (\texttt{QB-02/03})} : les $3$~r\'eseaux sous-seuil ($N_{\mathrm{racines}} < 65520/691 \approx 94{,}82$) poss\`edent des bo\^ites de Krawczyk explicites certifiant un z\'ero simple dans $\operatorname{Re}s > 12$ ($\Lambda_{24} : \operatorname{Re}\rho \ge 12{,}458999$ ; $24A_1 : \ge 12{,}366223$ ; $12A_2 : \ge 12{,}019524$ par r\'eduction LLL sur $12$~nombres premiers), tandis que les $21$~r\'eseaux sur-seuil ($8A_3$ \`a $D_{24}$) sont certifi\'es $\varphi \in (0,\,0{,}045]$ par disques d'approximation diophantienne de Bohr--Rouch\'e. Le d\'efaut d'Euler $\delta(L)$ et le d\'efaut de M\"obius--Dirichlet sont identiquement nuls sur $A_2, D_4, E_8$ et strictement positifs sur les $24$~Niemeier.
+    \item \emph{\'Elagage certifi\'e (\texttt{QB-04})} : sur $20\,000$ branches d'oscillateur harmonique ($\varepsilon = 9/50$ exact), $91{,}18\,\%$ ($18\,235/20\,000$) sont \'ecart\'ees sans calcul complet avec \textbf{$0$~faux rejet} (contre $1\,075$ faux rejets sous $\varepsilon/10$, \texttt{NC-QB-04}) ; sur l'\'elagueur quantique \`a $2$~\'etages (sym\'etrie + borne duale d'Anderson sur $A_2$), $78{,}2\,\%$ des branches sont \'elagu\'ees avec \textbf{$0$~faux rejet}.
+  \end{itemize}
+\end{enumerate}
+
+% =============================================================================
+\section{Estimation \emph{Dual-Scale Minimax}, Dynamique Non-Normale \texttt{DiSLOU} et Audit \texttt{schar-code} (\texttt{QC2-P1..P5})}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_E2_anb_minimax_dislou_schur_and_quantics.pdf}
+  \caption{Estimation robuste de ressources et certification num\'erique des trajectoires ouvertes. \textbf{(a)}~Calibration sur les $13$~points publi\'es d'Alice~\&~Bob~2026 (\texttt{arXiv:2610.37839v2} et \texttt{2610.37840v2}) et architectures optimales \emph{Dual-Scale Minimax} sur \texttt{RSA-2048}, \texttt{secp256k1} et \texttt{FeMoco-54}. \textbf{(b)}~Suppression de l'instabilit\'e pr\`es d'un point exceptionnel par base de Schur ordonn\'ee ($G=I$) dans \texttt{DiSLOU} et erreur certifi\'ee de la compression \texttt{Quantics-MPS + Krylov-Schur} \`a grand nombre de photons ($|\alpha|^2=20, d=128$).}
+  \label{fig:e2_minimax_dislou}
+\end{figure}
+
+\subsection{Calibration exacte \texttt{13/13} d'\texttt{anb-estimator} et optimum robuste \emph{Dual-Scale Minimax}}
+Le crate Rust \texttt{solvers/cat\_minimax/} (\texttt{out\_wave1\_minimax\_report.json}, Figure~\ref{fig:e2_minimax_dislou}a et Tableau~\ref{tab:minimax_calib}) reproduit tout d'abord bit pour bit la r\'egression 2023 d'\texttt{anb-estimator} ($126\,260$ qubits / $7{,}574\,\mathrm{h}$ sur ECDLP-256 fixe ; am\'elioration de l'additionneur 128~bits de $p_{\mathrm{err}} = 1{,}934\times 10^{-4}$ sur grille enti\`ere \`a $1{,}235\times 10^{-4}$ en $|\alpha|^2 = 15{,}501$ continu), puis reproduit \textbf{$12/13$ points publi\'es de 2026 avec $0{,}000\,\%$ d'erreur relative exacte} (et $0{,}091\,\%$ sur le $13^{\mathrm{e}}$, \texttt{FeMoco-54 LDPC-Elevator} : $12\,062$ exact contre $12\,051$ issu d'un ratio arrondi \`a $77\,\%$ dans le texte).
+
+\begin{table}[t!]
+  \centering
+  \caption{Extraits de la calibration \texttt{13/13} et de l'optimisation \emph{Dual-Scale Minimax} multi-r\'egimes ($\varepsilon_{\max}=0{,}35$, du r\'egime mesur\'e $T_X \sim 1\,\mathrm{h}$ jusqu'au r\'egime asymptotique $T_X \sim 100\,\mathrm{ans}$). Les mod\`eles proportionnels \texttt{LDPC-Elevator} sont explicitement \'etiquet\'es Tier~C.}
+  \label{tab:minimax_calib}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Charge algorithmique} & \textbf{Opt. asymptotique ($T_X=100\,$a)} & \textbf{Erreur vs publi\'e} & \textbf{Gagnant Minimax (Tier~C)} & \textbf{Baseline Rep-Elevator} & \textbf{Indice $\Phi_{\mathrm{chip}}$ (ratio)} \\
+    \midrule
+    \texttt{RSA-2048} (Shor) & $22\,593$ q. (\texttt{LDPC-Cat} $13,16$) & $0{,}000\,\%$ ($22\,593$) & \textbf{$50\,527$ q.} ($d_Z=19$) & $98\,560$ q. ($d_Z=17$) & $0{,}9731\,\mathrm{nat}$ ($2{,}65\times$) \\
+    \texttt{secp256k1} (ECDLP-256) & $29\,588$ q. (\texttt{LDPC-Cat} $13,16$) & $0{,}000\,\%$ ($29\,588$) & \textbf{$66\,714$ q.} ($d_Z=17$) & $114\,400$ q. ($d_Z=17$) & $0{,}9052\,\mathrm{nat}$ ($2{,}47\times$) \\
+    \texttt{FeMoco-54} (THC QPE) & $6\,808$ q. (\texttt{LDPC-Cat} $15,16$) & $0{,}000\,\%$ ($6\,808$) & \textbf{$11\,871$ q.} ($d_Z=17$) & $19\,830$ q. ($d_Z=17$) & $0{,}7976\,\mathrm{nat}$ ($2{,}22\times$) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Parall\`element, l'auditeur statique de graphes Qualtran \texttt{solvers/schar\_audit/} a inspect\'e les sous-routines \texttt{ComputeExponent}, \texttt{ComputeResidue} et \texttt{AccumulateResidue} de \texttt{Alice-Bob-SW/schar-code} (commit \texttt{a1098359}) ainsi que les $6$~sous-routines THC de \texttt{FeMoco-54} (\texttt{out\_femoco\_portability.json}) : $4/6$ sous-routines satisfont directement les pr\'econditions exactes de \texttt{CatCircuits.DelayedMBU.delayed\_mbu\_phase\_equiv}, les $2$ restantes effectuent un d\'ecalcul imm\'ediat explicite (\texttt{zero\_uncompensated\_violations = true}).
+
+\subsection{Stabilisation de Schur ordonn\'e, premier passage de Krawczyk et \texttt{Quantics-MPS} (\texttt{DiSLOU})}
+Pour fiabiliser l'estimation de temps de retournement rares ($p_X \sim 10^{-11}$--$10^{-15}$) dans \texttt{DiSLOUTrajectories.jl} :
+\begin{itemize}
+  \item \emph{Base de Schur ordonn\'ee hybride (\texttt{solvers/dislou\_schur/}, Julia~1.11.4, $124/124$ tests)} : \`a $\varepsilon = 10^{-18}$ d'un point exceptionnel non-hermitien o\`u le conditionnement de la matrice des vecteurs propres droits atteint $\kappa(V) = 1{,}72\times 10^{16}$ (faisant exploser l'erreur relative de la diagonalisation na\"ive \`a $97{,}3\,\%$ d\`es $\varepsilon = 10^{-15}$), la d\'ecomposition de Schur ordonn\'ee maintient une base strictement orthonorm\'ee ($G = I$, d\'efaut d'unitarit\'e $0{,}0$) et une erreur relative de \textbf{$7{,}15\times 10^{-16}$} jusqu'au bloc de Jordan exact ($\varepsilon=0$). Sur chat dissipatif \`a $2$~modes ($d=60 \to 20$, non-normalit\'e $\|H_{\mathrm{eff}}^\dagger H_{\mathrm{eff}} - H_{\mathrm{eff}} H_{\mathrm{eff}}^\dagger\|_F = 9{,}20$), l'erreur vraie de survie ($1{,}84\times 10^{-4}$) demeure strictement enferm\'ee sous la borne a posteriori certifi\'ee, et le solveur de premier passage par intervalles de Krawczyk encadre $s(t) = u$ jusqu'\`a $u = 10^{-15}$ dans un intervalle de largeur \textbf{$5{,}33\times 10^{-15}$}.
+  \item \emph{Compression \texttt{Quantics-MPS + Krylov-Schur} \`a grand nombre de photons (\texttt{out\_qc2\_p5\_quantics\_krylov\_report.json})} : pour $|\alpha|^2 = 20$ ($d_{\mathrm{Fock}} = 128 = 2^7$ bits quantics), la repr\'esentation MPO compress\'ee par TT-SVD ($\chi_{\max} = 31$, erreur MPO $\le 2{,}36\times 10^{-11}$) coupl\'ee \`a un sous-espace de Krylov--Schur $m=28$ (d\'efaut d'orthonormalit\'e $1{,}36\times 10^{-14}$) r\'eduit l'empreinte m\'emoire de Layer~II \`a \textbf{$18{,}6\,\%$} du dense ($142\,\mathrm{Ko}$ contre $768\,\mathrm{Ko}$) avec une erreur d'\'etat $L^2 = 9{,}02\times 10^{-12}$ certifi\'ee sous la borne a posteriori $4{,}48\times 10^{-11}$ (Figure~\ref{fig:e2_minimax_dislou}b).
+\end{itemize}
+
+% =============================================================================
+\section{Campagne SDK Alice~\&~Bob (\texttt{Felis~9/9}), D\'efi Kaggle \texttt{Kickmix} et Tomographie \texttt{ETH25} (Vagues~8 \`a~13)}
+% =============================================================================
+
+\subsection{Reproduction compl\`ete des $9/9$ cahiers officiels \texttt{Felis}, \texttt{Devoxx 2026} et chat 2-modes \texttt{75D}}
+Dans \texttt{solvers/alice\_bob\_sdk\_tutorials/} (\texttt{QC2-P6}, \texttt{P7}, \texttt{P8}, Figure~\ref{fig:e_felis_samples}), nous avons ex\'ecut\'e localement sur CPU avec graines scell\'ees l'int\'egralit\'e des \textbf{$9/9$ cahiers officiels} du d\'ep\^ot \texttt{Alice-Bob-SW/felis/samples} \`a travers les $7$~émulateurs \texttt{EMU:1Q:LESCANNE\_2020}, \texttt{EMU:6Q:PHYSICAL\_CATS}, \texttt{EMU:15Q:LOGICAL\_EARLY}, \texttt{EMU:18Q:HELIUM\_NOISELESS}, \texttt{EMU:40Q:PHYSICAL\_CATS}, \texttt{EMU:40Q:LOGICAL\_TARGET} et \texttt{EMU:40Q:LOGICAL\_NOISELESS} :
+\begin{itemize}
+  \item \emph{Lois d'\'echelle physiques et logiques} : reproduction de la suppression exponentielle des retournements de bit de Lescanne \emph{et al.}~2020 ($\bar{n} \in [1,7]$), du seuil sous-jacent du code de r\'ep\'etition logique $(d, \bar{n})$, de la pr\'eparation d'\'etats GHZ/Bell biais\'es et de la factorisation de Shor $N=15, a=2$ compil\'ee depuis Qrisp OpenQASM~2.0 ($3, 5$ diviseurs retrouv\'es par fractions continues sur les pics $0, 128, 256, 384$ \`a 9~bits).
+  \item \emph{Validation exp\'erimentale du pi\`ege \texttt{Boson~4} $Z^n$ et du Hackathon ETH 2026} : confirmation quantitative sur \texttt{EMU:6Q:PHYSICAL\_CATS} que \texttt{optimization\_level=2} replie $Z^{2k} \to I$ et masque la d\'ecroissance de coh\'erence mesur\'ee \`a \texttt{optimization\_level=0} (conforme aux th\'eor\`emes de \texttt{QuantumHoareResourceCalculus.lean}) ; poursuite bay\'esienne de d\'erive d'impulsion $\pi$ sur $80$~\'epoques et concordance \`a l'erreur machine entre \texttt{Dynamiqs} et \texttt{QuTiP} sur l'oscillateur dissipatif coupl\'e tampon--m\'emoire \`a $2$~modes en dimension \textbf{$75\mathrm{D}$} ($N_a=15, N_b=5$).
+\end{itemize}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../../solvers/alice_bob_sdk_tutorials/figures/felis_samples_boson4_qrisp_shor_baselines.png}
+  \caption{Extraits de la campagne compl\`ete sur les $9/9$ cahiers officiels du SDK \texttt{Felis} d'Alice~\&~Bob (\texttt{QC2-P7}) : mise en \'evidence du pi\`ege de repliement $Z^n$ (\texttt{opt=0} vs \texttt{opt=2}) sur cibles physiques type \texttt{Boson~4}, fid\'elit\'es GHZ multi-cibles et pics de phase Qrisp Shor $N=15, a=2$.}
+  \label{fig:e_felis_samples}
+\end{figure}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.pdf}
+  \caption{Validation de bout en bout sur les d\'efis complexes de la Vague~13. \textbf{(a)}~R\'eduction du nombre de portes Toffoli sur les trois arch\'etypes du d\'efi Kaggle \texttt{Kickmix} de Google Quantum AI ($-50{,}0\,\%$, $-74{,}4\,\%$, $-73{,}8\,\%$). \textbf{(b)}~Fid\'elit\'e d'Uhlmann de la tomographie de Wigner \texttt{ETH25} sous $50\,\%$ de pixels manquants bruit\'es ($0{,}9468$--$0{,}9710 \ge 0{,}94$) et r\'ecup\'eration $+0{,}7137$ par recalage affine IQ. \textbf{(c)}~Carte d'interf\'erence de Wigner d'un qubit de chat pair ($\alpha=2$).}
+  \label{fig:e3_kickmix_eth25}
+\end{figure}
+
+\subsection{D\'efi Kaggle \texttt{Kickmix}, co-design \emph{Unfolded} \texttt{53q} et Tomographie de Wigner \texttt{ETH25}}
+Le Tableau~\ref{tab:w13_kickmix_eth25} et la Figure~\ref{fig:e3_kickmix_eth25} r\'esument les deux grands bancs algorithmiques et physiques de la Vague~13 :
+\begin{enumerate}
+  \item \textbf{Compilation v\'erifiable \texttt{Kickmix} SIMD 64-voies et distillation 2D \emph{Unfolded} \texttt{53q} (\texttt{out\_kickmix\_kaggle\_e2e\_report.json}, SHA-256 : \texttt{4bf360a9...})} :
+  \begin{itemize}
+    \item \emph{Benchmark~I (Potentiel coulombien de fusion $1/\sqrt{x}$ sur $[16..4095]$)} : compression par \texttt{TEMP\_AND + HMR} de $720 \to \mathbf{360}$ Toffolis (\textbf{$-50{,}0\,\%$}), $4\,096/4\,096$ tirs Fiat--Shamir sal\'es SHA-256 valid\'es ($0$~ancille sale, erreur de phase max $0{,}00492\,\mathrm{rad}$, max exhaustif $0{,}00614\,\mathrm{rad} \le 0{,}025\,\mathrm{rad}$).
+    \item \emph{Benchmark~II (D\'ecodage r\'eversible de syndrome DQI BCH $[15,11,3]$ sur $\mathbb{F}_{2^4}$)} : factorisation alg\'ebrique + \texttt{HMR} abaissant le coût de $90 \to \mathbf{23}$ Toffolis (\textbf{$-74{,}44\,\%$}), $4\,096/4\,096$ tirs exacts ($0$~erreur de phase).
+    \item \emph{Benchmark~III (QROM \texttt{SelectSwap} $64\times 6$ FeMoco + \texttt{delayed\_mbu} + co-design \emph{Unfolded} \texttt{53q})} : \`a facteur de bloc $\lambda = 4$, le nombre de Toffolis chute de $252 \to \mathbf{66}$ (\textbf{$-73{,}81\,\%$}), et le couplage avec l'usine 2D \emph{Unfolded} \`a $53$~qubits de chat~\cite{ruiz2025unfolded} r\'eduit le volume espace-temps de distillation d'un facteur \textbf{$873{,}06\times$} par rapport \`a une usine \texttt{15-to-1} en code de surface $d=11$.
+    \item \emph{Contr\^oles n\'egatifs \texttt{NC-W13-01a/b}} : l'omission du $\mathrm{CZ}$ apr\`es \texttt{HMR} laisse $0$~ancille sale mais corrompt la phase sur $2\,057/4\,096$ tirs ; surtout, un bug de retenue implant\'e sur $x = 4095$ ($1/4\,096$) \textbf{\'echappe au v\'erificateur Fiat--Shamir \`a $128$~tirs sur $97{,}0\,\%$ des $200$~sels}, illustrant pourquoi le test probabiliste seul ne remplace jamais la preuve Lean~4.
+  \end{itemize}
+  \item \textbf{Défi de Tomographie de Wigner \texttt{ETH25} am\'elior\'e par validation crois\'ee spatiale 5-Fold OOF et projection spectraplexe (\texttt{out\_eth25\_wigner\_tomography\_e2e.json}, SHA-256 : \texttt{75722dbb...})} :
+  \begin{itemize}
+    \item La g\'en\'eration du chat dissipatif \`a deux photons en dimension \textbf{$80\mathrm{D}$} ($N_a=16, N_b=5$, $\bar{n}=3{,}9720$, parit\'e paire $+1{,}0000$) concorde \`a une distance trace de \textbf{$1{,}0\times 10^{-10}$} entre \texttt{Dynamiqs~0.3.7} (\texttt{double}), \texttt{QuTiP~5.3.1} et l'int\'egrateur creux ind\'ependant $6\,400\times 6\,400$ \texttt{expm\_multiply} ($3{,}09\times 10^{-11}$), avec des op\'erateurs POVM de parit\'e d\'eplac\'ee calcul\'es dans l'espace de Fock \'etendu $N_{\mathrm{ext}}=64 \to 16$ (\'ecart max $2{,}37\times 10^{-6}$ vs \texttt{qt.wigner}).
+    \item Sur grille $51\times 51$ amput\'ee de \textbf{$50\,\%$ de pixels manquants} ($1\,300/2\,601$ pixels observ\'es sous bruit gaussien $\sigma = 0{,}03$), l'algorithme FISTA \`a red\'emarrage adaptatif d'O'Donoghue--Cand\`es chaud-d\'emarr\'e par r\'egularisation de Sobolev haute-Fock ($w_{n,m}=(n^2+m^2)/N^2$ s\'electionn\'ee par CV spatiale 5-Fold Out-of-Fold) et projection exacte de Smolin--Duchi sur le spectraplexe $\{\rho \succeq 0,\, \mathrm{Tr}\,\rho = 1\}$ franchit le seuil $F \ge 0{,}94$ sur les \textbf{$5/5$ \'etats} (\textbf{$0{,}9468$ \`a $0{,}9710$}, Tableau~\ref{tab:w13_kickmix_eth25}), tandis que l'inversion moindre-carr\'es non contrainte (\texttt{NC-W13-03a}) produit syst\'ematiquement des valeurs propres non physiques $\lambda_{\min} \in [-0{,}0883, -0{,}0652]$ ($\le -0{,}237$ \`a $\sigma=0{,}08$). Enfin, le recalage affine par anneau de $8$~états coh\'erents (\texttt{NC-W13-03b}) redresse une distorsion de rotation/gain IQ de $F = 0{,}2319$ \`a \textbf{$F = 0{,}9455$} ($+0{,}7137$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[t!]
+  \centering
+  \caption{R\'esultats quantitatifs de la tomographie bosonique de Wigner \texttt{ETH25} sous $50\,\%$ de pixels manquants ($1\,300/2\,601$ pixels observ\'es, bruit $\sigma=0{,}03$, espace de Fock reconstruit $d=16$ via POVM \'etendus $N_{\mathrm{ext}}=64$).}
+  \label{tab:w13_kickmix_eth25}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{\'Etat bosonique cible (\texttt{ETH25})} & \textbf{$\mu_{\mathrm{Sob}}$ (5-Fold OOF)} & \textbf{Fid\'elit\'e Uhlmann $F$} & \textbf{Distance trace} & \textbf{$\lambda_{\min}$ Spectraplexe} & \textbf{$\lambda_{\min}$ sans PSD (NC-03a, $\sigma=0{,}08$)} \\
+    \midrule
+    \'Etat coh\'erent $|\alpha = 1{,}35 + 0{,}45i\rangle$ & $0{,}40$ & \textbf{$0{,}9631$} & $0{,}0527$ & $-2\cdot 10^{-16}$ & $-0{,}2172$ \\
+    \'Etat de Fock non gaussien $|n = 2\rangle$ & $0{,}40$ & \textbf{$0{,}9710$} & $0{,}0524$ & $-1\cdot 10^{-16}$ & $-0{,}2370$ \\
+    Chat pair \`a 2 composantes ($\alpha = 1{,}7$) & $0{,}40$ & \textbf{$0{,}9468$} & $0{,}0703$ & $0{,}0$ & $-0{,}2070$ \\
+    Chat sym\'etrique \`a 3 lobes ($\alpha = 1{,}6$) & $0{,}40$ & \textbf{$0{,}9636$} & $0{,}0535$ & $-2\cdot 10^{-16}$ & $-0{,}1743$ \\
+    Chat dissipatif 2-modes \texttt{80D} (m\'emoire $T=4$) & $0{,}10$ & \textbf{$0{,}9693$} & $0{,}0611$ & $-2\cdot 10^{-16}$ & $-0{,}2129$ \\
+    \midrule
+    Chat dissipatif sous distorsion affine IQ (8 pts) & $0{,}10$ & \textbf{$0{,}9455$} (recal\'e) & --- & $\ge -2\cdot 10^{-16}$ & $F_{\text{non recal\'e}} = 0{,}2319$ (\textbf{$+0{,}7137$}) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Boucle Ferm\'ee \texttt{JEPA-QuantumLM} dans $\ker(V_0)$, $88$ Triplets Scell\'es et D\'emonstrateur $< 60\,\mathrm{s}$ (\texttt{QC3})}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.pdf}
+  \caption{Boucle ferm\'ee d'apprentissage et d'\'evaluation v\'erifi\'ee par oracle pour \texttt{JEPA-QuantumLM} (\texttt{QC3}). \textbf{(a)}~Croissance monotone des $6$~lots scell\'es SHA-256 ($88$~triplets 2-tours Python + Lean~4.34.1 constructif, \texttt{difflib} $<0{,}85$). \textbf{(b)}~Exposition du raccourci de longueur brute (\texttt{LL-21} : $\mathrm{AUROC}=0{,}9961$), neutralisation sur les coupes d\'esenchev\^etr\'ees ($\approx 0{,}5020$) et gain structurel du pr\'edicteur \emph{Wire-DAG} projet\'e dans $\ker(V_0)$ ($\|B A V_0^\top\|_F = 2{,}82\times 10^{-17}$).}
+  \label{fig:e4_jepa_loop}
+\end{figure}
+
+\subsection{Constitution des 6 lots scell\'es SHA-256 ($88$ triplets 2-tours) et diagnostic AUROC (\texttt{LL-21})}
+Le Tableau~\ref{tab:shards6} r\'ecapitule les six lots scell\'es alimentant l'entra\^inement orthogonal $\ker(V_0)$ sur GPU Tesla T4 (\texttt{train\_ker\_v0\_t4\_overnight.py} et \texttt{run\_agora\_t4\_quantum\_gpu\_suite.py}). Chaque enregistrement est un triplet complet \emph{(candidat Tour-1 rejet\'e avec diagnostic exact, r\'eparation Tour-2 accept\'ee par l'oracle d\'eterministe, vue sym\'etrique $A'$ relabellis\'ee accept\'ee par l'oracle)}, filtr\'e par similarit\'e maximale \texttt{difflib} $< 0{,}85$ vis-\`a-vis des jeux tenus \`a part (\texttt{Amendment~Q1}, \texttt{OOD\_W5} et historique \texttt{HiveMind}).
+
+\begin{table}[t!]
+  \centering
+  \caption{Inventaire des $6$~lots scell\'es SHA-256 du pipeline \texttt{JEPA-QuantumLM} ($88$~triplets 2-tours v\'erifi\'es par oracles r\'eels Qiskit~2.x, Stim~1.16, QuTiP~5.3, Dynamiqs~0.3, Qualtran et noyau constructif Lean~4.34.1).}
+  \label{tab:shards6}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llrrll@{}}
+    \toprule
+    \textbf{Lot scell\'e (\texttt{shards/})} & \textbf{Langages \& Oracles} & \textbf{Triplets} & \textbf{Cumul} & \textbf{Empreinte SHA-256 (16c)} & \textbf{Audit fuite \& longueur} \\
+    \midrule
+    1. \texttt{q1\_cpu\_bootstrap\_shard} (W1) & Python (Qiskit / Stim / QuTiP) & 32 & 32 & \texttt{1a9b28e71d3406b0} & \texttt{0} fuite (\texttt{rx\_decomp} purg\'e) \\
+    2. \texttt{wave3\_qc1\_qc2\_expansion} (W3) & Python ($A_2$, Minimax, Schur) & 8 & 40 & \texttt{a2db409cc165271c} & $\max\mathrm{difflib} < 0{,}85$ \\
+    3. \texttt{wave4\_qc4\_frustration} (W4) & Python ($E_8$, Steane, Lindblad) & 8 & 48 & \texttt{88890cc49e9108df} & $\max\mathrm{difflib} < 0{,}85$ \\
+    4. \texttt{wave10\_alice\_bob\_sdk} (W10) & Python (\texttt{Felis}, \texttt{Dynamiqs}, Qrisp) & 12 & 60 & \texttt{b7fbc1be0f76e777} & $\max\mathrm{difflib} = 0{,}52 < 0{,}85$ \\
+    5. \texttt{wave12\_lean4\_constructive} (W12) & Lean~4.34.1 (\texttt{0 Classical.choice}) & 16 & 76 & \texttt{28aac121bd959939} & $\mathrm{AUROC}(\mathrm{len}) = 0{,}5078$ \\
+    6. \texttt{wave13\_complex\_kaggle\_ab} (W13) & Hybride : 8 Python + 4 Lean~4 & 12 & \textbf{88} & \texttt{ada71dadbe66b6af} & $\mathrm{AUROC}(\mathrm{len}) = 0{,}4688$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Trois résultats méthodologiques majeurs ressortent de la boucle \texttt{QC3} (Figure~\ref{fig:e4_jepa_loop}b) :
+\begin{enumerate}
+  \item \textbf{Neutralisation du raccourci de longueur (\texttt{LL-21}, \texttt{out\_qc3\_honest\_auroc\_loop\_report.json})} : sur les \'ebauches brutes initiales avant appariement de longueur, le seul nombre de caract\`eres donnait $\mathrm{AUROC} = 0{,}9961$. Apr\`es appariement structurel des négatifs difficiles (un seul invariant physique ou formel bris\'e \`a longueur comparable), l'$\mathrm{AUROC}$ de longueur retombe dans $[0{,}4688,\,0{,}5078]$ sur toutes les coupes (\texttt{train}, \texttt{val}, \texttt{test\_ext}, \texttt{OOD\_W5}, \texttt{W12}, \texttt{W13}).
+  \item \textbf{Orthogonalit\'e stricte $\ker(V_0)$ et invariance de relabellisation (\texttt{out\_qc3\_w7\_cpu\_wire\_dag\_auroc\_report.json})} : le pr\'edicteur structurel \emph{Wire-DAG} projet\'e dans $\ker(V_0)$ v\'erifie $\|B A V_0^\top\|_F = 2{,}82\times 10^{-17} \ll 10^{-5}$ (le contr\^ole non projet\'e \texttt{NC-W7-DAG-03} \`a fuite $1{,}0$ est rejet\'e), est strictement invariant par permutation al\'eatoire des indices de qubits ($\Delta\mathrm{AUROC} = 0{,}0$), et élève l'$\mathrm{AUROC}$ intra-t\^ache \`a \textbf{$0{,}7969$ en validation} et \textbf{$0{,}6563$ en test aveugle externe et hors-distribution \texttt{OOD\_W5}}. Sur la suite de coexistence \texttt{AgoraSwarmHermes} (\texttt{out\_agora\_t4\_quantum\_gpu\_receipt.json}, plafond VRAM libre $\ge 4\,300\,\mathrm{MiB}$ pr\'eserv\'e), la boucle LoRA FP16 projet\'ee sur les $12$~couches cibles r\'eduit la perte contrastive/r\'eparation sur les $88$~triplets de $0{,}8255 \to 0{,}1320$ avec $\|B A V_0^\top\|_F = 0{,}0$ (et $\|B A V_0^\top\|_F \le 7{,}42\times 10^{-17}$ sur le test de projection 12-couches \texttt{out\_t4\_overnight\_smoke\_receipt.json}).
+  \item \textbf{D\'emonstrateur chirurgical en une commande sous $60$~secondes (\texttt{examples/alice\_bob\_60s\_demo/})} : afin d'offrir aux physiciens et ing\'enieurs FPGA une v\'erification imm\'ediate sans infrastructure lourde, le script \texttt{run\_alice\_bob\_60s\_demo.py} ex\'ecute de bout en bout les trois cartes critiques --- (A)~pipeline RTL 0-DSP + flux continu \texttt{[78,26,12]} \texttt{NVQLink} ($0{,}198\,\mu\mathrm{s}/\mathrm{cycle}$, arri\'er\'e $0\,\mu\mathrm{s}$), (B)~compilation Kaggle \texttt{Kickmix} + distillation 2D \emph{Unfolded} \texttt{53q} ($873{,}06\times$ + \'evasion Fiat--Shamir $97\,\%$), (C)~d\'etour super-stabilisateur wafer \emph{Beryllium} + tomographie Wigner \texttt{ETH25} OOF --- en \textbf{$57{,}12\,\mathrm{s} < 60{,}0\,\mathrm{s}$} (re\c{c}u SHA-256 : \texttt{6f4cd495...}).
+\end{enumerate}
+
+% =============================================================================
+\section{Synth\`ese des Le\c{c}ons d'Audit (\texttt{LL-01} \`a \texttt{LL-29}) et Perspectives Mat\'erielles}
+% =============================================================================
+
+L'exploitation conjointe d'un noyau formel (\texttt{Lean~4.34.1}, $409$~th\'eor\`emes), de l'arithm\'etique de boules Arb~256~bits et d'un v\'erificateur ind\'ependant syst\'ematique a permis d'intercepter et de corriger cinq classes de pi\`eges invisibles aux tests unitaires ordinaires :
+\begin{enumerate}
+  \item \textbf{Mots en c\^one invers\'e des automates cellulaires point\'es (\texttt{LL-29 / FINDING-W13-CA-01})} : n\'ecessit\'e d'\'enum\'erer $100\,\%$ des $2^k-1$ mots non nuls plut\^ot que des graines de faible poids sur les lignes de base.
+  \item \textbf{Tri par LLR sign\'e contre $|\mathrm{LLR}|$ dans \texttt{BP + OSD-0} (\texttt{LL-29})} : trier par $|\mathrm{LLR}|$ rel\`egue les erreurs d\'etect\'ees avec haute confiance ($\mathrm{LLR} \ll 0$) hors des pivots d'inversion gaussienne.
+  \item \textbf{Masquage XOR de fronti\`ere ($1 \oplus 1 = 0$) sans fen\^etre d'anticipation (\texttt{LL-29})} : n\'ecessit\'e de suivre les glitches de cadre de Pauli engag\'es \`a chaque fen\^etre interm\'ediaire et non le seul syndrome final.
+  \item \textbf{C\'ecit\'e de l'\'echantillonnage Fiat--Shamir aux retenues rares ($97\,\%$ d'\'evasion, \texttt{NC-W13-01b}) et repliement $Z^n$ abusif sous bruit dissipatif (\texttt{Boson~4 opt=2})} : compl\'ementarit\'e indispensable entre tests probabilistes rapides et preuves au noyau Lean~4.
+  \item \textbf{Enchev\^etrement de longueur des paires d'oracle (\texttt{LL-21}) et injection implicite de \texttt{Classical.choice} par \texttt{omega} non lin\'eaire (\texttt{LL-27/29})} : r\'esolus par l'invariant de d\'esenchev\^etrement $|\mathrm{AUROC}(\mathrm{len})-0{,}50| \le 0{,}08$ et des lemmes arithm\'etiques constructifs explicites.
+\end{enumerate}
+
+Les travaux futurs, strictement subordonn\'es aux portes humaines \texttt{H-GCP}, \texttt{H-EXT} et \texttt{H-PUB}, porteront sur l'ex\'ecution d'une campagne compl\`ete d'entra\^inement \texttt{Qwen2.5-Coder-7B} NF4 + FP16 dans $\ker(V_0)$ sur les $88$~triplets scell\'es, le portage du pipeline RTL \texttt{Astrolabe-QEC} $E_8$ sur carte FPGA physique coupl\'ee \`a un num\'eriseur rapide, et la confrontation aux traces exp\'erimentales de \texttt{Boson~4}.
+
+\begin{thebibliography}{99}
+\bibitem{lescanne2020} R.~Lescanne \emph{et al.}, ``Exponential suppression of bit-flips in a qubit encoded in an oscillator'', \emph{Nature Physics} \textbf{16}, 509--513 (2020).
+\bibitem{regent2023} F.-M.~Le~R\'egent \emph{et al.}, ``High-performance repetition cat code using fast noisy operations'', \emph{Quantum} \textbf{7}, 1198 (2023).
+\bibitem{ruiz2024ldpccat} D.~Ruiz, J.~Guillaud, A.~Leverrier, M.~Mirrahimi et C.~Vuillot, ``LDPC-cat codes for low-overhead quantum computing in 2D'', \emph{Nature Communications} / arXiv:2401.09541 (2024--2025).
+\bibitem{ruiz2025unfolded} D.~Ruiz, R.~La~Rose \emph{et al.}, ``Unfolded distillation: magic state distillation on 2D cat qubits with 53 qubits'', arXiv:2507.12511 (2025).
+\bibitem{gouzien2026elevator} \'E.~Gouzien \emph{et al.}, ``Elevator codes for cat qubits with finite bit-flip lifetime'', arXiv:2601.10786 (2026).
+\bibitem{gouzien2026elliptic} \'E.~Gouzien \emph{et al.}, ``Computing 256-bit elliptic curve logarithm in 1 hour and 2048-bit RSA in 3 days with cat qubits (\texttt{schar-code})'', arXiv:2610.37839v2 (2026).
+\bibitem{illo2026femoco} \'E.~Gouzien \emph{et al.}, ``Ground-state energy estimation compiled on cat qubits: 6,808 qubits for FeMoco-54 in 23.6 hours'', arXiv:2610.37840v2 (2026).
+\bibitem{ferraz2026nvqlink} O.~Ferraz \emph{et al.}, ``Real-time sub-microsecond decoding of LDPC-cat codes on OPX1000 and NVQLink'', Alice \& Bob Technical Seminar, Dec. 12, 2026.
+\bibitem{gidney2026kickmix} Google Quantum AI, ``Verifiable Quantum Circuit Compilation (\texttt{kickmix} Kaggle Benchmark)'', arXiv:2610.23832 (2026).
+\bibitem{roffe2020bposd} J.~Roffe, D.~R.~White, S.~Burton et E.~Campbell, ``Decoding across the quantum low-density parity-check code landscape (\texttt{BP+OSD})'', \emph{Phys. Rev. Research} \textbf{2}, 043423 (2020), arXiv:2005.07016.
+\bibitem{smolin2012efficient} J.~A.~Smolin, J.~M.~Gambetta et G.~Smith, ``Efficient method for computing the maximum-likelihood quantum state from measurements with additive Gaussian noise'', \emph{Phys. Rev. Lett.} \textbf{108}, 070502 (2012).
+\bibitem{conway1982fast} J.~H.~Conway et N.~J.~A.~Sloane, ``Fast quantizing and decoding algorithms for lattice quantizers and codes'', \emph{IEEE Trans. Inform. Theory} \textbf{28}(2), 227--232 (1982).
+\bibitem{poor2006berge} C.~Poor et D.~S.~Yuen, ``The Berg\'e--Martinet constant and symplectic lattices in dimension 6'', \emph{Bull. London Math. Soc.} \textbf{38}(6), 913--924 (2006).
+\bibitem{terhal2015qec} B.~M.~Terhal, ``Quantum error correction for quantum memories'', \emph{Rev. Mod. Phys.} \textbf{87}, 307 (2015).
+\end{thebibliography}
+
+\end{document}

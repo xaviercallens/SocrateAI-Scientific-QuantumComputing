@@ -46,6 +46,23 @@ REQUIRED_STAGED_ARTIFACTS: tuple[tuple[str, Path], ...] = (
     ("astrolabe_frustration_quantum_en.pdf", PAPER_DIR / "en" / "astrolabe_frustration_quantum_en.pdf"),
     ("astrolabe_frustration_quantum_en.tex", PAPER_DIR / "en" / "astrolabe_frustration_quantum_en.tex"),
     ("ARTICLE_EN.md", PAPER_DIR / "en" / "ARTICLE_EN.md"),
+    (
+        "article_fondateur_quantum_frustration_lean4_fr.pdf",
+        PAPER_DIR / "foundational" / "article_fondateur_quantum_frustration_lean4_fr.pdf",
+    ),
+    (
+        "article_fondateur_quantum_frustration_lean4_fr.tex",
+        PAPER_DIR / "foundational" / "article_fondateur_quantum_frustration_lean4_fr.tex",
+    ),
+    (
+        "article_experimentation_resultats_e2e_fr.pdf",
+        PAPER_DIR / "experimental" / "article_experimentation_resultats_e2e_fr.pdf",
+    ),
+    (
+        "article_experimentation_resultats_e2e_fr.tex",
+        PAPER_DIR / "experimental" / "article_experimentation_resultats_e2e_fr.tex",
+    ),
+    ("figures_manifest.sha256.json", PAPER_DIR / "figures" / "figures_manifest.sha256.json"),
     (".zenodo.json", PAPER_DIR / ".zenodo.json"),
     (
         "01_niveau1_8_tranches_temporelles.png",
@@ -59,6 +76,14 @@ REQUIRED_STAGED_ARTIFACTS: tuple[tuple[str, Path], ...] = (
         "03_triade_H8_Steane_E8_et_dualite_He4.png",
         REPO_ROOT / "solvers" / "astrolabe_qec" / "figures" / "03_triade_H8_Steane_E8_et_dualite_He4.png",
     ),
+    ("fig_F1_epistemic_architecture_and_lean4_15modules.png", PAPER_DIR / "figures" / "fig_F1_epistemic_architecture_and_lean4_15modules.png"),
+    ("fig_F2_dual_scale_lattices_and_symplectic_obstruction.png", PAPER_DIR / "figures" / "fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"),
+    ("fig_F3_frustration_bridge_niemeier24_and_pruning.png", PAPER_DIR / "figures" / "fig_F3_frustration_bridge_niemeier24_and_pruning.png"),
+    ("fig_F4_quantum_circuits_formal_triad_diagram.png", PAPER_DIR / "figures" / "fig_F4_quantum_circuits_formal_triad_diagram.png"),
+    ("fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png", PAPER_DIR / "figures" / "fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"),
+    ("fig_E2_anb_minimax_dislou_schur_and_quantics.png", PAPER_DIR / "figures" / "fig_E2_anb_minimax_dislou_schur_and_quantics.png"),
+    ("fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png", PAPER_DIR / "figures" / "fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"),
+    ("fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png", PAPER_DIR / "figures" / "fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"),
 )
 
 
