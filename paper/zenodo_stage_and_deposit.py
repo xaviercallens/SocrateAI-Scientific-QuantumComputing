@@ -62,6 +62,22 @@ REQUIRED_STAGED_ARTIFACTS: tuple[tuple[str, Path], ...] = (
         "article_experimentation_resultats_e2e_fr.tex",
         PAPER_DIR / "experimental" / "article_experimentation_resultats_e2e_fr.tex",
     ),
+    (
+        "foundational_monograph_frustration_quantum_lean4_en.pdf",
+        PAPER_DIR / "foundational" / "foundational_monograph_frustration_quantum_lean4_en.pdf",
+    ),
+    (
+        "foundational_monograph_frustration_quantum_lean4_en.tex",
+        PAPER_DIR / "foundational" / "foundational_monograph_frustration_quantum_lean4_en.tex",
+    ),
+    (
+        "experimental_validation_monograph_e2e_en.pdf",
+        PAPER_DIR / "experimental" / "experimental_validation_monograph_e2e_en.pdf",
+    ),
+    (
+        "experimental_validation_monograph_e2e_en.tex",
+        PAPER_DIR / "experimental" / "experimental_validation_monograph_e2e_en.tex",
+    ),
     ("figures_manifest.sha256.json", PAPER_DIR / "figures" / "figures_manifest.sha256.json"),
     (".zenodo.json", PAPER_DIR / ".zenodo.json"),
     (
@@ -84,6 +100,17 @@ REQUIRED_STAGED_ARTIFACTS: tuple[tuple[str, Path], ...] = (
     ("fig_E2_anb_minimax_dislou_schur_and_quantics.png", PAPER_DIR / "figures" / "fig_E2_anb_minimax_dislou_schur_and_quantics.png"),
     ("fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png", PAPER_DIR / "figures" / "fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"),
     ("fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png", PAPER_DIR / "figures" / "fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"),
+    ("fig_F1_epistemic_architecture_and_lean4_16modules_en.png", PAPER_DIR / "figures" / "en" / "fig_F1_epistemic_architecture_and_lean4_16modules_en.png"),
+    ("fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png", PAPER_DIR / "figures" / "en" / "fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"),
+    ("fig_F3_frustration_bridge_niemeier24_and_pruning_en.png", PAPER_DIR / "figures" / "en" / "fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"),
+    ("fig_F4_quantum_circuits_formal_triad_diagram_en.png", PAPER_DIR / "figures" / "en" / "fig_F4_quantum_circuits_formal_triad_diagram_en.png"),
+    ("fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png", PAPER_DIR / "figures" / "en" / "fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"),
+    ("fig_E2_anb_minimax_dislou_schur_and_quantics_en.png", PAPER_DIR / "figures" / "en" / "fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"),
+    ("fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png", PAPER_DIR / "figures" / "en" / "fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"),
+    ("fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png", PAPER_DIR / "figures" / "en" / "fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"),
+    ("fig_S1_triad_he4_steane_h8_e8_en.png", PAPER_DIR / "figures" / "en" / "fig_S1_triad_he4_steane_h8_e8_en.png"),
+    ("fig_S2_rtl_2stage_pipeline_e8_en.png", PAPER_DIR / "figures" / "en" / "fig_S2_rtl_2stage_pipeline_e8_en.png"),
+    ("fig_S3_temporal8_glitch_and_jump_en.png", PAPER_DIR / "figures" / "en" / "fig_S3_temporal8_glitch_and_jump_en.png"),
 )
 
 

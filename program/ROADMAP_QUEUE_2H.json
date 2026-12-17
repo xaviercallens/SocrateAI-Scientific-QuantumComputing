@@ -167,13 +167,33 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W14-MONOGRAPHS-V2",
+      "milestones": ["Q4-18"],
+      "title": "Wave 14 (v2.0.0) — Foundational & Experimental French LaTeX/PDF Monographs (16p + 13p), 8 Publication Figures, Offline H-PUB Zenodo Staging & Release v2.0.0 (22/22 CPU Suites)",
+      "prereg_file": "prereg/QC-W14-MONOGRAPHS-V2.json",
+      "prereg_tag": "prereg/qc-w14",
+      "branch": "wave14/foundational-and-experimental-monographs-v2",
+      "verification_report": "verification/QC_W14_MONOGRAPHS_V2_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
+      "slice_id": "QC-W15-ELEVATOR-BURST-BILINGUAL-V21",
+      "milestones": ["Q2-26", "Q4-19", "Q3-14", "Q4-20"],
+      "title": "Wave 15 (v2.1.0) — 16th Constructive Lean 4.34.1 Module ElevatorConcatAndCorrelatedBurstQEC.lean (22 thms, 0 Classical.choice; 431 thms / 659 locks total), Concatenated CSS Elevator [234,26,(3,12)] & Exhaustive 2x2 Cosmic-Ray Wafer Burst Immunity (0/200 vs 93.68% NC-W15-01a at 0.2014 us/cycle), 7th Sealed Shard Reaching 100 Verified 2-Turn Triples, Full English & French v2.1.0 Monographs (4 PDFs, 19 Figures) & README Overhaul (24/24 CPU Suites)",
+      "prereg_file": "prereg/QC-W15-ELEVATOR-BURST-BILINGUAL-V21.json",
+      "prereg_tag": "prereg/qc-w15",
+      "branch": "wave15/elevator-cosmic-burst-lean4-and-en-monographs-v21",
+      "verification_report": "verification/QC_W15_ELEVATOR_BURST_BILINGUAL_V21_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 88 triples across 6 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 100 triples across 7 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#18)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#20)",
       "status": "ready_for_t4_dispatch"
     },
     {

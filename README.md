@@ -1,63 +1,87 @@
-# SocrateAI-Scientific-QuantumComputing
+# SocrateAI-Scientific-QuantumComputing (`v2.1.0`)
 
-**QC Stream 1: planar universal optimality → quantum hardware.**
-Status (2026-10-11): **prepared, not implemented.** Not peer reviewed.
+**Formal Verification (`Lean 4.34.1`, `431` Theorems), Dual-Vendor `0-DSP` Sub-`50 ns` FPGA Decoding (`Astrolabe-QEC` $E_8$), Concatenated CSS Elevator & $2\times 2$ Cosmic-Ray Burst Immunity, Dual-Scale Bosonic Optimization, and Closed-Loop `JEPA-QuantumLM` (`100` Triples in $\ker(V_0)$).**
 
-**QC Stream 2: Dual-Scale, universal optimality & formal verification → Alice & Bob (Paris-Saclay / École Polytechnique).**
-Status (2026-12-14): **planned, not implemented** (QC2-P0 ✅; QC2-P1–P5 gated on `H-GO-1` / `H-GO-2`). Not peer reviewed.
+- **Current Release Status (`2026-12-17`, Waves 1–15 / `v2.1.0`)**: Implemented, reproducibly executed on CPU (`24/24` continuous verification suites), and independently audited via strict `Producer != Verifier` separation (`proposed tier A / A-cond / B / L / N [Tier X] / C — awaiting H-TIER`). Not peer reviewed; external upstream PRs (`H-EXT`) and Zenodo/arXiv deposits (`H-PUB`) remain human-locked.
 
-**QC Stream 3: Closed-loop `JEPA-QuantumLM` specialist improvement (CPU real-environment inference/oracles ↔ separate GCP Spot T4 trainer).**
-Status (2026-12-14): **planned, not implemented** (QC3-P0 ✅; `Q3-01`–`Q3-06` gated on `H-GO-1` / `H-GCP`). Not peer reviewed.
+---
 
-This repository turns earlier SocrateAI results (Lean 4 formalizations, `frustopt` Dual-Scale minimax,
-validated Arb/SUNDIALS enclosures) into verification and optimization tools for quantum hardware and software:
-- **QC Stream 1**: Riesz-6 Rydberg verification benchmark, gated Wigner/exciton crystal envelope, VQE energy-floor check (all Tier A claims **conditional** on unreviewed `OAI.AtomicTriangular.universal_energy_minimum`, `github.com/openai/math`; 2D Cohn–Kumar remains open in peer literature).
-- **QC Stream 2**: four targeted research & open-source contributions toward **Alice & Bob** (`Alice-Bob-SW`) and the **Paris-Saclay / École Polytechnique / Inria** ecosystem:
-  - **W1**: Dual-Scale Minimax Regret (`frustopt`) for `anb-estimator` (continuous cat parameters, LDPC-cat, Elevator Codes);
-  - **W2**: Symplectic Dual-Scale obstruction ($\Phi_6^{\mathrm{amb,Sp}} \ge \Phi_6 > 0$ for 3-mode GKP) & 2D flip-chip $A_2$ crosstalk;
-  - **W3**: Ordered Schur + trajectory error envelopes + Arb first-passage certification for `DiSLOUTrajectories.jl`;
-  - **W4**: **Unconditional** Lean 4 (Tier A) phase-equivalence proof (`delayed_mbu ≡ immediate_mbu`) + Qualtran DAG audit for `schar-code` (Shor `2610.37839` & FeMoco `2610.37840`).
-- **QC Stream 3**: decoupled closed-loop learning between QC1/QC2 real-environment deterministic oracles on **CPU** (inference via Sparse Top-2 + `TSV-M`, 2-turn diagnostic repair harvesting, blind 5-seed evaluation) and pure `ker(V_0)` `NF4+FP16` gradient bursts on a separate ephemeral **GCP Spot NVIDIA T4** VM (`<= 2.5 GPU-h/cycle`, pre-Aug-2027 L4 fallback).
+## 1. Bilingual Foundational & Experimental Validation Monographs (`v2.1.0`)
 
-## Documents
+| Monograph | Language | Compiled PDF | LaTeX Source | Scope |
+|---|---|---|---|---|
+| **Foundational Monograph** | **English** (`17` p.) | [`foundational_monograph_frustration_quantum_lean4_en.pdf`](paper/foundational/foundational_monograph_frustration_quantum_lean4_en.pdf) | [`foundational_monograph_frustration_quantum_lean4_en.tex`](paper/foundational/foundational_monograph_frustration_quantum_lean4_en.tex) | Mathematical, physical & formal theory across `16` Lean 4.34.1 modules (`431` theorems, `659` locks) |
+| **Experimental Validation Monograph** | **English** (`13` p.) | [`experimental_validation_monograph_e2e_en.pdf`](paper/experimental/experimental_validation_monograph_e2e_en.pdf) | [`experimental_validation_monograph_e2e_en.tex`](paper/experimental/experimental_validation_monograph_e2e_en.tex) | Dual-vendor `0-DSP` FPGA RTL, `NVQLink` & Elevator $2\times 2$ bursts, `Felis 9/9`, Kaggle `Kickmix`, `ETH25`, `100` triples |
+| **Monographie Fondatrice** | **Français** (`17` p.) | [`article_fondateur_quantum_frustration_lean4_fr.pdf`](paper/foundational/article_fondateur_quantum_frustration_lean4_fr.pdf) | [`article_fondateur_quantum_frustration_lean4_fr.tex`](paper/foundational/article_fondateur_quantum_frustration_lean4_fr.tex) | Théorie mathématique, physique et preuves constructives `Lean 4.34.1` (`431` théorèmes, `0 sorry`) |
+| **Monographie d'Expérimentation** | **Français** (`13` p.) | [`article_experimentation_resultats_e2e_fr.pdf`](paper/experimental/article_experimentation_resultats_e2e_fr.pdf) | [`article_experimentation_resultats_e2e_fr.tex`](paper/experimental/article_experimentation_resultats_e2e_fr.tex) | Synthèses FPGA Lattice/Xilinx `0-DSP`, flux `1 008` cycles, rafales cosmiques $2\times 2$, `Felis`, `Kickmix`, `ETH25`, `100` triplets |
 
-| File | Content |
-|---|---|
-| [docs/ROADMAP.md](docs/ROADMAP.md) | unified master roadmap (QC Streams 1–3, waves 0–4, human gates incl. `H-GCP`) |
-| [AGENTS.md](AGENTS.md) | multi-agent governance, epistemic tiers (A / A-cond / B / L / N / C), role routing |
-| [program/GOAL.md](program/GOAL.md) | milestone tracker (`Q2-00`–`Q2-16`, `Q3-01`–`Q3-06`, `Q1-P0`–`P5`), producer/verifier split, stop rules |
-| [program/LOOP.md](program/LOOP.md) | 7-step autoresearch execution loop & CPU / GCP T4 execution matrix |
-| [LL.md](LL.md) | timestamped lessons-learned, safeguards, and corrections log |
-| [docs/QC_STREAM2_ALICE_BOB_STUDY.md](docs/QC_STREAM2_ALICE_BOB_STUDY.md) | QC2 study: Alice & Bob code audit, 4 workstreams, Saclay / École Polytechnique strategy |
-| [docs/QC_STREAM2_WORKFLOW.md](docs/QC_STREAM2_WORKFLOW.md) | QC2 phases P0–P5, preregistration stubs, negative controls, kill criteria |
-| [docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md](docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md) | QC3 closed-loop `JEPA-QuantumLM` workflow, CPU vs GCP T4 resource allocation & Amendment Q1 |
-| [docs/DESIGN_QISKIT_FLOOR_CALLBACK.md](docs/DESIGN_QISKIT_FLOOR_CALLBACK.md) | QC1-P4.2 design: `check_reported_energy` Qiskit 2.x callback (`qiskit-alice-bob-provider`) + issue #81 |
-| [docs/QC_STREAM1_BRAINSTORM.md](docs/QC_STREAM1_BRAINSTORM.md) | QC1 original brainstorm (verbatim), review questions, dated update |
-| [docs/QC_STREAM1_WORKFLOW.md](docs/QC_STREAM1_WORKFLOW.md) | QC1 phases P0–P5, preregistration stubs, owed items |
-| [docs/LITERATURE_REVIEW.md](docs/LITERATURE_REVIEW.md) | QC1 73-paper first pass, findings F1–F16, revised verdict per idea |
-| [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) | local artifacts, Zenodo records, third-party software, hardware facts (+ QC2/QC3 addenda) |
+---
 
-## Layout
-
-```
-AGENTS.md / CLAUDE.md / GEMINI.md / .agent/rules/  multi-agent rules & verification protocol
-program/     GOAL.md (milestones & human gates) + LOOP.md (autoresearch loop)
-LL.md        lessons learned & epistemic safeguards
-corpus/      literature + sibling-stream ingestion into the ANSE Chroma store (qc_literature, qc_streams)
-papers/      index.json + meta/ (PDFs are fetched locally, git-ignored)
-docs/        roadmap, studies, workflows, literature review, dependencies
-lean/        (P1 / QC2-P1, not started)  Lean lemmas: QC1 image-kernel + QC2 W4 delayed_mbu (Tier A)
-solvers/     (P2–P4 / QC2-P1–P4, not started) classical baselines, cat_minimax, dislou_schur, bosonic_lattices, schar_audit
-hardware/    (P2, not started) Braket AHS / bloqade-analog encodings, emulator first
-prereg/      (per phase) preregistrations, hypothesis + kill criterion, written before code
-```
-
-## Rebuilding the literature index
+## 2. Quick-Start Verification (`< 60 s` 3-Card Surgical Demo & `24/24` CPU Gate)
 
 ```bash
-PY=~/AutoevolveAI/.venv/bin/python             # has chromadb; needs Ollama with qwen3-embedding:0.6b
-$PY corpus/fetch_papers.py                     # arXiv metadata + PDFs, fails closed on title mismatch
-$PY corpus/ingest_chroma.py --resume           # -> collection qc_literature
-$PY corpus/ingest_streams.py                   # -> collection qc_streams (SocrateAI writing, not peer reviewed)
-$PY corpus/query_chroma.py --verify            # acceptance probes
+# 1. Run the 3-card end-to-end hardware + compiler + wafer/tomography demonstrator (< 60 s on CPU):
+python3 examples/alice_bob_60s_demo/run_alice_bob_60s_demo.py
+
+# 2. Verify the standalone Mathlib-free Lean 4.34.1 CatCircuits library (16 modules, 431 public theorems, 0 sorry):
+(cd lean && lake build)
+python3 solvers/astrolabe_qec/tools/sorry_grep.py lean
+
+# 3. Execute all 24/24 continuous CPU verification suites + 14-module statement lock + offline Zenodo staging check:
+./scripts/roadmap_2h_pr_loop.sh --run-once --fast-verify
 ```
+
+---
+
+## 3. Four Research Streams & Key Verified Results (Waves 1–15)
+
+1. **QC Stream 1 — Planar Universal Optimality ($A_2$) $\to$ Analog & Flip-Chip Quantum Hardware** ([`docs/QC_STREAM1_WORKFLOW.md`](docs/QC_STREAM1_WORKFLOW.md)):
+   - `Lean 4.34.1` complete monotonicity of metallic-gate screened image kernels (`GatedImageCM.lean`, `52` theorems; planar $A_2$ energy floor explicitly isolated as **Tier A-cond** on `OAI.AtomicTriangular.universal_energy_minimum`).
+   - 256-bit Arb ball-arithmetic gated envelopes, monovacancy & $5$–$7$ dipole relaxation (`LDL^T` Hessian positivity), and Qiskit 2.x `check_reported_energy` callback (`21.99 ms`, `3.51×` faster and `4.35×` tighter than 2-RDM LP at `36` qubits).
+2. **QC Stream 2 & Bridge — Dual-Scale Minimax, Bosonic Cat Qubits, Kaggle `Kickmix` & `ETH25` Tomography** ([`docs/QC_STREAM2_WORKFLOW.md`](docs/QC_STREAM2_WORKFLOW.md)):
+   - `13/13` reproduction (`0.00%` on `12/13`, `0.09%` on `13/13`) of Alice & Bob 2026 resource estimates (`RSA-2048`, `secp256k1`, `FeMoco-54`) + multi-regime *Dual-Scale Minimax* (`solvers/cat_minimax/`).
+   - 256-bit Arb 3-mode symplectic GKP obstruction ($\Phi_6^{\mathrm{amb,Sp}}([1/40,40]) \ge 0.48461653 > 0$) and complete 24-Niemeier zero certification ($\sigma^*_{\mathrm{Leech}} = 13.41106971 \pm 10^{-19}$).
+   - Ordered Schur exceptional-point stabilization ($G = I$, relative error $97.3\% \to 7.15\times 10^{-16}$) & `Quantics-MPS + Krylov-Schur` (`18.6%` memory at $|\alpha|^2 = 20, d = 128$).
+   - `9/9` official `Alice-Bob-SW/felis/samples` notebooks across `7` emulators, Google Kaggle `Kickmix` compilation (`-50.0%`, `-74.44%`, `-73.81%` Toffolis; `873.06×` 2D *Unfolded* `53q` volume reduction; `97.0%` 128-shot Fiat–Shamir evasion on a rare carry defect), and `ETH25` Wigner tomography (`F = 0.9468–0.9710` under `50%` missing noisy pixels).
+3. **QC Stream 3 — Closed-Loop `JEPA-QuantumLM` in $\ker(V_0)$ (`CPU` Oracles $\leftrightarrow$ `GCP T4`)** ([`docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md`](docs/QC_STREAM3_JEPA_QUANTUMLM_LOOP.md)):
+   - `7` SHA-256-sealed length-deconfounded shards (`difflib < 0.85`, `|AUROC(len) - 0.50| <= 0.08`) totaling **`100` oracle-verified two-turn triples** (Python Qiskit/Stim/QuTiP/Dynamiqs/Qualtran + constructive `Lean 4.34.1` with `0 Classical.choice`).
+   - Strict orthogonal projection $\|B A V_0^\top\|_F \le 2.82\times 10^{-17} < 10^{-5}$, zero wire-relabeling drift, and mandatory VM auto-stop wrapper ([`scripts/vm_autostop_guard.sh`](scripts/vm_autostop_guard.sh)).
+4. **QC Stream 4 — Frustration-Optimized Quantum, `Astrolabe-QEC` $E_8$ `0-DSP` FPGA & Concatenated Elevator Cosmic-Ray Bursts** ([`docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md`](docs/QC_STREAM4_FRUSTRATION_OPTIMIZED_QUANTUM.md)):
+   - Falsifiable 2D $^4\mathrm{He}$/graphite particle–vortex duality rule, dual Anderson triangle energy brackets, and the $H_8 [8,4,4] \leftrightarrow \mathrm{Steane}\,[[7,1,3]] \leftrightarrow E_8$ (`240` roots, $R_{\mathrm{cov}}(E_8)=1$) triad.
+   - Bit-exact lowering from `Lean 4.34.1` (`66` theorems) $\to$ `#![no_std]` Rust (`95.81 ns` median) $\to$ 2-stage Verilog-2005 RTL: **Lattice ECP5** routed at **`45.79 ns`** (`0 MULT18X18D`, `4,775 LUT4`) and **Xilinx Artix-7 / UltraScale+** (`0 DSP48E1/E2`, `3,248 LUTs`, `dsp_suppression_flag_used = false`), yielding `652×` single-slice glitch suppression and `F1 = 0.9977` mid-readout phase-jump detection.
+   - Continuous `1,008`-round `OPX1000/NVQLink` 2D CA LDPC-Cat `[78,26,12]` streaming (**`0.1899 µs/cycle`**, `0.0 µs` Terhal backlog), *Beryllium* dead-qubit XOR super-stabilizers (`[76,26,10]`, **`0/2,500`** block errors vs `9.04%` naive drop), and concatenated CSS `Rep_3` Elevator `[234,26,(3,12)]` achieving **`0/200` (`0.0%`)** failures across `100%` of contiguous $2\times 2$ cosmic-ray wafer bursts under stride-2 interleaving (vs `93.68%` naive adjacent layout) at **`0.2014 µs/cycle`**.
+
+---
+
+## 4. Standalone `Mathlib`-Free `Lean 4.34.1` Formal Library (`lean/CatCircuits/`)
+
+Every theorem compiles under `Lean 4.34.1` with `0 sorry` and `0 native_decide`, and depends solely on a subset of the standard kernel axioms `{propext, Classical.choice, Quot.sound}` (`16` modules, `8,943` lines, **`431` public theorems**, `659` cryptographically locked declarations; `★` marks the **`7` purely constructive modules = `181` theorems with `0 Classical.choice`**):
+
+| Module (`lean/CatCircuits/`) | Domain | Lines | Public Thms | `0 Classical.choice` |
+|---|---|---:|---:|:---:|
+| [`GatedImageCM.lean`](lean/CatCircuits/GatedImageCM.lean) | QC1-P1 · Metallic-gate image complete monotonicity | 844 | 52 | — |
+| [`DelayedMBU.lean`](lean/CatCircuits/DelayedMBU.lean) | QC2-W4 · `schar-code` delayed `Phaseup` commutation | 986 | 35 | — |
+| [`QuantumFrustration_Piste3_E8_QEC.lean`](lean/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean) | QC4-P1 · $^4\mathrm{He}$ duality, $H_8$, Steane $[[7,1,3]]$, $D_8$ | 304 | 18 | — |
+| [`AstrolabeQEC_Temporal8_E8.lean`](lean/CatCircuits/AstrolabeQEC_Temporal8_E8.lean) | QC4-P1 · Multiplierless 5-square LUT $E_8$ optimality | 910 | 35 | — |
+| [`A2TriangleBracket.lean`](lean/CatCircuits/A2TriangleBracket.lean) | QC4-P2 · Dual Anderson $A_2$ triangle bracketing | 157 | 7 | — |
+| [`SteaneSoftCapacity.lean`](lean/CatCircuits/SteaneSoftCapacity.lean) ★ | QC4-P3 · Soft erasure vs hard threshold on Steane/$H_8$ | 135 | 7 | **Yes (`0`)** |
+| [`FrustrationBridgePruning.lean`](lean/CatCircuits/FrustrationBridgePruning.lean) | Bridge-1 · 24 Niemeier ($691 c \neq 0$), Leech, pruning | 322 | 16 | — |
+| [`SymplecticPauliCatFrame.lean`](lean/CatCircuits/SymplecticPauliCatFrame.lean) ★ | W11A · $n$-qubit symplectic Pauli group & cat bias | 690 | 47 | **Yes (`0`)** |
+| [`ProductCodeLDPCCat.lean`](lean/CatCircuits/ProductCodeLDPCCat.lean) | W11A · 2D product code $H_8 \times \mathrm{Rep}_5$ ($[40,4,20]$) | 601 | 32 | — |
+| [`QuantumHoareResourceCalculus.lean`](lean/CatCircuits/QuantumHoareResourceCalculus.lean) ★ | W11B · Resource Hoare logic & `Boson 4` $Z^n$ folding | 696 | 43 | **Yes (`0`)** |
+| [`TwoPhotonCatHalfAngleAndShor.lean`](lean/CatCircuits/TwoPhotonCatHalfAngleAndShor.lean) | W11B · $\mathbb{Z}[i]$ 2-photon pump half-angle & Shor $N=15$ | 467 | 24 | — |
+| [`AstrolabeFpgaPipelineEquiv.lean`](lean/CatCircuits/AstrolabeFpgaPipelineEquiv.lean) | W12 · 2-stage Verilog RTL equivalence & $R_{\mathrm{cov}}(E_8)=1$ | 974 | 31 | — |
+| [`BiasedCatMagicDistillation.lean`](lean/CatCircuits/BiasedCatMagicDistillation.lean) ★ | W12 · Biased $[[15,1,3]]$ Reed–Muller (`35` wt-3 faults) | 621 | 31 | **Yes (`0`)** |
+| [`KickmixAndUnfoldedDistillation.lean`](lean/CatCircuits/KickmixAndUnfoldedDistillation.lean) ★ | W13 · $\mathbb{Z}_8$ `Kickmix`, `HMR` & 2D *Unfolded* `53q` | 427 | 16 | **Yes (`0`)** |
+| [`CellularAutomatonWaferAndSlidingWindow.lean`](lean/CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean) ★ | W13 · Pointed 2D CA codes, wafer detours & sliding window | 347 | 15 | **Yes (`0`)** |
+| [`ElevatorConcatAndCorrelatedBurstQEC.lean`](lean/CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean) ★ | W15 · Concatenated CSS Elevator & $2\times 2$ cosmic bursts | 462 | 22 | **Yes (`0`)** |
+| **Total (`CatCircuits`)** | **16 standalone modules (`Lean 4.34.1`, `0 sorry`)** | **8,943** | **431** | **7 modules (`181` thms)** |
+
+---
+
+## 5. Governance, Epistemic Registers & Repository Layout
+
+- [`AGENTS.md`](AGENTS.md) — Single source of truth for epistemic tiers (`A`, `A-cond`, `B`, `L`, `N/X`, `C`), `Producer != Verifier` separation, quarantine firewall, VM auto-stop, and human gates (`H-TIER`, `H-EXT`, `H-PUB`, `H-GCP`).
+- [`program/GOAL.md`](program/GOAL.md) & [`program/ROADMAP_QUEUE_2H.json`](program/ROADMAP_QUEUE_2H.json) — Complete milestone ledger (`Waves 1–15`) and automated 2-hour verification queue.
+- [`LL.md`](LL.md) & [`verification/`](verification/) — Timestamped lessons-learned log (`LL-01` to `LL-31`) and independent `T1-Verifier` audit reports.
+- [`paper/zenodo_stage_and_deposit.py`](paper/zenodo_stage_and_deposit.py) — Offline SHA-256 Zenodo bundle staging (`--stage-only` performs `0` network calls until `SOCRATE_HPUB_APPROVED=1`).

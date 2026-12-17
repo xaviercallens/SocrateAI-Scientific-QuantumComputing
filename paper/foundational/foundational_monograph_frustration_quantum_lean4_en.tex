@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{mathptmx}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\definecolor{leanbg}{RGB}{246,248,251}
+\definecolor{leanframe}{RGB}{185,198,215}
+\definecolor{leankw}{RGB}{27,54,93}
+\definecolor{leancomment}{RGB}{90,105,120}
+
+\lstdefinelanguage{Lean4}{
+  morekeywords={namespace,end,inductive,structure,where,def,abbrev,theorem,lemma,private,by,decide,omega,rfl,simp,rw,have,exact,intro,intros,cases,match,with,if,then,else,fun,forall,exists,Bool,Nat,Int,Fin,List,Prop,Type,true,false,deriving},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+}
+\lstset{
+  language=Lean4,
+  backgroundcolor=\color{leanbg},
+  frame=single,
+  rulecolor=\color{leanframe},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{leankw},
+  commentstyle=\itshape\color{leancomment},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  aboveskip=0.6em,
+  belowskip=0.6em,
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Mathematical, Physical, and Formal Foundations of Frustration-Optimized Quantum Computing}\\[0.45em]
+\large Dual-Scale Geometry, Universally Optimal Lattices ($A_2, D_4, E_8, \Lambda_{24}$), Dissipative Bosonic Cat Qubits,\\
+Verifiable Circuit Compilation, and Constructive \texttt{Lean~4.34.1} Kernel Formalization ($431$~Theorems)}
+
+\author{\textbf{Xavier Callens}\\
+SocrateAI Lab (Non-Profit Scientific Association, Loi 1901), France\\
+\texttt{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}
+
+\date{December 17, 2026 \quad$\cdot$\quad Version~2.1.0 (Waves~1--15 $\cdot$ External Publication Gate \texttt{H-PUB} Locked)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+This foundational monograph presents the mathematical, physical, algorithmic, and formal architecture of the \emph{SocrateAI-Scientific-QuantumComputing} research program across Waves~1 through~15. The guiding principle is to treat within a unified framework both the \emph{geometric and scale frustration} of open quantum systems---ranging from two-dimensional $^4\mathrm{He}$ films adsorbed on graphite and planar Rydberg atom arrays on the triangular lattice $A_2$ to dissipative two-photon bosonic cat qubits---and the \emph{end-to-end formal certification} of quantum error-correction decoders, circuit compilers, and real-time sub-microsecond FPGA hardware pipelines.
+
+On the formal side, we construct a standalone, \texttt{Mathlib}-free library inside the \textbf{Lean~4.34.1} kernel (\texttt{CatCircuits}, $16$~modules, $8\,943$~lines, \textbf{$431$~audited public theorems} and $12$~private lemmas, \texttt{0 sorry}, \texttt{0 native\_decide}, with $659$~cryptographically sealed declarations in \texttt{statement\_lock.json}). Exhaustive \texttt{\#print axioms} auditing certifies that every theorem depends solely on a subset of the standard Lean~4 kernel axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$: $104$~theorems rely on pure inductive kernel reduction alone (\texttt{[]}), $222$~rely strictly on the constructive core $\{\texttt{propext}, \texttt{Quot.sound}\}$, and \textbf{seven entire modules} ($181$~theorems) never invoke \texttt{Classical.choice}. We unify seven theoretical pillars: (1)~a constructive falsifiable particle--vortex duality rule ($^4\mathrm{He}$/graphite), complete monotonicity of metallic-gate image potentials on $A_2$, and dual Anderson triangle energy bracketing; (2)~the structural dichotomy between symplectic Poisson duality of multimode GKP lattice codes (with a 256-bit Arb ball-arithmetic symplectic scale-frustration obstruction at three modes, $\Phi_6^{\mathrm{amb,Sp}}([1/40,40]) \ge 0.48461653 > 0$) and the asymmetric $(p_X,p_Z)$ scale frustration of dissipative cat qubits; (3)~the four-component arithmetic frustration bridge $(\varphi,\delta,\kappa,G)$ across $A_2, D_4, E_8$, the Leech lattice $\Lambda_{24}$, and all $24$~Niemeier lattices ($691\,c(L)\neq 0$), coupled with certified interval branch pruning; (4)~the algebraic triad $H_8=[8,4,4] \leftrightarrow \mathrm{Steane}\,[[7,1,3]] \leftrightarrow E_8$, global multiplierless Euclidean optimality and exact Voronoi covering radius $R_{\mathrm{cov}}(E_8)=1$ of \texttt{Astrolabe-QEC} (via a constant five-square lookup table $\{0,1,4,9,16\}$), and bit-exact two-stage synchronous Verilog RTL pipeline equivalence; (5)~the constructive $n$-qubit symplectic Pauli group over $\mathbb{Z}_4 \times \mathbb{F}_2^{2n}$, a resource-aware quantum Hoare calculus (exposing the \texttt{Boson~4} $Z^n$ algebraic folding pitfall), and $\mathbb{Z}[i]$ half-angle pump-drift dynamics; (6)~algebraic commutation of delayed measurement-based uncomputation (\texttt{DelayedMBU} / \texttt{schar-code}), $\mathbb{Z}_8$ \texttt{Kickmix} verifiable compilation (\texttt{TEMP\_AND + HMR}), and biased-noise magic-state distillation ($[[15,1,3]]$ Reed--Muller and 2D \emph{Unfolded} $19$/$53$-qubit codes with exactly $35$~weight-$3$ faults); and (7)~the constructive theory of pointed 2D cellular-automaton LDPC-Cat codes ($[20,10,5], [55,22,9], [78,26,12]$), inverted-cone codeword anatomy, wafer-scale XOR super-stabilizer detours, concatenated CSS Elevator codes ($[234,26,(3,12)]$) with 2D four-color interleaving against contiguous $2\times 2$ cosmic-ray bursts, and orthogonal null-space learning inside $\ker(V_0)$. The companion experimental monograph reports full dual-vendor 0-DSP FPGA syntheses, interval certificates, and physical SDK benchmarks across Waves~1--15.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction, Epistemic Contract, and Formal Architecture}
+% =============================================================================
+
+\subsection{The paradigm of frustration-optimized quantum computing}
+Fault-tolerant quantum computer engineering faces two coupled physical and algorithmic tensions:
+\begin{enumerate}
+  \item \textbf{Dynamical tension between freezing and thermalization}: a closed quantum register evolving under purely unitary dynamics $\dot{\rho} = -i[H,\rho]$ preserves the full eigenvalue spectrum of its density matrix $\rho(t)$ and can never relax autonomously toward a protected code subspace. Conversely, unstructured environmental dissipation rapidly destroys useful entanglement. Sculpted dissipative engineering---exemplified by two-photon driven-dissipative \emph{bosonic cat qubits}~\cite{mirrahimi2014,lescanne2020,regent2023,berdou2023hundred,marquet2024autoparametric}---turns dissipation into a stabilizing rail: the two-photon jump operator $L_2 = \sqrt{\kappa_2}(a^2 - \alpha^2)$ admits a degenerate dark manifold spanned by $|\pm\alpha\rangle$, exponentially suppressing bit-flip errors ($p_X$) in $|\alpha|^2$ at the cost of a linear growth in phase-flip errors ($p_Z \propto |\alpha|^2 \kappa_1/\kappa_2$).
+  \item \textbf{Real-time decoding and rare-event verification tension}: in a superconducting quantum processor clocked near $1\,\mu\mathrm{s}$ per syndrome extraction round~\cite{terhal2015qec}, any classical decoder whose mean service time exceeds one microsecond accumulates an exponentially diverging syndrome queue (\emph{Terhal's backlog cliff}) that stalls feed-forward non-Clifford gates. Simultaneously, once target logical error rates reach $10^{-10}$ to $10^{-15}$ per cycle---as required for RSA-2048 factoring~\cite{gouzien2026elliptic} or FeMoco-54 quantum chemistry~\cite{illo2026femoco}---classical Monte Carlo sampling becomes structurally blind to rare combinatorial corner cases: a single carry defect in a phase-uncomputation pass or tie-break bug in an FPGA RTL pipeline can invalidate months of cryogenic runs.
+\end{enumerate}
+
+The \emph{SocrateAI-Scientific-QuantumComputing} program addresses both tensions jointly by coupling the mathematics of universally optimal lattices ($A_2, D_4, E_8$)~\cite{cohn2007universally,viazovska2017e8,ckmrv2022universal} and \emph{Dual-Scale} minimax optimization with an executable formal verification toolchain anchored in the \textbf{Lean~4.34.1} proof kernel.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.pdf}
+  \caption{Formal and epistemic architecture of the program. \textbf{(a)}~Multi-agent \emph{Epistemic Microscope~v2} workflow enforcing sealed pre-registration (\texttt{prereg/}), cryptographic statement locking (\texttt{statement\_lock.json}, $659$~declarations across $14$~locked modules), strict \emph{Producer $\neq$ Verifier} separation, and four sovereign human gates (\texttt{H-TIER}, \texttt{H-EXT}, \texttt{H-PUB}, \texttt{H-GCP}). \textbf{(b)}~Exact \texttt{\#print axioms} breakdown of all $431$~public theorems in \texttt{lean/CatCircuits/} ($16$~modules, $8\,943$~lines, \texttt{0 sorry}); asterisks mark the seven purely constructive modules (\texttt{0 Classical.choice}).}
+  \label{fig:f1_arch}
+\end{figure}
+
+\subsection{\emph{Epistemic Microscope v2} discipline and anti-numerology quarantine}
+To prevent any conflation between kernel-checked formal theorems, rigorous interval-arithmetic enclosures, published literature results, floating-point simulations, and working hypotheses, every statement in this monograph carries an explicit epistemic register (Figure~\ref{fig:f1_arch}a):
+\begin{itemize}
+  \item \textbf{Tier~A (Unconditional Lean~4.34.1 kernel)}: theorem compiled by \texttt{lake build} with \texttt{0 sorry} and \texttt{0 native\_decide}, audited by \texttt{axiom\_audit.py} so that \texttt{\#print axioms} lies strictly inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, and protected against semantic drift by \texttt{statement\_lock.py --check}.
+  \item \textbf{Tier~A-cond (Conditional Lean~4.34.1 kernel)}: zero-\texttt{sorry} Lean~4 proof whose statement explicitly names as an antecedent hypothesis an unreviewed upstream mathematical theorem (used in \texttt{GatedImageCM.lean} to isolate planar universal optimality on $A_2$).
+  \item \textbf{Tier~B (Exact or certified ball/interval arithmetic)}: certificate computed in 256-bit Arb ball arithmetic (\texttt{python-flint} / \texttt{Arblib.jl}) with analytically bounded tails, or $100\%$ exhaustive finite combinatorial enumeration replayed via an independent second path.
+  \item \textbf{Tier~L (Verified literature)}: peer-reviewed publication or verified preprint cited with exact arXiv/DOI identifier and equation or table reference.
+  \item \textbf{Tier~N / Tier~X (Numerical benchmarks, FPGA RTL, and physical SDK emulators)}: deterministic seed-sealed runs (\texttt{Yosys}, \texttt{nextpnr-ecp5}, \texttt{iverilog}, \texttt{Felis}, \texttt{Dynamiqs}, \texttt{QuTiP}, \texttt{Stim}, \texttt{Qiskit}) published alongside $100\%$ of their negative controls.
+  \item \textbf{Tier~C (Conjecture or parametric model)}: exploratory model accompanied by an explicit quantitative refutation test (\emph{kill criterion}).
+\end{itemize}
+
+\paragraph{Quarantine firewall and analogy hygiene (What this work does not claim).}
+In strict compliance with Rule~7 of \texttt{AGENTS.md}, three non-negotiable firewalls govern this monograph:
+\begin{enumerate}
+  \item \emph{No false Poisson involution on a 1D cat qubit}: unlike a bosonic GKP lattice in $\mathbb{R}^{2m}$, where the quantum Fourier transform exchanges a lattice $L$ with its symplectic dual $L^{\perp_\omega}$ under $\alpha \leftrightarrow 1/\alpha$, the $(p_X(|\alpha|^2), p_Z(|\alpha|^2))$ trade-off of a single-mode dissipative cat qubit is broken by the hardware saturation floor $p_X^{\mathrm{sat}}$ and exponential-versus-linear asymmetry. It is governed by an asymmetric minimax functional (\S\ref{sec:symplectic}), not by a symmetric Poisson identity.
+  \item \emph{Crystalline defects on $A_2 \neq$ topological anyons}: a monovacancy or $5$--$7$ disclination dipole in a planar Riesz-$6$ crystal on $A_2$ obeys fracton-elasticity duality (Burgers-constrained glide mobility) and is never claimed to realize an intrinsic non-Abelian anyon.
+  \item \emph{Historical quarantine}: previously refuted internal conjectures (\texttt{QU-1}, the Bogoliubov envelope on $^4\mathrm{He}$, and any direct link between the helium roton minimum and \texttt{K3} geometry) remain strictly quarantined outside formal arguments. Likewise, no formal theorem herein claims experimental quantum supremacy over unmodeled non-Markovian laboratory hardware noise.
+\end{enumerate}
+
+\subsection{Inventory of the $16$ Lean~4.34.1 modules (\texttt{CatCircuits})}
+Table~\ref{tab:lean16} details the complete \texttt{lean/CatCircuits/} formal library, engineered without \texttt{Mathlib} imports to achieve sub-second incremental verification (\texttt{lake build: 0.21\,s}) and a minimal trusted computing base restricted to the standalone \texttt{Lean~4.34.1} kernel.
+
+\begin{table}[t!]
+  \centering
+  \caption{Exact inventory of \texttt{lean/CatCircuits/} (\texttt{Lean~4.34.1}, \texttt{Mathlib}-free, \texttt{0 sorry}, \texttt{0 native\_decide}). Axiom columns report exact counts from \texttt{axiom\_audit.py CatCircuits}: \emph{Ind.} = pure inductive kernel reduction (empty axiom list \texttt{[]}); \emph{Constr.} = non-empty subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$ without \texttt{Classical.choice}; \emph{Class.} = invokes \texttt{Classical.choice}. Modules marked with $\star$ are purely constructive (\texttt{0 Classical.choice}).}
+  \label{tab:lean16}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    \textbf{Module in \texttt{CatCircuits/}} & \textbf{Stream / Domain} & \textbf{Lines} & \textbf{Pub. Thm} & \textbf{Ind.} & \textbf{Constr.} & \textbf{Class.} & \textbf{Locks} \\
+    \midrule
+    \texttt{GatedImageCM.lean} & QC1-P1 $\cdot$ Metallic-gate complete monotonicity & 844 & 52 & 3 & 0 & 49 & \emph{(frozen W1)} \\
+    \texttt{DelayedMBU.lean} & QC2-W4 $\cdot$ \texttt{schar-code} delayed Phaseup & 986 & 35 & 12 & 20 & 3 & \emph{(frozen W1)} \\
+    \texttt{QuantumFrustration\_Piste3\_E8\_QEC.lean} & QC4-P1 $\cdot$ $^4\mathrm{He}$ duality, $H_8$, Steane, $D_8$ & 304 & 18 & 3 & 14 & 1 & 42 \\
+    \texttt{AstrolabeQEC\_Temporal8\_E8.lean} & QC4-P1 $\cdot$ $E_8$ optimality \& 5-square LUT & 910 & 35 & 5 & 16 & 14 & 73 \\
+    \texttt{A2TriangleBracket.lean} & QC4-P2 $\cdot$ Dual Anderson $A_2$ triangle bounds & 157 & 7 & 2 & 4 & 1 & 16 \\
+    \texttt{SteaneSoftCapacity.lean}$^\star$ & QC4-P3 $\cdot$ Soft vs hard $H_8$/Steane dominance & 135 & 7 & 0 & 7 & \textbf{0} & 11 \\
+    \texttt{FrustrationBridgePruning.lean} & Bridge-1 $\cdot$ 24 Niemeier, Leech, pruning & 322 & 16 & 9 & 6 & 1 & 30 \\
+    \texttt{SymplecticPauliCatFrame.lean}$^\star$ & W11A $\cdot$ $n$-qubit symplectic Pauli group & 690 & 47 & 15 & 32 & \textbf{0} & 76 \\
+    \texttt{ProductCodeLDPCCat.lean} & W11A $\cdot$ 2D $H_8\times\mathrm{Rep}_5$ product code & 601 & 32 & 3 & 27 & 2 & 70 \\
+    \texttt{QuantumHoareResourceCalculus.lean}$^\star$ & W11B $\cdot$ Quantum Hoare \& \texttt{Boson~4} $Z^n$ & 696 & 43 & 10 & 33 & \textbf{0} & 68 \\
+    \texttt{TwoPhotonCatHalfAngleAndShor.lean} & W11B $\cdot$ 2-photon $\mathbb{Z}[i]$ cat \& Shor $N=15$ & 467 & 24 & 6 & 4 & 14 & 46 \\
+    \texttt{AstrolabeFpgaPipelineEquiv.lean} & W12 $\cdot$ 2-stage RTL pipeline \& $R_{\mathrm{cov}}(E_8)=1$ & 974 & 31 & 2 & 9 & 20 & 57 \\
+    \texttt{BiasedCatMagicDistillation.lean}$^\star$ & W12 $\cdot$ Biased $[[15,1,3]]$ distillation & 621 & 31 & 8 & 23 & \textbf{0} & 59 \\
+    \texttt{KickmixAndUnfoldedDistillation.lean}$^\star$ & W13 $\cdot$ \texttt{Kickmix} $\mathbb{Z}_8$, \texttt{HMR} \& Unfolded 53q & 427 & 16 & 8 & 8 & \textbf{0} & 45 \\
+    \texttt{CellularAutomatonWaferAndSlidingWindow.lean}$^\star$ & W13 $\cdot$ 2D CA codes \& wafer detours & 347 & 15 & 11 & 4 & \textbf{0} & 30 \\
+    \texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}$^\star$ & W15 $\cdot$ Elevator CSS \& $2\times 2$ bursts & 462 & 22 & 7 & 15 & \textbf{0} & 36 \\
+    \midrule
+    \textbf{Consolidated Total (\texttt{CatCircuits})} & \textbf{16 compiled modules (\texttt{Lean~4.34.1})} & \textbf{8\,943} & \textbf{431} & \textbf{104} & \textbf{222} & \textbf{105} & \textbf{659} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Physical Foundations: Particle--Vortex Duality ($^4\mathrm{He}$/Graphite), Planar Optimality of $A_2$, and Dark-State Dissipation}
+\label{sec:physics_a2}
+% =============================================================================
+
+\subsection{Falsifiable particle--vortex duality criterion in two-dimensional quantum fluids}
+Heat-capacity, torsional-oscillator, and neutron-scattering measurements on two-dimensional $^4\mathrm{He}$ films adsorbed on exfoliated graphite (pioneered by Henri Godfrin and collaborators at Institut N\'eel~\cite{crowell1996he4}) draw a sharp operational boundary between two classes of two-dimensional critical points:
+\begin{definition}[Constructive forced mirror-transition criterion --- \texttt{QuantumFrustration\_Piste3\_E8\_QEC.lean}]
+Let $\mathcal{P} = \{\texttt{BosonCondensate}, \texttt{VortexCondensate}, \texttt{ClassicalPlasma}\}$ denote the discrete macroscopic phase labels on either side of a self-dual scale point. Scale duality forces a phase transition with mirror-symmetric observables (\texttt{forcesMirrorTransition}) if and only if the two adjacent phases condense topologically dual quantum objects:
+\begin{equation}
+  \mathrm{Mirror}(A, B) = \mathbf{1}_{\{(A,B) = (\mathrm{Boson},\,\mathrm{Vortex})\}} \lor \mathbf{1}_{\{(A,B) = (\mathrm{Vortex},\,\mathrm{Boson})\}}.
+\end{equation}
+\end{definition}
+
+The Lean~4 kernel simultaneously certifies the positive experimental arm (\texttt{dual\_rule\_brasV\_forced}: second-layer $^4\mathrm{He}$ on the triangular graphite substrate across the quantum superfluid $\leftrightarrow$ commensurate solid transition), the thermal negative control (\texttt{dual\_rule\_bras0\_negative\_control}: thick-film Kosterlitz--Thouless transition~\cite{kosterlitz1973}, where the normal side is an uncondensed classical vortex plasma), the triviality of relabeling a single phase across both sides (\texttt{dual\_rule\_same\_phase\_trivial}), and the algebraic \emph{Dual-Scale} bounce floor:
+\begin{equation}
+  \forall R, l \in \mathbb{N},\qquad 2Rl \;\le\; R^2 + l^2 \qquad (\texttt{dual\_scale\_u\_floor}).
+\end{equation}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.pdf}
+  \caption{Planar physical geometry and bosonic phase space. \textbf{(a)}~Next-nearest-neighbor isolation on the triangular lattice $A_2$ ($r_2/r_1 = \sqrt{3}$, yielding $1/27$ suppression for van der Waals $s=6$ and $1/5.20$ for microwave dipolar crosstalk $s=3$) contrasted against the diagonal anisotropy of the square grid $\mathbb{Z}^2$ ($r_2/r_1 = \sqrt{2}$, $1/8$ at $s=6$). \textbf{(b)}~Dichotomy between the asymmetric $(p_X, p_Z)$ scale frustration of a dissipative cat qubit (saturation floor $p_X^{\mathrm{sat}}$) and the 256-bit Arb symplectic Poisson obstruction on three-mode GKP lattices ($\Phi_6^{\mathrm{amb,Sp}} \ge 0.484617$).}
+  \label{fig:f2_dualscale}
+\end{figure}
+
+\subsection{Planar universal optimality of $A_2$ and metallic-gate screened image potentials}
+Following Cohn and Kumar~\cite{cohn2007universally}, a unit-covolume lattice $L \subset \mathbb{R}^d$ is \emph{universally optimal} if it minimizes the per-particle pair energy $E_f(L) = \sum_{x \in L \setminus \{0\}} f(|x|^2)$ for every \emph{completely monotonic} potential function $f : (0,\infty) \to \mathbb{R}_+$, i.e., satisfying $(-1)^k f^{(k)}(r^2) \ge 0$ for all $k \ge 0$ (equivalently $f(u) = \int_0^\infty e^{-tu}\,d\mu(t)$ with a nonnegative Borel measure $\mu \ge 0$ by the Bernstein--Hausdorff--Widder theorem).
+
+In planar analog quantum hardware---optical-tweezer arrays of neutral Rydberg atoms interacting via van der Waals $V_6(r) = C_6/r^6$, or flip-chip superconducting resonator grids coupled by parasitic microwave dipoles $V_3(r) \propto 1/r^3$ (Figure~\ref{fig:f2_dualscale}a)---a parallel metallic ground plane at vertical distance $D$ replaces the bare Riesz-$s$ law with the screened image-charge difference kernel:
+\begin{equation}
+  \Phi_{s,D}(u) \;=\; u^{-s/2} - (u + 4D^2)^{-s/2}, \qquad u = r^2 > 0.
+  \label{eq:gated_cm}
+\end{equation}
+
+\begin{theorem}[Complete monotonicity of the metallic-gate image kernel --- Tier~A / Tier~A-cond, \texttt{GatedImageCM.lean}]
+In module \texttt{lean/CatCircuits/GatedImageCM.lean} ($52$~public theorems, \texttt{0 sorry}):
+\begin{enumerate}
+  \item For every positive vertical shift $c = 4D^2 > 0$ and every Riesz exponent $s > 0$, the difference kernel $\Phi_{s,D}(u) = u^{-s/2} - (u+c)^{-s/2}$ is strictly positive and \emph{completely monotonic} in squared distance $u = r^2$, because its Bernstein spectral density $\mu_{s,D}(dt) = \frac{t^{s/2-1}}{\Gamma(s/2)}(1 - e^{-ct})\,dt$ is nonnegative on $(0,\infty)$; all alternating derivatives $(-1)^k \Phi_{s,D}^{(k)}(u)$ are therefore nonnegative.
+  \item \emph{(Conditional Tier~A-cond composition)}: Combining this unconditional complete-monotonicity proof with the explicitly named upstream hypothesis of planar universal optimality of $A_2$ (\texttt{OAI.AtomicTriangular.universal\_energy\_minimum}, \texttt{AGENTS.md}~\S2), the triangular lattice $A_2$ at fixed areal density $\rho$ simultaneously minimizes screened Riesz-$6$ Rydberg energy and Riesz-$3$ flip-chip dipolar crosstalk at every gate height $D > 0$, providing an analytical ground-state energy floor for commensurate VQE solvers.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Dark-state Lindblad dissipation and dual Anderson triangle bracketing on $A_2$}
+To prepare frustrated ground states while escaping barren plateaus, Axis~2 of Stream~\texttt{QC4} pairs open-system Lindblad dynamics $\dot{\rho} = -i[H(t),\rho] + \sum_k \gamma_k \bigl(L_k \rho L_k^\dagger - \tfrac{1}{2}\{L_k^\dagger L_k, \rho\}\bigr)$ whose local jump operators annihilate the target state ($L_k |\psi_{\mathrm{target}}\rangle = 0$) with a certified two-sided energy bracket $[E_{\mathrm{low}}, E_{\mathrm{high}}]$ around the true ground-state energy $E_{\mathrm{gs}}$. Whereas any variational state $\rho$ yields an upper bound $E_{\mathrm{high}} = \mathrm{Tr}(H\rho) \ge E_{\mathrm{gs}}$, Anderson's dual lower bound decomposes an antiferromagnetic Hamiltonian on $A_2$ into $M$ elementary triangles $H = \sum_{\triangle=1}^M w_\triangle H_\triangle$ ($w_\triangle \ge 0$).
+
+In \texttt{lean/CatCircuits/A2TriangleBracket.lean} ($7$~public theorems), we prove over $\mathbb{Z}$ the exact frustration floor of an antiferromagnetic Ising triangle $s_0,s_1,s_2 \in \{-1,+1\}$:
+\begin{lstlisting}
+theorem antiferro_ising_triangle_frustration_floor
+    (s0 s1 s2 : Int) (h0 : IsSpin s0) (h1 : IsSpin s1) (h2 : IsSpin s2) :
+    -1 <= triangleBondEnergy s0 s1 s2 /\ triangleBondEnergy s0 s1 s2 <= 3
+\end{lstlisting}
+together with the weighted global bracketing theorems (\texttt{a2\_triangle\_dual\_lower\_bound}, \texttt{a2\_two\_sided\_energy\_bracket}): every nonnegatively weighted sum satisfies $\sum_\triangle w_\triangle E_\triangle \ge -\sum_\triangle w_\triangle = E_{\mathrm{low}}$, bounding the optimality gap $E_{\mathrm{gs}} - E_{\mathrm{low}} \le E_{\mathrm{high}} - E_{\mathrm{low}}$ without diagonalizing $H$.
+
+% =============================================================================
+\section{Bosonic Symplectic Geometry, Dual-Scale Minimax, and the 24-Niemeier Frustration Bridge}
+\label{sec:symplectic}
+% =============================================================================
+
+\subsection{Symplectic Poisson duality and 256-bit Arb three-mode obstruction ($d=6$)}
+In the phase space $\mathbb{R}^{2m}$ of $m$ bosonic modes equipped with the canonical symplectic form $\Omega = \bigl(\begin{smallmatrix} 0 & I_m \\ -I_m & 0 \end{smallmatrix}\bigr)$, a Gottesman--Kitaev--Preskill (GKP) grid code~\cite{gkp2001} is specified by a symplectically integral lattice $L \subset L^{\perp_\omega}$, where $L^{\perp_\omega} = \{z \in \mathbb{R}^{2m} \mid \forall z' \in L,\; z^\top \Omega z' \in \mathbb{Z}\} = \Omega L^*$. Under isotropic Gaussian displacement noise, the lattice theta series $\theta_L(\alpha) = \sum_{x \in L} e^{-\pi \alpha |x|^2}$ obeys the symplectic Poisson summation identity:
+\begin{equation}
+  \theta_L(\alpha) \;=\; (\det L)^{-1}\,\alpha^{-m}\,\theta_{L^{\perp_\omega}}(1/\alpha).
+  \label{eq:poisson_symp}
+\end{equation}
+For a symplectically self-dual lattice ($L \simeq L^{\perp_\omega}$ of unit covolume), scale frustration $\Phi_{2m}(L;[\alpha_0^{-1},\alpha_0])$ vanishes identically whenever $L$ minimizes $\theta_L(\alpha)$ across all scales $\alpha > 0$:
+\begin{itemize}
+  \item $m=1$ ($d=2$): hexagonal lattice $A_2$ ($\Phi_2 = 0$, unique among periodic planar lattices);
+  \item $m=2$ ($d=4$): checkerboard lattice $D_4$ (self-dual, kissing number $\tau(D_4)=24$);
+  \item $m=4$ ($d=8$): Gosset lattice $E_8$ ($\Phi_8 = 0$, unconditional universal optimality proved by Cohn--Kumar--Miller--Radchenko--Viazovska~\cite{ckmrv2022universal}).
+\end{itemize}
+
+At \textbf{three bosonic modes} ($m=3$, $d=6$), however, the densest sphere-packing lattice $E_6$ has Hermite constant $\gamma_6(E_6) = 2\cdot 3^{-1/6} \approx 1.665366$ and kissing number~$72$, yet $\det(E_6) = 3$: $E_6$ \emph{is not isodual} ($\tau(E_6^*) = 54$). By the Berg\'e--Martinet and Poor--Yuen theorem~\cite{poor2006berge}, the supremum of the Hermite constant over all isodual lattices (and a fortiori over all symplectically self-dual lattices in $\mathrm{Sp}_6(\mathbb{R})$) equals $\gamma_6' = \sqrt{8/3} \approx 1.632993 < \gamma_6(E_6)$. Evaluating the theta excess at witness scale $\alpha_0 = 40$ in 256-bit Arb ball arithmetic (\texttt{solvers/bosonic\_lattices/}) with rigorously bounded spherical tails yields a Tier~B certificate:
+\begin{proposition}[Certified symplectic scale-frustration obstruction at three modes --- Tier~B, \texttt{QC2-P4}]
+Over the scale window $\Lambda = [1/40,\,40]$, every symplectic lattice $L \subset \mathbb{R}^6$ incurs strictly positive scale frustration:
+\begin{equation}
+  \Phi_6^{\mathrm{amb,Sp}}\bigl([1/40,40]\bigr) \;=\; \inf_{L \in \mathcal{L}_{\mathrm{Sp}}(\mathbb{R}^6)} \sup_{\alpha \in [1/40,40]} \log\frac{\theta_L(\alpha) - 1}{\inf_{M \in \mathcal{L}_1(\mathbb{R}^6)}(\theta_M(\alpha)-1)} \;\ge\; 0.48461653 \;>\; 0.
+\end{equation}
+\end{proposition}
+
+\subsection{Dual-Scale Minimax regret functional for asymmetric cat-qubit architectures}
+In contrast to~\eqref{eq:poisson_symp}, a single-mode dissipative cat qubit exhibits asymmetric per-cycle error rates governed by the mean photon number $\bar{n} = |\alpha|^2$ and hardware regime vector $\lambda = (\kappa_1/\kappa_2,\, p_X^{\mathrm{sat}},\, T_{\mathrm{cycle}}) \in \Lambda$:
+\begin{equation}
+  p_X(\bar{n};\lambda) \;=\; c_X(\bar{n})\,e^{-2\bar{n}} + p_X^{\mathrm{sat}}, \qquad
+  p_Z(\bar{n};\lambda) \;=\; \bar{n}\,\frac{\kappa_1}{\kappa_2}\,\kappa_2 T_{\mathrm{cycle}} + p_Z^{\mathrm{gate}}(\bar{n};\lambda).
+  \label{eq:cat_px_pz}
+\end{equation}
+When an outer QEC architecture $\theta = (\mathcal{C}_{\mathrm{QEC}}, d_X, d_Z, \bar{n}) \in \Theta$ (repetition-cat, 2D LDPC-cat~\cite{ruiz2024ldpccat}, or concatenated Elevator code~\cite{gouzien2026elevator,gouzien2026elliptic}) must execute an algorithm under a total failure budget $P_{\mathrm{err}}(\theta,\lambda) \le \varepsilon_{\max}$ across a family of physical regimes $\Lambda$ (spanning from measured \emph{Helium~2} lifetimes $T_X \sim 1\,\mathrm{h}$ to asymptotic $T_X \sim 100\,\mathrm{yr}$), we define the \emph{hardware minimax frustration index}:
+\begin{equation}
+  \Phi_{\mathrm{chip}}(\Theta,\Lambda) \;=\; \inf_{\theta \in \Theta_{\mathrm{adm}}(\Lambda)} \sup_{\lambda \in \Lambda} \log\frac{Q_{\mathrm{phys}}(\theta,\lambda)}{\inf_{\theta' \in \Theta_{\mathrm{adm}}(\{\lambda\})} Q_{\mathrm{phys}}(\theta',\lambda)},
+  \label{eq:phi_chip}
+\end{equation}
+where $Q_{\mathrm{phys}}(\theta,\lambda)$ is physical qubit count (or spacetime volume) and $\Theta_{\mathrm{adm}}(\Lambda) = \{\theta \in \Theta \mid \forall \lambda \in \Lambda,\, P_{\mathrm{err}}(\theta,\lambda) \le \varepsilon_{\max}\}$. An asymptotic design tuned solely at $p_X^{\mathrm{sat}} = 10^{-11}$ with $d_X = 1$ breaches $\varepsilon_{\max}$ as soon as $T_X \lesssim 1.3\,\mathrm{h}$ ($\sup_\lambda \mathrm{regret} = +\infty$), whereas the minimax optimum of~\eqref{eq:phi_chip} selects the minimal $(d_X, d_Z)$ pair robust across all $\lambda \in \Lambda$.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.pdf}
+  \caption{Arithmetic frustration bridge (\texttt{QC-Bridge-1}) and certified interval branch pruning. \textbf{(a)}~Cuspidal coefficient $c(L) = N_{\mathrm{roots}}(L) - 65520/691$ across all $24$~even unimodular Niemeier lattices in dimension~$24$: non-integrality of $65520/691$ forbids $c(L)=0$ (\texttt{niemeier\_cusp\_coeff\_never\_zero}), separating the $3$~sub-threshold in-phase lattices ($\Lambda_{24}, 24A_1, 12A_2$, Krawczyk zeros $\operatorname{Re}\rho > 12$) from the $21$~super-threshold anti-phase lattices. \textbf{(b)}~Certified interval pruning $| \hat{H} - E_0 | > \varepsilon$ across $20\,000$ harmonic-oscillator branches and $4\,000$ $A_2$ quantum configurations (\texttt{0}~false rejections vs $1\,075$ and $358$ false rejections under underestimated $\varepsilon/10$).}
+  \label{fig:f3_bridge}
+\end{figure}
+
+\subsection{Arithmetic frustration bridge $(\varphi, \delta, \kappa, G)$ across $A_2, E_8, \Lambda_{24}$, and the 24 Niemeier lattices}
+Module \texttt{lean/CatCircuits/FrustrationBridgePruning.lean} ($16$~public theorems) connects geometric lattice optimality to the Epstein zeta function $Z_L(s) = \sum_{x \in L \setminus \{0\}} |x|^{-2s}$ via a four-component diagnostic vector $(\varphi(L), \delta(L), \kappa(L), G(L))$:
+\begin{enumerate}
+  \item \textbf{Zero-escape abscissa $\varphi(L) = \sup\{\operatorname{Re}\rho - d/2 \mid Z_L(\rho)=0\}$}: for $A_2$ ($Z_{A_2}(s) = 6\zeta(s)L(s,\chi_{-3})$) and $E_8$ ($Z_{E_8}(s) = 240\cdot 2^{-s}\zeta(s)\zeta(s-3)$), $\theta_L$ is a single Hecke eigenform with a single Euler product, so no zero enters $\operatorname{Re}s > d/2$ ($\varphi = -1/2$ under GRH). In dimension $d=24$, the theta series of every even unimodular Niemeier lattice decomposes as $\theta_L = E_{12} + c(L)\,\Delta$, where $\Delta(q) = \sum_{n\ge 1} \tau(n)q^n$ is Ramanujan's weight-12 cusp form.
+  \item \textbf{Universal non-vanishing across all 24 Niemeier lattices (Tier~A)}: in \texttt{FrustrationBridgePruning.lean}, Lean~4 certifies $691 \nmid 65520$, hence for every integer root count $N_{\mathrm{roots}} \in \mathbb{N}$:
+  \begin{equation}
+    691\,N_{\mathrm{roots}} - 65520 \;\neq\; 0 \qquad (\texttt{niemeier\_cusp\_coeff\_never\_zero}).
+  \end{equation}
+  Consequently, none of the $24$~Niemeier lattices is a Hecke eigenform (Figure~\ref{fig:f3_bridge}a). For the rootless Leech lattice $\Lambda_{24}$ ($N_{\mathrm{roots}}=0$, first shells $196\,560$, $16\,773\,120$, $398\,034\,000$ certified in Lean~4 by \texttt{leech\_shells\_exact} via Jacobi's identity \texttt{tauSmall\_matches\_jacobi\_delta}), 256-bit Krawczyk interval Newton boxes certify a simple zero at $\operatorname{Re}\rho_{11} \ge 12.458999$ ($\varphi(\Lambda_{24}) \ge 0.458999$), while Deligne's bound ($|\tau(n)| \le d(n)n^{11/2}$) truncated at $N=1\,800$ fixes the dominance abscissa $\sigma^* = 13.41106971 \pm 10^{-19}$, enclosing $\varphi(\Lambda_{24}) \in [0.458999,\, 1.411070]$ (Tier~B).
+  \item \textbf{Euler multiplicativity defect $\delta(L)$, Dirichlet--M\"obius inverse $\mu_L$, and Voronoi moment $G(L)$}: $\delta(L) = \max_{\gcd(m,n)=1} |\hat{a}_L(mn) - \hat{a}_L(m)\hat{a}_L(n)|$ vanishes identically on $A_2, D_4, E_8$ (\texttt{e8\_multiplicative\_and\_mobius\_exact\_2\_3}) and is strictly positive on the $24$~Niemeier lattices (\texttt{niemeier\_24a1\_euler\_defect\_nonzero\_2\_3}, \texttt{leech\_non\_unit\_dirichlet\_ring}), while the normalized second Voronoi moment decreases monotonically along $G(\mathbb{Z}) = \tfrac{1}{12} > G(A_2) = \tfrac{5}{36\sqrt{3}} > G(D_4) \approx 0.07660 > G(E_8) = \tfrac{929}{12960} > G(\Lambda_{24}) \approx 0.06577$.
+  \item \textbf{Certified interval branch pruning and CPTP trajectory grouping (Tier~A)}: if a fast surrogate $\hat{H}(b)$ approximates an exact conserved observable $H(b)$ within $|\hat{H}(b) - H(b)| \le \varepsilon$, the rejection predicate $|\hat{H}(b) - E_0| > \varepsilon$ satisfies in exact integer arithmetic:
+\begin{lstlisting}
+theorem certified_equality_prune_sound (hHat hExact e0 eps : Int)
+    (hCert : absDiffInt hHat hExact <= eps)
+    (hPrune : shouldPruneEquality hHat e0 eps = true) : hExact != e0
+\end{lstlisting}
+  ruling out false rejections (\texttt{valid\_branch\_never\_pruned\_equality}, \texttt{two\_stage\_exact\_then\_surrogate\_zero\_false\_rejections}, Figure~\ref{fig:f3_bridge}b), while any $L$-Lipschitz map (including contractive CPTP quantum channels with trace-norm $L \le 1$) keeps two states quantized into the same $sE_8$ Voronoi cell within $2s L^t$ after $t$ steps (\texttt{lipschitz\_cell\_trajectory\_bound}, \texttt{cptp\_contractive\_cell\_trajectory\_bound}).
+\end{enumerate}
+
+% =============================================================================
+\section{The $H_8 \leftrightarrow \mathrm{Steane}\,[[7,1,3]] \leftrightarrow E_8$ Triad, Multiplierless \texttt{Astrolabe-QEC}, and Two-Stage RTL Equivalence}
+\label{sec:astrolabe_e8}
+% =============================================================================
+
+\subsection{Algebraic unity of extended Hamming $H_8$, the Steane CSS code, and $E_8$}
+Track~3 of Stream~\texttt{QC4} builds upon an exact three-way correspondence (Figure~\ref{fig:f_triad_en}), formalized in \texttt{QuantumFrustration\_Piste3\_E8\_QEC.lean} ($18$~theorems) and \texttt{SteaneSoftCapacity.lean} ($7$~constructive theorems):
+\begin{enumerate}
+  \item \textbf{Extended Hamming code $H_8 = [8,4,4]$}: generated over $\mathbb{F}_2$ by $G_{H_8} = [I_4 \mid J_4 - I_4]$, $H_8$ is self-orthogonal ($G_{H_8} G_{H_8}^\top \equiv 0 \pmod 2$, \texttt{h8\_self\_orthogonal}), doubly even ($\mathrm{wt}(c) \in \{0,4,8\}$, \texttt{h8\_doubly\_even}), and has minimum distance $d=4$ (\texttt{h8\_min\_distance\_4}) with exactly $14$~weight-$4$ octads (\texttt{h8\_weight4\_count\_14}).
+  \item \textbf{Steane $[[7,1,3]]$ quantum CSS code}~\cite{calderbank1996css,steane1996error}: puncturing $H_8$ onto $7$~coordinates yields the minimal hexagonal color-code plaquette (dual to the $A_2$ tiling), where $H_{\mathrm{Steane}} H_{\mathrm{Steane}}^\top \equiv 0 \pmod 2$ certifies exact $X/Z$ stabilizer commutation (\texttt{steane\_css\_commutation}) and unique single-qubit fault identification (\texttt{steane\_single\_qubit\_error\_identifiable}). Furthermore, \texttt{SteaneSoftCapacity.lean} proves without \texttt{Classical.choice} that whereas hard binary thresholding saturates at $t = \lfloor(d-1)/2\rfloor = 1$ fault (every one of the $\binom{7}{2}=21$ weight-$2$ faults in Steane aliases with a weight-$1$ syndrome, \texttt{steane\_weight2\_syndrome\_collision\_all\_pairs}), soft reliability information uniquely resolves up to $d-1 = 2$ erasures in Steane (\texttt{steane\_two\_erasure\_unique\_recovery}) and $d-1 = 3$ erasures in $H_8$ (\texttt{h8\_three\_erasure\_unique\_recovery}, recovering all $\binom{8}{3}=56$ triple-erasure patterns).
+  \item \textbf{Conway--Sloane Construction~A of $E_8$}~\cite{conway1982fast,conway1999splag}: $E_8 = \tfrac{1}{\sqrt{2}}\{x \in \mathbb{Z}^8 \mid x \bmod 2 \in H_8\} = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$, possessing $2\times 8 + 14\times 2^4 = 240$ minimal norm-$2$ roots (\texttt{e8\_constructionA\_kissing\_240}).
+\end{enumerate}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_S1_triad_he4_steane_h8_e8_en.pdf}
+  \caption{Unifying formal architecture of \texttt{QC4} Track~3: falsifiable 2D $^4\mathrm{He}$/graphite quantum-fluid compass (\emph{Arm~0} thermal control vs \emph{Arm~V} quantum particle--vortex duality), $A_2$ tiling and Steane $[[7,1,3]]$ CSS plaquette, self-dual doubly-even $H_8 = [8,4,4]$, and the $240$~minimal roots of $E_8$ lowered to 0-DSP RTL.}
+  \label{fig:f_triad_en}
+\end{figure}
+
+\subsection{Global multiplierless Euclidean optimality and Voronoi covering radius $R_{\mathrm{cov}}(E_8)=1$}
+Let $y = (y_0,\dots,y_7) \in \mathbb{Z}^8$ be an eight-slice homodyne IQ vector quantized at fixed-point integer scale $S = 4$ (one integer $E_8$ step equals $4$~LSBs; one half-integer step equals $2$~LSBs). Working in the doubled half-integer lattice $2E_8 \subset \mathbb{Z}^8$, a vector $u \in \mathbb{Z}^8$ belongs to $2E_8$ if and only if all coordinates share identical parity and their half-sum is even (\texttt{inE8Half\_iff\_cosets}).
+
+To project $y \in \mathbb{Z}^8$ onto the even coset $2D_8 = 2\cdot \{q \in \mathbb{Z}^8 \mid \sum_i q_i \equiv 0 \pmod 2\}$, we define the shifted integer rounding $q_i = \texttt{roundDiv4}(y_i) = \lfloor (y_i + 2)/4 \rfloor$, whose residual $e_i = y_i - 4q_i$ lies in $[-2, 2]$ (\texttt{roundErr4\_bounds}) with upward tie-break at $e_i = +2$. Whenever $\sum_{i=0}^7 q_i$ is odd, we pick the lowest-index coordinate maximizing $|e_i|$, $i^\star = \arg\max_i |e_i|$, and set $q'_{i^\star} = q_{i^\star} + 1$ if $e_{i^\star} > 0$, or $q'_{i^\star} = q_{i^\star} - 1$ if $e_{i^\star} \le 0$. Applying the same operator in parallel to $y - 2\mathbf{1}$ produces the odd-coset candidate $u_{\mathrm{odd}} = 2\,\texttt{decodeD8Int}(y - 2\mathbf{1}) + \mathbf{1}$.
+
+\begin{theorem}[Global Euclidean optimality, five-square LUT, and Voronoi covering radius --- Tier~A, \texttt{AstrolabeQEC\_Temporal8\_E8.lean} \& \texttt{AstrolabeFpgaPipelineEquiv.lean}]
+\label{thm:astrolabe_main_en}
+In modules \texttt{AstrolabeQEC\_Temporal8\_E8.lean} ($35$~theorems) and \texttt{AstrolabeFpgaPipelineEquiv.lean} ($31$~theorems):
+\begin{enumerate}
+  \item \textbf{Multiplierless exactness via a 5-entry square LUT}: for both candidates $u \in \{u_{\mathrm{even}}, u_{\mathrm{odd}}\}$, every coordinate residual satisfies $|y_i - 2u_i| \le 4$. Thus the squared Euclidean distance $\sum_{i=0}^7 (y_i - 2u_i)^2$ equals bit-for-bit the sum of eight lookups in the constant five-entry table $\{0^2, 1^2, 2^2, 3^2, 4^2\} = \{0, 1, 4, 9, 16\}$ (\texttt{distSqLutHw\_eq\_even}, \texttt{distSqLutHw\_eq\_odd}), using zero integer or floating-point multiplications.
+  \item \textbf{Global Euclidean nearest-neighbor optimality over all $E_8$}: $\hat{u} = \texttt{decodeE8Int}(y) \in 2E_8$ (\texttt{decodeE8Int\_in\_E8}), and for every lattice point $w \in 2E_8$,
+  \begin{equation}
+    \sum_{i=0}^{7} (y_i - 2\hat{u}_i)^2 \;\le\; \sum_{i=0}^{7} (y_i - 2w_i)^2 \qquad (\texttt{decodeE8Int\_optimal}).
+  \end{equation}
+  \item \textbf{Exact Voronoi covering radius $R_{\mathrm{cov}}(E_8) = 1$}: for every input $y \in \mathbb{Z}^8$, the sum of squared distances to the two $D_8$ coset candidates satisfies $\mathrm{distSqE8}(y, u_{\mathrm{even}}) + \mathrm{distSqE8}(y, u_{\mathrm{odd}}) \le 32$, whence by pigeonhole $\mathrm{distSqE8}(y, \hat{u}) \le 16 = 1^2 \cdot S^2$ (\texttt{decodeE8Int\_distSq\_le\_16}, \texttt{e8\_voronoi\_covering\_radius\_bound}), attained tightly at the deep hole $(4,0,0,0,0,0,0,0)$ (\texttt{decodeE8Int\_distSq\_deep\_hole\_eq\_16}).
+  \item \textbf{Single-slice glitch restoration and two-stage synchronous RTL equivalence}: any isolated single-slice impulse $|\delta| \le 2$ on slice $k \in \{0,\dots,7\}$ is erased identically ($\texttt{decodeE8Int}(2u + \delta e_k) = u$, \texttt{decodeE8Int\_restores\_single\_slice\_glitch}). Moreover, the 3-level parallel comparator tree \texttt{treeArgmax8} preserves canonical lowest-index tie-breaking (\texttt{treeArgmax8\_eq\_argmaxAbsErr}), and the synchronous registered state machine (\texttt{PipelineState}, \texttt{rtlStep}) reproduces $(\texttt{decodeE8Int}(y), \texttt{distSqLutHw}(y,\hat{u}), \texttt{isPersistentMidJumpSignature}(\hat{u}))$ cycle-for-cycle across every bounded 12-bit signed stream (\texttt{rtl\_two\_cycle\_exact\_equiv}, \texttt{rtl\_streaming\_throughput\_back\_to\_back}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_S2_rtl_2stage_pipeline_e8_en.pdf}
+  \caption{Two-stage synchronous Verilog-2005 RTL hardware pipeline of \texttt{Astrolabe-QEC} $E_8$, proved bit-exact against the mathematical specification in \texttt{AstrolabeFpgaPipelineEquiv.lean}: parallel Stage~1 combinational $D_8$ coset decoders using \texttt{treeArgmax8} and constant LUT $\{0,1,4,9,16\}$, inter-stage flip-flop registers, and Stage~2 integer comparator $d_{\mathrm{odd}} < d_{\mathrm{even}}$ plus mid-readout domain-wall detector (\texttt{0~DSP}, $1$~8D vector/clock throughput).}
+  \label{fig:f_fpga_rtl_en}
+\end{figure}
+
+% =============================================================================
+\section{Symplectic Pauli Algebra, Quantum Hoare Calculus, \texttt{Kickmix} Compilation, and Biased Magic-State Distillation}
+\label{sec:circuits_compilation}
+% =============================================================================
+
+\subsection{Constructive symplectic Pauli group and phase-bias preservation}
+In \texttt{lean/CatCircuits/SymplecticPauliCatFrame.lean} ($47$~public theorems, \textbf{\texttt{0 Classical.choice}}), the $n$-qubit Pauli group $\mathcal{P}_n$ is represented constructively over $\mathbb{Z}_4 \times \mathbb{F}_2^{2n}$ via a phase exponent $i^r$ ($r \in \mathrm{Fin}\,4$) and Boolean bitstrings $(x, z) \in (\mathrm{Fin}\,n \to \mathrm{Bool})^2$. Group multiplication uses an explicit 2-cocycle $\mathcal{C}_{\mathrm{sp}} : \mathbb{F}_2^2 \times \mathbb{F}_2^2 \to \mathbb{Z}_4$ satisfying exact associativity (\texttt{pauli1\_mul\_assoc}), while operator commutation is characterized by vanishing binary symplectic inner product $\langle (x,z), (x',z') \rangle_{\mathrm{sp}} = \bigoplus_{k=0}^{n-1} \bigl((x_k \land z'_k) \oplus (z_k \land x'_k)\bigr)$:
+\begin{lstlisting}
+theorem conjCX_preserves_sympInner {n : Nat} (c t : Fin n) (hct : c != t)
+    (P Q : SympVec n) : sympInner (conjCX c t P) (conjCX c t Q) = sympInner P Q
+theorem biasPreservingCircuit_preserves_pureZ {n : Nat}
+    (circ : List (BiasPreservingGate n)) {P : SympVec n} (hP : isPureZ P) :
+    isPureZ (applyBiasPreservingCircuit circ P)
+\end{lstlisting}
+Every circuit composed of native cat-qubit bias-preserving gates $\{I, X, Z, S, \mathrm{CX}, \mathrm{CZ}\}$ leaves pure-dephasing faults ($x = 0$) invariant, whereas a single Hadamard gate rotates a $Z$ fault into an unprotected $X$ bit-flip (\texttt{hadamard\_breaks\_pureZ\_bias}).
+
+\subsection{Resource-aware quantum Hoare logic, \texttt{Boson~4} $Z^n$ folding, and $\mathbb{Z}[i]$ half-angle dynamics}
+To reason jointly about functional correctness and physical cost, \texttt{QuantumHoareResourceCalculus.lean} ($43$~constructive theorems, \textbf{\texttt{0 Classical.choice}}) formalizes resource-indexed Hoare quadruples $\{P\}\;C\;\{Q\}\;[\mathcal{R}]$ over an ordered commutative resource monoid $\mathcal{R} = (N_{\mathrm{CX}}, N_{\mathrm{Toff}}, N_{\mathrm{MBU}}, T_{\mathrm{depth}})$ and captures a critical compiler pitfall observed on bosonic hardware (\emph{Felis Sample~5 / Boson~4}):
+\begin{proposition}[Algebraic $Z^n$ folding pitfall under dissipative gate noise --- Tier~A, \texttt{QuantumHoareResourceCalculus.lean}]
+In noiseless unitary semantics, $Z^{2k} = I$ and $Z^{2k+1} = Z$ (\texttt{noiseless\_z\_even\_is\_id}). On a physical cat qubit where each finite-duration $Z$ rotation induces coherence retention $r = 1 - 2p_Z \in (0, 1)$, however, a compiler pass (\texttt{optimization\_level = 2}) that algebraically folds $Z^n$ into $I$ (even $n$) or into a single $Z$ gate (odd $n$) strictly overestimates true physical retention $r^n$ for all $n \ge 2$:
+\begin{equation}
+  \forall k \ge 1,\quad r \in (0,1) \implies r^{2k} < 1 \quad\text{and}\quad r^{2k+1} < r^1,
+\end{equation}
+certified constructively by \texttt{boson4\_opt2\_even\_zn\_overestimates\_retention} and \texttt{boson4\_opt2\_odd\_zn\_overestimates\_retention}.
+\end{proposition}
+Complementarily, \texttt{TwoPhotonCatHalfAngleAndShor.lean} ($24$~theorems) formalizes over the Gaussian integers $\mathbb{Z}[i]$ the steady-state two-photon pump equation $z^2 = \alpha_p$: a $\pi$ pump-phase inversion rotates the cat lobes by $\pi/2$ onto the imaginary axis ($\pm i\alpha$, \texttt{quadratic\_half\_angle\_pi\_pump\_imaginary\_lobes}, \texttt{no\_real\_cat\_lobe\_under\_inverted\_pump}), compensated if and only if the four microwave phase knobs $(\varphi_p, \varphi_d, \varphi_{\mathrm{LO}}, \varphi_{\mathrm{ctrl}})$ obey the half-angle tracking law (\texttt{four\_knob\_drift\_compensation\_iff}), and certifies Shor's multiplicative order arithmetic for $N=15$ across all coprime bases $\gcd(a,15)=1$ (\texttt{shor\_n15\_all\_coprime\_bases\_classified}).
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.pdf}
+  \caption{Synoptic diagram of the three cat-qubit formal engineering pillars certified in Lean~4.34.1: \textbf{(a)}~real-time \texttt{Astrolabe-QEC} $E_8$ soft decoding lowered to 0-DSP RTL; \textbf{(b)}~verifiable $\mathbb{Z}_8$ \texttt{Kickmix} compilation, \texttt{DelayedMBU} phase commutation, and biased magic-state distillation (\texttt{[[15,1,3]]} and 2D \emph{Unfolded} \texttt{53q}); \textbf{(c)}~2D cellular-automaton LDPC-Cat codes \texttt{[78,26,12]}, concatenated CSS Elevator codes \texttt{[234,26,(3,12)]}, wafer detours, and $2\times 2$ cosmic-ray burst interleaving.}
+  \label{fig:f4_triad_pillars_en}
+\end{figure}
+
+\subsection{Delayed uncomputation (\texttt{DelayedMBU}), $\mathbb{Z}_8$ \texttt{Kickmix} compilation, and biased magic-state distillation}
+Figure~\ref{fig:f4_triad_pillars_en}b combines three formal results lowering non-Clifford fault-tolerant overhead:
+\begin{enumerate}
+  \item \textbf{Algebraic \texttt{DelayedMBU} commutation (\texttt{DelayedMBU.lean}, $35$~theorems)}: in \texttt{Alice-Bob-SW/schar-code}~\cite{gouzien2026elliptic} and FeMoco-54 THC compilation~\cite{illo2026femoco}, consecutive QROM lookups free their target registers via $X$-basis measurements $M_X$ while deferring the conditional \texttt{Phaseup} corrections into a single merged lookup. Theorem \texttt{delayed\_mbu\_phase\_equiv} proves over $N$ arbitrary steps that whenever interleaved gates act $Z$-diagonally on the target and preserve the address register as a $Z$-control, the accumulated sign $(-1)^{\bigoplus_j m_j \cdot f_j(a)}$ of the delayed circuit matches immediate uncomputation identically.
+  \item \textbf{$\mathbb{Z}_8$ \texttt{Kickmix} state-and-phase machine and \texttt{TEMP\_AND + HMR} (\texttt{KickmixAndUnfoldedDistillation.lean}, $16$~constructive theorems, \texttt{0 Classical.choice})}: inspired by Google Quantum AI's \emph{Verifiable Quantum Circuit Compilation} framework~\cite{gidney2026kickmix}, circuits over $\{X, \mathrm{CNOT}, \mathrm{CZ}, \mathrm{CCX}, Z, S, T, \mathrm{HMR}\}$ map each computational basis state $x \in \mathbb{F}_2^n$ to a Boolean bijection and a $\mathbb{Z}_8$ phase $\Phi(x)$ ($e^{i\pi \Phi(x)/4}$). Gidney's construction~\cite{gidney2018halving} replaces a compute/uncompute Toffoli pair ($2$~Toffolis) with one \texttt{TEMP\_AND} allocation ($1$~Toffoli) and measurement-based uncomputation (\texttt{HMR}) followed by $\mathrm{CZ}(a,b)$ when $m=1$. Lean~4 certifies exact $\mathbb{Z}_8$ state-and-phase equivalence on both branches $m \in \{0,1\}$ with ancilla reset to $|0\rangle$ (\texttt{gidney\_temp\_and\_hmr\_equiv\_toffoli\_uncompute}, \texttt{gidney\_temp\_and\_ancilla\_always\_clean}), phase corruption $(-1)^{a\land b}$ when $\mathrm{CZ}$ is omitted despite a clean ancilla (\texttt{nc\_w13\_01a\_missing\_cz\_corrupts\_high\_control\_trajectories}), merged 4-way delayed $\mathrm{CZ}$ recovery (\texttt{delayed\_hmr\_merged\_phaseup4\_restores\_exact\_phase}, \texttt{delayed\_hmr\_merged\_phaseup4\_universal}), and existence of a single-input carry defect at $x = 2^{16}-1$ ($1/65\,536$) invisible on all inputs $< 65\,535$ (\texttt{nc\_w13\_01b\_rare\_carry\_bug\_passes\_below\_65535\_yet\_refuted}).
+  \item \textbf{Biased-noise magic-state distillation (\texttt{BiasedCatMagicDistillation.lean}, $31$~constructive theorems + \texttt{KickmixAndUnfoldedDistillation.lean})}:
+  \begin{itemize}
+    \item \emph{Punctured Reed--Muller $[[15,1,3]]$ factory}~\cite{bravyi2005universal}: Lean~4 certifies asymmetric CSS orthogonality ($4$~weight-$8$ $X$-checks, $10$~weight-$4$ $Z$-checks), distance $d_Z = 3$, the exact combinatorial count of \textbf{$35$~undetected weight-$3$ $Z$-faults} (\texttt{rm15\_weight3\_undetected\_Z\_count\_eq\_35}, yielding leading error $35\,p_Z^3$), and the modulo-$8$ cubic identity $\sum_{j=1}^{15}(-1)^{z_j} \equiv (-1)^{z_L} \pmod 8$ across both logical-$Z$ cosets (\texttt{rm15\_transversal\_T\_zero\_coset\_mod8}, \texttt{rm15\_transversal\_T\_one\_coset\_mod8\_and\_dX7}) turning $15$~transversal $T^\dagger$ gates into logical $+T_L$.
+    \item \emph{Planar 2D \emph{Unfolded} $19$/$53$-qubit distillation}~\cite{ruiz2025unfolded}: unfolding the 3D tetrahedron into a 2D plane of $19$~data cat qubits with weight-$\le 4$ blue checks and planar red checks, Lean~4 certifies detection of $100\%$ of weight-$1$ and weight-$2$ red faults (\texttt{unfolded19\_detects\_all\_weight1\_and\_weight2\_red\_faults}), together with \textbf{$35$~undetected weight-$3$ red faults} and the $53$-qubit planar footprint ($19 + 14 + 20$, \texttt{unfolded19\_exact\_weight3\_count\_35\_and\_53q\_footprint}).
+  \end{itemize}
+\end{enumerate}
+
+% =============================================================================
+\section{2D Cellular-Automaton LDPC-Cat Codes, Wafer Detours, Concatenated Elevator Codes, and $2\times 2$ Cosmic-Ray Bursts}
+\label{sec:ca_ldpccat}
+% =============================================================================
+
+\subsection{Unique bottom-to-top encoding and inverted-cone codeword anatomy (\texttt{FINDING-W13-CA-01})}
+Two-dimensional cellular-automaton LDPC-Cat codes~\cite{ruiz2024ldpccat} arrange $n = H \cdot L$ cat qubits on an $H \times L$ grid (horizontally cyclic modulo~$L$, vertically open) with $(H-2)L$ weight-$4$ \emph{pointed} $X$-stabilizers: each check anchored at $(r,c)$ ($0 \le r \le H-3$) touches the unique apex qubit $(r,c)$ on row~$r$ and three neighbors on rows~$r+1$ and~$r+2$.
+
+In \texttt{lean/CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean} ($15$~constructive theorems, \textbf{\texttt{0 Classical.choice}}), lemma \texttt{bool\_xor\_pointed\_solve} proves that any seed assignment on the bottom two rows ($k = 2L$ logical bits) uniquely determines all $(H-2)L$ upper qubits by upward local XOR recurrence (\texttt{ca\_encode\_satisfies\_all\_pointed\_checks}, \texttt{ca\_codeword\_uniquely\_determined\_by\_bottom\_two\_rows}), while single-qubit $X$ operators on the bottom two rows form a canonical logical-$X$ basis in exact diagonal duality with the $2L$ logical-$Z$ codewords (\texttt{ca\_weight1\_bottom\_x\_canonical\_duality}). On the $4\times 4$ Sierpi\'nski cylinder, Lean~4 certifies exact parameters $[16, 4, 8]$ (\texttt{caFractal16\_min\_distance\_and\_fractal\_growth}).
+
+\begin{remark}[Mathematical lesson \texttt{FINDING-W13-CA-01}: the inverted-cone codeword pitfall]
+When computing the minimum distance $d_Z = \min_{c \in \ker H \setminus \{0\}} \mathrm{wt}(c)$ of a pointed cellular automaton $[n, 2L, d_Z]$ from its generator matrix $G \in \mathbb{F}_2^{2L \times n}$ parameterized by the bottom-two-row seed $s \in \mathbb{F}_2^{2L}$, \emph{truncating the search to low-weight seeds $\mathrm{wt}(s) \le 4$ is mathematically unsound}. A codeword triggered by a single bit at the top row $r=0$ fans downward into an \emph{inverted causal cone} whose bottom-two-row intersection can have weight~$5$ or~$6$ while its total weight across all rows remains strictly smaller than~$d_Z$. Exhaustive $100\%$ enumeration of all $2^k - 1$ nonzero codewords (up to $2^{26}-1 = 67\,108\,863$ words for $[78,26,12]$) establishes that strict $3\times 3$ stencils ($\Delta c \in \{-1,0,+1\}$) realize $[20,10,5]$, $[55,22,9]$, and $[78,26,12]$, whereas $\Delta c = \pm 2$ offsets create low-weight inverted cones collapsing $d_Z$ to~$8$ and~$10$.
+\end{remark}
+
+\subsection{Wafer-scale super-stabilizer detours and sliding-window commit folding}
+On a wafer-scale processor (\emph{Beryllium} architecture), a dead physical cat qubit $q_{\mathrm{dead}}$ cannot carry data:
+\begin{enumerate}
+  \item \emph{Naive incident-check dropping (\texttt{NC-W13-02a})}: discarding every row of $H$ incident to $q_{\mathrm{dead}}$ strips top-row column-weight-$1$ qubits of their sole parity check, collapsing minimum distance to $d_Z = 1$ (\texttt{wafer\_detour\_super\_stabilizer\_blocks\_weight1\_vs\_nc\_w13\_02a}).
+  \item \emph{XOR super-stabilizer Gauge fusion (\texttt{super\_stabilizer\_annihilates\_dead\_qubit})}: replacing the $m$ checks $r_0, \dots, r_{m-1}$ touching $q_{\mathrm{dead}}$ by the $m-1$ pairwise XOR sums $r_0 \oplus r_j$ ($1 \le j < m$) annihilates $q_{\mathrm{dead}}$ identically ($b \oplus b = 0$), preserves every valid codeword in $\ker H$ (\texttt{super\_stabilizer\_preserves\_all\_valid\_codewords}), and bounds check weight locally ($\le 6$ for two edge-sharing weight-$4$ checks).
+\end{enumerate}
+
+For continuous streaming syndrome decoding via sliding windows of depth $W = d$ committing $C = d/2$ rounds per shift~\cite{ferraz2026nvqlink}, folding the committed correction at $t = C-1$ into the next window's entry difference $\Delta\sigma'_C = \Delta\sigma_C \oplus H e_{C-1}$ cancels the boundary residual identically (\texttt{sliding\_window\_commit\_fold\_exact\_syndrome\_equiv}), while a two-tier architecture pairing an integer FPGA fast-path ($L_{\mathrm{fast}}$, escape rate $\rho_{\mathrm{esc}}$) with an \texttt{NVQLink Relay-BP + OSD-0} fallback ($L_{\mathrm{slow}}$) breaks the $B = 1\,000\,\mathrm{ns}$ cliff (\texttt{code3\_two\_tier\_fpga\_nvqlink\_breaks\_1us\_cliff}).
+
+\subsection{Concatenated CSS Elevator codes and 2D four-color interleaving against $2\times 2$ cosmic-ray bursts}
+When a cat qubit operates at finite bit-flip saturation lifetime ($T_X \sim 1\,\mathrm{h}$, $p_X^{\mathrm{sat}} \in [10^{-5}, 5\cdot 10^{-4}]$) or suffers spatially correlated $2\times 2$ quasiparticle/phonon bursts triggered by cosmic-ray impacts on the superconducting wafer~\cite{mcewen2022resolving}, an inner $d_X = 1$ phase-flip LDPC-Cat tile leaves residual logical bit-flips unprotected. Following Gouzien \emph{et al.}~\cite{gouzien2026elevator}, module \texttt{lean/CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean} ($22$~public theorems, \textbf{\texttt{0 Classical.choice}}) formalizes concatenated CSS Elevator--CA--LDPC-Cat codes across $n_{\mathrm{out}}$ inner tiles of size $n_{\mathrm{in}}$:
+\begin{theorem}[Concatenated Elevator CSS commutation and $2\times 2$ cosmic-ray burst immunity --- Tier~A, \texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}]
+\label{thm:elevator_burst_en}
+In module \texttt{ElevatorConcatAndCorrelatedBurstQEC.lean} (\texttt{0 sorry}, \texttt{0 Classical.choice}):
+\begin{enumerate}
+  \item \textbf{Exact concatenated CSS commutation and Pauli-frame feed-forward}: for arbitrary $n_{\mathrm{out}}, n_{\mathrm{in}} \in \mathbb{N}$, every block-local inner $X$-stabilizer $e_{b_0} \otimes h_{\mathrm{in}}$ commutes over $\mathbb{F}_2$ with every outer Elevator $Z$-stabilizer $h_{\mathrm{out}} \otimes \bar{Z}_b$ whenever $h_{\mathrm{in}} \cdot \bar{Z}_b \equiv 0 \pmod 2$ (\texttt{elevator\_per\_tile\_overlap\_zero}, \texttt{elevator\_css\_commutation\_exact}), yielding concatenated parameters $[60,10,(3,5)]$, $[165,22,(3,9)]$, and $[234,26,(3,12)]$ (\texttt{elevator\_table\_dimensions\_ca\_concat}). On outer $\mathrm{Rep}_3$, single-tile bit-flips have unique nonzero 2-bit syndromes and $100\%$ majority recovery (\texttt{rep3\_elevator\_single\_tile\_bitflip\_unique\_syndrome}, \texttt{rep3\_elevator\_majority\_corrects\_all\_single\_tile\_faults}). Folding any inner correction parity $\delta_{\mathrm{in}} \in \mathbb{F}_2$ into the classical Pauli frame cancels ghost outer flips ($(o \oplus \delta_{\mathrm{in}}) \oplus (f \oplus \delta_{\mathrm{in}}) = o \oplus f$, \texttt{inner\_pauli\_frame\_feedforward\_cancels\_ghost\_outer\_syndrome}), whereas omitting feed-forward (\texttt{NC-W15-01b}) inverts the outer bit (\texttt{nc\_w15\_01b\_omitted\_frame\_feedforward\_corrupts\_outer\_elevator}).
+  \item \textbf{2D four-color wafer bijection and stride-2 survival under every $2\times 2$ cosmic-ray burst}: under the 2D checkerboard coloring $\chi(r,c) = 2(r \bmod 2) + (c \bmod 2) \in \mathrm{Fin}\,4$ (\texttt{tileColor4}), every contiguous $2\times 2$ burst anchored at arbitrary wafer coordinates $(r_0,c_0) \in \mathbb{N}^2$ maps bijectively onto all four colors (\texttt{tileColor4\_injective\_on\_every\_2x2\_burst}, \texttt{interleaved\_2x2\_burst\_hits\_at\_most\_one\_per\_color}). Consequently, laying out outer $\mathrm{Rep}_3$ Elevator tiles at column stride~$2$ separates distinct tiles horizontally by $\ge 2$ (\texttt{strided\_two\_outer\_tiles\_disjoint}) so \emph{every} $2\times 2$ burst corrupts at most one tile and is restored identically, whereas naive adjacent placement (\texttt{NC-W15-01a}) corrupts tiles~$0$ and~$1$ simultaneously:
+\begin{lstlisting}
+theorem strided_rep3_elevator_survives_every_2x2_burst
+    (l : Bool) (r0 c0 tileRow tileBaseCol : Nat) :
+    let post := fun (t : Fin 3) =>
+      if stridedOuterTileHitBy2x2 r0 c0 tileRow tileBaseCol t then !l else l
+    maj3Bool (post 0) (post 1) (post 2) = l
+theorem nc_w15_01a_naive_adjacent_layout_fails_2x2_burst
+    (l : Bool) (tileRow tileBaseCol : Nat) :
+    let post := fun (t : Fin 3) =>
+      if naiveAdjacentOuterTileHitBy2x2 tileRow tileBaseCol tileRow tileBaseCol t then !l else l
+    maj3Bool (post 0) (post 1) (post 2) = !l
+\end{lstlisting}
+  \item \textbf{Quadratic saturation suppression and sub-microsecond 0-DSP budget}: in integer probability scale~$Q$, whenever $0 < e$ and $3e < Q$, outer $\mathrm{Rep}_3$ Elevator strictly beats the unconcatenated $d_X=1$ floor ($3 e^2 Q < e Q^2$, \texttt{quadratic\_elevator\_suppression\_beats\_linear\_floor}; $> 666\times$ per-qubit gain at $e/Q = 5\cdot 10^{-4}$, \texttt{elevator\_666x\_gain\_at\_realistic\_helium\_saturation}; inverted above threshold $p = 3/5$, \texttt{nc\_w15\_02\_above\_threshold\_elevator\_inverts}), while adding 1-cycle 0-DSP outer XOR/majority ($11.5\,\mathrm{ns}$) to the $189.9\,\mathrm{ns}$ inner two-tier stream totals $201.4\,\mathrm{ns} < 250\,\mathrm{ns} \ll 1\,000\,\mathrm{ns}$ (\texttt{elevator\_outer\_xor\_zero\_dsp\_sub\_microsecond\_budget}).
+\end{enumerate}
+\end{theorem}
+
+% =============================================================================
+\section{Theory of Orthogonal Null-Space Learning inside $\ker(V_0)$ and Length Deconfounding (\texttt{QC3})}
+\label{sec:ker_v0}
+% =============================================================================
+
+To improve the domain specialist \texttt{JEPA-QuantumLM} in a closed oracle-verified loop without degrading the frozen general-purpose base weights $W_0$ (\texttt{Qwen2.5-Coder-7B-Instruct}), every LoRA update $\Delta W = B A$ in the upper transformer blocks (\texttt{mid\_top12}) is algebraically projected onto the orthogonal complement of the protected prose subspace $V_0 \in \mathbb{R}^{r_0 \times d_{\mathrm{in}}}$ ($V_0 V_0^\top = I_{r_0}$):
+\begin{equation}
+  P_0 \;=\; I_{d_{\mathrm{in}}} - V_0^\top V_0, \qquad A_{\mathrm{proj}} \;=\; A\,P_0 \implies \Delta W\,V_0^\top \;=\; B A (I - V_0^\top V_0) V_0^\top \;=\; 0.
+  \label{eq:ker_v0_proj}
+\end{equation}
+Every hidden state $x \in \mathrm{Im}(V_0^\top)$ experiences identically zero linear drift ($\Delta W\,x = 0$), enforcing zero catastrophic forgetting on the protected subspace ($\|B A_{\mathrm{proj}} V_0^\top\|_F \le 10^{-16}$ in IEEE-754 floating point).
+
+Furthermore, dual-path exact ROC analysis (Mann--Whitney $U$ cross-checked at zero discrepancy against trapezoidal ROC integration) uncovers a pervasive evaluation pitfall in oracle-filtered code datasets (\emph{Lesson \texttt{LL-21}}):
+\begin{proposition}[Length-deconfounding condition for two-turn oracle training pairs]
+Let $\{(c_i^-, c_i^+)\}_{i=1}^M$ be a corpus of pairs \emph{(Turn-1 oracle-rejected hard negative, Turn-2 oracle-accepted repair)}. If rejected candidates are truncated stubs ($|c_i^-| \ll |c_i^+|$), the trivial scalar $s(c) = \mathrm{len}(c)$ achieves $\mathrm{AUROC}(s) \to 1$, allowing a surface classifier to bypass quantum semantics entirely. For any improvement $\mathrm{AUROC} > 0.50$ to reflect genuine physical or formal program structure (\emph{Wire-DAG} topology, symplectic commutation, or Lean~4 kernel typing), the sealed corpus must satisfy the deconfounding invariant:
+\begin{equation}
+  \bigl|\mathrm{AUROC}(\mathrm{len}_{\mathrm{char}}) - 0.50\bigr| \;\le\; 0.08 \quad\text{and}\quad
+  \bigl|\mathrm{AUROC}(\mathrm{len}_{\mathrm{line}}) - 0.50\bigr| \;\le\; 0.08,
+  \label{eq:deconfound}
+\end{equation}
+paired with within-task ranking $\mathrm{AUROC}_{\mathrm{group}} = \frac{1}{M}\sum_{i=1}^M \mathbf{1}_{\{f(c_i^+) > f(c_i^-)\}}$ invariant under arbitrary qubit-index permutations $\pi \in \mathfrak{S}_n$.
+\end{proposition}
+
+% =============================================================================
+\section{Conclusion and Scope of the Formal Foundations}
+% =============================================================================
+
+By uniting inside a single standalone \texttt{Mathlib}-free formal kernel ($16$~modules, $8\,943$~lines, $431$~audited public theorems in \texttt{Lean~4.34.1}, \texttt{0 sorry}, $659$~locked declarations, and $7$~purely constructive modules totaling $181$~theorems without \texttt{Classical.choice}) the geometry of universally optimal lattices ($A_2, E_8, \Lambda_{24}$), bosonic symplectic scale frustration, biased symplectic Pauli algebra, verifiable $\mathbb{Z}_8$ \texttt{Kickmix}/\texttt{DelayedMBU} compilation, biased magic-state distillation ($[[15,1,3]]$ and 2D \emph{Unfolded} \texttt{53q}), 2D cellular-automaton LDPC-Cat and concatenated CSS Elevator codes with wafer detours and $2\times 2$ cosmic-ray burst immunity, and bit-exact 0-DSP Verilog RTL equivalence of \texttt{Astrolabe-QEC} $E_8$, this monograph establishes an unbroken mathematical chain from sphere-packing theory to sub-microsecond cryogenic control electronics. The companion experimental monograph subjects all seven pillars to dual-vendor FPGA syntheses, Alice~\&~Bob physical SDK emulations (\texttt{Felis}, \texttt{Dynamiqs}, \texttt{ETH25}), $1\,008$-round continuous streams, $100$~oracle-verified two-turn triples, and exhaustive negative controls.
+
+\begin{thebibliography}{99}
+\bibitem{mirrahimi2014} M.~Mirrahimi \emph{et al.}, ``Dynamically protected cat-qubits: a new paradigm for universal quantum computation'', \emph{New J. Phys.} \textbf{16}, 045014 (2014).
+\bibitem{lescanne2020} R.~Lescanne \emph{et al.}, ``Exponential suppression of bit-flips in a qubit encoded in an oscillator'', \emph{Nature Physics} \textbf{16}, 509--513 (2020).
+\bibitem{regent2023} F.-M.~Le~R\'egent \emph{et al.}, ``High-performance repetition cat code using fast noisy operations'', \emph{Quantum} \textbf{7}, 1198 (2023).
+\bibitem{berdou2023hundred} C.~Berdou \emph{et al.}, ``One hundred second bit-flip time in a two-photon dissipative oscillator'', \emph{PRX Quantum} \textbf{4}, 020350 (2023).
+\bibitem{marquet2024autoparametric} A.~Marquet \emph{et al.}, ``Autoparametric resonance extending the bit-flip time of a cat qubit up to 0.3 s'', \emph{Phys. Rev. X} \textbf{14}, 021019 (2024).
+\bibitem{ruiz2024ldpccat} D.~Ruiz, J.~Guillaud, A.~Leverrier, M.~Mirrahimi, and C.~Vuillot, ``LDPC-cat codes for low-overhead quantum computing in 2D'', \emph{Nature Communications} / arXiv:2401.09541 (2024--2025).
+\bibitem{ruiz2025unfolded} D.~Ruiz, R.~La~Rose \emph{et al.}, ``Unfolded distillation: magic state distillation on 2D cat qubits with 53 qubits'', arXiv:2507.12511 (2025).
+\bibitem{gouzien2026elevator} \'E.~Gouzien \emph{et al.}, ``Elevator codes for cat qubits with finite bit-flip lifetime'', arXiv:2601.10786 (2026).
+\bibitem{gouzien2026elliptic} \'E.~Gouzien \emph{et al.}, ``Computing 256-bit elliptic curve logarithm in 1 hour and 2048-bit RSA in 3 days with cat qubits (\texttt{schar-code})'', arXiv:2610.37839v2 (2026).
+\bibitem{illo2026femoco} \'E.~Gouzien \emph{et al.}, ``Ground-state energy estimation compiled on cat qubits: 6,808 qubits for FeMoco-54 in 23.6 hours'', arXiv:2610.37840v2 (2026).
+\bibitem{ferraz2026nvqlink} O.~Ferraz \emph{et al.}, ``Real-time sub-microsecond decoding of LDPC-cat codes on OPX1000 and NVQLink'', Alice \& Bob Technical Seminar, Dec. 12, 2026.
+\bibitem{mcewen2022resolving} M.~McEwen \emph{et al.}, ``Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits'', \emph{Nature Physics} \textbf{18}, 107--111 (2022).
+\bibitem{gidney2018halving} C.~Gidney, ``Halving the cost of quantum addition'', \emph{Quantum} \textbf{2}, 74 (2018), arXiv:1709.06648.
+\bibitem{gidney2026kickmix} Google Quantum AI, ``Verifiable Quantum Circuit Compilation (\texttt{kickmix} Kaggle Benchmark)'', arXiv:2610.23832 (2026).
+\bibitem{low2018selectswap} G.~H.~Low, V.~Kliuchnikov, and L.~Schaeffer, ``Trading $T$-gates for dirty qubits in state preparation and unitary synthesis (\texttt{SelectSwap})'', arXiv:1812.00954 (2018).
+\bibitem{bravyi2005universal} S.~Bravyi and A.~Kitaev, ``Universal quantum computation with ideal Clifford gates and noisy ancillas'', \emph{Phys. Rev. A} \textbf{71}, 022316 (2005).
+\bibitem{terhal2015qec} B.~M.~Terhal, ``Quantum error correction for quantum memories'', \emph{Rev. Mod. Phys.} \textbf{87}, 307 (2015).
+\bibitem{cohn2007universally} H.~Cohn and A.~Kumar, ``Universally optimal distribution of points on spheres'', \emph{J. Amer. Math. Soc.} \textbf{20}, 99--148 (2007).
+\bibitem{viazovska2017e8} M.~S.~Viazovska, ``The sphere packing problem in dimension 8'', \emph{Annals of Mathematics} \textbf{185}(3), 991--1015 (2017).
+\bibitem{ckmrv2022universal} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, ``Universal optimality of the $E_8$ and Leech lattices and interpolation formulas'', \emph{Annals of Mathematics} \textbf{196}(3), 983--1082 (2022).
+\bibitem{conway1982fast} J.~H.~Conway and N.~J.~A.~Sloane, ``Fast quantizing and decoding algorithms for lattice quantizers and codes'', \emph{IEEE Trans. Inform. Theory} \textbf{28}(2), 227--232 (1982).
+\bibitem{conway1999splag} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer (1999).
+\bibitem{poor2006berge} C.~Poor and D.~S.~Yuen, ``The Berg\'e--Martinet constant and symplectic lattices in dimension 6'', \emph{Bull. London Math. Soc.} \textbf{38}(6), 913--924 (2006).
+\bibitem{gkp2001} D.~Gottesman, A.~Kitaev, and J.~Preskill, ``Encoding a qubit in an oscillator'', \emph{Phys. Rev. A} \textbf{64}, 012310 (2001).
+\bibitem{calderbank1996css} A.~R.~Calderbank and P.~W.~Shor, ``Good quantum error-correcting codes exist'', \emph{Phys. Rev. A} \textbf{54}, 1098 (1996).
+\bibitem{steane1996error} A.~M.~Steane, ``Error correcting codes in quantum theory'', \emph{Phys. Rev. Lett.} \textbf{77}, 793 (1996).
+\bibitem{crowell1996he4} P.~A.~Crowell and J.~D.~Reppy; H.~Godfrin \emph{et al.}, ``Superfluidity and quantum phase transitions in two-dimensional $^4\mathrm{He}$ films adsorbed on graphite'', \emph{Phys. Rev. B} \textbf{53}, 2701 (1996) \& Institut N\'eel (2026).
+\bibitem{kosterlitz1973} J.~M.~Kosterlitz and D.~J.~Thouless, ``Ordering, metastability and phase transitions in two-dimensional systems'', \emph{J. Phys. C} \textbf{6}, 1181--1203 (1973).
+\bibitem{roffe2020bposd} J.~Roffe, D.~R.~White, S.~Burton, and E.~Campbell, ``Decoding across the quantum low-density parity-check code landscape (\texttt{BP+OSD})'', \emph{Phys. Rev. Research} \textbf{2}, 043423 (2020), arXiv:2005.07016.
+\bibitem{smolin2012efficient} J.~A.~Smolin, J.~M.~Gambetta, and G.~Smith, ``Efficient method for computing the maximum-likelihood quantum state from measurements with additive Gaussian noise'', \emph{Phys. Rev. Lett.} \textbf{108}, 070502 (2012).
+\end{thebibliography}
+
+\end{document}

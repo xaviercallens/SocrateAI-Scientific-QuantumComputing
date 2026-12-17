@@ -375,7 +375,7 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w13_shard)
 
-    # 22. QC-W14 (`v2.0.0`) Foundational & Experimental LaTeX/PDF Monographs, 8 Publication Figures & Offline H-PUB Suite
+    # 22. QC-W14/W15 (`v2.1.0`) Bilingual FR+EN Foundational & Experimental Monographs, 19 Publication Figures & Offline H-PUB Suite
     r_w14_papers = _run_check(
         "python_monographs_v2_pytest",
         [sys.executable, "-m", "pytest", "-q", "test_foundational_and_experimental_papers.py"],
@@ -383,6 +383,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
         timeout_s=120.0,
     )
     receipts.append(r_w14_papers)
+
+    # 23. QC-W15 (`Q2-26`, `Q4-19`) Concatenated CSS Elevator-CA-LDPC-Cat ([60,10,(3,5)] & [234,26,(3,12)]) & 2x2 Cosmic-Ray Wafer Burst Suite
+    r_w15_elev = _run_check(
+        "python_wave15_elevator_cosmic_burst_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave15_elevator_cosmic_burst.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=120.0,
+    )
+    receipts.append(r_w15_elev)
+
+    # 24. QC-W15 (`Q3-14`) 7th Sealed Hybrid 2-Turn Shard Reaching 100 Oracle-Verified Triples Suite
+    r_w15_shard = _run_check(
+        "python_wave15_shard_100triples_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave15_shard_100triples.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w15_shard)
 
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)

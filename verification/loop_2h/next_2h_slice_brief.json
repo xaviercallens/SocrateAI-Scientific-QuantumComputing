@@ -17,7 +17,9 @@
     "QC-LEAN-W11A",
     "QC-LEAN-W11B",
     "QC-W12-RTL-DISTILL-LEAN-ORACLE",
-    "QC-W13-COMPLEX-E2E"
+    "QC-W13-COMPLEX-E2E",
+    "QC-W14-MONOGRAPHS-V2",
+    "QC-W15-ELEVATOR-BURST-BILINGUAL-V21"
   ],
   "next_local_slice": null,
   "protocol": [

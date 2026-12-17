@@ -1,0 +1,42 @@
+{
+  "cpu_only_enforced": true,
+  "experiment_id": "QC-W15-ELEVATOR-BURST-BILINGUAL-V21",
+  "gpu_hours_used": 0.0,
+  "leakage_audit": {
+    "length_deconfounding_audit": {
+      "auroc_char_length": 0.461806,
+      "auroc_line_count": 0.454861,
+      "auroc_token_count": 0.454861,
+      "length_deconfounded": true,
+      "max_allowed_deviation_from_0_50": 0.08
+    },
+    "max_similarity_internal": 0.5994,
+    "max_similarity_overall": 0.5994,
+    "max_similarity_vs_6_prior_shards": 0.369,
+    "max_similarity_vs_amendment_q1_all": 0.3654,
+    "max_similarity_vs_historical_test": 0.2845,
+    "max_similarity_vs_ood_w5": 0.3407,
+    "max_similarity_vs_q1_val_and_test_ext": 0.3654
+  },
+  "lean4_classical_choice_count": 0,
+  "lean4_constructive_tasks_count": 6,
+  "milestone": "Q3-14",
+  "preserves_all_6_prior_shards_untouched": true,
+  "preserves_amendment_q1_and_ood_w5_untouched": true,
+  "python_tasks_count": 6,
+  "sealed_records_count": 12,
+  "shard_file": "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
+  "shard_sha256": "820e79c9b3a53f9ad6e77be7bc496147b325acf944cb892e13c42de0091d8511",
+  "tasks_evaluated": 12,
+  "turn1_diagnostic_category_counts": {
+    "assertion_or_runtime_failure": 6,
+    "classical_choice_leak": 2,
+    "decide_false_proposition": 1,
+    "omega_or_arith_fail": 2,
+    "type_mismatch_or_syntax": 1
+  },
+  "turn1_rejections": 12,
+  "turn2_repairs": 12,
+  "view_a_prime_verified": 12,
+  "wave": "wave15_elevator_burst_and_cat_ft"
+}

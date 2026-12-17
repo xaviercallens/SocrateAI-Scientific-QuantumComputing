@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{definition}
+\newtheorem{protocol}{Experimental Protocol}[section]
+\newtheorem{finding}{Audit Finding}[section]
+
+\title{\textbf{End-to-End Experimental, Hardware, and Computational Validation of the \texttt{SocrateAI-Scientific-QuantumComputing} Program (Waves~1--15)}\\[0.45em]
+\large Dual-Vendor \texttt{0-DSP} Sub-$50\,\mathrm{ns}$ FPGA Synthesis, \texttt{OPX1000/NVQLink} \texttt{[78,26,12]} \& Elevator \texttt{[234,26,(3,12)]} Streams,\\
+Alice~\&~Bob Bosonic Benchmarks (\texttt{Felis~9/9}, \texttt{Dynamiqs}, \texttt{ETH25} Tomography),\\
+Kaggle \texttt{Kickmix} \& \emph{Unfolded} \texttt{53q} Co-Design, and $100$-Triple \texttt{JEPA-QuantumLM} $\ker(V_0)$ Loop}
+
+\author{\textbf{Xavier Callens}\\
+SocrateAI Lab (Non-Profit Scientific Association, Loi 1901), France\\
+\texttt{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}
+
+\date{December 17, 2026 \quad$\cdot$\quad Version~2.1.0 (Companion Experimental Validation Monograph $\cdot$ Gate \texttt{H-PUB} Locked)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+This companion experimental monograph presents the full set of protocols, hardware syntheses, interval-arithmetic certificates, physical SDK benchmarks, negative controls, and independent verification audits (\texttt{T1-Verifier}) executed across Waves~1 through~15 of the \emph{SocrateAI-Scientific-QuantumComputing} program, backed by the $431$~Lean~4.34.1 theorems of the foundational monograph. Every campaign is pre-registered prior to implementation (\texttt{prereg/QC*.json}), executed with fixed seeds and cryptographic SHA-256 receipts, and independently cross-checked via a second algorithmic path.
+
+Our experimental and computational results span six core campaigns:
+(1)~\textbf{Multiplierless \texttt{Astrolabe-QEC} $E_8$ hardware lowering}: median CPU latency of $95.81\,\mathrm{ns}$ in \texttt{\#![no\_std]} Rust (\texttt{0}~floats, \texttt{0}~multiplications), open-source place-and-route synthesis on \textbf{Lattice ECP5} at \textbf{$45.79\,\mathrm{ns}$} in $2$~clock cycles ($F_{\max}=43.68\,\mathrm{MHz}$, \texttt{0~MULT18X18D}, $4\,775$~\texttt{LUT4}, $2\,247/2\,247$ bit-exact RTL vectors), and gate-level synthesis on \textbf{Xilinx Artix-7} and \textbf{UltraScale+} (\textbf{\texttt{0~DSP48E1 / 0~DSP48E2}} with \texttt{dsp\_suppression\_flag\_used = false}, $3\,248$~\texttt{LUT}s, $747/747$ exact post-synthesis vectors), cutting single-slice glitch readout error by \textbf{$652\times$} ($0.05\%$ vs $32.60\%$) and detecting mid-readout phase jumps at $F_1 = 0.9977$ ($0.0531$ under temporal permutation);
+(2)~\textbf{Real-time 2D LDPC-Cat, \emph{Beryllium} wafer detours, and concatenated CSS Elevator $2\times 2$ cosmic-ray burst immunity}: on \texttt{Felis EMU:40Q:PHYSICAL\_CATS}, dyadic shift-only \texttt{Astrolabe-Cat-LLR} lowers $H_8\times\mathrm{Rep}_5$ ($[40,4,d_Z=20]$) block logical error rate from $14.53\%$ to \textbf{$2.23\%$}; on pointed $3\times 3$ cellular-automaton codes exhaustively checked across $100\%$ of $2^k-1$ nonzero codewords ($[20,10,5]$, $[55,22,9]$, and $[78,26,12]$ across $67\,108\,863$~words), a continuous $1\,008$-round stream at $p=1.5\times 10^{-3}$ breaks the $1\,\mu\mathrm{s}$ cliff from $1.0790\,\mu\mathrm{s}/\mathrm{cycle}$ (single-tier, $63.63\,\mu\mathrm{s}$ Terhal backlog) down to \textbf{$0.1899\,\mu\mathrm{s}/\mathrm{cycle}$} in two-tier (\texttt{FPGA 95.24\% + NVQLink Relay-BP/OSD-0}, \textbf{$0.0\,\mu\mathrm{s}$} backlog), XOR super-stabilizers around dead qubits $(31,57)$ preserve $[76,26,10]$ at \textbf{$0/2\,500$} block errors vs $9.04\%$ naive dropping, and concatenated $\mathrm{Rep}_3$ Elevator $[234,26,(3,12)]$ ($0/8\,112$ anticommuting pairs, uniform fractal weight $w_Z=15$) achieves \textbf{$222.76\times$} lane suppression at $p_X^{\mathrm{sat}}=10^{-4}$ (\textbf{$0/200$} failures across $100\%$ of $2\times 2$ cosmic-ray bursts under stride-$2$ interleaving vs $93.68\%$ naive adjacent placement, at \textbf{$0.2014\,\mu\mathrm{s}/\mathrm{cycle}$});
+(3)~\textbf{Planar $A_2$ analog physics and the 24-Niemeier arithmetic bridge}: 256-bit Arb defect relaxation on $A_2$, dual Anderson bracketing $E_{\mathrm{low}}=-7.0 \le E_{\mathrm{gs}}=-7.0 \le E_{\mathrm{high}}=-5.3164$, a Qiskit~2.x VQE floor callback ($3.51\times$ faster and $4.35\times$ tighter than 2-RDM LP at $36$~qubits), and Bohr--Rouch\'e / Krawczyk zero certification across all $24$~Niemeier lattices ($\sigma^*_{\mathrm{Leech}} = 13.41106971 \pm 10^{-19}$, Arb/\texttt{mpmath} discrepancy $4.16\times 10^{-54}$);
+(4)~\textbf{\emph{Dual-Scale Minimax} resource estimation and \texttt{DiSLOU} non-normal dynamics}: $0.00\%$ ($12/13$) and $0.09\%$ ($13/13$) reproduction of Alice~\&~Bob's 2026 resource estimates (\texttt{RSA-2048}, \texttt{secp256k1}, \texttt{FeMoco-54}), static Qualtran DAG verification of \texttt{schar-code} and \texttt{FeMoco-54}, ordered Schur exceptional-point stabilization ($\kappa(V)=1.72\times 10^{16}$, relative error $97.3\% \to 7.15\times 10^{-16}$), and \texttt{Quantics-MPS + Krylov-Schur} compression to $18.6\%$ memory ($|\alpha|^2=20, d=128$, $L^2$ error $9.02\times 10^{-12}$);
+(5)~\textbf{Alice~\&~Bob SDK campaign (\texttt{Felis~9/9}), Kaggle \texttt{Kickmix}, and \texttt{ETH25} Wigner tomography}: $9/9$ official \texttt{Felis} sample notebooks across $7$~emulators, Toffoli reductions of \textbf{$50.0\%$}, \textbf{$74.44\%$}, and \textbf{$73.81\%$} across the three Google Quantum AI Kaggle \texttt{Kickmix} archetypes (\textbf{$873.06\times$} distillation volume compression via 2D \emph{Unfolded} \texttt{53q}, plus $97.0\%$ Fiat--Shamir 128-shot evasion on a rare carry defect), and \texttt{ETH25} Wigner tomography reaching Uhlmann fidelity \textbf{$0.9468$--$0.9710$} under \textbf{$50\%$ missing noisy pixels} ($+0.7137$ via affine IQ calibration);
+(6)~\textbf{Closed-loop \texttt{JEPA-QuantumLM} inside $\ker(V_0)$}: $7$~sealed leakage-free shards (\texttt{difflib} $< 0.85$) reaching \textbf{$100$~oracle-verified two-turn triples} (Python + constructive Lean~4.34.1), exposure and elimination of raw length shortcuts (\texttt{LL-21}: raw $\mathrm{AUROC}$ $0.9961 \to 0.5020$ deconfounded), strict orthogonality $\|B A V_0^\top\|_F \le 2.82\times 10^{-17} < 10^{-5}$ (blind within-task $\mathrm{AUROC} = 0.6563$, validation $0.7969$, $100$-triple Lean~4 $\mathrm{AUROC} = 0.7324$), and a 3-card single-command demonstrator completing in \textbf{$57.12\,\mathrm{s} < 60\,\mathrm{s}$}.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Experimental Protocol, Dual-Path Reproducibility, and Negative Controls}
+% =============================================================================
+
+\subsection{Dual-path verification architecture and computational hygiene}
+Every experimental campaign reported herein adheres to four operational constraints codified in \texttt{AGENTS.md}:
+\begin{enumerate}
+  \item \textbf{Sealed pre-registration prior to code}: each wave commits and git-tags its quantitative hypotheses, acceptance thresholds, and kill criteria in \texttt{prereg/QC*.json} (from \texttt{QC1-P2.json} and \texttt{QC2-P1.json} through \texttt{QC-W15-ELEVATOR-BURST-BILINGUAL-V21.json}). No published JSON receipt or sealed shard is ever retroactively rewritten.
+  \item \textbf{Independent dual-path verification (\emph{Producer $\neq$ Verifier})}: every Rust, Julia, Verilog, or Python solver is replayed via a distinct second algorithmic path during independent \texttt{T1-Verifier} auditing (e.g., \texttt{Dynamiqs~0.3.7} and \texttt{QuTiP~5.3.1} cross-checked against $6\,400\times 6\,400$ sparse matrix exponentiation \texttt{scipy.sparse.linalg.expm\_multiply}; 256-bit \texttt{python-flint} Arb cross-checked against 100-digit \texttt{mpmath}; Verilog-2005 RTL cross-checked via post-synthesis gate-level simulation against Lean~4.34.1 and \texttt{\#![no\_std]} Rust; exact rational polynomials cross-checked against Monte Carlo bit-flip sampling).
+  \item \textbf{Unfiltered publication of negative controls and partial refutations}: every benchmark embeds structural negative controls engineered to fail closed whenever the physical, algebraic, or temporal invariant is broken (temporal slice permutation, zero van der Waals coupling $C_6=0$, shuffled Tanner graphs, omitted $\mathrm{CZ}$ or boundary commit-folding, underestimated interval margin $\varepsilon/10$, unconstrained non-PSD tomography, naive adjacent outer tile layout, or omitted inner-to-outer Pauli-frame feed-forward). Whenever a secondary hypothesis falls short or reveals an unexpected amplification factor (such as global vs within-task generalization in \texttt{QC3-W7} or $w_Z=15$ fractal weight amplification in \texttt{W15}), the finding is logged transparently in \texttt{LL.md}.
+  \item \textbf{Deterministic CPU execution and mandatory VM auto-stop guard}: all $24/24$ continuous verification suites run deterministically on CPU (\texttt{CUDA\_VISIBLE\_DEVICES=""}, \texttt{OPENBLAS\_NUM\_THREADS=1}) wrapped in \texttt{scripts/vm\_autostop\_guard.sh} (\texttt{EXIT/INT/TERM} trap sealing a SHA-256 receipt and powering off ephemeral cloud CPU/GPU VMs upon batch completion).
+\end{enumerate}
+
+\begin{table}[t!]
+  \centering
+  \caption{Synoptic overview of experimental, hardware, and computational campaigns across Waves~1--15 (\texttt{SocrateAI-Scientific-QuantumComputing}). All cited artifacts are sealed and locally reproducible in the repository.}
+  \label{tab:overview_waves_en}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllr@{}}
+    \toprule
+    \textbf{Wave / ID} & \textbf{Domain \& Experimental Benchmark} & \textbf{Engine / Target} & \textbf{Key Negative Control} & \textbf{Verdict / Tier} \\
+    \midrule
+    W1--W2 $\cdot$ \texttt{QC1-P2..P4} & Riesz-6 Rydberg, Arb envelope \& VQE callback & Rust + 256b Arb + Qiskit & Diabatic ramp / incommens. & PASS (B / N) \\
+    W1 $\cdot$ \texttt{QC2-P1/P2} & \texttt{schar-code}/\texttt{FeMoco} DAG audit \& Cat Minimax & Python AST + Rust & Non-$Z$ target / fragile opt. & PASS (A / N) \\
+    W2 $\cdot$ \texttt{QC2-P3/P4} & \texttt{DiSLOU} Schur/Krawczyk \& 6D GKP obstruction & Julia 1.11 + 256b Arb & Unordered Schur / $A_2,E_8$ $\Phi=0$ & PASS (B / N) \\
+    W3--W4 $\cdot$ \texttt{QC4-P1/P2} & \texttt{Astrolabe-QEC} $E_8$, \texttt{no\_std} Rust \& ECP5 FPGA & Yosys + nextpnr + QuTiP & Slice perm. / parity fault & PASS (A/B/X) \\
+    W5 $\cdot$ \texttt{QC4-P3} & Xilinx Artix-7 0-DSP, \texttt{Felis 40Q} \& GUDHI $A_2$ & Yosys xc7 + Felis + GUDHI & Corrupted LUT INIT / $C_6=0$ & PASS (B / X) \\
+    W5 $\cdot$ \texttt{QC-Bridge-1} & 24 Niemeier, Leech $\sigma^*$ \& interval pruning & 256b Arb + 100d \texttt{mpmath} & $\varepsilon/10$ margin ($1\,075$ false rej.) & PASS (A / B) \\
+    W6--W7 $\cdot$ \texttt{QC4-P4 / QC3} & 2D $H_8\times\mathrm{Rep}_5$ BP \& Wire-DAG \texttt{AUROC} & Felis 40Q + $\ker(V_0)$ CPU & Shuffled Tanner / $V_0$ leak & PASS (B / N) \\
+    W7 $\cdot$ \texttt{QC2-P5 / QC1-P6} & \texttt{Quantics-MPS} $|\alpha|^2\ge 20$ \& Arb $A_2$ vacancies & TT-SVD + Arb LDL$^\top$ & Rank-1 cut $\chi=1$ / dipole glide & PASS (B / N) \\
+    W8--W10 $\cdot$ \texttt{QC2-P6..P8} & \texttt{Felis 9/9}, \texttt{Boson~4} $Z^n$, Devoxx \& 75D 2-mode cat & Felis + Dynamiqs + Qrisp & \texttt{opt=2} $Z^{2k}$ fold / pump drift & PASS (B / X) \\
+    W11--W12 $\cdot$ \texttt{W11A..W12} & $279$~Lean~4 thms, Lean oracle \& 76-triple T4 suite & Lean 4.34.1 + PyTorch & $7$ counterfactual mutations & PASS (A / N) \\
+    W13 $\cdot$ \texttt{Q2-24 / Q4-17} & Kaggle \texttt{Kickmix}, Unfolded \texttt{53q} \& \texttt{NVQLink} stream & 64b SIMD + Relay-BP/OSD & Missing $\mathrm{CZ}$ / carry $4095$ / drop & PASS (A/B/X) \\
+    W13 $\cdot$ \texttt{Q2-25 / Q3-13} & \texttt{ETH25} OOF Wigner tomography \& 60s Demo & Dynamiqs + FISTA + Lean & No-PSD $\lambda_{\min}<0$ / uncal. IQ & PASS (A/B/X) \\
+    W15 $\cdot$ \texttt{Q2-26..Q4-20} & Elevator \texttt{[234,26,(3,12)]}, $2\times 2$ bursts \& $100$~triples & Python + Lean 4.34.1 & Adjacent $93.7\%$ / no feed-fwd & PASS (A/B/X) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Dual-Vendor \texttt{0-DSP} FPGA Hardware Synthesis and 8-Slice Temporal Homodyne Benchmark (\texttt{QC4-P1..P3})}
+% =============================================================================
+
+\subsection{Bit-exact lowering from Lean~4 $\to$ \texttt{\#![no\_std]} Rust $\to$ Verilog-2005 RTL (Lattice ECP5 \& Xilinx 7-Series)}
+The multiplierless integer \texttt{Astrolabe-QEC} $E_8$ decoder (fixed-point scale $S=4$, constant five-square lookup table $\{0,1,4,9,16\}$) was lowered across three hardware/low-level targets and verified at zero discrepancy against the Lean~4.34.1 specification (\texttt{AstrolabeQEC\_Temporal8\_E8.lean} and \texttt{AstrolabeFpgaPipelineEquiv.lean}, Table~\ref{tab:fpga_dual_en}):
+\begin{itemize}
+  \item \textbf{Embedded \texttt{astrolabe\_qec\_nostd} crate} (\texttt{\#![no\_std]}, \texttt{0}~floating-point instructions, \texttt{0}~multiplications in the decoder): across $200\,000$ \texttt{--release} iterations (\texttt{latency\_receipt.json}), median CPU latency is \textbf{$95.81\,\mathrm{ns}$} ($102.28\,\mathrm{ns}$ mean, $205.05\,\mathrm{ns}$ p99; $99.43\,\mathrm{ns}$ on independent verifier replay), more than $10\times$ below the $1\,000\,\mathrm{ns}$ real-time budget.
+  \item \textbf{Full open-source place-and-route on Lattice ECP5 (\texttt{LFE5U-25F-8BG381C})}: synthesized with \texttt{Yosys~0.33} and placed-and-routed with \texttt{nextpnr-ecp5~0.6} (seed \texttt{20261215}, \texttt{fpga\_synthesis\_report.json}), \texttt{astrolabe\_e8\_decoder.v} (SHA-256: \texttt{e9c588db...}) uses \textbf{\texttt{0} \texttt{MULT18X18D} DSP blocks}, $4\,775$~\texttt{LUT4} cells, $1\,768$~\texttt{CCU2C} carry primitives, and $462$~\texttt{TRELLIS\_FF} registers. Clocked at $F_{\max} = 43.68\,\mathrm{MHz}$ ($T_{\min} = 22.894\,\mathrm{ns}$), the 2-cycle pipeline achieves a deterministic routed latency of \textbf{$45.788\,\mathrm{ns}$} (\textbf{$21.84\times$} below $1\,\mu\mathrm{s}$) at $1$~8D vector/clock throughput. Cycle-accurate \texttt{iverilog} simulation passes $2\,247/2\,247$ test vectors ($0$~divergences; parity-fault injection \texttt{NC-QC4-05} is killed at $100\%$).
+  \item \textbf{Vendor independence on Xilinx 7-Series Artix-7 (\texttt{xc7}) and UltraScale+ (\texttt{xcup})}: to verify that zero DSP inference owes nothing to synthesis suppression flags (\texttt{dsp\_suppression\_flag\_used = false}), \texttt{synth\_xilinx} (\texttt{xilinx\_xc7\_synthesis\_report.json}) maps to \textbf{\texttt{0~DSP48E1}} on Artix-7 and \textbf{\texttt{0~DSP48E2}} on UltraScale+, requiring only $3\,248$~\texttt{LUT}s ($30$~\texttt{LUT1}, $910$~\texttt{LUT2}, $1\,280$~\texttt{LUT3}, $96$~\texttt{LUT4}, $335$~\texttt{LUT5}, $597$~\texttt{LUT6}), $673$~\texttt{CARRY4}, $462$~\texttt{FDRE}, and \texttt{0~BRAM}. Post-synthesis gate-level simulation over \texttt{cells\_sim.v} confirms $747/747$ cycle-exact outputs (corrupted \texttt{INIT} mask control \texttt{NC-QC4-09}: killed).
+\end{itemize}
+
+\begin{table}[t!]
+  \centering
+  \caption{Hardware and low-level implementations of \texttt{Astrolabe-QEC} $E_8$ (Lean~4.34.1 formal specification: $66$~theorems across \texttt{AstrolabeQEC\_Temporal8\_E8.lean} and \texttt{AstrolabeFpgaPipelineEquiv.lean}).}
+  \label{tab:fpga_dual_en}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Execution Target} & \textbf{DSP Blocks} & \textbf{Float Units} & \textbf{Logic / Carry Cells} & \textbf{Flip-Flops} & \textbf{Latency} & \textbf{Parity vs Lean~4} \\
+    \midrule
+    Rust \texttt{\#![no\_std]} (\texttt{--release} CPU) & 0 mult. & 0 & \texttt{i32} adds + bit-shifts & --- & $95.81\,\mathrm{ns}$ (med.) & $10\,000/10\,000$ ($100\%$) \\
+    Lattice ECP5 FPGA (\texttt{LFE5U-25F} routed) & \textbf{0} \texttt{MULT18X18D} & 0 & $4\,775$ \texttt{LUT4} / $1\,768$ \texttt{CCU2C} & $462$ \texttt{TRELLIS\_FF} & \textbf{$45.79\,\mathrm{ns}$} ($2$~cyc.) & $2\,247/2\,247$ ($100\%$) \\
+    Xilinx Artix-7 FPGA (\texttt{xc7} gate-level) & \textbf{0} \texttt{DSP48E1} & 0 & $3\,248$ \texttt{LUT1--6} / $673$ \texttt{CARRY4} & $462$ \texttt{FDRE} & $2$~cycles ($1$~vec/clk) & $747/747$ ($100\%$) \\
+    Xilinx UltraScale+ FPGA (\texttt{xcup} check) & \textbf{0} \texttt{DSP48E2} & 0 & No \texttt{-nodsp} flag used & $462$ \texttt{FDRE} & $2$~cycles ($1$~vec/clk) & Structurally identical \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_S3_temporal8_glitch_and_jump_en.pdf}
+  \caption{Level-1 8-slice temporal homodyne readout benchmark on two-photon dissipative cat-qubit trajectories (\texttt{QuTiP~5.3.1}, $\alpha=2.0$, $\bar{n}=3.9995$, $8\times 100\,\mathrm{ns} = 0.8\,\mu\mathrm{s}$): \textbf{(a)}~single-slice microwave glitch immunity of \texttt{Astrolabe-QEC} $E_8$ ($652\times$ error reduction); \textbf{(b)}~separable $E_8$ domain-wall detection of mid-readout phase jumps ($F_1 = 0.9977$ vs $0.0531$ under permutation \texttt{NC-QC4-02}).}
+  \label{fig:e_temporal8_en}
+\end{figure}
+
+\subsection{Performance on noisy 8-slice dissipative cat-qubit homodyne trajectories}
+On the two-photon Lindblad master-equation benchmark (\texttt{temporal8\_cat\_benchmark\_results.json}, seed \texttt{20261214}, $6\,000$~trajectories/arm, $\kappa_2 = 1.0\,\mathrm{MHz}$, $\kappa_1 = 1.0\,\mathrm{kHz}$, Fock cutoff $N=24$, Figure~\ref{fig:e_temporal8_en}):
+\begin{itemize}
+  \item \emph{Single-slice microwave glitch immunity}: under clean AWGN both decoders score $0.00\%$ error; under $25\%$ single-slice impulse glitches, hard mean thresholding incurs $7.92\%$ readout error vs \textbf{$0.00\%$} for \texttt{Astrolabe-QEC} $E_8$; under $100\%$ single-slice glitch stress, error drops from $32.60\%$ to \textbf{$0.05\%$} (\textbf{$652\times$} reduction).
+  \item \emph{Mid-readout phase-jump detection and negative controls}: projection onto domain-wall roots $(\mp\tfrac{1}{2}^4, \pm\tfrac{1}{2}^4) \in E_8$ flags persistent mid-readout jumps at precision $1.0000$, recall $0.9953$, and \textbf{$F_1 = 0.9977$} (vs $F_1 = 0.9046$ for scalar near-zero mean detection). Under random permutation of the $8$~temporal slices (\texttt{NC-QC4-02}), $F_1$ collapses to \textbf{$0.0531$} ($\Delta F_1 = -0.9446$) while scalar mean remains strictly permutation-invariant. Under pure zero-signal noise (\texttt{NC-QC4-03}), accuracy returns to chance ($49.17\% \in 50\% \pm 1.94\%$).
+\end{itemize}
+
+% =============================================================================
+\section{2D LDPC-Cat Codes, $1\,008$-Round \texttt{OPX1000/NVQLink} Streams, \emph{Beryllium} Wafer Detours, and Elevator $2\times 2$ Cosmic-Ray Bursts}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.pdf}
+  \caption{Real-time decoding latency and block/burst logical failure rates across \texttt{Astrolabe-QEC}, 2D LDPC-Cat, and concatenated Elevator architectures. \textbf{(a)}~Per-cycle latency against the $1\,000\,\mathrm{ns}$ superconducting real-time cliff: two-tier decoding (\texttt{FPGA + NVQLink Relay-BP/OSD-0}) lowers \texttt{[78,26,12]} from $1\,079.0\,\mathrm{ns}$ to $189.9\,\mathrm{ns}/\mathrm{cycle}$ ($201.4\,\mathrm{ns}$ with outer 0-DSP Elevator $\mathrm{Rep}_3$ XOR). \textbf{(b)}~Logical failure rates on \texttt{Felis 40Q} ($H_8\times\mathrm{Rep}_5$), \emph{Beryllium} dead-qubit detours $(31,57)$, and $2\times 2$ cosmic-ray bursts ($0/200$ stride-2 vs $93.68\%$ naive adjacent).}
+  \label{fig:e1_fpga_nvqlink_en}
+\end{figure}
+
+\subsection{40-physical-cat emulation (\texttt{Felis}) and multiplierless dyadic Min-Sum BP}
+On \texttt{Felis EMU:40Q:PHYSICAL\_CATS} ($5\times 8$ array of $40$~physical cat qubits coupled across $134$~directed edges, native \texttt{initialize}, \texttt{cx}, \texttt{delay}, \texttt{measure\_x}, $1\,024$~calibration shots), dyadic shift-only \texttt{Astrolabe-Cat-LLR} ($w_i = 2^{s_i}$, $s_i \in \{0,1,2\}$, \texttt{0}~multiplications) yields (Figure~\ref{fig:e1_fpga_nvqlink_en}b):
+\begin{enumerate}
+  \item On heterogeneous $H_8=[8,4,4]$ blocks ($8\,000$ trials, \texttt{axes12\_frustration\_results.json}): \textbf{$12.11\times$} block-error reduction ($11.05\% \to 0.9125\%$, vs $18.91\%$ under inverted-weight control \texttt{NC-QC4-06}) and $2.45\times$ 4-mode bosonic constellation gain on the $240$~roots of $E_8$ over $\mathbb{Z}^8$.
+  \item On the 2D product code $H_8 \times \mathrm{Rep}_5 = [40, 4, d_Z=20]$ ($60$~local checks, $3\,000$~held-out blocks on \texttt{EMU:40Q:PHYSICAL\_CATS}, \texttt{out\_qc4\_p4\_ldpccat\_2d\_bp\_results.json}): sequential row/column hard decoding gives $14.53\%$, 1-bit hard Min-Sum BP drops to $8.23\%$, and \textbf{\texttt{Astrolabe-Cat-LLR} soft Min-Sum BP reaches $2.23\%$} ($6.51\times$ over row/column, $3.69\times$ over hard BP; shuffled Tanner control \texttt{NC-QC4-12} fails at $84.03\%$).
+\end{enumerate}
+
+\subsection{Continuous $1\,008$-round \texttt{OPX1000/NVQLink} streaming and \emph{Beryllium} super-stabilizer detours}
+Table~\ref{tab:w13_ca_stream_en} summarizes end-to-end streaming validation (\texttt{out\_w13\_ca\_ldpccat\_nvqlink\_stream.json}, SHA-256: \texttt{e77aa96b...}) across the three weight-$4$ pointed 2D cellular-automaton codes of Ruiz \emph{et al.} Table~II (\texttt{arXiv:2401.09541}). Exhaustive $100\%$ enumeration of all $2^k-1$ nonzero codewords (up to $67\,108\,863$~words in $\approx 2.5\,\mathrm{s}$ CPU, resolving \texttt{FINDING-W13-CA-01} / \texttt{LL-29}) confirms exact distances $[20,10,5]$, $[55,22,9]$, and $[78,26,12]$. Ordering \texttt{OSD-0} Gaussian pivots by ascending \emph{signed} LLR (placing high-confidence errored variables $\mathrm{LLR} < 0$ inside the pivot basis rather than pinning them to~$0$ under $|\mathrm{LLR}|$ sorting) with temporal damping~$0.5$ eliminates all residual errors and mid-stream frame glitches on the two-tier path across $6\times 1\,008 = 6\,048$ committed cycles at $p=1.5\cdot 10^{-3}$. On a $78$-qubit \emph{Beryllium} patch with two dead physical cat qubits at $(31, 57)$, naive check dropping (\texttt{NC-W13-02a}) collapses distance to $d_Z = 1$ (\textbf{$9.04\%$} block error, $226/2\,500$), whereas XOR \textbf{super-stabilizer} fusion ($50$~checks of weight $\le 6$) certifies $[76, 26, 10]$ exhaustively across all $67\,108\,863$~words and achieves \textbf{$0 / 2\,500$ block errors} at $p_Z = 1.5\times 10^{-2}$.
+
+\begin{table}[t!]
+  \centering
+  \caption{Exhaustive 2D CA LDPC-Cat verification and continuous $1\,000$--$1\,008$-round sliding-window decoding ($W=d$, commit $C=d/2$; $4$~streams at $p_{\mathrm{phys}}=1.0\cdot 10^{-3}$ and $6$~streams $= 6\,048$~rounds at $p_{\mathrm{phys}}=1.5\cdot 10^{-3}$).}
+  \label{tab:w13_ca_stream_en}
+  \footnotesize
+  \setlength{\tabcolsep}{3.4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \textbf{2D CA Code ($H\times L$)} & \textbf{$2^k-1$ Words Checked} & $p_{\mathrm{phys}}$ & \textbf{Single-Tier ($\mu\mathrm{s}$/cyc)} & \textbf{Single Backlog} & \textbf{Two-Tier ($\mu\mathrm{s}$/cyc)} & \textbf{FPGA Fast} & \textbf{Glitches (2-Tier / 1-Tier / No-Look. / NC-02b)} \\
+    \midrule
+    \texttt{code1} $[20,10,5]$ ($4\times 5$) & $1\,023$ ($100\%$) & $1.0\cdot 10^{-3}$ & $0.6519$ & $0.0\,\mu\mathrm{s}$ & \textbf{$0.0843$} & $99.38\%$ & \textbf{0} / 0 / 3 / $1\,976$ \\
+    \texttt{code2} $[55,22,9]$ ($5\times 11$) & $4\,194\,303$ ($100\%$) & $1.0\cdot 10^{-3}$ & $0.7759$ & $0.0\,\mu\mathrm{s}$ & \textbf{$0.1190$} & $97.99\%$ & \textbf{0} / 0 / 8 / $5\,547$ \\
+    \texttt{code3} $[78,26,12]$ ($6\times 13$) & $67\,108\,863$ ($100\%$) & $1.0\cdot 10^{-3}$ & \textcolor{red!70!black}{\textbf{$1.0429$}} ($>1\,\mu\mathrm{s}$) & \textcolor{red!70!black}{\textbf{$19.82\,\mu\mathrm{s}$}} & \textbf{$0.1593$} & $97.32\%$ & \textbf{0} / 0 / 11 / $5\,886$ \\
+    \texttt{code3} $[78,26,12]$ ($6\times 13$) & $67\,108\,863$ ($100\%$) & $1.5\cdot 10^{-3}$ & \textcolor{red!70!black}{\textbf{$1.0790$}} ($>1\,\mu\mathrm{s}$) & \textcolor{red!70!black}{\textbf{$63.63\,\mu\mathrm{s}$}} & \textbf{$0.1899$} & $95.24\%$ & \textbf{0} / 3 / 11 / $10\,205$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Concatenated CSS Elevator--CA--LDPC-Cat, $w_Z=15$ fractal amplification, and $2\times 2$ cosmic-ray bursts (\texttt{W15})}
+Table~\ref{tab:w15_elevator_en} reports the Wave~15 end-to-end evaluation (\texttt{out\_w15\_elevator\_cosmic\_burst\_e2e.json}, SHA-256: \texttt{471298b8...}) of outer $\mathrm{Rep}_3$ Elevator concatenation~\cite{gouzien2026elevator} over \texttt{code1} ($[60,10,(3,5)]$, $0/600$ anticommuting pairs) and \texttt{code3} ($[234,26,(3,12)]$, $0/8\,112$ anticommuting pairs):
+\begin{itemize}
+  \item \emph{Uniform fractal logical-$Z$ weight amplification (\texttt{LL-31})}: exact generator inspection reveals that every canonical bottom-row logical-$Z$ operator $\bar{Z}_b$ has uniform Hamming weight $w_Z = 5$ across all $10$~lanes of \texttt{code1} and \textbf{$w_Z = 15$ across all $26$~lanes of \texttt{code3}}. Prior to outer Elevator decoding, each inner tile therefore amplifies physical bit-flip noise to $q_{\mathrm{tile}} = \frac{1}{2}(1 - (1 - 2 p_X^{\mathrm{sat}})^{w_Z}) \approx w_Z p_X^{\mathrm{sat}}$. Dual-path exact rational polynomials and $20\,000$-shot Monte Carlo confirm that outer $\mathrm{Rep}_3$ Elevator suppresses per-lane logical bit-flips by \textbf{$667.16\times$} ($p_X^{\mathrm{sat}}=10^{-4}$) and \textbf{$133.82\times \ge 100\times$} ($5\cdot 10^{-4}$) on $[60,10,(3,5)]$, and by \textbf{$2\,222.76\times$} ($10^{-5}$), \textbf{$222.76\times \ge 100\times$} ($10^{-4}$, MC block LER $0.80\% \to 0.005\%$, $160\times$), and \textbf{$44.98\times$} ($5\cdot 10^{-4}$, MC block LER $3.69\% \to 0.175\%$, transparently reflecting the $w_Z=15$ inner weight factor relative to the single-qubit pre-registration estimate) on $[234,26,(3,12)]$.
+  \item \emph{Exhaustive $2\times 2$ cosmic-ray wafer burst audit and sub-microsecond latency}: across $100\%$ of contiguous $2\times 2$ cosmic-ray bursts~\cite{mcewen2022resolving}, guarded stride-$2$ macro-tile interleaving achieves \textbf{$0/48$ ($0.0\%$)} failures on the $4\times 17$ wafer and \textbf{$0/200$ ($0.0\%$)} failures on the $6\times 41$ wafer, whereas naive column-adjacent placement (\texttt{NC-W15-01a}) fails on \textbf{$38/42$ ($90.48\%$)} and \textbf{$178/190$ ($93.68\%$)} of bursts, and omitting inner-to-outer Pauli-frame feed-forward (\texttt{NC-W15-01b}) corrupts $512/512$ rounds vs $0/512$. Adding 1-cycle 0-DSP outer $\mathrm{Rep}_3$ XOR/majority ($11.5\,\mathrm{ns}$) yields a total latency of \textbf{$0.1708\,\mu\mathrm{s}/\mathrm{cycle}$} ($p_Z=10^{-3}$) and \textbf{$0.2014\,\mu\mathrm{s}/\mathrm{cycle}$} ($p_Z=1.5\cdot 10^{-3}$), nearly $5\times$ below the $1.0\,\mu\mathrm{s}$ superconducting clock.
+\end{itemize}
+
+\begin{table}[t!]
+  \centering
+  \caption{Concatenated CSS Elevator--CA--LDPC-Cat finite-$T_X$ suppression and exhaustive $2\times 2$ cosmic-ray wafer burst audit (\texttt{W15}).}
+  \label{tab:w15_elevator_en}
+  \footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \textbf{Concatenated Elevator Code} & \textbf{CSS Pairs} & \textbf{$w_Z$ Basis} & \textbf{Gain @ $10^{-4}$} & \textbf{Gain @ $5\cdot 10^{-4}$} & \textbf{$2\times 2$ Stride-2} & \textbf{$2\times 2$ NC-01a} & \textbf{Total Latency} \\
+    \midrule
+    $3\times [20,10,5] \to [60,10,(3,5)]$ & $0/600$ anti. & $5.0$ & \textbf{$667.16\times$} & \textbf{$133.82\times$} & \textbf{$0/48$ ($0.0\%$)} & $38/42$ ($90.48\%$) & \textbf{$0.0958\,\mu\mathrm{s}$} ($p_Z=10^{-3}$) \\
+    $3\times [78,26,12] \to [234,26,(3,12)]$ & $0/8\,112$ anti. & $15.0$ & \textbf{$222.76\times$} & \textbf{$44.98\times$} ($160\times$@$10^{-4}$) & \textbf{$0/200$ ($0.0\%$)} & $178/190$ ($93.68\%$) & \textbf{$0.2014\,\mu\mathrm{s}$} ($p_Z=1.5\cdot 10^{-3}$) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Planar $A_2$ Analog Physics, VQE Energy Floors, and the 24-Niemeier Bridge (\texttt{QC1} \& \texttt{Bridge-1})}
+% =============================================================================
+
+\begin{enumerate}
+  \item \textbf{Riesz-6 Rydberg crystals, 256-bit Arb defect relaxation, and Qiskit~2.x VQE callback (\texttt{QC1-P2..P6})}:
+  \begin{itemize}
+    \item \emph{Certified monovacancy and $5$--$7$ dipole relaxation (\texttt{out\_qc1\_p6\_arb\_defect\_relaxation.json})}: for the smooth $C^2$ cutoff potential $(r^{-2} - R_c^{-2})^3$ ($R_c/a_{A_2}=2.45$, $\rho=1$), 256-bit Arb ball arithmetic certifies on a $6\times 6$ cell ($35$~atoms) a monovacancy relaxation drop $\Delta E \ge 0.54941582$ (ball radius $1.00\times 10^{-73}$, gradient residual $\le 2.59\times 10^{-74}$) and strict Hessian positivity via interval LDL$^\top$ ($\lambda_{\min}^{\mathrm{LDL}} \ge 9.1740$), while confirming barrierless glide annihilation of an unpinned $5$--$7$ dipole back to pristine $A_2$ (fracton-elasticity duality).
+    \item \emph{Real-time Qiskit~2.x VQE floor callback (\texttt{out\_qc1\_p4\_floor\_report.json})}: at $N=9$ excitations on $K=36$ $A_2$-commensurate qubits, the completely monotonic continuum floor certifies $E \ge 18.610091143$ against the exact $A_2$ sublattice energy $18.610091149$ in \textbf{$21.99\,\mathrm{ms}$}---$3.51\times$ faster and $4.35\times$ tighter than discrete 2-RDM LP relaxation ($4.2750$ in $77.18\,\mathrm{ms}$).
+    \item \emph{Dark-state Lindblad homotopy $\sigma(t)$, Kahan--Lanczos, and GUDHI persistent homology (\texttt{axes12\_frustration\_results.json}, \texttt{felis\_40cat\_gudhi\_results.json})}: on an $A_2$ frustrated cluster ($E_{\mathrm{gs}} = -7.0$), dual Anderson triangles certify $E_{\mathrm{low}} = -7.0$, dark-state Lindblad cooling reaches $E_{\mathrm{high}} = -5.3164$ (dark-state leakage $2.44\times 10^{-32}$, vs $+0.9367$ unassisted linear ramp and $+2.9787$ wrong-jump control \texttt{NC-QC4-07}), $10$~Kahan-compensated Lanczos steps converge to $-7.0000$, and separable $C_6 = 0$ identically zeroes GUDHI mutual-information persistence $\beta_1 \equiv 0$.
+  \end{itemize}
+  \item \textbf{24-Niemeier arithmetic frustration bridge and interval pruning (\texttt{out\_qc\_bridge\_1\_report.json})}:
+  \begin{itemize}
+    \item \emph{Leech $\Lambda_{24}$ dominance abscissa (\texttt{QB-01})}: with $N_{\mathrm{trunc}}=1\,800$ exact theta shells and Deligne tail bound ($\le 4.58\times 10^{-22}$ at $\sigma=13.4$), 256-bit Arb and 100-digit \texttt{mpmath} agree to \textbf{$4.16\times 10^{-54}$} on $\sigma^*(Z_{\Lambda_{24}}) = 13.4110697056610186655 \pm 10^{-19}$, enclosing $\varphi(\Lambda_{24}) \in [0.458999,\, 1.411070]$.
+    \item \emph{Complete certification of all 24 Niemeier lattices (\texttt{QB-02/03})}: the $3$~sub-threshold lattices ($N_{\mathrm{roots}} < 65520/691 \approx 94.82$) admit explicit Krawczyk boxes certifying simple zeros in $\operatorname{Re}s > 12$ ($\Lambda_{24}: \ge 12.458999$; $24A_1: \ge 12.366223$; $12A_2: \ge 12.019524$ via 12-prime LLL phase alignment), while the $21$~super-threshold lattices ($8A_3$ to $D_{24}$) satisfy $\varphi \in (0,\,0.045]$ via Bohr--Rouch\'e disks. Both $\delta(L)$ and M\"obius--Dirichlet defects vanish on $A_2, D_4, E_8$ and are strictly positive on all $24$~Niemeier lattices.
+    \item \emph{Certified interval pruning (\texttt{QB-04})}: on $20\,000$ harmonic-oscillator branches ($\varepsilon = 9/50$ exact), $91.18\%$ ($18\,235/20\,000$) are pruned without full evaluation at \textbf{$0$~false rejections} (vs $1\,075$ false rejections under $\varepsilon/10$, \texttt{NC-QB-04}); on the 2-stage $A_2$ quantum pruner, $78.2\%$ are pruned at \textbf{$0$~false rejections}.
+  \end{itemize}
+\end{enumerate}
+
+% =============================================================================
+\section{\emph{Dual-Scale Minimax} Resource Estimation, Non-Normal \texttt{DiSLOU} Dynamics, and \texttt{schar-code} Audit (\texttt{QC2-P1..P5})}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.pdf}
+  \caption{Robust resource estimation and certified open-system trajectories. \textbf{(a)}~Exact calibration against $13/13$ published Alice~\&~Bob~2026 benchmarks (\texttt{arXiv:2610.37839v2} and \texttt{2610.37840v2}) and multi-regime \emph{Dual-Scale Minimax} optima across \texttt{RSA-2048}, \texttt{secp256k1}, and \texttt{FeMoco-54}. \textbf{(b)}~Elimination of exceptional-point breakdown via ordered Schur orthonormalization ($G=I$) in \texttt{DiSLOU} and certified \texttt{Quantics-MPS + Krylov-Schur} compression at high photon number ($|\alpha|^2=20, d=128$).}
+  \label{fig:e2_minimax_dislou_en}
+\end{figure}
+
+\subsection{Exact \texttt{13/13} \texttt{anb-estimator} calibration and multi-regime \emph{Dual-Scale Minimax} optima}
+Rust crate \texttt{solvers/cat\_minimax/} (\texttt{out\_wave1\_minimax\_report.json}, Figure~\ref{fig:e2_minimax_dislou_en}a and Table~\ref{tab:minimax_calib_en}) reproduces bit-for-bit the 2023 \texttt{anb-estimator} baseline ($126\,260$ qubits / $7.574\,\mathrm{h}$ on fixed ECDLP-256; continuous $|\alpha|^2 = 15.501$ lowers 128-bit adder failure from $1.934\times 10^{-4}$ to $1.235\times 10^{-4}$), and matches \textbf{$12/13$ published 2026 points at $0.000\%$ exact relative error} ($0.091\%$ on \texttt{FeMoco-54 LDPC-Elevator}: exact $12\,062$ vs $12\,051$ from a rounded $77\%$ prose ratio). Static Qualtran AST/DAG auditing (\texttt{solvers/schar\_audit/}) across \texttt{ComputeExponent}, \texttt{ComputeResidue}, \texttt{AccumulateResidue} (\texttt{Alice-Bob-SW/schar-code} commit \texttt{a1098359}) and all $6$~\texttt{FeMoco-54} THC subroutines confirms \texttt{zero\_uncompensated\_violations = true} against \texttt{CatCircuits.DelayedMBU.delayed\_mbu\_phase\_equiv}.
+
+\begin{table}[t!]
+  \centering
+  \caption{Summary of \texttt{13/13} published calibration and multi-regime \emph{Dual-Scale Minimax} optimization ($\varepsilon_{\max}=0.35$, spanning measured $T_X \sim 1\,\mathrm{h}$ through asymptotic $T_X \sim 100\,\mathrm{yr}$). Proportional \texttt{LDPC-Elevator} scaling is explicitly tagged Tier~C.}
+  \label{tab:minimax_calib_en}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Algorithmic Workload} & \textbf{Asymptotic Opt. ($T_X=100\,$yr)} & \textbf{Error vs Published} & \textbf{Minimax Winner (Tier~C)} & \textbf{Rep-Elevator Baseline} & \textbf{Index $\Phi_{\mathrm{chip}}$ (Ratio)} \\
+    \midrule
+    \texttt{RSA-2048} (Shor) & $22\,593$ q. (\texttt{LDPC-Cat} $13,16$) & $0.000\%$ ($22\,593$) & \textbf{$50\,527$ q.} ($d_Z=19$) & $98\,560$ q. ($d_Z=17$) & $0.9731\,\mathrm{nat}$ ($2.65\times$) \\
+    \texttt{secp256k1} (ECDLP-256) & $29\,588$ q. (\texttt{LDPC-Cat} $13,16$) & $0.000\%$ ($29\,588$) & \textbf{$66\,714$ q.} ($d_Z=17$) & $114\,400$ q. ($d_Z=17$) & $0.9052\,\mathrm{nat}$ ($2.47\times$) \\
+    \texttt{FeMoco-54} (THC QPE) & $6\,808$ q. (\texttt{LDPC-Cat} $15,16$) & $0.000\%$ ($6\,808$) & \textbf{$11\,871$ q.} ($d_Z=17$) & $19\,830$ q. ($d_Z=17$) & $0.7976\,\mathrm{nat}$ ($2.22\times$) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Ordered Schur stabilization, Krawczyk first-passage enclosures, and \texttt{Quantics-MPS} (\texttt{DiSLOU})}
+In \texttt{solvers/dislou\_schur/} (Julia~1.11.4, $124/124$ tests), at $\varepsilon = 10^{-18}$ from a non-Hermitian exceptional point where right-eigenvector conditioning reaches $\kappa(V) = 1.72\times 10^{16}$ (causing naive eigendecomposition relative error to explode to $97.3\%$ by $\varepsilon = 10^{-15}$), ordered Schur decomposition preserves an orthonormal basis ($G = I$, unitarity defect $0.0$) and \textbf{$7.15\times 10^{-16}$} relative error right down to the exact Jordan block ($\varepsilon=0$). On a 2-mode dissipative cat ($d=60 \to 20$, non-normality $9.20$), true survival error ($1.84\times 10^{-4}$) stays strictly inside its certified a posteriori bound, Krawczyk interval root-finding encloses first-passage $s(t) = u$ down to $u = 10^{-15}$ within width \textbf{$5.33\times 10^{-15}$}, and \texttt{Quantics-MPS + Krylov-Schur} ($|\alpha|^2 = 20$, $d_{\mathrm{Fock}} = 128 = 2^7$, $\chi_{\max} = 31$, $m=28$) compresses Layer~II memory to \textbf{$18.6\%$} ($142\,\mathrm{KB}$ vs $768\,\mathrm{KB}$) with $L^2$ error $9.02\times 10^{-12}$ certified below $4.48\times 10^{-11}$ (Figure~\ref{fig:e2_minimax_dislou_en}b).
+
+% =============================================================================
+\section{Alice~\&~Bob SDK Campaign (\texttt{Felis~9/9}), Kaggle \texttt{Kickmix}, and \texttt{ETH25} Tomography (Waves~8--13)}
+% =============================================================================
+
+\subsection{Full reproduction of $9/9$ official \texttt{Felis} notebooks, \texttt{Devoxx 2026}, and \texttt{75D} two-mode cats}
+In \texttt{solvers/alice\_bob\_sdk\_tutorials/} (\texttt{QC2-P6..P8}, Figure~\ref{fig:e_felis_samples_en}), we executed deterministically on CPU all \textbf{$9/9$ official sample notebooks} of \texttt{Alice-Bob-SW/felis/samples} across all $7$~emulators (\texttt{EMU:1Q:LESCANNE\_2020}, \texttt{EMU:6Q:PHYSICAL\_CATS}, \texttt{EMU:15Q:LOGICAL\_EARLY}, \texttt{EMU:18Q:HELIUM\_NOISELESS}, \texttt{EMU:40Q:PHYSICAL\_CATS}, \texttt{EMU:40Q:LOGICAL\_TARGET}, \texttt{EMU:40Q:LOGICAL\_NOISELESS}), reproducing Lescanne \emph{et al.}~2020 exponential bit-flip scaling ($\bar{n} \in [1,7]$), repetition-cat logical thresholds, Qrisp OpenQASM~2.0 Shor $N=15, a=2$ factoring (recovering $3 \times 5$ from 9-bit phase peaks $0, 128, 256, 384$), the \texttt{Boson~4} $Z^{2k} \to I$ compiler folding discrepancy (\texttt{opt=2} vs \texttt{opt=0}, validating \texttt{QuantumHoareResourceCalculus.lean}), 80-epoch Bayesian $\pi$-pulse drift tracking, and machine-precision agreement between \texttt{Dynamiqs} and \texttt{QuTiP} on the \textbf{$75\mathrm{D}$} ($N_a=15, N_b=5$) coupled buffer--memory oscillator.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../../solvers/alice_bob_sdk_tutorials/figures/felis_samples_boson4_qrisp_shor_baselines.png}
+  \caption{Highlights from the complete $9/9$ official \texttt{Felis} SDK campaign (\texttt{QC2-P7}): experimental demonstration of the \texttt{Boson~4} $Z^n$ folding pitfall (\texttt{opt=0} vs \texttt{opt=2}), biased-cat GHZ comparisons, and Qrisp Shor $N=15, a=2$ logical feasibility.}
+  \label{fig:e_felis_samples_en}
+\end{figure}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.pdf}
+  \caption{End-to-end validation on Wave~13 complex benchmarks. \textbf{(a)}~Toffoli reductions across the three Google Quantum AI Kaggle \texttt{Kickmix} archetypes ($-50.0\%$, $-74.4\%$, $-73.8\%$). \textbf{(b)}~Uhlmann fidelity of \texttt{ETH25} Wigner tomography under $50\%$ missing noisy pixels ($0.9468$--$0.9710 \ge 0.94$) and $+0.7137$ affine IQ recovery. \textbf{(c)}~Wigner interference map of an even cat state ($\alpha=2$).}
+  \label{fig:e3_kickmix_eth25_en}
+\end{figure}
+
+\subsection{Kaggle \texttt{Kickmix} compilation, \emph{Unfolded} \texttt{53q} co-design, and \texttt{ETH25} Wigner tomography}
+Table~\ref{tab:w13_kickmix_eth25_en} and Figure~\ref{fig:e3_kickmix_eth25_en} summarize the Wave~13 algorithmic and physical suites:
+\begin{enumerate}
+  \item \textbf{64-lane SIMD \texttt{Kickmix} compilation and 2D \emph{Unfolded} \texttt{53q} distillation (\texttt{out\_kickmix\_kaggle\_e2e\_report.json}, SHA-256: \texttt{4bf360a9...})}:
+  (I)~Fusion Coulomb $1/\sqrt{x}$ ($[16..4095]$) drops from $720 \to \mathbf{360}$ Toffolis (\textbf{$-50.0\%$}, $4\,096/4\,096$ SHA-256 salted Fiat--Shamir shots, $0$~dirty ancillas, max exhaustive phase error $0.00614\,\mathrm{rad} \le 0.025\,\mathrm{rad}$);
+  (II)~DQI BCH $[15,11,3]$ syndrome decoding over $\mathbb{F}_{2^4}$ drops from $90 \to \mathbf{23}$ Toffolis (\textbf{$-74.44\%$}, $0$~phase error);
+  (III)~FeMoco $64\times 6$ \texttt{SelectSwap} QROM ($\lambda = 4$) + \texttt{delayed\_mbu} drops from $252 \to \mathbf{66}$ Toffolis (\textbf{$-73.81\%$}), while co-design with the planar 2D \emph{Unfolded} $53$-cat-qubit factory~\cite{ruiz2025unfolded} compresses distillation spacetime volume by \textbf{$873.06\times$} vs $d=11$ surface-code \texttt{15-to-1}. Omitting $\mathrm{CZ}$ after \texttt{HMR} (\texttt{NC-W13-01a}) corrupts phase on $2\,057/4\,096$ shots despite clean ancillas, while an implanted carry bug at $x = 4095$ ($1/4\,096$, \texttt{NC-W13-01b}) \textbf{evades 128-shot Fiat--Shamir testing across $97.0\%$ of $200$~salts}.
+  \item \textbf{\texttt{ETH25} Wigner tomography with 5-Fold spatial OOF CV and spectraplex projection (\texttt{out\_eth25\_wigner\_tomography\_e2e.json}, SHA-256: \texttt{75722dbb...})}:
+  the \textbf{$80\mathrm{D}$} ($N_a=16, N_b=5$) two-photon dissipative cat state agrees within trace distance \textbf{$1.0\times 10^{-10}$} across \texttt{Dynamiqs~0.3.7}, \texttt{QuTiP~5.3.1}, and $6\,400\times 6\,400$ sparse \texttt{expm\_multiply} ($3.09\times 10^{-11}$), using extended-Fock displaced-parity POVMs ($N_{\mathrm{ext}}=64 \to 16$). On a $51\times 51$ grid with \textbf{$50\%$ missing pixels} ($1\,300/2\,601$ observed at $\sigma = 0.03$), adaptive-restart FISTA warm-started by 5-Fold spatial OOF Sobolev ridge ($w_{n,m}=(n^2+m^2)/N^2$) and exact Smolin--Duchi spectraplex projection $\{\rho \succeq 0,\, \mathrm{Tr}\,\rho = 1\}$ exceeds $F \ge 0.94$ across all \textbf{$5/5$ states} (\textbf{$0.9468$--$0.9710$}, Table~\ref{tab:w13_kickmix_eth25_en}), whereas unconstrained least-squares (\texttt{NC-W13-03a}) yields unphysical $\lambda_{\min} \le -0.174$, and 8-anchor affine IQ calibration (\texttt{NC-W13-03b}) restores distorted readout from $F = 0.2319$ to \textbf{$F = 0.9455$} ($+0.7137$).
+\end{enumerate}
+
+\begin{table}[t!]
+  \centering
+  \caption{Quantitative \texttt{ETH25} bosonic Wigner tomography results under $50\%$ missing pixels ($1\,300/2\,601$ observed pixels, Gaussian noise $\sigma=0.03$, reconstructed Fock dimension $d=16$ via $N_{\mathrm{ext}}=64$ POVMs).}
+  \label{tab:w13_kickmix_eth25_en}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Target Bosonic State (\texttt{ETH25})} & \textbf{$\mu_{\mathrm{Sob}}$ (5-Fold OOF)} & \textbf{Uhlmann Fidelity $F$} & \textbf{Trace Distance} & \textbf{$\lambda_{\min}$ Spectraplex} & \textbf{$\lambda_{\min}$ No-PSD (NC-03a, $\sigma=0.08$)} \\
+    \midrule
+    Coherent state $|\alpha = 1.35 + 0.45i\rangle$ & $0.40$ & \textbf{$0.9631$} & $0.0527$ & $-2\cdot 10^{-16}$ & $-0.2172$ \\
+    Non-Gaussian Fock state $|n = 2\rangle$ & $0.40$ & \textbf{$0.9710$} & $0.0524$ & $-1\cdot 10^{-16}$ & $-0.2370$ \\
+    2-component even cat ($\alpha = 1.7$) & $0.40$ & \textbf{$0.9468$} & $0.0703$ & $0.0$ & $-0.2070$ \\
+    3-lobe symmetric cat ($\alpha = 1.6$) & $0.40$ & \textbf{$0.9636$} & $0.0535$ & $-2\cdot 10^{-16}$ & $-0.1743$ \\
+    2-mode dissipative cat \texttt{80D} (memory $T=4$) & $0.10$ & \textbf{$0.9693$} & $0.0611$ & $-2\cdot 10^{-16}$ & $-0.2129$ \\
+    \midrule
+    Dissipative cat under affine IQ distortion (8 anchors) & $0.10$ & \textbf{$0.9455$} (calibr.) & --- & $\ge -2\cdot 10^{-16}$ & $F_{\text{uncal.}} = 0.2319$ (\textbf{$+0.7137$}) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% =============================================================================
+\section{Closed-Loop \texttt{JEPA-QuantumLM} inside $\ker(V_0)$, $100$ Sealed Triples, and $< 60\,\mathrm{s}$ Demo (\texttt{QC3})}
+% =============================================================================
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.pdf}
+  \caption{Oracle-verified closed-loop training and evaluation for \texttt{JEPA-QuantumLM} (\texttt{QC3}). \textbf{(a)}~Monotonic growth across $7$~SHA-256-sealed shards ($100$~two-turn triples spanning Python + constructive Lean~4.34.1, \texttt{difflib} $<0.85$). \textbf{(b)}~Exposure of raw length shortcut (\texttt{LL-21}: $\mathrm{AUROC}=0.9961$), neutralization on deconfounded splits ($\approx 0.5020$), and structural gain of the \emph{Wire-DAG} / $\ker(V_0)$-projected predictor ($\|B A V_0^\top\|_F \le 2.82\times 10^{-17}$).}
+  \label{fig:e4_jepa_loop_en}
+\end{figure}
+
+\subsection{Inventory of the 7 SHA-256-sealed shards ($100$ two-turn triples) and honest AUROC (\texttt{LL-21} / \texttt{LL-31})}
+Table~\ref{tab:shards7_en} inventories the seven sealed shards feeding orthogonal $\ker(V_0)$ training (\texttt{train\_ker\_v0\_t4\_overnight.py} and \texttt{run\_agora\_t4\_quantum\_gpu\_suite.py}). Each entry is a verified triple \emph{(Turn-1 oracle-rejected hard negative with exact diagnostic, Turn-2 oracle-accepted repair, View~$A'$ variable/wire-relabeled oracle-accepted twin)} deduplicated at \texttt{difflib} $< 0.85$ against all held-out benchmarks (\texttt{Amendment~Q1}, \texttt{OOD\_W5}, and prior \texttt{HiveMind} splits).
+
+\begin{table}[t!]
+  \centering
+  \caption{Inventory of the $7$~SHA-256-sealed \texttt{JEPA-QuantumLM} shards ($100$~two-turn triples verified by live Qiskit~2.x, Stim~1.16, QuTiP~5.3, Dynamiqs~0.3, Qualtran, and standalone constructive Lean~4.34.1 kernel oracles).}
+  \label{tab:shards7_en}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llrrll@{}}
+    \toprule
+    \textbf{Sealed Shard (\texttt{shards/})} & \textbf{Languages \& Live Oracles} & \textbf{Triples} & \textbf{Cumul.} & \textbf{SHA-256 Prefix (16c)} & \textbf{Leakage \& Length Audit} \\
+    \midrule
+    1. \texttt{q1\_cpu\_bootstrap\_shard} (W1) & Python (Qiskit / Stim / QuTiP) & 32 & 32 & \texttt{1a9b28e71d3406b0} & \texttt{0} leaks (\texttt{rx\_decomp} purged) \\
+    2. \texttt{wave3\_qc1\_qc2\_expansion} (W3) & Python ($A_2$, Minimax, Schur) & 8 & 40 & \texttt{a2db409cc165271c} & $\max\mathrm{difflib} < 0.85$ \\
+    3. \texttt{wave4\_qc4\_frustration} (W4) & Python ($E_8$, Steane, Lindblad) & 8 & 48 & \texttt{88890cc49e9108df} & $\max\mathrm{difflib} < 0.85$ \\
+    4. \texttt{wave10\_alice\_bob\_sdk} (W10) & Python (\texttt{Felis}, \texttt{Dynamiqs}, Qrisp) & 12 & 60 & \texttt{b7fbc1be0f76e777} & $\max\mathrm{difflib} = 0.52 < 0.85$ \\
+    5. \texttt{wave12\_lean4\_constructive} (W12) & Lean~4.34.1 (\texttt{0 Classical.choice}) & 16 & 76 & \texttt{28aac121bd959939} & $\mathrm{AUROC}(\mathrm{len}) = 0.5078$ \\
+    6. \texttt{wave13\_complex\_kaggle\_ab} (W13) & Hybrid: 8 Python + 4 Lean~4 & 12 & 88 & \texttt{ada71dadbe66b6af} & $\mathrm{AUROC}(\mathrm{len}) = 0.4688$ \\
+    7. \texttt{wave15\_elevator\_burst\_and\_cat\_ft} (W15) & Hybrid: 6 Python + 6 Lean~4 & 12 & \textbf{100} & \texttt{820e79c9b3a53f9a} & $\mathrm{AUROC}(\mathrm{len}) = 0.4618$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Three methodological outcomes stand out (Figure~\ref{fig:e4_jepa_loop_en}b):
+\begin{enumerate}
+  \item \textbf{Elimination of raw length shortcuts (\texttt{LL-21}, \texttt{out\_qc3\_honest\_auroc\_loop\_report.json})}: raw character length scored $\mathrm{AUROC} = 0.9961$ before length-matched hard-negative pairing, dropping into $[0.4618,\,0.5078]$ across all deconfounded splits (\texttt{train}, \texttt{val}, \texttt{test\_ext}, \texttt{OOD\_W5}, \texttt{W12}, \texttt{W13}, \texttt{W15}).
+  \item \textbf{Strict $\ker(V_0)$ orthogonality, wire-relabeling invariance, and Lean~4 token fix (\texttt{LL-31})}: the $\ker(V_0)$-projected \emph{Wire-DAG} predictor maintains $\|B A V_0^\top\|_F = 2.82\times 10^{-17} \ll 10^{-5}$ (unprojected control \texttt{NC-W7-DAG-03}: rejected), zero qubit-permutation drift ($\Delta\mathrm{AUROC} = 0.0$), and within-task $\mathrm{AUROC}$ of \textbf{$0.7969$ on validation} and \textbf{$0.6563$ on blind external / \texttt{OOD\_W5}}. On the $100$-triple \texttt{AgoraSwarmHermes} coexistence suite (\texttt{out\_agora\_t4\_quantum\_gpu\_receipt.json}, preserving $\ge 4\,300\,\mathrm{MiB}$ free T4 VRAM), removing a hidden 72-token slice truncation (\texttt{PROMPT\_DIM=80, CODE\_DIM=96}, \texttt{LL-31}) that previously clipped Lean~4 tactical tokens lifts Wave-12 Lean~4 honest $\mathrm{AUROC}$ from $0.6738$ to \textbf{$0.7324$} (within-task $0.9688$, contrastive/repair loss $0.8253 \to 0.1529$, $\|B A V_0^\top\|_F = 0.0$).
+  \item \textbf{Single-command surgical demonstrator under $60$~seconds (\texttt{examples/alice\_bob\_60s\_demo/})}: \texttt{run\_alice\_bob\_60s\_demo.py} executes all three hardware/algorithmic cards---(A)~0-DSP RTL + \texttt{[78,26,12]} \texttt{NVQLink} streaming ($0.198\,\mu\mathrm{s}/\mathrm{cycle}$, $0\,\mu\mathrm{s}$ backlog), (B)~Kaggle \texttt{Kickmix} + 2D \emph{Unfolded} \texttt{53q} ($873.06\times$ + $97\%$ Fiat--Shamir evasion), (C)~\emph{Beryllium} wafer detour + \texttt{ETH25} OOF Wigner tomography---in \textbf{$57.12\,\mathrm{s} < 60.0\,\mathrm{s}$} (SHA-256: \texttt{6f4cd495...}).
+\end{enumerate}
+
+% =============================================================================
+\section{Synthesis of Audit Lessons (\texttt{LL-01} to \texttt{LL-31}) and Hardware Outlook}
+% =============================================================================
+
+Coupling a standalone formal kernel (\texttt{Lean~4.34.1}, $431$~theorems), 256-bit Arb ball arithmetic, and mandatory independent \texttt{T1-Verifier} replay exposed and resolved six classes of subtle pitfalls:
+\begin{enumerate}
+  \item \textbf{Inverted-cone codewords in pointed 2D cellular automata (\texttt{LL-29 / FINDING-W13-CA-01})}: necessity of $100\%$ enumeration across all $2^k-1$ nonzero codewords rather than low-weight bottom-row seeds.
+  \item \textbf{Uniform fractal logical-$Z$ weight amplification under outer Elevator concatenation (\texttt{LL-31})}: canonical logical-$Z$ operators on pointed \texttt{code3} $[78,26,12]$ carry uniform weight $w_Z = 15$, scaling inner pre-Elevator tile bit-flip rates as $q_{\mathrm{tile}} \approx 15\,p_X^{\mathrm{sat}}$ ($222.76\times$ gain at $10^{-4}$, $44.98\times$ at $5\cdot 10^{-4}$).
+  \item \textbf{Signed LLR vs $|\mathrm{LLR}|$ pivot ordering in \texttt{BP + OSD-0} and boundary XOR masking (\texttt{LL-29})}: sorting by $|\mathrm{LLR}|$ expels high-confidence errored bits ($\mathrm{LLR} \ll 0$) from Gaussian elimination pivots.
+  \item \textbf{Fiat--Shamir blindness to rare carry defects ($97\%$ evasion, \texttt{NC-W13-01b}) and \texttt{Boson~4} $Z^n$ folding (\texttt{opt=2})}: demonstrating why probabilistic testing cannot replace kernel proofs.
+  \item \textbf{Oracle length confounding (\texttt{LL-21}), feature-slice token clipping (\texttt{LL-31}), and implicit \texttt{Classical.choice} injection by nonlinear \texttt{omega} (\texttt{LL-27/29/31})}: eliminated via $|\mathrm{AUROC}(\mathrm{len})-0.50| \le 0.08$, full 96-token coverage, and explicit constructive arithmetic lemmas.
+\end{enumerate}
+
+Future work---strictly gated behind \texttt{H-GCP}, \texttt{H-EXT}, and \texttt{H-PUB}---will execute full \texttt{Qwen2.5-Coder-7B} NF4+FP16 $\ker(V_0)$ training on the $100$~sealed triples, deploy the 0-DSP \texttt{Astrolabe-QEC} $E_8$ RTL core on physical FPGA digitizer hardware, and benchmark against experimental \texttt{Boson~4} readout traces.
+
+\begin{thebibliography}{99}
+\bibitem{lescanne2020} R.~Lescanne \emph{et al.}, ``Exponential suppression of bit-flips in a qubit encoded in an oscillator'', \emph{Nature Physics} \textbf{16}, 509--513 (2020).
+\bibitem{regent2023} F.-M.~Le~R\'egent \emph{et al.}, ``High-performance repetition cat code using fast noisy operations'', \emph{Quantum} \textbf{7}, 1198 (2023).
+\bibitem{ruiz2024ldpccat} D.~Ruiz, J.~Guillaud, A.~Leverrier, M.~Mirrahimi, and C.~Vuillot, ``LDPC-cat codes for low-overhead quantum computing in 2D'', \emph{Nature Communications} / arXiv:2401.09541 (2024--2025).
+\bibitem{ruiz2025unfolded} D.~Ruiz, R.~La~Rose \emph{et al.}, ``Unfolded distillation: magic state distillation on 2D cat qubits with 53 qubits'', arXiv:2507.12511 (2025).
+\bibitem{gouzien2026elevator} \'E.~Gouzien \emph{et al.}, ``Elevator codes for cat qubits with finite bit-flip lifetime'', arXiv:2601.10786 (2026).
+\bibitem{gouzien2026elliptic} \'E.~Gouzien \emph{et al.}, ``Computing 256-bit elliptic curve logarithm in 1 hour and 2048-bit RSA in 3 days with cat qubits (\texttt{schar-code})'', arXiv:2610.37839v2 (2026).
+\bibitem{illo2026femoco} \'E.~Gouzien \emph{et al.}, ``Ground-state energy estimation compiled on cat qubits: 6,808 qubits for FeMoco-54 in 23.6 hours'', arXiv:2610.37840v2 (2026).
+\bibitem{ferraz2026nvqlink} O.~Ferraz \emph{et al.}, ``Real-time sub-microsecond decoding of LDPC-cat codes on OPX1000 and NVQLink'', Alice \& Bob Technical Seminar, Dec. 12, 2026.
+\bibitem{mcewen2022resolving} M.~McEwen \emph{et al.}, ``Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits'', \emph{Nature Physics} \textbf{18}, 107--111 (2022).
+\bibitem{gidney2026kickmix} Google Quantum AI, ``Verifiable Quantum Circuit Compilation (\texttt{kickmix} Kaggle Benchmark)'', arXiv:2610.23832 (2026).
+\bibitem{roffe2020bposd} J.~Roffe, D.~R.~White, S.~Burton, and E.~Campbell, ``Decoding across the quantum low-density parity-check code landscape (\texttt{BP+OSD})'', \emph{Phys. Rev. Research} \textbf{2}, 043423 (2020), arXiv:2005.07016.
+\bibitem{smolin2012efficient} J.~A.~Smolin, J.~M.~Gambetta, and G.~Smith, ``Efficient method for computing the maximum-likelihood quantum state from measurements with additive Gaussian noise'', \emph{Phys. Rev. Lett.} \textbf{108}, 070502 (2012).
+\bibitem{conway1982fast} J.~H.~Conway and N.~J.~A.~Sloane, ``Fast quantizing and decoding algorithms for lattice quantizers and codes'', \emph{IEEE Trans. Inform. Theory} \textbf{28}(2), 227--232 (1982).
+\bibitem{poor2006berge} C.~Poor and D.~S.~Yuen, ``The Berg\'e--Martinet constant and symplectic lattices in dimension 6'', \emph{Bull. London Math. Soc.} \textbf{38}(6), 913--924 (2006).
+\bibitem{terhal2015qec} B.~M.~Terhal, ``Quantum error correction for quantum memories'', \emph{Rev. Mod. Phys.} \textbf{87}, 307 (2015).
+\end{thebibliography}
+
+\end{document}

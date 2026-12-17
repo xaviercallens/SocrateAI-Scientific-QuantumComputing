@@ -1,0 +1,25 @@
+{
+  "experiment_id": "QC-W15-ELEVATOR-BURST-BILINGUAL-V21",
+  "wave": "Wave 15 (v2.1.0)",
+  "date_utc": "2026-12-17",
+  "milestones": ["Q2-26", "Q4-19", "Q3-14", "Q4-20"],
+  "target_tiers": "proposed tier A / A-cond / B / L / N [Tier X] / C (awaiting H-TIER / H-PUB)",
+  "hypotheses": {
+    "H1_lean4_elevator_and_burst_interleaving": "A 16th Mathlib-free Lean 4.34.1 module `lean/CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean` (>= 16 public theorems, 0 sorry, 0 native_decide, 0 Classical.choice) constructively proves: (a) F2 CSS orthogonality H_X_elev * H_Z_cat^T = 0 and outer bit-flip distance lifting d_X >= 3 for inner phase-flip cat blocks concatenated with outer Elevator parity checks (arXiv:2601.10786), and (b) bijective 4-color 2D tile interleaving chi(r,c) = 2*(r%2) + (c%2) separating every contiguous 2x2 cosmic-ray/quasiparticle burst into <= 1 fault per interleaved Elevator block (vs weight-2 failure on naive contiguous layout NC-W15-01a).",
+    "H2_elevator_ca_ldpccat_cosmic_burst_e2e": "End-to-end solver `solvers/astrolabe_qec/elevator_concat_and_cosmic_burst_e2e.py` on [20,10,5] and [78,26,12] 2D CA LDPC-Cat tiles x Rep_3 Elevator demonstrates >= 100x logical error suppression across the finite bit-flip saturation floor p_X_sat = 5e-4 (where pure d_X=1 LDPC-cat hits a flat floor), < 0.25 us/cycle two-tier Astrolabe-FPGA + NVQLink + 0-DSP outer XOR latency, and 0 logical errors across 100% of exhaustive 2x2 wafer cosmic-ray bursts under 4-color interleaving (killing NC-W15-01a naive contiguous layout >= 50% burst failure and NC-W15-01b omitted inner-to-outer logical-Z frame feed-forward).",
+    "H3_7th_shard_100_verified_triples": "A 7th sealed SHA-256 2-turn shard `shards/wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl` (12 triples = 6 Python + 6 constructive Lean 4 with 0 Classical.choice) satisfies max external/prior-shard difflib < 0.85 and length-deconfounded |AUROC(len) - 0.50| <= 0.08, advancing the JEPA-QuantumLM ker(V_0) corpus from 88 to 100 verified 2-turn triples.",
+    "H4_bilingual_en_fr_monographs_and_readme": "Generate 8 dedicated English multi-panel publication figures (PDF + 300-DPI PNG, 0 .get() fallbacks), compile the English Foundational Monograph (`foundational_monograph_frustration_quantum_lean4_en.{tex,pdf}`) and English Experimental Validation Monograph (`experimental_validation_monograph_e2e_en.{tex,pdf}`) alongside updated v2.1.0 French Monographs (0 Overfull boxes, 0 undefined citations, 100% verbatim Lean 4 identifiers, 0 forbidden lexical words), stage the offline Zenodo v2.1.0 bundle (`published_to_zenodo == false`), and overhaul `README.md`, `program/GOAL.md`, and `program/ROADMAP_QUEUE_2H.json`."
+  },
+  "negative_controls": [
+    "NC-W15-01a: Naive row-contiguous 2D wafer tile placement places 2 corners of a 2x2 cosmic-ray burst into the same d_X=3 outer Elevator block, causing >= 50% logical bit-flip burst failure.",
+    "NC-W15-01b: Omitting inner CA logical-Z Pauli-frame parity feed-forward into the outer Elevator X-syndrome produces spurious outer flips even at zero physical bit-flip noise.",
+    "NC-W15-02: Pure d_X=1 inner CA-LDPC-Cat without outer Elevator hits a non-vanishing saturation floor P_L >= k * p_X_sat at finite T_X ~ 1 h (p_X_sat = 5e-4).",
+    "NC-W15-03: Lexical & H-PUB negative controls across all 4 monographs (FR+EN Foundational & Experimental) and offline Zenodo v2.1.0 staging."
+  ],
+  "kill_criteria": [
+    "Any sorry, native_decide, or Classical.choice leak in ElevatorConcatAndCorrelatedBurstQEC.lean, or any byte modified in the 15 prior Lean modules.",
+    "Dual-path discrepancy > 1e-12 on analytical vs combinatorial Elevator burst error rates, or difflib >= 0.85 / |AUROC(len) - 0.50| > 0.08 on Shard #7.",
+    "Any LaTeX Overfull box, undefined reference, paraphrased Lean declaration, or forbidden lexical phrase in any of the 4 compiled PDFs."
+  ],
+  "human_gates_respected": ["H-TIER", "H-EXT", "H-PUB", "H-GCP"]
+}

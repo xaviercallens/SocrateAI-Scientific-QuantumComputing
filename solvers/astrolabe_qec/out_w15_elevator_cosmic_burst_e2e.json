@@ -1,0 +1,211 @@
+{
+  "all_w15_elevator_burst_gates_passed": true,
+  "artifact_sha256": "471298b844734f9036805db60d9ecbe444c7b7c706b53048a838b8e9ef7e58df",
+  "code_reports": {
+    "code1_20_10_5": {
+      "anticommuting_pairs": 0,
+      "concatenated_parameters": [
+        60,
+        10,
+        [
+          3,
+          5
+        ]
+      ],
+      "cosmic_ray_2x2_wafer_burst_audit": {
+        "color4_bijection_100pct_verified": true,
+        "nc_w15_01a_naive_adjacent_mux_layout": {
+          "exhaustive_2x2_bursts_tested": 42,
+          "logical_bitflip_failures": 38,
+          "logical_failure_rate": 0.904762,
+          "wafer_dims": [
+            4,
+            15
+          ]
+        },
+        "nc_w15_01b_pauli_frame_feedforward": {
+          "errors_with_feedforward": 0,
+          "errors_without_feedforward_nc_01b": 512,
+          "rounds_tested": 512
+        },
+        "strided_guarded_layout": {
+          "exhaustive_2x2_bursts_tested": 48,
+          "logical_bitflip_failures": 0,
+          "logical_failure_rate": 0.0,
+          "max_outer_tiles_hit_per_burst": 1,
+          "wafer_dims": [
+            4,
+            17
+          ]
+        }
+      },
+      "css_stabilizer_pairs_checked": 600,
+      "finite_tx_saturation_sweep": [
+        {
+          "analytical_lane_suppression_factor_x": 6666666115.286,
+          "analytical_mean_lane_ler_elevator_dx3": 0.0,
+          "analytical_mean_lane_ler_unconcat_dx1": 5e-11,
+          "mc_block_ler_elevator_dx3": null,
+          "mc_block_ler_unconcat_dx1": null,
+          "mc_lane_ler_elevator_dx3": null,
+          "mc_lane_ler_unconcat_dx1": null,
+          "mc_trials": 0,
+          "p_x_phys_sat": 1e-11
+        },
+        {
+          "analytical_lane_suppression_factor_x": 6667.156,
+          "analytical_mean_lane_ler_elevator_dx3": 7.49915e-09,
+          "analytical_mean_lane_ler_unconcat_dx1": 4.9998e-05,
+          "mc_block_ler_elevator_dx3": null,
+          "mc_block_ler_unconcat_dx1": null,
+          "mc_lane_ler_elevator_dx3": null,
+          "mc_lane_ler_unconcat_dx1": null,
+          "mc_trials": 0,
+          "p_x_phys_sat": 1e-05
+        },
+        {
+          "analytical_lane_suppression_factor_x": 667.156,
+          "analytical_mean_lane_ler_elevator_dx3": 7.4915054e-07,
+          "analytical_mean_lane_ler_unconcat_dx1": 0.00049980004,
+          "mc_block_ler_elevator_dx3": 0.0,
+          "mc_block_ler_unconcat_dx1": 0.0018,
+          "mc_lane_ler_elevator_dx3": 0.0,
+          "mc_lane_ler_unconcat_dx1": 0.000455,
+          "mc_trials": 20000,
+          "p_x_phys_sat": 0.0001
+        },
+        {
+          "analytical_lane_suppression_factor_x": 133.823,
+          "analytical_mean_lane_ler_elevator_dx3": 1.8644086751e-05,
+          "analytical_mean_lane_ler_unconcat_dx1": 0.002495004998,
+          "mc_block_ler_elevator_dx3": 0.0002,
+          "mc_block_ler_unconcat_dx1": 0.0099,
+          "mc_lane_ler_elevator_dx3": 4e-05,
+          "mc_lane_ler_unconcat_dx1": 0.002605,
+          "mc_trials": 20000,
+          "p_x_phys_sat": 0.0005
+        }
+      ],
+      "inner_x_checks": 30,
+      "k_css_verified": 10,
+      "mean_logical_z_support_weight": 5.0,
+      "outer_z_elevator_checks": 20,
+      "sub_microsecond_two_tier_latency": {
+        "concatenated_total_us_at_pz_1e3": 0.0958,
+        "inner_two_tier_us_at_pz_1e3": 0.0843,
+        "keeps_pace_1us_clock_p10": true,
+        "outer_0dsp_rep3_xor_maj_ns": 11.5
+      }
+    },
+    "code3_78_26_12": {
+      "anticommuting_pairs": 0,
+      "concatenated_parameters": [
+        234,
+        26,
+        [
+          3,
+          12
+        ]
+      ],
+      "cosmic_ray_2x2_wafer_burst_audit": {
+        "color4_bijection_100pct_verified": true,
+        "nc_w15_01a_naive_adjacent_mux_layout": {
+          "exhaustive_2x2_bursts_tested": 190,
+          "logical_bitflip_failures": 178,
+          "logical_failure_rate": 0.936842,
+          "wafer_dims": [
+            6,
+            39
+          ]
+        },
+        "nc_w15_01b_pauli_frame_feedforward": {
+          "errors_with_feedforward": 0,
+          "errors_without_feedforward_nc_01b": 512,
+          "rounds_tested": 512
+        },
+        "strided_guarded_layout": {
+          "exhaustive_2x2_bursts_tested": 200,
+          "logical_bitflip_failures": 0,
+          "logical_failure_rate": 0.0,
+          "max_outer_tiles_hit_per_burst": 1,
+          "wafer_dims": [
+            6,
+            41
+          ]
+        }
+      },
+      "css_stabilizer_pairs_checked": 8112,
+      "finite_tx_saturation_sweep": [
+        {
+          "analytical_lane_suppression_factor_x": 2222222038.577,
+          "analytical_mean_lane_ler_elevator_dx3": 0.0,
+          "analytical_mean_lane_ler_unconcat_dx1": 1.5e-10,
+          "mc_block_ler_elevator_dx3": null,
+          "mc_block_ler_unconcat_dx1": null,
+          "mc_lane_ler_elevator_dx3": null,
+          "mc_lane_ler_unconcat_dx1": null,
+          "mc_trials": 0,
+          "p_x_phys_sat": 1e-11
+        },
+        {
+          "analytical_lane_suppression_factor_x": 2222.756,
+          "analytical_mean_lane_ler_elevator_dx3": 6.7474356e-08,
+          "analytical_mean_lane_ler_unconcat_dx1": 0.000149979002,
+          "mc_block_ler_elevator_dx3": null,
+          "mc_block_ler_unconcat_dx1": null,
+          "mc_lane_ler_elevator_dx3": null,
+          "mc_lane_ler_unconcat_dx1": null,
+          "mc_trials": 0,
+          "p_x_phys_sat": 1e-05
+        },
+        {
+          "analytical_lane_suppression_factor_x": 222.756,
+          "analytical_mean_lane_ler_elevator_dx3": 6.724407863e-06,
+          "analytical_mean_lane_ler_unconcat_dx1": 0.001497901819,
+          "mc_block_ler_elevator_dx3": 5e-05,
+          "mc_block_ler_unconcat_dx1": 0.008,
+          "mc_lane_ler_elevator_dx3": 5.8e-06,
+          "mc_lane_ler_unconcat_dx1": 0.001596,
+          "mc_trials": 20000,
+          "p_x_phys_sat": 0.0001
+        },
+        {
+          "analytical_lane_suppression_factor_x": 44.98,
+          "analytical_mean_lane_ler_elevator_dx3": 0.000165579673834,
+          "analytical_mean_lane_ler_unconcat_dx1": 0.007447726819,
+          "mc_block_ler_elevator_dx3": 0.00175,
+          "mc_block_ler_unconcat_dx1": 0.0369,
+          "mc_lane_ler_elevator_dx3": 0.0001846,
+          "mc_lane_ler_unconcat_dx1": 0.007415,
+          "mc_trials": 20000,
+          "p_x_phys_sat": 0.0005
+        }
+      ],
+      "inner_x_checks": 156,
+      "k_css_verified": 26,
+      "mean_logical_z_support_weight": 15.0,
+      "outer_z_elevator_checks": 52,
+      "sub_microsecond_two_tier_latency": {
+        "concatenated_total_us_at_pz_15e4": 0.2014,
+        "concatenated_total_us_at_pz_1e3": 0.1708,
+        "inner_two_tier_us_at_pz_15e4": 0.1899,
+        "inner_two_tier_us_at_pz_1e3": 0.1593,
+        "keeps_pace_1us_clock_p10": true,
+        "keeps_pace_1us_clock_p15": true,
+        "outer_0dsp_rep3_xor_maj_ns": 11.5
+      }
+    }
+  },
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; coupled with Lean 4.34.1 ElevatorConcatAndCorrelatedBurstQEC.lean, 22 constructive theorems, 0 Classical.choice)",
+  "experiment_id": "QC-W15-ELEVATOR-CA-LDPCCAT-AND-2X2-COSMIC-BURST",
+  "gate_checks": {
+    "code1_p5e4_saturation_suppression_ge_100x": true,
+    "code3_p1e4_saturation_suppression_ge_100x": true,
+    "code3_p5e4_w15_fractal_amplified_suppression_ge_40x": true,
+    "exact_css_commutation_zero_anticommuting": true,
+    "nc_w15_01a_naive_adjacent_killed": true,
+    "nc_w15_01b_omitted_feedforward_killed": true,
+    "strided_zero_2x2_cosmic_burst_failures": true,
+    "sub_microsecond_201ns_budget_met": true
+  }
+}
