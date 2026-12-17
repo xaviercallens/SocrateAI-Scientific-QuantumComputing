@@ -76,8 +76,8 @@ def enforce_budget_fuse(max_hours: float, max_usd_cap: float = HARD_USD_CEILING)
 
 
 def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]]:
-    """Verify SHA-256 of all 5 CPU shards and parse all 76 `(prompt, pos_code, neg_code)` triples
-    across Wave 1 (`32`), Wave 3 (`8`), Wave 4 (`8`), Wave 10 (`12`), and Wave 12 Lean 4 (`16`).
+    """Verify SHA-256 of all 6 CPU shards and parse all 88 `(prompt, pos_code, neg_code)` triples
+    across Wave 1 (`32`), Wave 3 (`8`), Wave 4 (`8`), Wave 10 (`12`), Wave 12 Lean 4 (`16`), and Wave 13 (`12`).
     """
     shard_names = [
         "q1_cpu_bootstrap_shard.jsonl",
@@ -85,6 +85,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
         "wave4_qc4_frustration_2turn_cpu.jsonl",
         "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl",
         "wave12_lean4_quantum_constructive_2turn_cpu.jsonl",
+        "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
     ]
     triples: list[tuple[str, str, str]] = []
     for sname in shard_names:
@@ -104,12 +105,12 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
             if not pos_c or not neg_c:
                 raise KeyError(f"Missing positive/negative code fields in {sname}: keys={list(rec.keys())}")
             triples.append((prompt, pos_c, neg_c))
-    assert len(triples) == 76, f"Expected 76 verified 2-turn triples across 5 sealed shards, got {len(triples)}"
+    assert len(triples) == 88, f"Expected 88 verified 2-turn triples across 6 sealed shards, got {len(triples)}"
     return shard_names, triples
 
 
 def verify_all_input_catalogs_and_shards() -> dict[str, Any]:
-    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 76 CPU repair triples."""
+    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 88 CPU repair triples."""
     q1_man = json.loads((TASKS_DIR / "amendment_q1_manifest.sha256.json").read_text(encoding="utf-8"))
     q1_bytes = (TASKS_DIR / "amendment_q1_tasks.json").read_bytes()
     if hashlib.sha256(q1_bytes).hexdigest() != q1_man["catalog_sha256"]:

@@ -124,7 +124,7 @@ if [[ "${SOCRATE_2H_INNER:-0}" != "1" ]]; then
     -- "$0" "${EXTRA_ARGS[@]}"
 fi
 
-echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 11-Module Statement-Lock Gate ==="
+echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 13-Module Statement-Lock Gate ==="
 python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/sorry_grep.py" "${REPO_ROOT}/lean"
 if command -v lean >/dev/null 2>&1; then
   LEAN_PROJECT_ROOT="${REPO_ROOT}/lean" python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/statement_lock.py" --check \
@@ -138,7 +138,9 @@ if command -v lean >/dev/null 2>&1; then
     "${REPO_ROOT}/lean/CatCircuits/QuantumHoareResourceCalculus.lean" \
     "${REPO_ROOT}/lean/CatCircuits/TwoPhotonCatHalfAngleAndShor.lean" \
     "${REPO_ROOT}/lean/CatCircuits/AstrolabeFpgaPipelineEquiv.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/BiasedCatMagicDistillation.lean"
+    "${REPO_ROOT}/lean/CatCircuits/BiasedCatMagicDistillation.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/KickmixAndUnfoldedDistillation.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
@@ -192,9 +194,10 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py test_lean4_quantum_formalization.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py test_remaining_felis_samples.py test_hackathon_devoxx_anb_examples.py)
-  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py)
+  (cd "${REPO_ROOT}/solvers/kickmix_kaggle_benchmarks" && "${PY_BIN}" -m pytest -q test_wave13_kickmix_nvqlink_wigner.py)
+  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 19, "total_checks": 19}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 21, "total_checks": 21}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"

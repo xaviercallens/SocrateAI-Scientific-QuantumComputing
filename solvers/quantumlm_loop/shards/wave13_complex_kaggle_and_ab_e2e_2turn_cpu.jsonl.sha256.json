@@ -1,0 +1,40 @@
+{
+  "experiment_id": "QC-W13-COMPLEX-E2E",
+  "milestone": "Q3-13",
+  "shard_file": "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
+  "shard_sha256": "ada71dadbe66b6afac8540c19f1a2babe2a6e94a49179a4b65deb02532db2555",
+  "wave": "wave13_complex_kaggle_and_ab_e2e",
+  "python_tasks_count": 8,
+  "lean4_constructive_tasks_count": 4,
+  "preserves_all_5_prior_shards_untouched": true,
+  "preserves_amendment_q1_and_ood_w5_untouched": true,
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0,
+  "tasks_evaluated": 12,
+  "turn1_rejections": 12,
+  "turn2_repairs": 12,
+  "view_a_prime_verified": 12,
+  "lean4_classical_choice_count": 0,
+  "sealed_records_count": 12,
+  "turn1_diagnostic_category_counts": {
+    "assertion_or_runtime_failure": 8,
+    "type_mismatch_or_syntax": 3,
+    "decide_false_proposition": 1
+  },
+  "leakage_audit": {
+    "max_similarity_vs_historical_test": 0.2717,
+    "max_similarity_vs_amendment_q1_all": 0.3285,
+    "max_similarity_vs_q1_val_and_test_ext": 0.3285,
+    "max_similarity_vs_ood_w5": 0.2436,
+    "max_similarity_vs_5_prior_shards": 0.2857,
+    "max_similarity_internal": 0.2909,
+    "max_similarity_overall": 0.3285,
+    "length_deconfounding_audit": {
+      "auroc_char_length": 0.46875,
+      "auroc_line_count": 0.510417,
+      "auroc_token_count": 0.503472,
+      "max_allowed_deviation_from_0_50": 0.08,
+      "length_deconfounded": true
+    }
+  }
+}

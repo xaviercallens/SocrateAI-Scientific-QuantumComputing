@@ -1,7 +1,7 @@
 {
   "vm_role": "cpu",
-  "start_utc": "2026-12-17T12:26:49Z",
-  "end_utc": "2026-12-17T12:31:40Z",
+  "start_utc": "2026-12-17T17:43:17Z",
+  "end_utc": "2026-12-17T17:51:22Z",
   "max_minutes_cap": 150,
   "job_exit_code": 0,
   "autostop_armed": false

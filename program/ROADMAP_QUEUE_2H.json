@@ -157,13 +157,23 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W13-COMPLEX-E2E",
+      "milestones": ["Q2-24", "Q4-17", "Q2-25", "Q3-13"],
+      "title": "Wave 13 — End-to-End Complex Challenge Validation: Google Kaggle Kickmix Compilation & 53q 2D Unfolded Distillation (16 Lean 4 thms, 0 Classical.choice), OPX1000/NVQLink Continuous 1,000-Round CA LDPC-Cat [78,26,12] Stream & Beryllium Wafer Detours (15 Lean 4 thms, 0 Classical.choice), ETH25 80D Wigner Spectraplex Tomography with Kaggle 5-Fold OOF CV, 6th Sealed Shard (88 Triples) & <60s 3-Card Showcase (409 Theorems, 21/21 CPU Suites)",
+      "prereg_file": "prereg/QC-W13-COMPLEX-E2E.json",
+      "prereg_tag": "prereg/qc-w13",
+      "branch": "wave13/complex-e2e-kaggle-kickmix-nvqlink-unfolded-wigner",
+      "verification_report": "verification/QC_W13_COMPLEX_E2E_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 76 triples across 5 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 88 triples across 6 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#17)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#18)",
       "status": "ready_for_t4_dispatch"
     },
     {

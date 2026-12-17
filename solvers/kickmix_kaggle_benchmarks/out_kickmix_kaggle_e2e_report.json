@@ -1,0 +1,134 @@
+{
+  "all_w13_kickmix_gates_passed": true,
+  "artifact_sha256": "4bf360a92f4e517a107d2ac974af60e55acb3131b1d420883f0944ec820118d2",
+  "benchmark_1_fusion_coulomb_inv_sqrt": {
+    "compressed_kickmix_hmr_toffolis": 360,
+    "domain_size": 4080,
+    "exhaustive_max_phase_err_rad": 0.006136,
+    "fiat_shamir_4096_receipt": {
+      "bit_failures": 0,
+      "circuit_name": "coulomb_inv_sqrt_kickmix_hmr",
+      "circuit_sha256": "0323f38937fb4e8b4863795b83e6200bbbb910ab51bfb0f89423f91e690aebd8",
+      "dirty_ancilla_shots": 0,
+      "fiat_shamir_seed_u64": 9208539434268487007,
+      "hmr_count": 458,
+      "max_phase_err_rad": 0.00491899,
+      "n_shots": 4096,
+      "phase_failures": 0,
+      "phase_tol_rad": 0.025,
+      "toffoli_count": 360,
+      "verified": true
+    },
+    "reversible_baseline_toffolis": 720,
+    "toffoli_compression_pct": 50.0
+  },
+  "benchmark_2_dqi_gf16_syndrome_decoder": {
+    "code": "[15, 11, 3] over GF(2^4)",
+    "codeword_count_verified": 2048,
+    "compressed_factored_hmr_toffolis": 23,
+    "fiat_shamir_4096_receipt": {
+      "bit_failures": 0,
+      "circuit_name": "dqi_gf16_bch15_factored_hmr",
+      "circuit_sha256": "fe24a79bcbb87965bfd87ce7358259f3012ff9b6c2ea27a82ec8fa494a32532c",
+      "dirty_ancilla_shots": 0,
+      "fiat_shamir_seed_u64": 7555745036088343746,
+      "hmr_count": 8,
+      "max_phase_err_rad": 0.0,
+      "n_shots": 4096,
+      "phase_failures": 0,
+      "phase_tol_rad": 1e-09,
+      "toffoli_count": 23,
+      "verified": true
+    },
+    "reversible_baseline_toffolis": 90,
+    "toffoli_compression_pct": 74.44
+  },
+  "benchmark_3_femoco_selectswap_and_unfolded_codesign": {
+    "lambda_sweep": [
+      {
+        "block_factor_lambda": 1,
+        "hmr_count": 126,
+        "n_qubits": 84,
+        "toffoli_count": 126,
+        "verified_1024_shots": true
+      },
+      {
+        "block_factor_lambda": 2,
+        "hmr_count": 62,
+        "n_qubits": 58,
+        "toffoli_count": 74,
+        "verified_1024_shots": true
+      },
+      {
+        "block_factor_lambda": 4,
+        "hmr_count": 30,
+        "n_qubits": 54,
+        "toffoli_count": 66,
+        "verified_1024_shots": true
+      },
+      {
+        "block_factor_lambda": 8,
+        "hmr_count": 14,
+        "n_qubits": 70,
+        "toffoli_count": 98,
+        "verified_1024_shots": true
+      }
+    ],
+    "naive_reversible_qrom_toffolis": 252,
+    "optimal_fiat_shamir_receipt": {
+      "bit_failures": 0,
+      "circuit_name": "femoco_selectswap_lam4_hmr",
+      "circuit_sha256": "eeff6080a58a10985af8cf1cbee3ad67e2539e1feaa9c3d6bd6162fd05a849af",
+      "dirty_ancilla_shots": 0,
+      "fiat_shamir_seed_u64": 5224379095666594481,
+      "hmr_count": 30,
+      "max_phase_err_rad": 0.0,
+      "n_shots": 1024,
+      "phase_failures": 0,
+      "phase_tol_rad": 1e-09,
+      "toffoli_count": 66,
+      "verified": true
+    },
+    "optimal_selectswap_hmr_toffolis": 66,
+    "table_shape": [
+      64,
+      6
+    ],
+    "toffoli_compression_pct": 73.81,
+    "unfolded_distillation_and_cat_factories": {
+      "analytical_cubic_term_at_pz_1e3": 3.5533e-08,
+      "factory_spacetime_qubit_rounds_for_subroutine": {
+        "alice_bob_2stage_cxx_1566q_21c": 2170476.0,
+        "alice_bob_unfolded_175q_eta80": 438900.0,
+        "alice_bob_unfolded_53q_high_bias": 76956.0,
+        "surface_code_15to1_d11": 67186944.0,
+        "toffoli_gates_consumed": 66,
+        "volume_reduction_2stage_cxx_vs_surface15to1_x": 30.95,
+        "volume_reduction_unfolded53q_vs_surface15to1_x": 873.06
+      },
+      "published_circuit_level_ler_53q_5p5r": 3e-07,
+      "published_modest_bias_eta80_ler_175q": 7e-07,
+      "unfolded_19q_reinterpreted_logical_qubits": 5,
+      "unfolded_19q_stabilizer_rank": 14,
+      "unfolded_commutes_all_14_checks": true,
+      "weight1_undetected_faults": 0,
+      "weight2_undetected_faults": 0,
+      "weight3_undetected_faults": 35
+    }
+  },
+  "epistemic_tier": "proposed tier B / N (awaiting H-TIER; coupled with Lean 4 KickmixAndUnfoldedDistillation.lean)",
+  "experiment_id": "QC-W13-KICKMIX-KAGGLE-UNFOLDED-E2E",
+  "negative_controls": {
+    "NC_W13_01a_missing_cz_fixup": {
+      "bit_failures": 0,
+      "control_passed": true,
+      "dirty_ancilla_shots": 0,
+      "phase_failures_out_of_4096": 2057
+    },
+    "NC_W13_01b_rare_carry_boundary_4095": {
+      "control_passed": true,
+      "exhaustive_boundary_sweep_caught": true,
+      "fiat_shamir_128shot_evasion_rate_200salts": 0.97
+    }
+  }
+}
