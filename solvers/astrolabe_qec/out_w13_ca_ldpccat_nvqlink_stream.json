@@ -1,0 +1,278 @@
+{
+  "all_w13_nvqlink_wafer_gates_passed": true,
+  "artifact_sha256": "e77aa96bfd91eadc347f168e883b6ccb079c7c7889415aa7f94b25c74cab6b98",
+  "beryllium_dead_qubit_wafer_detour_code3": {
+    "dead_qubit_indices": [
+      31,
+      57
+    ],
+    "ler_improvement_factor_x": 90400.0,
+    "live_physical_qubits": 76,
+    "nc_w13_02a_naive_check_drop": {
+      "active_checks": 45,
+      "block_logical_error_rate": 0.0904,
+      "logical_qubits_k": 31,
+      "undetected_weight1_faults": 3,
+      "undetected_weight2_faults": 4
+    },
+    "super_stabilizer_detour": {
+      "active_checks": 50,
+      "block_logical_error_rate": 0.0,
+      "logical_qubits_k": 26,
+      "max_check_weight": 6,
+      "undetected_weight1_faults": 0,
+      "undetected_weight2_faults": 0
+    }
+  },
+  "cellular_automaton_code_verifications": {
+    "code1_20_10_5": {
+      "all_stabilizers_weight_4": true,
+      "d": 5,
+      "k": 10,
+      "kd_over_n": 2.5,
+      "matches_published_table_ii": true,
+      "n": 20,
+      "stabilizer_count": 10
+    },
+    "code2_55_22_9": {
+      "all_stabilizers_weight_4": true,
+      "d": 9,
+      "k": 22,
+      "kd_over_n": 3.6,
+      "matches_published_table_ii": true,
+      "n": 55,
+      "stabilizer_count": 33
+    },
+    "code3_78_26_12": {
+      "all_stabilizers_weight_4": true,
+      "d": 12,
+      "k": 26,
+      "kd_over_n": 4.0,
+      "matches_published_table_ii": true,
+      "n": 78,
+      "stabilizer_count": 52
+    }
+  },
+  "continuous_1000round_sliding_window_streams": [
+    {
+      "code": "code1_20_10_5",
+      "committed_rounds_per_stream": 1000,
+      "nc_w13_02b_omitted_boundary_fold": {
+        "committed_window_frame_glitches": 1976,
+        "residual_qubit_errors": 26,
+        "stream_fail_count": 4
+      },
+      "physical_error_p": 0.001,
+      "single_tier_hard_d2_lookahead": {
+        "committed_window_frame_glitches": 0,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 0.0,
+          "mean_us_per_committed_round": 0.6519,
+          "p99_us_per_committed_round": 0.7955
+        }
+      },
+      "single_tier_hard_no_lookahead": {
+        "committed_window_frame_glitches": 3,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 0.0,
+          "mean_us_per_committed_round": 0.6181,
+          "p99_us_per_committed_round": 0.7388
+        }
+      },
+      "streams_run": 4,
+      "total_windows": 800,
+      "two_tier_astrolabe_fpga_nvqlink_d2": {
+        "committed_window_frame_glitches": 0,
+        "fpga_fastpath_hit_rate": 0.9938,
+        "ler_per_logical_qubit_round": 0.0,
+        "nvqlink_escalation_rate": 0.0063,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 0.0,
+          "mean_us_per_committed_round": 0.0843,
+          "p99_us_per_committed_round": 0.08
+        }
+      }
+    },
+    {
+      "code": "code2_55_22_9",
+      "committed_rounds_per_stream": 1008,
+      "nc_w13_02b_omitted_boundary_fold": {
+        "committed_window_frame_glitches": 5547,
+        "residual_qubit_errors": 62,
+        "stream_fail_count": 4
+      },
+      "physical_error_p": 0.001,
+      "single_tier_hard_d2_lookahead": {
+        "committed_window_frame_glitches": 0,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 2.288,
+          "mean_us_per_committed_round": 0.7759,
+          "p99_us_per_committed_round": 1.1271
+        }
+      },
+      "single_tier_hard_no_lookahead": {
+        "committed_window_frame_glitches": 8,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 0.0,
+          "mean_us_per_committed_round": 0.6245,
+          "p99_us_per_committed_round": 0.8833
+        }
+      },
+      "streams_run": 4,
+      "total_windows": 448,
+      "two_tier_astrolabe_fpga_nvqlink_d2": {
+        "committed_window_frame_glitches": 0,
+        "fpga_fastpath_hit_rate": 0.9799,
+        "ler_per_logical_qubit_round": 0.0,
+        "nvqlink_escalation_rate": 0.0201,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 0.928,
+          "mean_us_per_committed_round": 0.119,
+          "p99_us_per_committed_round": 0.9915
+        }
+      }
+    },
+    {
+      "code": "code3_78_26_12",
+      "committed_rounds_per_stream": 1008,
+      "nc_w13_02b_omitted_boundary_fold": {
+        "committed_window_frame_glitches": 5886,
+        "residual_qubit_errors": 74,
+        "stream_fail_count": 4
+      },
+      "physical_error_p": 0.001,
+      "single_tier_hard_d2_lookahead": {
+        "committed_window_frame_glitches": 0,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 19.816,
+          "keeps_pace_1us_clock": false,
+          "max_terhal_backlog_us": 22.344,
+          "mean_us_per_committed_round": 1.0429,
+          "p99_us_per_committed_round": 1.6194
+        }
+      },
+      "single_tier_hard_no_lookahead": {
+        "committed_window_frame_glitches": 11,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 2.278,
+          "mean_us_per_committed_round": 0.7582,
+          "p99_us_per_committed_round": 1.1898
+        }
+      },
+      "streams_run": 4,
+      "total_windows": 336,
+      "two_tier_astrolabe_fpga_nvqlink_d2": {
+        "committed_window_frame_glitches": 0,
+        "fpga_fastpath_hit_rate": 0.9732,
+        "ler_per_logical_qubit_round": 0.0,
+        "nvqlink_escalation_rate": 0.0268,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 3.772,
+          "mean_us_per_committed_round": 0.1593,
+          "p99_us_per_committed_round": 1.5373
+        }
+      }
+    },
+    {
+      "code": "code3_78_26_12",
+      "committed_rounds_per_stream": 1008,
+      "nc_w13_02b_omitted_boundary_fold": {
+        "committed_window_frame_glitches": 10205,
+        "residual_qubit_errors": 189,
+        "stream_fail_count": 6
+      },
+      "physical_error_p": 0.0015,
+      "single_tier_hard_d2_lookahead": {
+        "committed_window_frame_glitches": 3,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 63.63,
+          "keeps_pace_1us_clock": false,
+          "max_terhal_backlog_us": 65.179,
+          "mean_us_per_committed_round": 1.079,
+          "p99_us_per_committed_round": 1.6194
+        }
+      },
+      "single_tier_hard_no_lookahead": {
+        "committed_window_frame_glitches": 11,
+        "ler_per_logical_qubit_round": 0.0,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 4.556,
+          "mean_us_per_committed_round": 0.7665,
+          "p99_us_per_committed_round": 1.1898
+        }
+      },
+      "streams_run": 6,
+      "total_windows": 504,
+      "two_tier_astrolabe_fpga_nvqlink_d2": {
+        "committed_window_frame_glitches": 0,
+        "fpga_fastpath_hit_rate": 0.9524,
+        "ler_per_logical_qubit_round": 0.0,
+        "nvqlink_escalation_rate": 0.0476,
+        "residual_qubit_errors": 0,
+        "stream_fail_count": 0,
+        "timing": {
+          "final_terhal_backlog_us_after_1000r": 0.0,
+          "keeps_pace_1us_clock": true,
+          "max_terhal_backlog_us": 16.021,
+          "mean_us_per_committed_round": 0.1899,
+          "p99_us_per_committed_round": 2.0383
+        }
+      }
+    }
+  ],
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; coupled with Lean 4 CellularAutomatonWaferAndSlidingWindow.lean)",
+  "experiment_id": "QC-W13-CA-LDPCCAT-NVQLINK-SLIDING-WINDOW-AND-WAFER-DETOUR",
+  "gate_checks": {
+    "all_3_table_ii_ca_codes_exact": true,
+    "code3_p15e3_breaks_1us_cliff_zero_backlog": true,
+    "nc_w13_02a_naive_wafer_drop_killed": true,
+    "nc_w13_02b_unfolded_boundary_killed": true
+  }
+}

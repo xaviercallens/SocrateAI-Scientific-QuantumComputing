@@ -1,0 +1,161 @@
+{
+  "all_eth25_wigner_gates_passed": true,
+  "artifact_sha256": "75722dbbede3ebc6d5d7b0a836ceff831e1393a5b15ff8fd3be897e50e49be28",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; Dynamiqs 0.3.7 + QuTiP 5.3.1 + FISTA Spectraplex)",
+  "experiment_id": "QC-W13-ETH25-WIGNER-TOMOGRAPHY-KAGGLE-OOF",
+  "gate_checks": {
+    "all_5_states_fidelity_ge_0p94_at_50pct_missing": true,
+    "dynamiqs_vs_qutip_80d_match": true,
+    "extended_povm_matches_qutip_wigner": true,
+    "nc_w13_03a_unconstrained_negative_eigs_all_5": true,
+    "nc_w13_03b_affine_calibration_gain_ge_0p25": true
+  },
+  "task_a_dynamiqs_vs_qutip_generation": {
+    "dissipative_cat_even_parity_expectation": 1.0,
+    "dissipative_cat_mean_photon_number": 3.972008,
+    "dynamiqs_vs_qutip_80d_trace_distance": 1e-10,
+    "extended_povm_vs_qutip_wigner_max_diff": 2.37e-06
+  },
+  "task_b_noisy_50pct_missing_reconstructions": {
+    "coherent_1p35_0p45i": {
+      "kaggle_5fold_oof_mse_curve": {
+        "0": 0.00070391,
+        "0.02": 0.000704,
+        "0.1": 0.00066579,
+        "0.4": 0.00061406,
+        "1.5": 0.00061495,
+        "5": 0.00068354
+      },
+      "kaggle_5fold_oof_selected_mu": 0.4,
+      "missing_pixel_fraction": 0.5,
+      "nc_w13_03a_sigma0p08_min_eigenvalue": -0.217198,
+      "nc_w13_03a_unconstrained_min_eigenvalue": -0.080969,
+      "nc_w13_03a_unconstrained_trace_distance": 0.307289,
+      "observed_pixels": 1300,
+      "spectraplex_fista_eigenvalue_l1_err": 0.071856,
+      "spectraplex_fista_fidelity": 0.963149,
+      "spectraplex_fista_min_eigenvalue": -2e-16,
+      "spectraplex_fista_trace_distance": 0.052728,
+      "wigner_noise_sigma": 0.03
+    },
+    "eth25_dissipative_2mode_cat_T4": {
+      "kaggle_5fold_oof_mse_curve": {
+        "0": 0.00058013,
+        "0.02": 0.0005804,
+        "0.1": 0.00057994,
+        "0.4": 0.00058514,
+        "1.5": 0.0006313,
+        "5": 0.00086607
+      },
+      "kaggle_5fold_oof_selected_mu": 0.1,
+      "missing_pixel_fraction": 0.5,
+      "nc_w13_03a_sigma0p08_min_eigenvalue": -0.21289,
+      "nc_w13_03a_unconstrained_min_eigenvalue": -0.079708,
+      "nc_w13_03a_unconstrained_trace_distance": 0.302625,
+      "observed_pixels": 1300,
+      "spectraplex_fista_eigenvalue_l1_err": 0.054795,
+      "spectraplex_fista_fidelity": 0.969304,
+      "spectraplex_fista_min_eigenvalue": -2e-16,
+      "spectraplex_fista_trace_distance": 0.061143,
+      "wigner_noise_sigma": 0.03
+    },
+    "even_2cat_alpha1p7": {
+      "kaggle_5fold_oof_mse_curve": {
+        "0": 0.00061139,
+        "0.02": 0.00061149,
+        "0.1": 0.00060666,
+        "0.4": 0.00060469,
+        "1.5": 0.00062331,
+        "5": 0.00072465
+      },
+      "kaggle_5fold_oof_selected_mu": 0.4,
+      "missing_pixel_fraction": 0.5,
+      "nc_w13_03a_sigma0p08_min_eigenvalue": -0.207012,
+      "nc_w13_03a_unconstrained_min_eigenvalue": -0.077382,
+      "nc_w13_03a_unconstrained_trace_distance": 0.30755,
+      "observed_pixels": 1300,
+      "spectraplex_fista_eigenvalue_l1_err": 0.103783,
+      "spectraplex_fista_fidelity": 0.946764,
+      "spectraplex_fista_min_eigenvalue": -0.0,
+      "spectraplex_fista_trace_distance": 0.070297,
+      "wigner_noise_sigma": 0.03
+    },
+    "fock_n2": {
+      "kaggle_5fold_oof_mse_curve": {
+        "0": 0.00064833,
+        "0.02": 0.00064833,
+        "0.1": 0.00064459,
+        "0.4": 0.00063839,
+        "1.5": 0.00063935,
+        "5": 0.00065766
+      },
+      "kaggle_5fold_oof_selected_mu": 0.4,
+      "missing_pixel_fraction": 0.5,
+      "nc_w13_03a_sigma0p08_min_eigenvalue": -0.237023,
+      "nc_w13_03a_unconstrained_min_eigenvalue": -0.088313,
+      "nc_w13_03a_unconstrained_trace_distance": 0.313868,
+      "observed_pixels": 1300,
+      "spectraplex_fista_eigenvalue_l1_err": 0.055379,
+      "spectraplex_fista_fidelity": 0.970991,
+      "spectraplex_fista_min_eigenvalue": -1e-16,
+      "spectraplex_fista_trace_distance": 0.052448,
+      "wigner_noise_sigma": 0.03
+    },
+    "symmetric_3cat_alpha1p6": {
+      "kaggle_5fold_oof_mse_curve": {
+        "0": 0.00059073,
+        "0.02": 0.00059078,
+        "0.1": 0.00058453,
+        "0.4": 0.00057861,
+        "1.5": 0.00059118,
+        "5": 0.0006774
+      },
+      "kaggle_5fold_oof_selected_mu": 0.4,
+      "missing_pixel_fraction": 0.5,
+      "nc_w13_03a_sigma0p08_min_eigenvalue": -0.174333,
+      "nc_w13_03a_unconstrained_min_eigenvalue": -0.06518,
+      "nc_w13_03a_unconstrained_trace_distance": 0.291852,
+      "observed_pixels": 1300,
+      "spectraplex_fista_eigenvalue_l1_err": 0.070771,
+      "spectraplex_fista_fidelity": 0.963631,
+      "spectraplex_fista_min_eigenvalue": -2e-16,
+      "spectraplex_fista_trace_distance": 0.053464,
+      "wigner_noise_sigma": 0.03
+    }
+  },
+  "task_c_noise_sweep_and_affine_iq_calibration": {
+    "affine_distorted_dissipative_cat": {
+      "affine_calibrated_oof_fista_fidelity": 0.945506,
+      "control_passed": true,
+      "fidelity_gain_from_affine_calibration": 0.713653,
+      "nc_w13_03b_uncalibrated_fidelity": 0.231853
+    },
+    "even_2cat_noise_sweep": [
+      {
+        "sigma_wigner": 0.0,
+        "trace_distance": 0.000101,
+        "uhlmann_fidelity": 0.999954
+      },
+      {
+        "sigma_wigner": 0.03,
+        "trace_distance": 0.058062,
+        "uhlmann_fidelity": 0.959812
+      },
+      {
+        "sigma_wigner": 0.06,
+        "trace_distance": 0.126081,
+        "uhlmann_fidelity": 0.916884
+      },
+      {
+        "sigma_wigner": 0.1,
+        "trace_distance": 0.17066,
+        "uhlmann_fidelity": 0.893588
+      },
+      {
+        "sigma_wigner": 0.15,
+        "trace_distance": 0.26328,
+        "uhlmann_fidelity": 0.82015
+      }
+    ]
+  }
+}

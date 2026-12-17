@@ -1,0 +1,51 @@
+{
+  "all_3_surgical_cards_passed": true,
+  "artifact_sha256": "6f4cd495de66dc4f89acf7f2c8fa69148b14c2c7b5fed49d6300c0eb83893d7e",
+  "card_a_realtime_fpga_and_nvqlink_code3_stream": {
+    "code3_78_26_12_p15e3_fpga_fastpath_hit_rate": 0.9464,
+    "code3_78_26_12_p15e3_single_tier_us_per_round": 1.0925,
+    "code3_78_26_12_p15e3_two_tier_final_backlog_us": 0.0,
+    "code3_78_26_12_p15e3_two_tier_us_per_round": 0.1977,
+    "elapsed_s": 28.526,
+    "nc_w13_02b_unfolded_boundary_frame_glitches": 3069,
+    "passed": true,
+    "rtl_2stage_0dsp": {
+      "dsp48_blocks": 0,
+      "iverilog_cycle_exact_executed": true,
+      "max_scaled_voronoi_dist_sq": 16,
+      "passed": true,
+      "pipeline_latency_ns_at_100mhz": 20.0,
+      "rtl_vs_lean_mismatches": 0,
+      "vectors_tested": 64
+    }
+  },
+  "card_b_kickmix_delayed_mbu_and_53q_unfolded_distillation": {
+    "dqi_gf16_toffoli_compression_pct": 74.44,
+    "elapsed_s": 15.428,
+    "femoco_selectswap_toffoli_compression_pct": 73.81,
+    "fusion_toffoli_compression_pct": 50.0,
+    "nc_w13_01b_128shot_fuzz_miss_rate_on_4096_carry_bug": 0.97,
+    "passed": true,
+    "unfolded_53q_vs_surface15to1_spacetime_gain_x": 873.06
+  },
+  "card_c_beryllium_wafer_detour_and_eth25_wigner_tomography": {
+    "all_3_table_ii_ca_ldpccat_codes_exact": true,
+    "beryllium_wafer_detour_ler_gain_x": 96250.0,
+    "elapsed_s": 13.165,
+    "eth25_dissipative_cat_wigner_tomography": {
+      "calibrated_spectraplex_fidelity": 0.96868,
+      "calibrated_spectraplex_trace_distance": 0.054482,
+      "dynamiqs_vs_qutip_80d_trace_distance": 1e-10,
+      "kaggle_5fold_oof_selected_mu": 0.1,
+      "missing_pixel_fraction": 0.5,
+      "nc_uncalibrated_fidelity": 0.233756,
+      "nc_unconstrained_min_eigenvalue": -0.165807,
+      "passed": true
+    },
+    "passed": true
+  },
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 15-module 409-theorem CatCircuits Lean 4 formalization)",
+  "experiment_id": "QC-W13-ALICE-BOB-KAGGLE-60S-SURGICAL-SHOWCASE",
+  "total_elapsed_seconds": 57.118,
+  "under_60s_wall_clock_budget": true
+}

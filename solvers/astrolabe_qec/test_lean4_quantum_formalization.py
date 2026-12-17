@@ -35,6 +35,8 @@ LOCKED_MODULES = [
     LEAN_ROOT / "CatCircuits" / "TwoPhotonCatHalfAngleAndShor.lean",
     LEAN_ROOT / "CatCircuits" / "AstrolabeFpgaPipelineEquiv.lean",
     LEAN_ROOT / "CatCircuits" / "BiasedCatMagicDistillation.lean",
+    LEAN_ROOT / "CatCircuits" / "KickmixAndUnfoldedDistillation.lean",
+    LEAN_ROOT / "CatCircuits" / "CellularAutomatonWaferAndSlidingWindow.lean",
 ]
 
 
@@ -47,7 +49,7 @@ def _env_with_elan() -> dict[str, str]:
     return env
 
 
-def test_sorry_grep_and_statement_lock_across_11_locked_modules() -> None:
+def test_sorry_grep_and_statement_lock_across_13_locked_modules() -> None:
     env = _env_with_elan()
     p_sorry = subprocess.run(
         [sys.executable, str(TOOLS_DIR / "sorry_grep.py"), str(LEAN_ROOT)],
@@ -59,9 +61,9 @@ def test_sorry_grep_and_statement_lock_across_11_locked_modules() -> None:
     assert p_sorry.returncode == 0, p_sorry.stdout + p_sorry.stderr
 
     lock_json = json.loads((LEAN_ROOT / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
-    assert len(lock_json) >= 11
+    assert len(lock_json) >= 13
     total_locked = sum(len(v) for v in lock_json.values())
-    assert total_locked >= 530
+    assert total_locked >= 620
 
     p_lock = subprocess.run(
         [sys.executable, str(TOOLS_DIR / "statement_lock.py"), "--check", *[str(m) for m in LOCKED_MODULES]],
@@ -74,7 +76,7 @@ def test_sorry_grep_and_statement_lock_across_11_locked_modules() -> None:
     assert "statement lock: OK" in p_lock.stdout
 
 
-def test_full_catcircuits_378_theorem_kernel_axiom_audit_and_litreview() -> None:
+def test_full_catcircuits_409_theorem_kernel_axiom_audit_and_litreview() -> None:
     lit_doc = (REPO_ROOT / "docs" / "LEAN4_QUANTUM_COMPUTING_LITERATURE_REVIEW.md").read_text(encoding="utf-8")
     for anchor in (
         "google-deepmind/formal-quantum-computation",
@@ -107,5 +109,5 @@ def test_full_catcircuits_378_theorem_kernel_axiom_audit_and_litreview() -> None
         assert p_ax.returncode == 0, p_ax.stdout + p_ax.stderr
         m = re.search(r"(\d+)\s+theorems audited,\s+(\d+)\s+failing", p_ax.stdout)
         assert m is not None, p_ax.stdout
-        assert int(m.group(1)) >= 378
+        assert int(m.group(1)) >= 409
         assert int(m.group(2)) == 0

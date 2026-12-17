@@ -11,3 +11,5 @@ import CatCircuits.QuantumHoareResourceCalculus
 import CatCircuits.TwoPhotonCatHalfAngleAndShor
 import CatCircuits.AstrolabeFpgaPipelineEquiv
 import CatCircuits.BiasedCatMagicDistillation
+import CatCircuits.KickmixAndUnfoldedDistillation
+import CatCircuits.CellularAutomatonWaferAndSlidingWindow

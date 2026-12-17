@@ -337,23 +337,29 @@ def run_suite(*, out_dir: Path, require_cuda: bool = True, max_gpu_mib: int = 24
     # Workload 2: CUDA FP16+GradScaler ker(V_0) 12-Layer Training & Honest AUROC
     # =========================================================================
     _, triples = load_verified_shard_triples()
-    assert len(triples) == 76, f"Expected 76 verified 2-turn triples across 5 shards, got {len(triples)}"
+    assert len(triples) == 88, f"Expected 88 verified 2-turn triples across 6 shards, got {len(triples)}"
     q1_tasks = json.loads((TASKS_DIR / "amendment_q1_tasks.json").read_text(encoding="utf-8"))
     ood_tasks = json.loads(OOD_W5_CATALOG_PATH.read_text(encoding="utf-8"))
 
-    # Audit zero length-confounding on OOD_W5 and Wave 12 Lean 4 pairs
+    # Audit zero length-confounding on OOD_W5, Wave 12 Lean 4 [60:76], and Wave 13 complex E2E [76:88]
     ood_codes = [t["reference_code"] for t in ood_tasks] + [t["wrong_code"] for t in ood_tasks]
     ood_labels = [1] * len(ood_tasks) + [0] * len(ood_tasks)
     len_audit = audit_code_length_confounding(ood_codes, ood_labels)
     assert len_audit["length_deconfounded"] is True
 
-    w12_triples = triples[-16:]
+    w12_triples = triples[60:76]
     w12_codes = [pos_c for _, pos_c, _ in w12_triples] + [neg_c for _, _, neg_c in w12_triples]
     w12_labels = [1] * len(w12_triples) + [0] * len(w12_triples)
     w12_len_audit = audit_code_length_confounding(w12_codes, w12_labels)
     assert w12_len_audit["length_deconfounded"] is True
 
-    # Build prompt/code feature tensors on GPU for all 76 verified 2-turn triples + Q1 train tasks
+    w13_triples = triples[76:88]
+    w13_codes = [pos_c for _, pos_c, _ in w13_triples] + [neg_c for _, _, neg_c in w13_triples]
+    w13_labels = [1] * len(w13_triples) + [0] * len(w13_triples)
+    w13_len_audit = audit_code_length_confounding(w13_codes, w13_labels)
+    assert w13_len_audit["length_deconfounded"] is True
+
+    # Build prompt/code feature tensors on GPU for all 88 verified 2-turn triples + Q1 train tasks
     p_list: list[np.ndarray] = []
     c_pos_list: list[np.ndarray] = []
     c_neg_list: list[np.ndarray] = []

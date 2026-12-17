@@ -357,6 +357,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w12)
 
+    # 20. QC-W13 (`Q2-24`, `Q4-17`, `Q2-25`, `Q3-13`) Kaggle Kickmix + 53q Unfolded Distillation, NVQLink CA LDPC-Cat Stream + Wafer Detours, ETH25 Wigner & <60s Showcase
+    r_w13_e2e = _run_check(
+        "python_wave13_kickmix_nvqlink_wigner_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave13_kickmix_nvqlink_wigner.py"],
+        repo_root / "solvers" / "kickmix_kaggle_benchmarks",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w13_e2e)
+
+    # 21. QC-W13 (`Q3-13`) 6th Sealed Length-Deconfounded Hybrid 2-Turn Shard (88 Triples across 6 Shards) Suite
+    r_w13_shard = _run_check(
+        "python_wave13_complex_shard_88triples_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave13_complex_shard_88triples.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w13_shard)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0
