@@ -1,0 +1,564 @@
+{
+  "experiment_id": "QC2-P7",
+  "milestone": "Q2-19",
+  "proposed_tier": "proposed tier N [Tier X] / B (awaiting H-TIER)",
+  "cpu_only_enforced": true,
+  "gpu_hours_used": 0.0,
+  "remote_qpu_calls": 0,
+  "fixed_seeds": {
+    "simulator_seed": 2026121618,
+    "transpiler_seed": 2026121619
+  },
+  "wave8_sealed_report_sha256_preserved": "1fc67040a9b16d249918887a374f1b0aa8be312463b079cb4855cb645066e998",
+  "official_felis_samples_covered": 9,
+  "official_felis_samples_total": 9,
+  "official_9_samples_matrix": [
+    {
+      "index": 1,
+      "sample_path": "samples/An introduction to cat qubits.ipynb",
+      "reproduced_in": "QC2-P7:T8",
+      "status": "PASS"
+    },
+    {
+      "index": 2,
+      "sample_path": "samples/1_hardware_experiments/1 - Bit-flip and phase-flip scaling on a physical qubit.ipynb",
+      "reproduced_in": "QC2-P6:T1",
+      "status": "PASS"
+    },
+    {
+      "index": 3,
+      "sample_path": "samples/1_hardware_experiments/2 - Boson 4 tutorial.ipynb",
+      "reproduced_in": "QC2-P7:T9",
+      "status": "PASS"
+    },
+    {
+      "index": 4,
+      "sample_path": "samples/1_hardware_experiments/3 - Z gate oscillations on a physical qubit.ipynb",
+      "reproduced_in": "QC2-P6:T2",
+      "status": "PASS"
+    },
+    {
+      "index": 5,
+      "sample_path": "samples/1_hardware_experiments/4 - Error detection on physical qubits.ipynb",
+      "reproduced_in": "QC2-P6:T3",
+      "status": "PASS"
+    },
+    {
+      "index": 6,
+      "sample_path": "samples/2_algorithms/1 - Grover's algorithm on logical cat qubits.ipynb",
+      "reproduced_in": "QC2-P6:T4",
+      "status": "PASS"
+    },
+    {
+      "index": 7,
+      "sample_path": "samples/2_algorithms/2 - Shor's algorithm on logical cat qubits using the Qrisp framework.ipynb",
+      "reproduced_in": "QC2-P7:T10",
+      "status": "PASS"
+    },
+    {
+      "index": 8,
+      "sample_path": "samples/2_algorithms/3 - Tomography of quantum teleportation on logical qubits.ipynb",
+      "reproduced_in": "QC2-P6:T5",
+      "status": "PASS"
+    },
+    {
+      "index": 9,
+      "sample_path": "samples/2_algorithms/4 - Benchmarking a logical cat qubit processor through the SWAP test.ipynb",
+      "reproduced_in": "QC2-P6:T6",
+      "status": "PASS"
+    }
+  ],
+  "figures": {
+    "png_300dpi": "solvers/alice_bob_sdk_tutorials/figures/felis_samples_boson4_qrisp_shor_baselines.png",
+    "svg": "solvers/alice_bob_sdk_tutorials/figures/felis_samples_boson4_qrisp_shor_baselines.svg"
+  },
+  "tutorials": {
+    "T8_intro_to_cat_qubits": {
+      "notebook": "samples/An introduction to cat qubits.ipynb",
+      "part1_lescanne_30us_bitflip_P1": {
+        "1": 0.2851,
+        "2": 0.11,
+        "3": 0.0529,
+        "4": 0.0422
+      },
+      "part1_lescanne_0p1us_phaseflip_Pminus": {
+        "1": 0.0371,
+        "2": 0.0441,
+        "3": 0.0607,
+        "4": 0.0674
+      },
+      "bitflip_suppression_ratio_nbar1_over_nbar4": 6.7559,
+      "qec_d3_r1_physical_6q_all_zero_prob": 0.92325,
+      "part2_logical_early_bell_probs": {
+        "00": 0.5047,
+        "11": 0.495,
+        "01": 0.0003,
+        "10": 0.0,
+        "P00_plus_P11": 0.9997
+      },
+      "nc_ab_tut_06": {
+        "transmon_h_rejected_on_physical_cat": true,
+        "rejection_message": "'Unable to translate the operations in the circuit: {(\"reset\", 1), (\"h\", 1), (\"delay\", 1), (\"measure\", 1)} to the backend\\'s (or manually specified) target basis: {\"delay\", \"rz\", \"",
+        "analytical_cat_2us_idle_bf_prob": 4.189815333566216e-08,
+        "empirical_cat_2us_idle_bf_prob": 0.0,
+        "cat_2us_full_spam_bf_prob": 0.0064,
+        "transmon_h_idle_h_2us_bf_prob": 0.101,
+        "leakage_over_full_spam_ratio": 15.7812,
+        "passed": true
+      }
+    },
+    "T9_boson4_characterization": {
+      "notebook": "samples/1_hardware_experiments/2 - Boson 4 tutorial.ipynb",
+      "backend_used": "create_theory_cat_backend (EMU:6Q:PHYSICAL_CATS, kappa_1=2*3.14*2260 Hz, kappa_2=2*3.14*250000 Hz, 0 remote QPU calls)",
+      "protocol_9A_idle_bitflip_T_Z": {
+        "by_nbar": {
+          "4.0": {
+            "T_Z_fitted_s": 23.74396346745166,
+            "T_Z_std_s": 0.24027654850912694,
+            "T_Z_analytical_s": 23.86739937152615,
+            "relative_error": 0.005172
+          },
+          "7.0": {
+            "T_Z_fitted_s": 5512.6964116439,
+            "T_Z_std_s": 54.13385271066917,
+            "T_Z_analytical_s": 5502.169218436606,
+            "relative_error": 0.001913
+          },
+          "10.0": {
+            "T_Z_fitted_s": 1556322.5183461583,
+            "T_Z_std_s": 15258.444168209286,
+            "T_Z_analytical_s": 1553813.4425707215,
+            "relative_error": 0.001615
+          }
+        },
+        "exponential_scaling_gamma_Z": 1.848825
+      },
+      "protocol_9B_spam_Z_scaling": {
+        "nbars": [
+          4.0,
+          5.5,
+          7.0
+        ],
+        "empirical_eps_Z_spam": [
+          0.0061,
+          0.00166875,
+          0.0004125
+        ],
+        "analytical_eps_Z_spam": [
+          0.00609679,
+          0.00158052,
+          0.00040973
+        ],
+        "fitted_decay_gamma_SPAM": 0.897936
+      },
+      "protocol_9C_idle_phaseflip_T_X": {
+        "by_nbar": {
+          "4.0": {
+            "T_X_fitted_us": 8.8555,
+            "T_X_std_us": 0.1629,
+            "T_X_analytical_us": 8.8073,
+            "eps_X_spam_fitted": 0.072383,
+            "eps_X_spam_std": 0.003148,
+            "eps_X_spam_analytical": 0.069705,
+            "spam_z_score": 0.8507,
+            "time_grid_us": [
+              0.0,
+              1.25,
+              2.5,
+              3.75,
+              5.0,
+              6.25,
+              7.5,
+              8.75,
+              10.0,
+              11.25,
+              12.5,
+              13.75,
+              15.0,
+              16.25,
+              17.5,
+              18.75,
+              20.0
+            ],
+            "mean_X": [
+              0.857133,
+              0.745067,
+              0.644,
+              0.566533,
+              0.488533,
+              0.424533,
+              0.363267,
+              0.3156,
+              0.281867,
+              0.240733,
+              0.218467,
+              0.1864,
+              0.156867,
+              0.134733,
+              0.1204,
+              0.1004,
+              0.095067
+            ]
+          },
+          "7.0": {
+            "T_X_fitted_us": 4.9855,
+            "T_X_std_us": 0.1024,
+            "T_X_analytical_us": 5.0327,
+            "eps_X_spam_fitted": 0.116991,
+            "eps_X_spam_std": 0.002931,
+            "eps_X_spam_analytical": 0.118551,
+            "spam_z_score": 0.5325,
+            "time_grid_us": [
+              0.0,
+              0.75,
+              1.5,
+              2.25,
+              3.0,
+              3.75,
+              4.5,
+              5.25,
+              6.0,
+              6.75,
+              7.5,
+              8.25,
+              9.0,
+              9.75,
+              10.5,
+              11.25,
+              12.0
+            ],
+            "mean_X": [
+              0.7686,
+              0.651933,
+              0.565533,
+              0.493133,
+              0.414533,
+              0.361933,
+              0.319867,
+              0.2678,
+              0.227067,
+              0.191467,
+              0.1734,
+              0.139067,
+              0.131467,
+              0.102467,
+              0.092933,
+              0.0854,
+              0.0676
+            ]
+          },
+          "10.0": {
+            "T_X_fitted_us": 3.5663,
+            "T_X_std_us": 0.0878,
+            "T_X_analytical_us": 3.5229,
+            "eps_X_spam_fitted": 0.163676,
+            "eps_X_spam_std": 0.003017,
+            "eps_X_spam_analytical": 0.164456,
+            "spam_z_score": 0.2584,
+            "time_grid_us": [
+              0.0,
+              0.5312,
+              1.0625,
+              1.5938,
+              2.125,
+              2.6562,
+              3.1875,
+              3.7187,
+              4.25,
+              4.7812,
+              5.3125,
+              5.8438,
+              6.375,
+              6.9062,
+              7.4375,
+              7.9688,
+              8.5
+            ],
+            "mean_X": [
+              0.673733,
+              0.573933,
+              0.490333,
+              0.4316,
+              0.371667,
+              0.319867,
+              0.2738,
+              0.230667,
+              0.2026,
+              0.1788,
+              0.1504,
+              0.125733,
+              0.106533,
+              0.096067,
+              0.077333,
+              0.0798,
+              0.055133
+            ]
+          }
+        },
+        "T1_true_us": 70.4583,
+        "T1_fitted_us": 70.6073,
+        "T1_std_us": 0.8454,
+        "T1_relative_error": 0.002115
+      },
+      "protocol_9D_zgate_phaseflip": {
+        "4.0": {
+          "eps_X_Zgate_fitted": 0.069084,
+          "eps_X_Zgate_std": 0.00036,
+          "eps_X_Zgate_analytical": 0.069366,
+          "z_score": 0.7832,
+          "parity_alternates_even_pos_odd_neg": true,
+          "n_gates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "mean_X": [
+            0.85735,
+            -0.7374,
+            0.63645,
+            -0.5541,
+            0.47265,
+            -0.4064,
+            0.34825,
+            -0.30355,
+            0.26685,
+            -0.2204,
+            0.191,
+            -0.1662,
+            0.1422,
+            -0.12065,
+            0.11555,
+            -0.0882
+          ]
+        },
+        "7.0": {
+          "eps_X_Zgate_fitted": 0.0528,
+          "eps_X_Zgate_std": 0.000398,
+          "eps_X_Zgate_analytical": 0.053379,
+          "z_score": 1.4558,
+          "parity_alternates_even_pos_odd_neg": true,
+          "n_gates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "mean_X": [
+            0.76565,
+            -0.6827,
+            0.6105,
+            -0.54725,
+            0.4894,
+            -0.4403,
+            0.38915,
+            -0.33825,
+            0.3158,
+            -0.2789,
+            0.25765,
+            -0.2241
+          ]
+        },
+        "10.0": {
+          "eps_X_Zgate_fitted": 0.045127,
+          "eps_X_Zgate_std": 0.000435,
+          "eps_X_Zgate_analytical": 0.045067,
+          "z_score": 0.1395,
+          "parity_alternates_even_pos_odd_neg": true,
+          "n_gates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "mean_X": [
+            0.67,
+            -0.6065,
+            0.54575,
+            -0.50635,
+            0.4602,
+            -0.41965,
+            0.37425,
+            -0.342,
+            0.3146,
+            -0.28515,
+            0.2682,
+            -0.22765
+          ]
+        }
+      },
+      "nc_ab_tut_07_opt_level2_z_cancellation": {
+        "opt0_eps_X_Zgate_nbar4": 0.069084,
+        "opt2_eps_X_Zgate_nbar4_artifact": 0.000116,
+        "opt2_mean_X_n0_to_11": [
+          0.8611,
+          -0.7438,
+          0.8627,
+          -0.73945,
+          0.85845,
+          -0.7402,
+          0.85795,
+          -0.7437,
+          0.8603,
+          -0.73785,
+          0.8605,
+          -0.7407
+        ],
+        "passed": true
+      },
+      "protocol_9E_zgate_induced_bitflip": {
+        "felis_adiabatic_abs_Z_at_n0_40_80": [
+          0.98815,
+          0.9881,
+          0.98775
+        ],
+        "dynamiqs_nonadiabatic_nbars": [
+          4.0,
+          5.5,
+          7.0
+        ],
+        "dynamiqs_nonadiabatic_eps_Z_Zgate": [
+          2.228402282827835e-05,
+          6.874920583932465e-07,
+          2.8844889699009002e-08
+        ],
+        "dynamiqs_nonadiabatic_X_basis_pi_fidelities": [
+          0.968871,
+          0.980354,
+          0.986172
+        ],
+        "trace_distance_dynamiqs_vs_qutip": [
+          2.2041794097020845e-11,
+          4.115970611436811e-11,
+          1.3382189564366426e-10
+        ],
+        "max_trace_distance_vs_qutip": 1.3382189564366426e-10,
+        "exponential_slope_gamma_Zgate": -2.216564
+      }
+    },
+    "T10_qrisp_shor_n15_logical_cats": {
+      "notebook": "samples/2_algorithms/2 - Shor's algorithm on logical cat qubits using the Qrisp framework.ipynb",
+      "qrisp_circuit_source": "live_qrisp_0_9_10_compiled_to_qasm2",
+      "qrisp_qasm2_sha256": "0949c94155f9b8eb3a8ea60990822b6e5e3120d3efad2322173f1de96249a95d",
+      "pre_transpilation_width": 13,
+      "pre_transpilation_depth": 393,
+      "statevector_qpe_4_peaks": {
+        "000000000": 0.24999999999999134,
+        "010000000": 0.24999999999999142,
+        "100000000": 0.2499999999999913,
+        "110000000": 0.24999999999999117
+      },
+      "statevector_max_peak_abs_err": 8.826273045769994e-15,
+      "statevector_factors_and_period": {
+        "factors": [
+          3,
+          5
+        ],
+        "period_r": 4
+      },
+      "logical_noiseless_shor_run": {
+        "counts_8shots": {
+          "101100111": 1,
+          "010111110": 1,
+          "100010010": 1,
+          "100111011": 1,
+          "011100101": 1,
+          "111001100": 1,
+          "101011010": 1,
+          "101110111": 1
+        },
+        "factors": [
+          3,
+          5
+        ],
+        "period_r": 4
+      },
+      "logical_target_shor_run": {
+        "counts_8shots": {
+          "101011010": 1,
+          "110010000": 1,
+          "101100111": 1,
+          "010111110": 1,
+          "100010010": 1,
+          "100111011": 1,
+          "011100101": 1,
+          "111001100": 1
+        },
+        "factors": [
+          3,
+          5
+        ],
+        "period_r": 4
+      },
+      "resource_estimation_table_corrected_labels": {
+        "EMU:40Q:LOGICAL_TARGET": {
+          "distance": 15,
+          "average_nb_photons": 19,
+          "kappa_1_over_kappa_2": 1e-05,
+          "width_padded": 13,
+          "width_active_logical": 13,
+          "depth_sk_deg2": 13775,
+          "quantum_volume_padded": 179075,
+          "quantum_volume_active13": 179075,
+          "logical_error_rate": 6.656827183107874e-15,
+          "error_rate_upper_bound_50pct": 3.870701321129211e-06,
+          "ratio_ler_over_erub": 1.7197987214280482e-09,
+          "feasible": true
+        },
+        "EMU:15Q:LOGICAL_EARLY": {
+          "distance": 13,
+          "average_nb_photons": 7,
+          "kappa_1_over_kappa_2": 0.001,
+          "width_padded": 13,
+          "width_active_logical": 13,
+          "depth_sk_deg2": 13775,
+          "quantum_volume_padded": 179075,
+          "quantum_volume_active13": 179075,
+          "logical_error_rate": 0.0015488351907778613,
+          "error_rate_upper_bound_50pct": 3.870701321129211e-06,
+          "ratio_ler_over_erub": 400.14329763010886,
+          "feasible": false
+        },
+        "cell40_upstream_dataframe_index_swap_documented": true
+      },
+      "nc_ab_tut_08": {
+        "odd_period_base_a4_N21_rejected": true,
+        "trivial_half_period_base_a14_N15_rejected": true,
+        "logical_early_exceeds_upper_bound": true,
+        "logical_early_ler_over_erub_ratio": 400.1433,
+        "passed": true
+      }
+    }
+  },
+  "all_9of9_felis_samples_and_negative_controls_passed": true,
+  "elapsed_wall_s": 173.204,
+  "sha256_payload": "ae4be6f36c59938db619390e2852127aa7ee9d39cae38f0cb0c7c4f8da658a12"
+}

@@ -1,6 +1,5 @@
 {
   "blocked_human_gate_slices": [
-    "QC3-T4-Q1",
     "QC4-BOSON4-OUTREACH"
   ],
   "cadence": "0 */2 * * *",
@@ -11,7 +10,9 @@
     "QC2-P5",
     "QC1-P6",
     "QC3-W5",
-    "QC3-W7-CPU-DAG"
+    "QC3-W7-CPU-DAG",
+    "QC2-P6",
+    "QC2-P7"
   ],
   "next_local_slice": null,
   "protocol": [

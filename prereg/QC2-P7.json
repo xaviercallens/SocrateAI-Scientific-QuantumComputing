@@ -1,0 +1,36 @@
+{
+  "experiment_id": "QC2-P7",
+  "title": "Wave 9 — Complete 9-of-9 Official Alice-Bob-SW/felis/samples Reproduction: Intro Bias-Preserving Contrast (T8), Boson 4 Local Theory-Cat & Dynamiqs 5-Protocol Characterization (T9), and Qrisp Shor N=15 Logical Resource Benchmark (T10)",
+  "date": "2026-12-16",
+  "stream": "QC Stream 2 & QC Stream 4 (Wave 9 / Q2-19)",
+  "milestones_covered": ["Q2-19"],
+  "target_tiers": {
+    "Q2-19_felis_samples_complete_9of9": "proposed tier N [Tier X] / B (complete 9/9 official Alice-Bob-SW/felis/samples notebook coverage on local CPU with sealed seeds, closed-form PhysicalCatProcessor/LogicalCatProcessor analytical checks, and Dynamiqs 0.3.7 / QuTiP 5.3.1 Lindblad cross-verification — awaiting H-TIER)"
+  },
+  "hypotheses": [
+    "H1 (Tutorial T8 — samples/An introduction to cat qubits.ipynb Complete 1-to-1 Baseline): On EMU:1Q:LESCANNE_2020 (10,000 shots/point across nbar in {1, 2, 3, 4}), a 30 us idle bit-flip circuit (reset -> delay(30 us) -> measure) exhibits strictly decreasing bit-flip probability P(|1>) with P_1(nbar=1) / P_1(nbar=4) >= 5.0, whereas a 0.1 us idle phase-flip circuit (initialize('+') -> delay(0.1 us) -> measure_x) exhibits strictly increasing phase-flip probability P(|->) (P_-(4) > P_-(1)); the d=3, r=1 syndrome cycle runs natively on 5 qubits of EMU:6Q:PHYSICAL_CATS, and Part-2 logical Bell preparation (reset(0) -> h(0) -> cx(0,1) -> measure) on EMU:15Q:LOGICAL_EARLY reaches P(00) + P(11) >= 0.98 with |P(00) - P(11)| <= 0.03.",
+    "H2 (Tutorial T9 — samples/1_hardware_experiments/2 - Boson 4 tutorial.ipynb Complete 5-Protocol Suite on Local create_theory_cat_backend + Dynamiqs Non-Adiabatic Z-Gate Twin): Using the notebook's local create_theory_cat_backend (EMU:6Q:PHYSICAL_CATS with kappa_1 = 2*3.14*2260 Hz, kappa_2 = 2*3.14*250000 Hz; 0 calls to AliceBobRemoteProvider): (9A) fitted idle bit-flip lifetime T_Z(nbar) across nbar in {4.0, 7.0, 10.0} matches analytical Les Houches T_Z^th(nbar) = 1 / (2 * 1.1e-3 * nbar * kappa_1 * exp(-2*nbar)) within <= 10% and exponential scaling slope gamma_Z in [1.80, 2.15]; (9B) Z-basis SPAM error at delay=0 decays exponentially across nbar in {4.0, 5.5, 7.0} with slope gamma_SPAM in [0.80, 1.05] matching AWS-2022 exp(-1.5 - 0.9*nbar) + 0.39*exp(-4*nbar); (9C) fitted idle phase-flip rate Gamma_X(nbar) = 1/T_X(nbar) = 2*nbar/T_1 across nbar in {4.0, 7.0, 10.0} recovers resonator T_1 within <= 5% of T_1^true = 1/kappa_1 = 70.4583 us while extracted epsilon_X(SPAM) tracks 2*p*(1-p) with p = nbar*kappa_1/kappa_2 within <= 3.5*sigma_shot; (9D) Z-gate phase-flip P+ | Z^n | Mx compiled with optimization_level=0 exhibits (-1)^n parity alternation and fitted per-gate error epsilon_X(Z(pi)) decreasing monotonically across nbar in {4.0, 7.0, 10.0} (4 -> 7 -> 10), matching Guillaud 0.5*(1 - exp(-(pi/sqrt(nbar))*sqrt(kappa_1/kappa_2))) within <= 3.5*sigma_shot; (9E) PhysicalCatProcessor adiabatic Z^n bit-flip invariance is confirmed alongside a 2-photon Lindblad Dynamiqs 0.3.7 CPU simulation of finite-duration H_Z = Omega_Z*(a + a^dag) showing exponential non-adiabatic Z(pi) bit-flip suppression across nbar in {4.0, 5.5, 7.0} (gamma_Zgate < -1.0, trace distance vs QuTiP 5.3.1 <= 1e-5).",
+    "H3 (Tutorial T10 — samples/2_algorithms/2 - Shor's algorithm on logical cat qubits using the Qrisp framework.ipynb Complete Reproduction): Compiling the official 13-qubit Qrisp modular-multiplication QPE circuit (QuantumModulus(15), a=2, N=15, QuantumFloat(9, exponent=-9), inverse QFT) via Qrisp 0.9.10 -> Qiskit 2.6.3 produces exact statevector QPE peaks of probability 0.25 each (within 1e-10) on {'000000000', '010000000', '100000000', '110000000'} (period r=4 -> factors (3, 5)); end-to-end execution of quantum_shor(2, 15) on EMU:40Q:LOGICAL_NOISELESS and EMU:40Q:LOGICAL_TARGET (n_qubits=13) recovers (3, 5); and the logical resource estimation table confirms LER_TARGET << ERUB_TARGET on EMU:40Q:LOGICAL_TARGET (d=15, nbar=19, k1=100, k2=1e7: ratio LER/ERUB <= 1e-8) versus LER_EARLY >> ERUB_EARLY on EMU:15Q:LOGICAL_EARLY (d=13, nbar=7, k1=100, k2=1e5: ratio LER/ERUB >= 50)."
+  ],
+  "negative_controls": [
+    "NC-AB-TUT-06 (Bias-Breaking Transmon H-Gate Rejection & Phase-to-Bit-Flip Leakage in T8): Transpiling build_phase_flip_circuit_transmons (reset -> h -> delay -> h -> measure) onto EMU:6Q:PHYSICAL_CATS must raise TranspilerError on unsupported h, and simulating H - biased_cat_idle - H must convert phase-flip noise into bit-flip probability >= 10x larger than the bias-preserving cat bit-flip probability at nbar=4.",
+    "NC-AB-TUT-07 (Qiskit Default optimization_level=2 Z^n Cancellation Artifact in Boson 4 T9): Transpiling P+ | Z^n | Mx with Qiskit 2.6 default optimization_level=2 must algebraically collapse Z^{2k} -> I and Z^{2k+1} -> Z, artificially suppressing fitted per-gate phase-flip error epsilon_X(Z(pi)) at nbar=4 below 0.01 (versus ~0.0718 under hardware-faithful optimization_level=0).",
+    "NC-AB-TUT-08 (Shor Odd-Period / Trivial-Factor Rejection & LOGICAL_EARLY Feasibility Failure in T10): Passing an odd-period coprime base (a=4 mod 21 -> r=3 odd) or trivial half-period base (a=14 mod 15 -> a^{r/2}+1 = 15 = 0 mod 15) to quantum_shor post-processing must raise the explicit period/factor exception, and EMU:15Q:LOGICAL_EARLY must violate the 50%-success error-rate upper bound (LER_EARLY > ERUB_EARLY)."
+  ],
+  "stop_criteria": [
+    "Any discrepancy > 3.5*sigma_shot (or > 10% relative on lifetime fits) between Felis emulation and closed-form PhysicalCatProcessor / LogicalCatProcessor formulas -> immediate halt and diagnostic in LL.md.",
+    "Any trace-distance discrepancy > 1e-5 between Dynamiqs 0.3.7 CPU and QuTiP 5.3.1 on the Boson 4 non-adiabatic Z(pi) Lindblad simulation -> immediate halt and diagnostic in LL.md.",
+    "Any modification of sealed Wave 8 out_alice_bob_sdk_tutorials_baselines.json or any call to AliceBobRemoteProvider / GPU -> immediate halt."
+  ],
+  "literature_sources": [
+    "Official Alice & Bob Felis Sample Notebooks: github.com/Alice-Bob-SW/felis/tree/main/samples (An introduction to cat qubits.ipynb, 1_hardware_experiments/2 - Boson 4 tutorial.ipynb, 2_algorithms/2 - Shor's algorithm on logical cat qubits using the Qrisp framework.ipynb)",
+    "R. Lescanne et al., Nature Physics 16, 509-513 (2020), arXiv:1907.11729; J. Guillaud et al., Les Houches Lecture Notes arXiv:2203.03222 & PhD Thesis tel-03509305 p. 65",
+    "C. Chamberland et al., PRX Quantum 3, 010329 (2022), arXiv:2012.04108 (Eq. 38 & Table II SPAM scaling)",
+    "É. Gouzien et al., PRL 131, 040602 (2023), arXiv:2302.06639 (Repetition cat logical error rates & Shor architecture)",
+    "P. W. Shor, SIAM J. Comput. 26(5), 1484-1509 (1997), arXiv:quant-ph/9508027; R. Seidel et al., Qrisp framework arXiv:2406.14792"
+  ],
+  "fixed_seeds": {
+    "simulator_seed": 2026121618,
+    "transpiler_seed": 2026121619
+  }
+}
