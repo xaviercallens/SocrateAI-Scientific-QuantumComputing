@@ -1,8 +1,8 @@
 {
   "cadence": "every_2_hours (0 */2 * * *)",
   "date_utc": "2026-12-17",
-  "git_branch": "wave10/alice-bob-hackathon-devoxx-anb-examples-and-qc3-shard",
-  "git_head_at_run": "c46b5dd5342edc6c8f99d589cc8444653b8036e6",
+  "git_branch": "wave11b/lean4-hoare-resource-boson4-twophoton-shor",
+  "git_head_at_run": "e5e7c2c3e57b3dff4c9caf7465abb0fa53d168ae",
   "human_gates_respected": {
     "H-EXT_external_writes": 0,
     "H-GCP_cloud_gpu_hours_spent": 0.0,
@@ -11,15 +11,15 @@
   },
   "next_queued_local_slice_id": null,
   "next_queued_local_slice_title": null,
-  "receipt_sha256": "a11ae5b21504f45e500714606fc910259a73c1d7a204416c19fbe0f01dd35ed7",
+  "receipt_sha256": "e0529e61b6ae9875cdbbdd3785da295d9cd489964e9475a4e315667db4feeef0",
   "verification_summary": {
     "all_suites_passed": true,
     "ecp5_0dsp_latency_ns": 45.788,
     "felis_40q_active_qubits": 40,
     "gudhi_c6_zero_beta1": 0,
     "suites_mode": "real_executed_subprocess_checks",
-    "suites_passed": 17,
-    "suites_total": 17,
+    "suites_passed": 18,
+    "suites_total": 18,
     "xilinx_xc7_0dsp_gate_vectors": 747,
     "zenodo_published": false
   }

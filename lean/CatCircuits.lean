@@ -7,3 +7,5 @@ import CatCircuits.SteaneSoftCapacity
 import CatCircuits.FrustrationBridgePruning
 import CatCircuits.SymplecticPauliCatFrame
 import CatCircuits.ProductCodeLDPCCat
+import CatCircuits.QuantumHoareResourceCalculus
+import CatCircuits.TwoPhotonCatHalfAngleAndShor
