@@ -5,3 +5,5 @@ import CatCircuits.AstrolabeQEC_Temporal8_E8
 import CatCircuits.A2TriangleBracket
 import CatCircuits.SteaneSoftCapacity
 import CatCircuits.FrustrationBridgePruning
+import CatCircuits.SymplecticPauliCatFrame
+import CatCircuits.ProductCodeLDPCCat
