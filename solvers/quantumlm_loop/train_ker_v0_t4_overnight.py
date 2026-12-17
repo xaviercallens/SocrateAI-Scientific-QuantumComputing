@@ -281,8 +281,8 @@ def run_live_cuda_t4_training(
         # Auto-size model to fit strictly inside usable_mib without ever breaching >= 4,300 MiB free VRAM:
         if usable_mib >= 7200:
             base_id = spec["base_model"]  # Qwen/Qwen2.5-Coder-7B-Instruct
-        elif usable_mib >= 3800:
-            base_id = "Qwen/Qwen2.5-Coder-3B-Instruct"
+        elif usable_mib >= 5200:
+            base_id = "Qwen/Qwen2.5-3B"
         else:
             base_id = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
     else:
@@ -309,6 +309,8 @@ def run_live_cuda_t4_training(
         max_memory={0: f"{usable_mib}MiB"},
     )
     model.config.use_cache = False
+    for p in model.parameters():
+        p.requires_grad_(False)
     if hasattr(model, "enable_input_require_grads"):
         model.enable_input_require_grads()
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -420,7 +422,7 @@ def run_live_cuda_t4_training(
         prefix = f"{p_txt.rstrip()}\n```python\n"
         full = f"{prefix}{c_txt.rstrip()}\n```"
         p_len = tokenizer(prefix, return_tensors="pt")["input_ids"].shape[1]
-        ids = tokenizer(full, return_tensors="pt", truncation=True, max_length=1536)["input_ids"].to(model.device)
+        ids = tokenizer(full, return_tensors="pt", truncation=True, max_length=512)["input_ids"].to(model.device)
         lbl = ids.clone()
         mask_upto = min(p_len, lbl.shape[1] - 1)
         if mask_upto > 0:
@@ -441,22 +443,40 @@ def run_live_cuda_t4_training(
             if time.time() >= deadline:
                 break
             opt.zero_grad()
+            pos_ids, pos_lbl = encode_prompt_masked(p_txt, pos_c)
+            neg_ids, neg_lbl = encode_prompt_masked(p_txt, neg_c)
+            # Split-graph exact gradient (50% lower peak VRAM on 16 GB T4 in <= 4,800 MiB coexistence):
+            # L(l_+, l_-) = 0.25*l_+ + 0.75*softplus(l_+ - l_- + 0.35)
+            # => dL/dl_+ = 0.25 + 0.75*sigmoid(l_+ - l_- + 0.35), dL/dl_- = -0.75*sigmoid(l_+ - l_- + 0.35)
+            with torch.no_grad(), autocast_fn():
+                l_pos_val = float(model(input_ids=pos_ids, labels=pos_lbl).loss.item())
+                l_neg_val = float(model(input_ids=neg_ids, labels=neg_lbl).loss.item())
+            margin_scalar = l_pos_val - l_neg_val + 0.35
+            sig_w = float(torch.sigmoid(torch.tensor(margin_scalar)).item())
+            loss_val = 0.25 * l_pos_val + 0.75 * float(torch.nn.functional.softplus(torch.tensor(margin_scalar)).item())
+
             with autocast_fn():
-                pos_ids, pos_lbl = encode_prompt_masked(p_txt, pos_c)
-                neg_ids, neg_lbl = encode_prompt_masked(p_txt, neg_c)
                 out_pos = model(input_ids=pos_ids, labels=pos_lbl)
+                loss_pos_part = (0.25 + 0.75 * sig_w) * out_pos.loss
+            scaler.scale(loss_pos_part).backward()
+            del out_pos, loss_pos_part
+
+            with autocast_fn():
                 out_neg = model(input_ids=neg_ids, labels=neg_lbl)
-                # SFT anchor + margin preference on code tokens (`out_pos.loss` is NLL, lower is better)
-                margin_loss = torch.nn.functional.softplus((out_pos.loss - out_neg.loss) + 0.35)
-                loss = 0.25 * out_pos.loss + 0.75 * margin_loss
-            scaler.scale(loss).backward()
+                loss_neg_part = (-0.75 * sig_w) * out_neg.loss
+            scaler.scale(loss_neg_part).backward()
+            del out_neg, loss_neg_part
+
             scaler.step(opt)
             scaler.update()
             # Mandatory algebraic projection onto `ker(V_0)` after EVERY step!
             with torch.no_grad():
                 for _, _, la, _, v0_t in lora_modules:
                     la.sub_((la @ v0_t.T) @ v0_t)
-            losses.append(float(loss.item()))
+            losses.append(loss_val)
+            del pos_ids, pos_lbl, neg_ids, neg_lbl
+            if step_idx % 8 == 0:
+                torch.cuda.empty_cache()
             if step_idx % 16 == 0 or step_idx == len(train_triples):
                 print(
                     f"[Spot T4]   Cycle {cyc} step {step_idx}/{len(train_triples)} — loss={losses[-1]:.4f}",
