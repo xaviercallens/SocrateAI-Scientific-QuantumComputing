@@ -41,62 +41,62 @@
     {
       "filename": "article_fondateur_quantum_frustration_lean4_fr.pdf",
       "relative_source": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.pdf",
-      "sha256": "4558ec54623fbb07b663cb8ad831702d856e89feaa3ec04b8dec0c2b48238679",
-      "size_bytes": 1241640
+      "sha256": "fa76f498161dea03eb8889132045b2e346fe4dfdac59c9c016dcd68ef6d3f7f0",
+      "size_bytes": 1248763
     },
     {
       "filename": "article_fondateur_quantum_frustration_lean4_fr.tex",
       "relative_source": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.tex",
-      "sha256": "2e950e237eebf6966d78d33405889d7079a1faf714d19f1601242a640e254a5c",
-      "size_bytes": 79857
+      "sha256": "d5aa8b764869b931019a22b6e7bb985ca012090ff7ff5b32cd4cfea2aa7795e3",
+      "size_bytes": 84697
     },
     {
       "filename": "article_experimentation_resultats_e2e_fr.pdf",
       "relative_source": "paper/experimental/article_experimentation_resultats_e2e_fr.pdf",
-      "sha256": "980490652f1ba15bad580e9e647202081882c43815a382046aaf6841bf40548a",
-      "size_bytes": 1372557
+      "sha256": "d37c35d29e9a6bd11696e530efa27ad23174fd094d967886c9f0259cb192298a",
+      "size_bytes": 1376439
     },
     {
       "filename": "article_experimentation_resultats_e2e_fr.tex",
       "relative_source": "paper/experimental/article_experimentation_resultats_e2e_fr.tex",
-      "sha256": "940495e46a3d4893f5086db895c176c2820581c23b9afa3b36ccdd6c4673c608",
-      "size_bytes": 65362
+      "sha256": "066ba50beaa07ef842b3ce882cba367f2435a8467f476b983772568da4a61239",
+      "size_bytes": 68308
     },
     {
       "filename": "foundational_monograph_frustration_quantum_lean4_en.pdf",
       "relative_source": "paper/foundational/foundational_monograph_frustration_quantum_lean4_en.pdf",
-      "sha256": "f6456036272ee1445b64534a398424057d77af3498f717066128462802ca232a",
-      "size_bytes": 644325
+      "sha256": "f1e5a0244b76fd483714c5defb94f92684c0f9ba12759dab9e5c3097dfcc4641",
+      "size_bytes": 651855
     },
     {
       "filename": "foundational_monograph_frustration_quantum_lean4_en.tex",
       "relative_source": "paper/foundational/foundational_monograph_frustration_quantum_lean4_en.tex",
-      "sha256": "6563263e7338402cac1107d77e36bce3e574a9f5589aa1e19e05b55b917bae9f",
-      "size_bytes": 74696
+      "sha256": "d13215e7ad243217920dbf4cda2be8f084ddda56c7eb9bc54206b39862812bfe",
+      "size_bytes": 79271
     },
     {
       "filename": "experimental_validation_monograph_e2e_en.pdf",
       "relative_source": "paper/experimental/experimental_validation_monograph_e2e_en.pdf",
-      "sha256": "b5dd160352f4a27ac1e59d859e69be10910cf3c8f08913b7e790ce7acc576d23",
-      "size_bytes": 1138642
+      "sha256": "1d93c09b8bf4b27efe0d8bf353b2989b3475827552485c6907796be116b1cf8b",
+      "size_bytes": 1141167
     },
     {
       "filename": "experimental_validation_monograph_e2e_en.tex",
       "relative_source": "paper/experimental/experimental_validation_monograph_e2e_en.tex",
-      "sha256": "535e79026b29fcb83c08290b0643c72c4ce692e862e690a076832a026b6472b0",
-      "size_bytes": 58148
+      "sha256": "de57600e531ec6a6004b44d4fd05bceeeea8959b9a371eb449e4a837336ffea8",
+      "size_bytes": 60678
     },
     {
       "filename": "figures_manifest.sha256.json",
       "relative_source": "paper/figures/figures_manifest.sha256.json",
-      "sha256": "3f454aef084513dd37a16204abc6802c1ed18c4ce3d1ff84601ac24004a827e4",
+      "sha256": "69fbaae210df75273982c1f84a7c79b126360ba4a555c94efc85c2d4be3c69e2",
       "size_bytes": 8365
     },
     {
       "filename": ".zenodo.json",
       "relative_source": "paper/.zenodo.json",
-      "sha256": "3bafa13949deceb8029685d8185d7021951fd34d493118083ddbbc2861768fcf",
-      "size_bytes": 4328
+      "sha256": "93c1e5b3bc39674da22dc23c5ae4cd3ec8b3c33fdac1cdc72aedcaf2fe59af74",
+      "size_bytes": 4697
     },
     {
       "filename": "01_niveau1_8_tranches_temporelles.png",
@@ -119,8 +119,8 @@
     {
       "filename": "fig_F1_epistemic_architecture_and_lean4_15modules.png",
       "relative_source": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png",
-      "sha256": "0b14211c6cc595951b01e844b48cd64db7b2154624055ed82414a34785e0b3ee",
-      "size_bytes": 589489
+      "sha256": "1a901afb843d4233151985cc277327b23536bd1126b0db39571716cd74f85948",
+      "size_bytes": 592177
     },
     {
       "filename": "fig_F2_dual_scale_lattices_and_symplectic_obstruction.png",
@@ -137,14 +137,14 @@
     {
       "filename": "fig_F4_quantum_circuits_formal_triad_diagram.png",
       "relative_source": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png",
-      "sha256": "26b7000907d099707089bc0a6429ce82c08a0390d469628398cb5e2859c112f8",
-      "size_bytes": 413877
+      "sha256": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+      "size_bytes": 425118
     },
     {
       "filename": "fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png",
       "relative_source": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png",
-      "sha256": "c5bfd027d37cd568a009ec362929d0a4ae275c16291acc763b56b6c0a21a42c1",
-      "size_bytes": 514175
+      "sha256": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+      "size_bytes": 542440
     },
     {
       "filename": "fig_E2_anb_minimax_dislou_schur_and_quantics.png",
@@ -161,14 +161,14 @@
     {
       "filename": "fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png",
       "relative_source": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png",
-      "sha256": "b37b5809e47de6009b5ac5b22f78aff8b4194d72b29a1aee210f41211cbc78bd",
-      "size_bytes": 467701
+      "sha256": "1084f6a3c731518b693572e9fe6d7d32dad8b48ac8b882419f516dd218b2628c",
+      "size_bytes": 480301
     },
     {
       "filename": "fig_F1_epistemic_architecture_and_lean4_16modules_en.png",
       "relative_source": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.png",
-      "sha256": "47bf99416f5cd1a7fd9fc22330278adc75a53a407ac7b4ad2afb1fa884b90fbb",
-      "size_bytes": 578129
+      "sha256": "c283c8d2af5152a68ffa4567d6f884537c8fd5caabd6c604b310ab7d056c2377",
+      "size_bytes": 586786
     },
     {
       "filename": "fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png",
@@ -185,14 +185,14 @@
     {
       "filename": "fig_F4_quantum_circuits_formal_triad_diagram_en.png",
       "relative_source": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.png",
-      "sha256": "14e9bfb5df5be59b28ecc66ef2c7f78511a2a64f77c7346521ece421a32bde6b",
-      "size_bytes": 424422
+      "sha256": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+      "size_bytes": 428603
     },
     {
       "filename": "fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png",
       "relative_source": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png",
-      "sha256": "a38f40ceb6da3a5d1562576f6ad5c81f6673f3e03bcd6c04e5b74fb8ff9f1456",
-      "size_bytes": 514053
+      "sha256": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+      "size_bytes": 542452
     },
     {
       "filename": "fig_E2_anb_minimax_dislou_schur_and_quantics_en.png",
@@ -209,8 +209,8 @@
     {
       "filename": "fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png",
       "relative_source": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png",
-      "sha256": "f451e7169ea29678917e3846aee67daa044eab28bbc5930965f5d388d8b28a7c",
-      "size_bytes": 466343
+      "sha256": "fe524b3d449213cd2bc859e398e338fcf6760422099481244683a998340aaf1d",
+      "size_bytes": 479950
     },
     {
       "filename": "fig_S1_triad_he4_steane_h8_e8_en.png",
@@ -241,9 +241,9 @@
   "mode": "offline_staged_only",
   "network_requests_performed": 0,
   "published_to_zenodo": false,
-  "sha256sums_digest": "da3bedd99393b0ee362d838470b1f6cc7ff10568b5c2124f7d59e9a5a8173340",
+  "sha256sums_digest": "e46d49a8cfd27b1e6053d27fd1dbc3abe4e4964a670b596569f63431107be1a0",
   "sha256sums_file": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt",
-  "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (465 Theorems), Dual-Core 0-DSP Sub-50 ns FPGA Decoding (E8 & 20.09 ns CA-Elevator), FeMoco Dirty SelectSwap, and Closed-Loop Bosonic Validation / Fondements et Validation du Calcul Quantique Optimise par Frustration",
+  "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (496 Theorems), Triple-Core 0-DSP Sub-50 ns FPGA Decoding (E8, 20.09 ns CA-Elevator & 19.67 ns Space-Time Magic Controller), and Closed-Loop Bosonic Validation / Fondements et Validation du Calcul Quantique Optimise par Frustration",
   "zenodo_token_env_candidates": [
     "ZENODO_TOKEN",
     "ZENODO_ACCESS_TOKEN",

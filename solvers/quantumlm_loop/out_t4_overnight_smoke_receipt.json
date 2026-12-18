@@ -20,9 +20,10 @@
       "wave12_lean4_quantum_constructive_2turn_cpu.jsonl",
       "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
       "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
-      "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl"
+      "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl",
+      "wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl"
     ],
-    "total_2turn_records": 112
+    "total_2turn_records": 124
   },
   "t4_hardware_profile_checked": {
     "nf4": true,
@@ -63,6 +64,6 @@
     "ece_10bin": null,
     "shuffled_label_auroc_control": 0.469766
   },
-  "elapsed_smoke_seconds": 0.066,
-  "sha256_payload": "d847c84fd6ab5608c89bba65b467472d89d77b1e84aa280faad34c777f912026"
+  "elapsed_smoke_seconds": 0.069,
+  "sha256_payload": "9a90c0bbc73b880724fcbd5dc4e9563c014bc418b2e86b4f403d63c40b6035f4"
 }

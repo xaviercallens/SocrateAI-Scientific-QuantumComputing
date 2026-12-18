@@ -63,7 +63,7 @@ def test_compiled_bilingual_pdfs_and_19_figures_integrity() -> None:
     for pdf_path, min_bytes, expected_pages in (
         (FOUNDATIONAL_PDF_FR, 500_000, 18),
         (FOUNDATIONAL_PDF_EN, 250_000, 18),
-        (EXPERIMENTAL_PDF_FR, 500_000, 14),
+        (EXPERIMENTAL_PDF_FR, 500_000, 15),
         (EXPERIMENTAL_PDF_EN, 400_000, 13),
     ):
         assert pdf_path.is_file() and pdf_path.stat().st_size > min_bytes, f"Invalid PDF {pdf_path}"
@@ -129,7 +129,7 @@ def _assert_verbatim_lean_identifiers(f_txt: str, lean_corpus: str, label: str) 
             is not None
         ), f"[{label}] Cited Lean 4 declaration {tok} not found verbatim in lean/CatCircuits/*.lean"
         checked_lean_decls += 1
-    assert checked_lean_decls >= 90, f"[{label}] Expected >= 90 verified Lean identifiers, got {checked_lean_decls}"
+    assert checked_lean_decls >= 110, f"[{label}] Expected >= 110 verified Lean identifiers, got {checked_lean_decls}"
 
     for lst_thm in re.findall(r"^\s*theorem\s+([A-Za-z0-9_']+)\b", f_txt, flags=re.MULTILINE):
         assert (
@@ -144,26 +144,26 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
     e_en = EXPERIMENTAL_TEX_EN.read_text(encoding="utf-8")
 
     lean_files = sorted((REPO_ROOT / "lean" / "CatCircuits").glob("*.lean"))
-    assert len(lean_files) == 17
+    assert len(lean_files) == 18
     lean_corpus = "\n".join(p.read_text(encoding="utf-8") for p in lean_files)
     total_lean_lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in lean_files)
-    assert total_lean_lines == 9893
+    assert total_lean_lines == 10571
     formatted_lines = f"{total_lean_lines // 1000}\\,{total_lean_lines % 1000:03d}"
     assert formatted_lines in f_fr and formatted_lines in f_en
 
     lock_data = json.loads((REPO_ROOT / "lean" / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
     locked_total = sum(len(v) for v in lock_data.values())
-    assert len(lock_data) == 15 and locked_total == 739
+    assert len(lock_data) == 16 and locked_total == 798
     for txt in (f_fr, f_en):
-        assert "465" in txt and "739" in txt and "215" in txt
+        assert "496" in txt and "798" in txt and "246" in txt
     for txt in (e_fr, e_en):
-        assert "465" in txt
+        assert "496" in txt
 
     _assert_verbatim_lean_identifiers(f_fr, lean_corpus, "FR-Foundational")
     _assert_verbatim_lean_identifiers(f_en, lean_corpus, "EN-Foundational")
 
     shard_metas = sorted((REPO_ROOT / "solvers" / "quantumlm_loop" / "shards").glob("*.sha256.json"))
-    assert len(shard_metas) == 8
+    assert len(shard_metas) == 9
     total_triples = 0
     for p in shard_metas:
         meta = json.loads(p.read_text(encoding="utf-8"))
@@ -171,14 +171,16 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         sha16 = meta["shard_sha256"][:16]
         assert sha16 in e_fr, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from FR Experimental Monograph"
         assert sha16 in e_en, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from EN Experimental Monograph"
-    assert total_triples == 112
-    assert "112" in e_fr and "112" in e_en
+    assert total_triples == 124
+    assert "124" in e_fr and "124" in e_en
 
     for token in (
         "45{,}79",
         "20{,}094",
+        "19{,}67",
         "3\\,248",
         "1\\,596",
+        "1\\,730",
         "67\\,108\\,863",
         "0{,}1899",
         "0{,}2014",
@@ -186,7 +188,10 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         "93{,}68",
         "873{,}06",
         "54{,}38",
+        "54{,}74",
         "0{,}7813",
+        "0{,}8125",
+        "0{,}6836",
         "0{,}7324",
     ):
         assert token in e_fr, f"Missing exact verified FR metric {token}"
@@ -194,8 +199,10 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
     for token in (
         "45.79",
         "20.094",
+        "19.67",
         "3\\,248",
         "1\\,596",
+        "1\\,730",
         "67\\,108\\,863",
         "0.1899",
         "0.2014",
@@ -203,7 +210,10 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         "93.68",
         "873.06",
         "54.38",
+        "54.74",
         "0.7813",
+        "0.8125",
+        "0.6836",
         "0.7324",
     ):
         assert token in e_en, f"Missing exact verified EN metric {token}"

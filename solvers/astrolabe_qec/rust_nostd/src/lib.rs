@@ -486,3 +486,225 @@ pub const fn decode_ca_elevator_fastpath_nostd(
     }
 }
 
+// ============================================================================
+// WAVE 17: SPACE-TIME `d_t = 3` CA-ELEVATOR + `[[15, 1, 3]]` MAGIC-STATE
+// HERALDING, 4-LANE FIFO & REACTIVE `Z_8` CLIFFORD-S CONTROLLER (`#![no_std]`,
+// `0` floats, `0` `*` multiplications — bit-exact mirror of
+// `lean/CatCircuits/SpaceTimeFaultTolerantRtlAndMagicFactory.lean`)
+// ============================================================================
+
+/// 4-bit column `X`-stabilizer masks `H_X(:, j)` (`j + 1` in binary, `1..=15`) of `[[15, 1, 3]]`.
+pub const RM15_COL_MASK_X4: [u8; 15] = [
+    0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf,
+];
+
+/// 10-bit column `Z`-stabilizer masks `H_Z(:, j)` of `[[15, 1, 3]]` (`6` quadratic + `4` facet checks).
+pub const RM15_COL_MASK_Z10: [u16; 15] = [
+    0x040, 0x080, 0x081, 0x100, 0x142, 0x108, 0x10b,
+    0x200, 0x044, 0x290, 0x215, 0x220, 0x066, 0x0ac, 0x03f,
+];
+
+/// Hardware `0-DSP` 1-cycle bitwise 3-round space-time majority filter `(a & b) | (a & c) | (b & c)`.
+#[inline(always)]
+pub const fn spacetime_maj3_u16(s_prev2: u16, s_prev1: u16, s_curr: u16) -> u16 {
+    (s_prev2 & s_prev1) | (s_prev2 & s_curr) | (s_prev1 & s_curr)
+}
+
+/// Hardware 4-bit `X`-stabilizer syndrome of a 15-qubit `Z`-phase fault bitmask.
+#[inline(always)]
+pub const fn rm15_syn_x4(z_err15: u16) -> u8 {
+    let mut syn: u8 = 0;
+    let mut j: usize = 0;
+    while j < 15 {
+        if ((z_err15 >> j) & 1) != 0 {
+            syn ^= RM15_COL_MASK_X4[j];
+        }
+        j += 1;
+    }
+    syn & 0x0f
+}
+
+/// Hardware 10-bit `Z`-stabilizer syndrome of a 15-qubit `X`-bitflip fault bitmask.
+#[inline(always)]
+pub const fn rm15_syn_z10(x_err15: u16) -> u16 {
+    let mut syn: u16 = 0;
+    let mut j: usize = 0;
+    while j < 15 {
+        if ((x_err15 >> j) & 1) != 0 {
+            syn ^= RM15_COL_MASK_Z10[j];
+        }
+        j += 1;
+    }
+    syn & 0x03ff
+}
+
+/// Hardware `[[15, 1, 3]]` dual-syndrome magic-state heralding check.
+#[inline(always)]
+pub const fn rm15_herald_accept(bypass_herald: bool, z_err15: u16, x_err15: u16) -> bool {
+    bypass_herald || ((rm15_syn_x4(z_err15) == 0) && (rm15_syn_z10(x_err15) == 0))
+}
+
+/// Multiplierless 1-cycle reactive Clifford `Z_8` gate-teleportation fixup (`(2 * k) mod 8 = (k << 1) & 7`).
+#[inline(always)]
+pub const fn reactive_clifford_fixup_z8(target_k: u8, meas_z_bit: bool) -> u8 {
+    if meas_z_bit {
+        ((target_k & 0x07) << 1) & 0x07
+    } else {
+        0
+    }
+}
+
+/// Persistent architectural state of `astrolabe_spacetime_magic_controller.v`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SpaceTimeMagicArchState {
+    pub hist1_tiles: [u16; 3],
+    pub hist2_tiles: [u16; 3],
+    pub fifo_count: u8,
+}
+
+impl SpaceTimeMagicArchState {
+    #[inline(always)]
+    pub const fn new() -> Self {
+        Self {
+            hist1_tiles: [0, 0, 0],
+            hist2_tiles: [0, 0, 0],
+            fifo_count: 0,
+        }
+    }
+}
+
+/// Per-cycle streaming input bundle for the unified Space-Time + Magic Factory controller.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SpaceTimeMagicInput {
+    pub in_valid: bool,
+    pub allow_wt2_commit: bool,
+    pub beryllium_enable: bool,
+    pub beryllium_dead_col: u8,
+    pub wafer68_z_in: u128,
+    pub wafer68_x_in: u128,
+    pub ancilla_meas_err10: [u16; 3],
+    pub lane0_z_err15: u16,
+    pub lane0_x_err15: u16,
+    pub extra_lanes_accept3: u8,
+    pub consume_req: bool,
+    pub target_phase_k: u8,
+    pub meas_z_bit: bool,
+}
+
+/// Deterministic cycle-exact combinational/2-stage output bundle of `astrolabe_spacetime_magic_controller.v`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SpaceTimeMagicOutput {
+    pub out_valid: bool,
+    pub filtered_syndromes: [u16; 3],
+    pub corr_z_masks: [u32; 3],
+    pub outer_maj_x10: u16,
+    pub escalate_nvqlink: bool,
+    pub lane0_heralded: bool,
+    pub accepted_lanes_count: u8,
+    pub teleport_grant: bool,
+    pub fifo_count_out: u8,
+    pub clifford_fixup_z8: u8,
+}
+
+/// Bit-exact `#![no_std]` reference step of `astrolabe_spacetime_magic_controller.v` (`0` floats, `0` `*`).
+#[inline(always)]
+pub const fn step_spacetime_magic_controller_nostd(
+    arch: SpaceTimeMagicArchState,
+    inp: SpaceTimeMagicInput,
+) -> (SpaceTimeMagicArchState, SpaceTimeMagicOutput) {
+    if !inp.in_valid {
+        return (
+            arch,
+            SpaceTimeMagicOutput {
+                out_valid: false,
+                filtered_syndromes: [0, 0, 0],
+                corr_z_masks: [0, 0, 0],
+                outer_maj_x10: 0,
+                escalate_nvqlink: false,
+                lane0_heralded: false,
+                accepted_lanes_count: 0,
+                teleport_grant: false,
+                fifo_count_out: arch.fifo_count,
+                clifford_fixup_z8: 0,
+            },
+        );
+    }
+
+    let d_col = if inp.beryllium_dead_col < 5 {
+        inp.beryllium_dead_col
+    } else {
+        0
+    };
+    let mut z0 = extract_tile20_from_wafer68(inp.wafer68_z_in, 0);
+    if inp.beryllium_enable {
+        let q_dead = 10u8 + d_col;
+        z0 &= !(1u32 << q_dead);
+    }
+    let z1 = extract_tile20_from_wafer68(inp.wafer68_z_in, 1);
+    let z2 = extract_tile20_from_wafer68(inp.wafer68_z_in, 2);
+
+    let x0 = extract_tile20_from_wafer68(inp.wafer68_x_in, 0);
+    let x1 = extract_tile20_from_wafer68(inp.wafer68_x_in, 1);
+    let x2 = extract_tile20_from_wafer68(inp.wafer68_x_in, 2);
+
+    let syn0_clean = ca20_syndrome10(z0);
+    let syn0_base = if inp.beryllium_enable {
+        beryllium_merge_syndrome10(syn0_clean, d_col)
+    } else {
+        syn0_clean
+    };
+    let syn0_meas = (syn0_base ^ (inp.ancilla_meas_err10[0] & 0x03ff)) & 0x03ff;
+    let syn1_meas = (ca20_syndrome10(z1) ^ (inp.ancilla_meas_err10[1] & 0x03ff)) & 0x03ff;
+    let syn2_meas = (ca20_syndrome10(z2) ^ (inp.ancilla_meas_err10[2] & 0x03ff)) & 0x03ff;
+
+    let filt0 = spacetime_maj3_u16(arch.hist2_tiles[0], arch.hist1_tiles[0], syn0_meas);
+    let filt1 = spacetime_maj3_u16(arch.hist2_tiles[1], arch.hist1_tiles[1], syn1_meas);
+    let filt2 = spacetime_maj3_u16(arch.hist2_tiles[2], arch.hist1_tiles[2], syn2_meas);
+
+    let (c0, esc0) = decode_ca20_tile_fastpath(filt0, inp.allow_wt2_commit, inp.beryllium_enable, d_col);
+    let (c1, esc1) = decode_ca20_tile_fastpath(filt1, inp.allow_wt2_commit, false, 0);
+    let (c2, esc2) = decode_ca20_tile_fastpath(filt2, inp.allow_wt2_commit, false, 0);
+
+    let xf0 = ca20_logical_x_flip10(x0);
+    let xf1 = ca20_logical_x_flip10(x1);
+    let xf2 = ca20_logical_x_flip10(x2);
+    let outer_maj_x10 = (xf0 & xf1) | (xf0 & xf2) | (xf1 & xf2);
+
+    let h0 = rm15_herald_accept(false, inp.lane0_z_err15, inp.lane0_x_err15);
+    let b1 = (inp.extra_lanes_accept3 & 1) != 0;
+    let b2 = ((inp.extra_lanes_accept3 >> 1) & 1) != 0;
+    let b3 = ((inp.extra_lanes_accept3 >> 2) & 1) != 0;
+    let acc_cnt = (if h0 { 1u8 } else { 0u8 })
+        + (if b1 { 1u8 } else { 0u8 })
+        + (if b2 { 1u8 } else { 0u8 })
+        + (if b3 { 1u8 } else { 0u8 });
+
+    let grant = inp.consume_req && (arch.fifo_count > 0);
+    let after_pop = if grant { arch.fifo_count - 1 } else { arch.fifo_count };
+    let raw_next = after_pop + acc_cnt;
+    let fifo_next = if raw_next > 8 { 8u8 } else { raw_next };
+    let fixup = if grant {
+        reactive_clifford_fixup_z8(inp.target_phase_k, inp.meas_z_bit)
+    } else {
+        0u8
+    };
+
+    let next_arch = SpaceTimeMagicArchState {
+        hist1_tiles: [syn0_meas, syn1_meas, syn2_meas],
+        hist2_tiles: arch.hist1_tiles,
+        fifo_count: fifo_next,
+    };
+    let out = SpaceTimeMagicOutput {
+        out_valid: true,
+        filtered_syndromes: [filt0, filt1, filt2],
+        corr_z_masks: [c0, c1, c2],
+        outer_maj_x10,
+        escalate_nvqlink: esc0 || esc1 || esc2,
+        lane0_heralded: h0,
+        accepted_lanes_count: acc_cnt,
+        teleport_grant: grant,
+        fifo_count_out: fifo_next,
+        clifford_fixup_z8: fixup,
+    };
+    (next_arch, out)
+}

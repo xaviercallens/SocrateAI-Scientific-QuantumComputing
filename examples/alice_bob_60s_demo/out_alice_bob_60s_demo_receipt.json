@@ -1,12 +1,12 @@
 {
   "all_3_surgical_cards_passed": true,
-  "artifact_sha256": "c10b53bc927f441e54e00804e2364379a3aa697de29d01abb8cc43a50b599485",
+  "artifact_sha256": "133ec28d72662cab8d674fc0a957ad1fbad765f066b39a4d7718e5cc23a47947",
   "card_a_realtime_fpga_and_nvqlink_code3_stream": {
     "code3_78_26_12_p15e3_fpga_fastpath_hit_rate": 0.9464,
     "code3_78_26_12_p15e3_single_tier_us_per_round": 1.0925,
     "code3_78_26_12_p15e3_two_tier_final_backlog_us": 0.0,
     "code3_78_26_12_p15e3_two_tier_us_per_round": 0.1977,
-    "elapsed_s": 25.827,
+    "elapsed_s": 26.202,
     "nc_w13_02b_unfolded_boundary_frame_glitches": 3069,
     "passed": true,
     "rtl_2stage_0dsp": {
@@ -26,11 +26,20 @@
       "passed": true,
       "rtl_simulated": true,
       "vectors_checked": 1310
+    },
+    "rtl_spacetime_magic_0dsp": {
+      "artix7_luts": 1730,
+      "dsp_blocks": 0,
+      "ecp5_post_pnr_2cycle_ns": 19.67,
+      "mismatches": 0,
+      "passed": true,
+      "rtl_simulated": true,
+      "vectors_checked": 1734
     }
   },
   "card_b_kickmix_delayed_mbu_and_53q_unfolded_distillation": {
     "dqi_gf16_toffoli_compression_pct": 74.44,
-    "elapsed_s": 14.694,
+    "elapsed_s": 14.468,
     "femoco_selectswap_toffoli_compression_pct": 73.81,
     "fusion_toffoli_compression_pct": 50.0,
     "nc_w13_01b_128shot_fuzz_miss_rate_on_4096_carry_bug": 0.97,
@@ -40,7 +49,7 @@
   "card_c_beryllium_wafer_detour_and_eth25_wigner_tomography": {
     "all_3_table_ii_ca_ldpccat_codes_exact": true,
     "beryllium_wafer_detour_ler_gain_x": 96250.0,
-    "elapsed_s": 13.856,
+    "elapsed_s": 14.067,
     "eth25_dissipative_cat_wigner_tomography": {
       "calibrated_spectraplex_fidelity": 0.96868,
       "calibrated_spectraplex_trace_distance": 0.054482,
@@ -53,8 +62,8 @@
     },
     "passed": true
   },
-  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 17-module 465-theorem CatCircuits Lean 4 formalization)",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 18-module 496-theorem CatCircuits Lean 4 formalization)",
   "experiment_id": "QC-W13-ALICE-BOB-KAGGLE-60S-SURGICAL-SHOWCASE",
-  "total_elapsed_seconds": 54.377,
+  "total_elapsed_seconds": 54.736,
   "under_60s_wall_clock_budget": true
 }
