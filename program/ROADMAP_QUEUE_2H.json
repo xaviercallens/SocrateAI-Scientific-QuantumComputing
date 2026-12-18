@@ -207,13 +207,23 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W18-FOUR-DOMAIN-QUANTUM-ALGORITHMS-V24",
+      "milestones": ["Q2-29", "Q4-25", "Q3-17", "Q4-26"],
+      "title": "Wave 18 (v2.4.0) — 19th Constructive Lean 4.34.1 Module FourDomainQuantumAlgorithms.lean (32 thms, 0 Classical.choice; 528 thms / 865 locks across 17 locked modules), Two-Track Four-Domain Complex Quantum Algorithms (P1 Zeckendorf-Regev -43.7904% stages & 3/3 subset-consensus LLL at 25% corruption + 508.39x FPGA speedup, P2 A2 Strang 12.1108x & Anderson bracket, P3 BLISS-THC 6.6296x Fe-Heme & 3,526-cat Cytochrome P450, P4 Sparse SYK wormhole 0.129603-bit causal asymmetry & 75-level de Sitter squeezing), 10th Sealed Shard Reaching 136 Verified Triples, Bilingual v2.4.0 Monographs (4 PDFs, 21 Figures, 40 Zenodo Files, 30/30 CPU Suites)",
+      "prereg_file": "prereg/QC-W18-FOUR-DOMAIN-QUANTUM-ALGORITHMS-V24.json",
+      "prereg_tag": "prereg/qc-w18",
+      "branch": "wave18/four-domain-quantum-algorithms-v24",
+      "verification_report": "verification/QC_W18_FOUR_DOMAIN_QUANTUM_ALGORITHMS_V24_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 124 triples across 9 shards, PR #17 honest ratchet + shuffled-label control arm) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 136 triples across 10 shards, PR #17 honest ratchet + shuffled-label control arm) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes companion v2.3.0 PR)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes companion v2.4.0 PR)",
       "status": "ready_for_t4_dispatch"
     },
     {

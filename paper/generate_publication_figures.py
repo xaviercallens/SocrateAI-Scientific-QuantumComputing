@@ -139,14 +139,14 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         [
             (
                 "1. T0-Architect: Pre-Registration & Statement Locks",
-                "prereg/QC*.json + git tag  |  statement_lock.json (798 decls, 16 modules)",
+                "prereg/QC*.json + git tag  |  statement_lock.json (865 decls, 17 modules)",
                 PALETTE["soft_blue"],
                 PALETTE["navy"],
                 PALETTE["navy"],
             ),
             (
                 "2. Specialized Producer Agents (Isolated Branches + VM Auto-Stop)",
-                "Lean 4.34.1 (18 mod.)  •  256-bit Arb  •  Rust #![no_std] / 3× 0-DSP RTL  •  Felis/Dynamiqs",
+                "Lean 4.34.1 (19 mod.)  •  256-bit Arb  •  Rust #![no_std] / 3× 0-DSP RTL  •  4-Domain Algs",
                 PALETTE["soft_green"],
                 PALETTE["emerald"],
                 PALETTE["emerald"],
@@ -166,7 +166,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
                 "#7E5109",
             ),
             (
-                "5. Sovereign Human Gates & Lessons Log (LL-01 to LL-33)",
+                "5. Sovereign Human Gates & Lessons Log (LL-01 to LL-34)",
                 "H-TIER (promotion)  •  H-EXT (upstream)  •  H-PUB (offline Zenodo)  •  H-GCP (T4 fuse)",
                 PALETTE["soft_red"],
                 PALETTE["crimson"],
@@ -177,14 +177,14 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         else [
             (
                 "1. T0-Architect : Pré-enregistrement & Verrouillage Énoncés",
-                "prereg/QC*.json + tag git  |  statement_lock.json (798 déclarations, 16 modules)",
+                "prereg/QC*.json + tag git  |  statement_lock.json (865 déclarations, 17 modules)",
                 PALETTE["soft_blue"],
                 PALETTE["navy"],
                 PALETTE["navy"],
             ),
             (
                 "2. Agents Producteurs Spécialisés (Branches Isolées + VM Auto-Stop)",
-                "Lean 4.34.1 (18 mod.)  •  Arb 256 bits  •  Rust #![no_std] / 3× RTL 0-DSP  •  Felis/Dynamiqs",
+                "Lean 4.34.1 (19 mod.)  •  Arb 256 bits  •  Rust #![no_std] / 3× RTL 0-DSP  •  4 Domaines",
                 PALETTE["soft_green"],
                 PALETTE["emerald"],
                 PALETTE["emerald"],
@@ -204,7 +204,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
                 "#7E5109",
             ),
             (
-                "5. Portes Humaines Souveraines & Journal des Leçons (LL-01 à LL-33)",
+                "5. Portes Humaines Souveraines & Journal des Leçons (LL-01 à LL-34)",
                 "H-TIER (promotion)  •  H-EXT (tiers)  •  H-PUB (Zenodo hors-ligne)  •  H-GCP (plafond T4)",
                 PALETTE["soft_red"],
                 PALETTE["crimson"],
@@ -230,6 +230,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         ("DelayedMBU (W4 schar-code)", 12, 20, 3),
         ("AstrolabeQEC_Temporal8 (QC4)", 5, 16, 14),
         ("CaElevatorSelectSwap (W16)*", 8, 26, 0),
+        ("FourDomainQuantumAlgs (W18)*", 8, 24, 0),
         ("ProductCodeLDPCCat (W11A)", 3, 27, 2),
         ("SpaceTimeMagicRTL (W17)*", 6, 25, 0),
         ("AstrolabeFpgaPipeline (W12)", 2, 9, 20),
@@ -284,20 +285,20 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
 
     totals = c_pure + c_con + c_cls
     for yi, tot in enumerate(totals):
-        ax1.text(tot + 0.7, yi, f"{int(tot)}", va="center", fontsize=7.5, fontweight="bold", color=PALETTE["navy"])
+        ax1.text(tot + 0.7, yi, f"{int(tot)}", va="center", fontsize=7.3, fontweight="bold", color=PALETTE["navy"])
 
     ax1.set_yticks(y)
-    ax1.set_yticklabels(labels, fontsize=7.4)
+    ax1.set_yticklabels(labels, fontsize=7.1)
     ax1.set_xlim(0, 59)
     ax1.set_xlabel(
-        "Public theorems audited via #print axioms (496 theorems, 10,571 lines, 0 sorry)"
+        "Public theorems audited via #print axioms (528 theorems, 11,032 lines, 0 sorry)"
         if en
-        else "Théorèmes publics audités par #print axioms (496 théorèmes, 10 571 lignes, 0 sorry)"
+        else "Théorèmes publics audités par #print axioms (528 théorèmes, 11 032 lignes, 0 sorry)"
     )
     ax1.set_title(
-        "(b) Lean 4.34.1 CatCircuits Formal Library\n(* = 9 purely constructive modules with 0 Classical.choice)"
+        "(b) Lean 4.34.1 CatCircuits Formal Library\n(* = 10 purely constructive modules with 0 Classical.choice)"
         if en
-        else "(b) Bibliothèque Lean 4.34.1 CatCircuits\n(* = 9 modules purement constructifs à 0 Classical.choice)",
+        else "(b) Bibliothèque Lean 4.34.1 CatCircuits\n(* = 10 modules purement constructifs à 0 Classical.choice)",
         fontweight="bold",
         pad=8,
     )
@@ -1334,9 +1335,14 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
             load_json("solvers/quantumlm_loop/shards/wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Hybrid",
         ),
+        (
+            "S10 (W18)\n4-Dom" if en else "L10 (W18)\n4-Dom",
+            load_json("solvers/quantumlm_loop/shards/wave18_four_domain_quantum_algorithms_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
+            "Hybrid",
+        ),
     ]
 
-    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13.9, 5.1), layout="constrained")
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(14.1, 5.1), layout="constrained")
 
     s_names = [s[0] for s in shards]
     s_counts = [s[1] for s in shards]
@@ -1364,29 +1370,29 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
         marker="o",
         lw=2.3,
         label=(
-            "Cumulative SHA-256 corpus (Total = 124 2-turn triples)"
+            "Cumulative SHA-256 corpus (Total = 136 2-turn triples)"
             if en
-            else "Cumul scellé SHA-256 (Total = 124 triplets 2-tours)"
+            else "Cumul scellé SHA-256 (Total = 136 triplets 2-tours)"
         ),
     )
     for xi, (sc, cc) in enumerate(zip(s_counts, cum_counts)):
         if xi == 0:
-            ax0.text(xi, sc * 0.48, f"+{sc}", ha="center", va="center", fontsize=7.6, fontweight="bold", color="white")
+            ax0.text(xi, sc * 0.48, f"+{sc}", ha="center", va="center", fontsize=7.5, fontweight="bold", color="white")
         else:
-            ax0.text(xi, sc + 1.6, f"+{sc}", ha="center", fontsize=7.4, fontweight="bold")
-        ax0.text(xi, cc + 3.4, f"{int(cc)}", ha="center", fontsize=7.8, fontweight="bold", color="#9A6300")
+            ax0.text(xi, sc + 1.6, f"+{sc}", ha="center", fontsize=7.2, fontweight="bold")
+        ax0.text(xi, cc + 3.4, f"{int(cc)}", ha="center", fontsize=7.6, fontweight="bold", color="#9A6300")
     ax0.set_xticks(xs)
-    ax0.set_xticklabels(s_names, fontsize=7.1)
-    ax0.set_ylim(0, 148)
+    ax0.set_xticklabels(s_names, fontsize=6.8)
+    ax0.set_ylim(0, 162)
     ax0.set_ylabel(
         "Oracle-verified triples (Turn-1 FAIL, Turn-2 PASS, View A' PASS)"
         if en
         else "Triplets vérifiés (Tour-1 FAIL, Tour-2 PASS, Vue A' PASS)"
     )
     ax0.set_title(
-        "(a) Growth of 9 Sealed JEPA-QuantumLM Shards\n(Strict difflib < 0.85 deduplication, 124 triples)"
+        "(a) Growth of 10 Sealed JEPA-QuantumLM Shards\n(Strict difflib < 0.85 deduplication, 136 triples)"
         if en
-        else "(a) Croissance des 9 lots scellés JEPA-QuantumLM\n(Déduplication stricte difflib < 0,85, 124 triplets)",
+        else "(a) Croissance des 10 lots scellés JEPA-QuantumLM\n(Déduplication stricte difflib < 0,85, 136 triplets)",
         fontweight="bold",
     )
     ax0.legend(loc="upper left", frameon=True, fontsize=7.4)
@@ -1486,6 +1492,179 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
     save_both(fig, out_dir, stem, lang, manifest)
 
 
+def fig_e5_four_domain_quantum_algorithms(lang: str, manifest: list[dict]) -> None:
+    """Figure E5 (Wave 18): Two-Track Four-Domain Complex Quantum Algorithms (Decryption, Physics, Biology, Cosmology)."""
+    en = lang == "en"
+    rep = load_json("solvers/four_domain_algorithms/out_w18_four_domain_quantum_algorithms.json")["problems"]
+    p1 = rep["P1_decryption_zeckendorf_regev_lll"]["track_A_pure_algorithmic"]
+    p2 = rep["P2_physics_a2_commutator_strang_anderson"]["track_A_pure_algorithmic"]
+    p3 = rep["P3_biology_bliss_qubitization_p450"]["track_A_pure_algorithmic"]
+    p4 = rep["P4_cosmology_sparse_syk_wormhole_desitter"]["track_A_pure_algorithmic"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(13.8, 8.2), layout="constrained")
+    ax0, ax1, ax2, ax3 = axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]
+
+    # Panel (a): Problem 1 — Zeckendorf-Regev Factoring & 25% Corrupt-Shot Subset-Consensus LLL
+    cats_p1 = (
+        ["Active Mul. Stages\n([1..511], ÷10²)", "RSA-2048 Qubits\n(Logical, ÷10³)", "25% Corrupt LLL\n(% Semiprimes)"]
+        if en
+        else ["Étages mult. actifs\n([1..511], ÷10²)", "Qubits RSA-2048\n(Logiques, ÷10³)", "LLL 25 % corrompus\n(% Semi-premiers)"]
+    )
+    base_p1 = [
+        p1["dense_fibonacci_total_active_multiplies"] / 100.0,
+        p1["rsa2048_regev_square_tree_logical_qubits"] / 1000.0,
+        0.0,
+    ]
+    imp_p1 = [
+        p1["zeckendorf_total_active_multiplies"] / 100.0,
+        p1["rsa2048_fibonacci_regev_logical_qubits"] / 1000.0,
+        100.0,
+    ]
+    x1 = np.arange(3)
+    w = 0.34
+    ax0.bar(x1 - w / 2, base_p1, width=w, color=PALETTE["crimson"], alpha=0.84, label="Published baseline / NC-W18-P1" if en else "Baseline publiée / NC-W18-P1")
+    ax0.bar(x1 + w / 2, imp_p1, width=w, color=PALETTE["navy"], label="Zeckendorf-Regev + Consensus LLL" if en else "Zeckendorf-Regev + Consensus LLL")
+    for idx, (bv, iv) in enumerate(zip(base_p1, imp_p1)):
+        ax0.text(idx - w / 2, bv + 2.2, f"{bv:.1f}", ha="center", fontsize=7.6)
+        ax0.text(idx + w / 2, iv + 2.2, f"{iv:.1f}", ha="center", fontsize=7.7, fontweight="bold", color=PALETTE["navy"])
+    ax0.set_xticks(x1)
+    ax0.set_xticklabels(cats_p1, fontsize=7.8)
+    ax0.set_ylim(0, 118)
+    ax0.set_ylabel("Normalized metric" if en else "Métrique normalisée")
+    ax0.set_title(
+        f"(a) P1 Decryption: Zeckendorf-Regev (−{p1['active_multiply_stage_reduction_pct']:.1f}% stages, 6.97× space, 3/3 LLL)"
+        if en
+        else f"(a) P1 Décryptage : Zeckendorf-Regev (−{p1['active_multiply_stage_reduction_pct']:.1f} % étages, 6,97× espace, 3/3 LLL)",
+        fontweight="bold",
+    )
+    ax0.legend(loc="upper left", frameon=True, fontsize=7.3)
+    ax0.grid(axis="y", linestyle=":", alpha=0.5)
+
+    # Panel (b): Problem 2 — Frustrated A_2 Commutator-Minimized Strang & Anderson Dual Cluster Bracket
+    err_1st = p2["nc_w18_p2a_uncolored_1st_order_spectral_error"]
+    err_str = p2["commutator_colored_strang_spectral_error"]
+    ratio_p2 = p2["unitary_spectral_error_reduction_factor"]
+    b_p2 = ax1.bar(
+        [0, 1],
+        [err_1st, err_str],
+        color=[PALETTE["crimson"], PALETTE["emerald"]],
+        width=0.45,
+    )
+    for b, val in zip(b_p2, [err_1st, err_str]):
+        ax1.text(b.get_x() + b.get_width() / 2, val + 0.008, f"{val:.4f}", ha="center", fontsize=8.0, fontweight="bold")
+    ax1.set_xticks([0, 1])
+    ax1.set_xticklabels(
+        [
+            "Uncolored 1st-Order\n(864 gates, NC-W18-P2a)",
+            f"Colored Commutator Strang\n(771 fused gates, {ratio_p2:.2f}× lower)",
+        ]
+        if en
+        else [
+            "Trotter ordre 1 non coloré\n(864 portes, NC-W18-P2a)",
+            f"Strang coloré commutateurs\n(771 portes fusionnées, ÷{ratio_p2:.2f}×)",
+        ],
+        fontsize=7.8,
+    )
+    ax1.set_ylim(0, 0.255)
+    ax1.set_ylabel(r"Spectral error $\|U_{\mathrm{exact}} - U_{\mathrm{Trotter}}\|_2$")
+    ax1.annotate(
+        (
+            f"Certified Anderson Dual Bracket:\n$E_{{\\mathrm{{And}}}}={p2['anderson_dual_lower_bound_J']:.1f} \\leq E_0={p2['exact_ground_energy_J']:.1f} \\leq E_{{\\mathrm{{var}}}}={p2['variational_upper_bound_J']:.2f}\\,J$\n(Over-mitigated ZNE $-28.45\\,J$ rejected)"
+            if en
+            else f"Encadrement dual d'Anderson :\n$E_{{\\mathrm{{And}}}}={p2['anderson_dual_lower_bound_J']:.1f} \\leq E_0={p2['exact_ground_energy_J']:.1f} \\leq E_{{\\mathrm{{var}}}}={p2['variational_upper_bound_J']:.2f}\\,J$\n(ZNE sur-corrigé $-28,45\\,J$ rejeté)"
+        ),
+        xy=(1, err_str),
+        xytext=(0.24, 0.145),
+        fontsize=7.6,
+        bbox=dict(boxstyle="round,pad=0.32", fc=PALETTE["soft_green"], ec=PALETTE["emerald"]),
+    )
+    ax1.set_title(
+        "(b) P2 Physics: Frustrated 2D Triangular A₂ Spin Liquid (N=9, 512D)"
+        if en
+        else "(b) P2 Physique : Liquide de spins frustré sur A₂ (N=9, 512D)",
+        fontweight="bold",
+    )
+    ax1.grid(axis="y", linestyle=":", alpha=0.5)
+
+    # Panel (c): Problem 3 — Quantum Biology BLISS Symmetry-Shifted Qubitization (Fe-Heme & Cytochrome P450)
+    p450 = p3["cytochrome_p450_63e_58o_verified_literature"]
+    c_p3 = (
+        ["Fe-Heme (4e,8so)\nλ L1 Norm (Eh)", "P450 (63e,58o)\nλ L1 Norm (Eh)", "P450 Memory\n(Logical Qubits ÷10)"]
+        if en
+        else ["Fe-Hème (4e,8so)\nNorme L1 λ (Eh)", "P450 (63e,58o)\nNorme L1 λ (Eh)", "Mémoire P450\n(Qubits logiques ÷10)"]
+    )
+    raw_p3 = [
+        p3["lcu_1norm_raw_eh"],
+        p450["THC_arXiv_2501_06165"]["l1_norm_eh"],
+        p450["DF_arXiv_2501_06165"]["logical_memory_qubits"] / 10.0,
+    ]
+    bliss_p3 = [
+        p3["lcu_1norm_bliss_eh"],
+        p450["BLISS_THC_arXiv_2501_06165"]["l1_norm_eh"],
+        p450["BLISS_THC_arXiv_2501_06165"]["logical_memory_qubits"] / 10.0,
+    ]
+    x3 = np.arange(3)
+    ax2.bar(x3 - w / 2, raw_p3, width=w, color=PALETTE["slate"], label="Unshifted Raw / THC / DF" if en else "Non décalé Brut / THC / DF")
+    ax2.bar(x3 + w / 2, bliss_p3, width=w, color=PALETTE["teal"], label="BLISS Symmetry-Shifted Qubitization" if en else "Qubitization décalée BLISS")
+    for idx, (rv, bv) in enumerate(zip(raw_p3, bliss_p3)):
+        ax2.text(idx - w / 2, rv + 11, f"{rv:.1f}", ha="center", fontsize=7.6)
+        ax2.text(idx + w / 2, bv + 11, f"{bv:.1f}", ha="center", fontsize=7.7, fontweight="bold", color=PALETTE["teal"])
+    ax2.set_xticks(x3)
+    ax2.set_xticklabels(c_p3, fontsize=7.8)
+    ax2.set_ylim(0, 565)
+    ax2.set_ylabel("LCU 1-norm Eh / Qubits (÷10)" if en else "Norme L1 Eh / Qubits (÷10)")
+    ax2.set_title(
+        f"(c) P3 Quantum Biology: BLISS Fe-Heme ({p3['lcu_1norm_reduction_factor']:.2f}× λ, ΔE=0) & P450 (999q)"
+        if en
+        else f"(c) P3 Biologie quantique : BLISS Fe-Hème (÷{p3['lcu_1norm_reduction_factor']:.2f}× λ, ΔE=0) & P450 (999q)",
+        fontweight="bold",
+    )
+    ax2.legend(loc="upper left", frameon=True, fontsize=7.3)
+    ax2.grid(axis="y", linestyle=":", alpha=0.5)
+
+    # Panel (d): Problem 4 — Quantum Cosmology Sparse N=8 Majorana SYK Traversable Wormhole & De Sitter
+    mi_vals = [
+        p4["nc_w18_p4b_wormhole_mutual_info_g0_causal_bits"],
+        p4["nc_w18_p4b_wormhole_mutual_info_wrong_sign_bits"],
+        p4["wormhole_mutual_info_open_bits"],
+        p4["causal_sign_asymmetry_bits"],
+    ]
+    mi_lbls = (
+        ["No Shockwave\n(g = 0, NC-P4b)", "Wrong Sign\n(+g, Closed)", "Open Wormhole\n(−g, Traversable)", "Causal Sign\nAsymmetry ΔI"]
+        if en
+        else ["Sans onde choc\n(g = 0, NC-P4b)", "Mauvais signe\n(+g, Fermé)", "Trou de ver ouvert\n(−g, Traversable)", "Asymétrie\ncausale ΔI"]
+    )
+    b_p4 = ax3.bar(
+        np.arange(4),
+        mi_vals,
+        color=[PALETTE["slate"], PALETTE["crimson"], PALETTE["purple"], PALETTE["emerald"]],
+        width=0.50,
+    )
+    ax3.axhline(0.05, color=PALETTE["emerald"], lw=1.4, ls="--", label="Pre-registered ΔI ≥ 0.05 bits" if en else "Seuil pré-enregistré ΔI ≥ 0,05 bit")
+    for b, val in zip(b_p4, mi_vals):
+        ax3.text(b.get_x() + b.get_width() / 2, val + 0.006, f"{val:.4f}", ha="center", fontsize=7.7, fontweight="bold")
+    ax3.set_xticks(np.arange(4))
+    ax3.set_xticklabels(mi_lbls, fontsize=7.5)
+    ax3.set_ylim(0, 0.248)
+    ax3.set_ylabel("Mutual information I(Ref : R₀) [bits]" if en else "Information mutuelle I(Ref : R₀) [bits]")
+    ax3.set_title(
+        f"(d) P4 Cosmology: 10q Sparse N=8 Majorana SYK Wormhole & De Sitter (err={p4['desitter_max_occupation_error']:.1e})"
+        if en
+        else f"(d) P4 Cosmologie : Trou de ver SYK Majorana N=8 (10q) & De Sitter (err={p4['desitter_max_occupation_error']:.1e})",
+        fontweight="bold",
+    )
+    ax3.legend(loc="upper left", frameon=True, fontsize=7.3)
+    ax3.grid(axis="y", linestyle=":", alpha=0.5)
+
+    out_dir = FIG_EN_DIR if en else FIG_DIR
+    stem = (
+        "fig_E5_four_domain_quantum_algorithms_en"
+        if en
+        else "fig_E5_four_domain_quantum_algorithms"
+    )
+    save_both(fig, out_dir, stem, lang, manifest)
+
+
 def main() -> None:
     manifest: list[dict] = []
     for lang in ("fr", "en"):
@@ -1497,6 +1676,7 @@ def main() -> None:
         fig_e2_minimax_dislou_quantics(lang, manifest)
         fig_e3_kickmix_and_eth25_wigner(lang, manifest)
         fig_e4_jepa_quantumlm_loop(lang, manifest)
+        fig_e5_four_domain_quantum_algorithms(lang, manifest)
     fig_s1_s2_english_schematics(manifest)
 
     manifest_path = FIG_DIR / "figures_manifest.sha256.json"

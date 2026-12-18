@@ -1,8 +1,8 @@
 {
   "cadence": "every_2_hours (0 */2 * * *)",
   "date_utc": "2026-12-18",
-  "git_branch": "wave17/spacetime-ft-magic-rtl-prompt-jepa-auroc-v23",
-  "git_head_at_run": "4d78a8ef2d689404292bbc1c2d9fad9ef4b51419",
+  "git_branch": "wave18/four-domain-quantum-algorithms-v24",
+  "git_head_at_run": "ff929afa7ff8664b92a12b81e3a6c614a403fd9f",
   "human_gates_respected": {
     "H-EXT_external_writes": 0,
     "H-GCP_cloud_gpu_hours_spent": 0.0,
@@ -11,15 +11,15 @@
   },
   "next_queued_local_slice_id": null,
   "next_queued_local_slice_title": null,
-  "receipt_sha256": "123177708666a9b5736d5945db1430dbad1332e598b560410d290f6cdf17ca10",
+  "receipt_sha256": "094da21db111ff3965f7ab73e342d4f4537d73dec27f54db7973f6e7da9d2931",
   "verification_summary": {
     "all_suites_passed": true,
     "ecp5_0dsp_latency_ns": 45.788,
     "felis_40q_active_qubits": 40,
     "gudhi_c6_zero_beta1": 0,
     "suites_mode": "fast_verify_ci_cpu",
-    "suites_passed": 28,
-    "suites_total": 28,
+    "suites_passed": 30,
+    "suites_total": 30,
     "xilinx_xc7_0dsp_gate_vectors": 747,
     "zenodo_published": false
   }

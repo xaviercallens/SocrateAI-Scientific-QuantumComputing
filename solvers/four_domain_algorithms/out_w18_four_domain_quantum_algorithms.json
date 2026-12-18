@@ -1,0 +1,257 @@
+{
+  "schema": "socrateai.qc.wave18.four_domain_quantum_algorithms/1.0",
+  "prereg_id": "QC-W18-FOUR-DOMAIN-QUANTUM-ALGORITHMS-V24",
+  "version": "v2.4.0",
+  "epistemic_tier": "proposed tier B / N — awaiting H-TIER",
+  "all_prereg_hypotheses_and_negative_controls_passed": true,
+  "problems": {
+    "P1_decryption_zeckendorf_regev_lll": {
+      "domain": "decryption",
+      "algorithm": "Zeckendorf-Fibonacci Space-Efficient Regev Factoring + Subset-Consensus LLL",
+      "track_A_pure_algorithmic": {
+        "exponents_audited": 511,
+        "adjacent_active_bit_violations": 0,
+        "reversible_uncomputation_verified": true,
+        "zeckendorf_total_active_multiplies": 1824,
+        "dense_fibonacci_total_active_multiplies": 3245,
+        "active_multiply_stage_reduction_pct": 43.7904,
+        "rsa2048_regev_square_tree_logical_qubits": 100352,
+        "rsa2048_fibonacci_regev_logical_qubits": 14400,
+        "rsa2048_logical_space_reduction_factor": 6.9689,
+        "semiprime_qft_clean_recovery_rate": "3/3",
+        "nc_w18_p1_full_batch_25pct_corrupt_recovery_rate": "0/3",
+        "subset_consensus_25pct_corrupt_recovery_rate": "3/3",
+        "semiprime_cases": [
+          {
+            "modulus_n": 35,
+            "expected_factors": [
+              5,
+              7
+            ],
+            "clean_lll_factors": [
+              5,
+              7
+            ],
+            "nc_w18_p1_full_batch_25pct_corrupt_factors": null,
+            "subset_consensus_25pct_corrupt_factors": [
+              5,
+              7
+            ]
+          },
+          {
+            "modulus_n": 77,
+            "expected_factors": [
+              7,
+              11
+            ],
+            "clean_lll_factors": [
+              7,
+              11
+            ],
+            "nc_w18_p1_full_batch_25pct_corrupt_factors": null,
+            "subset_consensus_25pct_corrupt_factors": [
+              7,
+              11
+            ]
+          },
+          {
+            "modulus_n": 143,
+            "expected_factors": [
+              11,
+              13
+            ],
+            "clean_lll_factors": [
+              11,
+              13
+            ],
+            "nc_w18_p1_full_batch_25pct_corrupt_factors": null,
+            "subset_consensus_25pct_corrupt_factors": [
+              11,
+              13
+            ]
+          }
+        ]
+      },
+      "track_B_lean4_qec_fpga_codesign": {
+        "lean4_theorems_certified": [
+          "fibStep_left_inverse",
+          "fibStep_right_inverse",
+          "zeckEncode10_exact_reconstruction",
+          "zeckEncode10_no_adjacent_ones",
+          "fibonacci_regev_rsa2048_space_reduction",
+          "subsetConsensusRegev_survives_25pct_corrupt_shots"
+        ],
+        "ldpc_cat_d16_physical_data_qubits": 50426,
+        "rep_cat_d15_physical_data_qubits": 417600,
+        "serial_reactive_injection_layers_per_shot": 92682,
+        "reaction_overhead_per_shot_baseline_10us_s": 0.9268,
+        "reaction_overhead_per_shot_fpga_19_67ns_s": 0.001823,
+        "fpga_reaction_speedup_factor": 508.39
+      }
+    },
+    "P2_physics_a2_commutator_strang_anderson": {
+      "domain": "physics",
+      "algorithm": "Commutator-Minimized Edge-Colored Strang-Trotter + Anderson Triangle Dual Bracket on A_2",
+      "track_A_pure_algorithmic": {
+        "n_sites": 9,
+        "hilbert_dim": 512,
+        "n_bonds": 27,
+        "n_triangles": 18,
+        "n_commuting_matching_colors": 8,
+        "max_intra_matching_commutator_fro": 0.0,
+        "nested_commutator_alpha2_optimized": 30344.2011,
+        "nested_commutator_alpha2_worst_sampled": 34315.9999,
+        "matched_unfused_bond_gate_budget": 864,
+        "boundary_fused_strang_bond_gates": 756,
+        "nc_w18_p2a_uncolored_1st_order_spectral_error": 0.2061,
+        "commutator_colored_strang_spectral_error": 0.017018,
+        "unitary_spectral_error_reduction_factor": 12.1108,
+        "anderson_dual_lower_bound_J": -27.0,
+        "exact_ground_energy_J": -21.0,
+        "first_excited_energy_J": -21.0,
+        "variational_upper_bound_J": -20.526363,
+        "bracket_valid": true,
+        "nc_w18_p2b_overmitigated_zne_energy_J": -28.45,
+        "nc_w18_p2b_rejected_by_anderson_gate": true
+      },
+      "track_B_lean4_qec_fpga_codesign": {
+        "lean4_theorems_certified": [
+          "a2_torus_triangle_edge_double_cover",
+          "a2_3x3_27bonds_3commuting_directions",
+          "strangSchedule_is_palindrome",
+          "commutatorBound_zero_within_commuting_matching",
+          "anderson_cluster_lower_bound_sound",
+          "anderson_gate_rejects_overmitigated_energy"
+        ],
+        "ca_elevator_60_10_3_5_logical_tiles_for_100_sites": 10,
+        "ca_elevator_physical_cats_for_100_sites": 600,
+        "fpga_spacetime_syndrome_latency_ns": 19.67
+      }
+    },
+    "P3_biology_bliss_qubitization_p450": {
+      "domain": "biology",
+      "algorithm": "BLISS Symmetry-Shifted Qubitization Walk (Fe-Heme Active Site + Cytochrome P450 63e,58o)",
+      "track_A_pure_algorithmic": {
+        "active_site_spin_orbitals": 8,
+        "fock_hilbert_dim": 256,
+        "target_electron_count": 4,
+        "target_sector_determinants": 70,
+        "lcu_1norm_raw_eh": 36.33,
+        "lcu_1norm_bliss_eh": 5.48,
+        "lcu_1norm_reduction_factor": 6.6296,
+        "max_target_sector_eigenvalue_drift_eh": 0.0,
+        "nc_w18_p3_unprojected_shift_eigenvalue_drift_eh": 0.6,
+        "nc_w18_p3_rejected": true,
+        "qubitized_walk_unitarity_error": 5.80582609897403e-15,
+        "exact_ground_energy_eh": 3.74680456,
+        "recovered_ground_energy_from_walk_eh": 3.74680456,
+        "walk_phase_energy_error_eh": 8.881784197001252e-16,
+        "qpe_walk_queries_at_1_6mHa_raw": 35667,
+        "qpe_walk_queries_at_1_6mHa_bliss": 5380,
+        "cytochrome_p450_63e_58o_verified_literature": {
+          "DF_arXiv_2501_06165": {
+            "logical_memory_qubits": 4922,
+            "toffolis": 19000000000.0
+          },
+          "SCDF_arXiv_2501_06165": {
+            "logical_memory_qubits": 1706,
+            "l1_norm_eh": 111.3,
+            "toffolis": 4800000000.0
+          },
+          "THC_arXiv_2501_06165": {
+            "logical_memory_qubits": 1357,
+            "l1_norm_eh": 388.9,
+            "toffolis": 7800000000.0,
+            "active_volume": 1600000000000.0
+          },
+          "BLISS_THC_arXiv_2501_06165": {
+            "logical_memory_qubits": 999,
+            "l1_norm_eh": 130.9,
+            "theoretical_l1_floor_eh": 69.3,
+            "toffolis": 1700000000.0,
+            "active_volume": 230000000000.0
+          }
+        }
+      },
+      "track_B_lean4_qec_fpga_codesign": {
+        "lean4_theorems_certified": [
+          "blissShift_zero_at_target_electron_count",
+          "blissShiftedEnergy_invariant_on_target_sector",
+          "blissFock8_annihilates_all_half_filled_states",
+          "nonBlissUnprojectedShift_corrupts_sector",
+          "qpeWalkQueries_monotone_in_l1norm",
+          "p450_bliss_thc_l1norm_and_memory_reduction",
+          "fusedGivensAdder_strictly_fewer_toffolis",
+          "ldpcCat_p450_footprint_saving_witness"
+        ],
+        "p450_ldpc_cat_d16_physical_memory_cats": 3526,
+        "p450_rep_cat_d15_physical_memory_cats": 28971,
+        "p450_ca_elevator_60_10_3_5_physical_memory_cats": 6000,
+        "fpga_reactive_magic_teleport_latency_ns": 19.67
+      }
+    },
+    "P4_cosmology_sparse_syk_wormhole_desitter": {
+      "domain": "cosmology",
+      "algorithm": "Clique-Colored Non-Commuting Binary Sparse N=8 Majorana SYK Wormhole + De Sitter Squeezing",
+      "track_A_pure_algorithmic": {
+        "n_majoranas_per_boundary": 8,
+        "total_circuit_qubits_hayden_preskill": 10,
+        "hilbert_dim": 1024,
+        "inter_clique_commutator_fro_norm": 6.567694,
+        "nc_w18_p4a_h8_trap_max_commutator_fro": 0.0,
+        "min_otoc_chaotic": -1.0,
+        "late_time_otoc_max_chaotic": -0.10098,
+        "nc_w18_p4a_late_time_otoc_revival_commuting_trap": 0.999263,
+        "nc_w18_p4a_commuting_trap_rejected": true,
+        "peak_channel_capacity_driver_neg_dot_otoc": 1.942198,
+        "scrambling_probe_time_t_star": 1.8,
+        "open_wormhole_sign": "-4.5",
+        "wormhole_mutual_info_open_bits": 0.204985,
+        "nc_w18_p4b_wormhole_mutual_info_wrong_sign_bits": 0.075382,
+        "nc_w18_p4b_wormhole_mutual_info_g0_causal_bits": 0.0,
+        "causal_sign_asymmetry_bits": 0.129603,
+        "desitter_max_occupation_error": 9.992007221626409e-16,
+        "desitter_max_entropy_error_nats": 7.682743330406083e-14,
+        "desitter_squeezing_points": [
+          {
+            "squeezing_r_k": 0.35,
+            "simulated_occupation": 0.127584502815,
+            "analytic_sinh2_occupation": 0.127584502815,
+            "simulated_entropy_nats": 0.39809127104,
+            "analytic_bogoliubov_entropy_nats": 0.39809127104
+          },
+          {
+            "squeezing_r_k": 0.7,
+            "simulated_occupation": 0.575449232697,
+            "analytic_sinh2_occupation": 0.575449232697,
+            "simulated_entropy_nats": 1.034101119476,
+            "analytic_bogoliubov_entropy_nats": 1.034101119476
+          },
+          {
+            "squeezing_r_k": 1.0,
+            "simulated_occupation": 1.381097845542,
+            "analytic_sinh2_occupation": 1.381097845542,
+            "simulated_entropy_nats": 1.619822092898,
+            "analytic_bogoliubov_entropy_nats": 1.619822092898
+          }
+        ]
+      },
+      "track_B_lean4_qec_fpga_codesign": {
+        "lean4_theorems_certified": [
+          "jwMajorana8_self_commutes",
+          "jwMajorana8_pairwise_anticommutes",
+          "sykCliqueA_mutually_commuting",
+          "sykCliqueB_mutually_commuting",
+          "binarySparseSYK8_passes_ksy_noncommuting_gate",
+          "commutingTrapSYK8_rejected_by_ksy_gate",
+          "wormholeShockwave_sign_asymmetry_gate",
+          "fpga_20ns_reaction_500x_faster_than_10us_baseline"
+        ],
+        "ca_elevator_single_tile_covers_10_logical_qubits": true,
+        "ca_elevator_60_10_3_5_physical_cats_for_10q_wormhole": 60,
+        "fpga_spacetime_dt3_decode_latency_ns": 19.67
+      }
+    }
+  },
+  "report_sha256": "7edc12124600a394f2c66b075f241c12708a9fc7c0ad4951c4f723c7c6704d17"
+}

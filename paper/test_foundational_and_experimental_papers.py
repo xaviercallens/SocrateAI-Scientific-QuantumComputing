@@ -1,4 +1,4 @@
-"""Verification Suite #22 (`QC-W14/W15` `v2.1.0`): Bilingual FR+EN Foundational & Experimental Monographs, 19 Figures & H-PUB Gate."""
+"""Verification Suite #22 (`QC-W18` `v2.4.0`): Bilingual FR+EN Foundational & Experimental Monographs, 21 Figures & H-PUB Gate."""
 
 from __future__ import annotations
 
@@ -61,19 +61,19 @@ def _pdf_page_count(pdf_path: Path) -> int:
 
 def test_compiled_bilingual_pdfs_and_19_figures_integrity() -> None:
     for pdf_path, min_bytes, expected_pages in (
-        (FOUNDATIONAL_PDF_FR, 500_000, 18),
-        (FOUNDATIONAL_PDF_EN, 250_000, 18),
-        (EXPERIMENTAL_PDF_FR, 500_000, 15),
-        (EXPERIMENTAL_PDF_EN, 400_000, 13),
+        (FOUNDATIONAL_PDF_FR, 500_000, 20),
+        (FOUNDATIONAL_PDF_EN, 250_000, 20),
+        (EXPERIMENTAL_PDF_FR, 500_000, 17),
+        (EXPERIMENTAL_PDF_EN, 400_000, 16),
     ):
         assert pdf_path.is_file() and pdf_path.stat().st_size > min_bytes, f"Invalid PDF {pdf_path}"
         assert _pdf_page_count(pdf_path) == expected_pages, f"Unexpected page count in {pdf_path.name}"
 
     assert FIG_MANIFEST.is_file()
     manifest = json.loads(FIG_MANIFEST.read_text(encoding="utf-8"))
-    assert manifest["figure_count"] == 19
+    assert manifest["figure_count"] == 21
     langs = [entry["lang"] for entry in manifest["figures"]]
-    assert langs.count("fr") == 8 and langs.count("en") == 11
+    assert langs.count("fr") == 9 and langs.count("en") == 12
     for entry in manifest["figures"]:
         pdf_p = REPO_ROOT / entry["pdf"]
         png_p = REPO_ROOT / entry["png"]
@@ -144,26 +144,26 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
     e_en = EXPERIMENTAL_TEX_EN.read_text(encoding="utf-8")
 
     lean_files = sorted((REPO_ROOT / "lean" / "CatCircuits").glob("*.lean"))
-    assert len(lean_files) == 18
+    assert len(lean_files) == 19
     lean_corpus = "\n".join(p.read_text(encoding="utf-8") for p in lean_files)
     total_lean_lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in lean_files)
-    assert total_lean_lines == 10571
+    assert total_lean_lines == 11032
     formatted_lines = f"{total_lean_lines // 1000}\\,{total_lean_lines % 1000:03d}"
     assert formatted_lines in f_fr and formatted_lines in f_en
 
     lock_data = json.loads((REPO_ROOT / "lean" / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
     locked_total = sum(len(v) for v in lock_data.values())
-    assert len(lock_data) == 16 and locked_total == 798
+    assert len(lock_data) == 17 and locked_total == 865
     for txt in (f_fr, f_en):
-        assert "496" in txt and "798" in txt and "246" in txt
+        assert "528" in txt and "865" in txt and "278" in txt
     for txt in (e_fr, e_en):
-        assert "496" in txt
+        assert "528" in txt
 
     _assert_verbatim_lean_identifiers(f_fr, lean_corpus, "FR-Foundational")
     _assert_verbatim_lean_identifiers(f_en, lean_corpus, "EN-Foundational")
 
     shard_metas = sorted((REPO_ROOT / "solvers" / "quantumlm_loop" / "shards").glob("*.sha256.json"))
-    assert len(shard_metas) == 9
+    assert len(shard_metas) == 10
     total_triples = 0
     for p in shard_metas:
         meta = json.loads(p.read_text(encoding="utf-8"))
@@ -171,8 +171,8 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         sha16 = meta["shard_sha256"][:16]
         assert sha16 in e_fr, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from FR Experimental Monograph"
         assert sha16 in e_en, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from EN Experimental Monograph"
-    assert total_triples == 124
-    assert "124" in e_fr and "124" in e_en
+    assert total_triples == 136
+    assert "136" in e_fr and "136" in e_en
 
     for token in (
         "45{,}79",
@@ -193,6 +193,12 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         "0{,}8125",
         "0{,}6836",
         "0{,}7324",
+        "43{,}7904",
+        "6{,}9689",
+        "508{,}39",
+        "12{,}1108",
+        "6{,}6296",
+        "0{,}129603",
     ):
         assert token in e_fr, f"Missing exact verified FR metric {token}"
 
@@ -215,6 +221,12 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         "0.8125",
         "0.6836",
         "0.7324",
+        "43.7904",
+        "6.9689",
+        "508.39",
+        "12.1108",
+        "6.6296",
+        "0.129603",
     ):
         assert token in e_en, f"Missing exact verified EN metric {token}"
 
@@ -231,7 +243,7 @@ def test_offline_zenodo_staging_and_hpub_lock_nc_w14_02() -> None:
     assert manifest["published_to_zenodo"] is False
     assert manifest["network_requests_performed"] == 0
     staged_names = {entry["filename"] for entry in manifest["files"]}
-    assert len(staged_names) == 38
+    assert len(staged_names) == 40
     for expected_pdf in (
         "article_fondateur_quantum_frustration_lean4_fr.pdf",
         "article_experimentation_resultats_e2e_fr.pdf",

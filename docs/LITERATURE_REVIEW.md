@@ -140,3 +140,15 @@ Sections 1–5 above are preserved verbatim as the 2026-10-11 first pass. Three 
 - **F16. Alice & Bob 2026 cat-qubit & bosonic simulation stack (`arXiv:2401.09541` *Nat. Comms.* 2025, `2601.10786`, `2605.27515`, `2608.31154`, `2610.36067`, `2610.37839`, `2610.37840`).**
   - Full architectural audit and citations are recorded in [`QC_STREAM2_ALICE_BOB_STUDY.md`](QC_STREAM2_ALICE_BOB_STUDY.md) §6 and [`DEPENDENCIES.md`](DEPENDENCIES.md) §9. These papers are queued for ingestion into `qc_literature` under milestone `Q2-14` (keeping `qc_literature` strictly separate from `qc_streams`).
 
+---
+
+## 7. Update 2026-12-18 — Wave 18 (`v2.4.0`) Four-Domain Fault-Tolerant Quantum Algorithms Review
+
+Full architectural and GitHub analysis is documented in [`FOUR_DOMAIN_QUANTUM_ALGORITHMS_REVIEW.md`](FOUR_DOMAIN_QUANTUM_ALGORITHMS_REVIEW.md):
+
+- **F17. Space-efficient & noise-robust Regev multi-dimensional factoring (`arXiv:2308.06572` *J. ACM* 2025 peer-reviewed; `arXiv:2310.00899v5` Ragavan & Vaikuntanathan; `arXiv:2311.05545` Ekerå & Gärtner `ekera/regevnum`; `arXiv:2404.16450` Pilatte; `arXiv:2610.06733` Oct. 2026).** Reversible Fibonacci-Zeckendorf exponentiation reduces logical workspace from $O(n^{3/2})$ to $O(n \log n)$ while dual-lattice outlier filtering tolerates a constant fraction of corrupted runs.
+- **F18. Commutator-scaled Trotterization on frustrated 2D lattices (`arXiv:1912.08854` *Phys. Rev. X* 2021 peer-reviewed; `arXiv:2606.02721v2` June 2026; `arXiv:2601.01550v2` Aug. 2026; Dual-VQE `arXiv:2312.03083`).** Matching-colored symmetric Strang formulas on $A_2$ exploit exact intra-layer commutativity and minimize $\alpha_{\mathrm{comm},2}$ alongside Anderson triangle cluster lower bounds.
+- **F19. Block-Invariant Symmetry-Shifted Tensor Factorization (`BLISS-THC`) for Cytochrome P450 & metalloenzymes (`arXiv:2501.06165v3` / *APS* `10.1103/yngp-5fpm` 2025 peer-reviewed; Lee *et al.* `arXiv:2011.03494` *PRX Quantum* 2021 peer-reviewed; Alice & Bob `arXiv:2610.37840v1` Oct. 2026).** Shifting $H$ by operators annihilating the physical $N_e$-electron subspace cuts Cytochrome P450 `(63e, 58o)` from DF (`4,922` qubits, `1.9e10` Toffolis) and THC (`1,357` qubits, `7.8e9` Toffolis, $\lambda = 388.9\,E_h$) to `999` memory qubits, `1.7e9` Toffolis, and $\tilde{\lambda}_{\mathrm{THC}} = 130.9\,E_h$.
+- **F20. Binary sparse $N=8$ Majorana SYK traversable wormhole capacity & non-commuting scrambling gate (*Nature* **612**, 51, 2022 peer-reviewed; Kobrin–Schuster–Yao `arXiv:2302.07897` & `arXiv:2303.15423`; `arXiv:2603.26051` / *APS* `10.1103/7trm-rykk` Nov. 2026 peer-reviewed; `arXiv:2604.10090` April 2026).** Non-commuting binary sparse SYK hypergraphs suppress unphysical commuting-Hamiltonian Poincaré revivals and tie one-shot wormhole channel capacity to $-\partial_t \mathrm{OTOC}(t)$.
+
+

@@ -76,9 +76,9 @@ def enforce_budget_fuse(max_hours: float, max_usd_cap: float = HARD_USD_CEILING)
 
 
 def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]]:
-    """Verify SHA-256 of all 7 CPU shards and parse all 100 `(prompt, pos_code, neg_code)` triples
+    """Verify SHA-256 of all 10 CPU shards and parse all 136 `(prompt, pos_code, neg_code)` triples
     across Wave 1 (`32`), Wave 3 (`8`), Wave 4 (`8`), Wave 10 (`12`), Wave 12 Lean 4 (`16`),
-    Wave 13 (`12`), and Wave 15 (`12`).
+    Wave 13 (`12`), Wave 15 (`12`), Wave 16 (`12`), Wave 17 (`12`), and Wave 18 (`12`).
     """
     shard_names = [
         "q1_cpu_bootstrap_shard.jsonl",
@@ -90,6 +90,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
         "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
         "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl",
         "wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl",
+        "wave18_four_domain_quantum_algorithms_2turn_cpu.jsonl",
     ]
     triples: list[tuple[str, str, str]] = []
     for sname in shard_names:
@@ -109,7 +110,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
             if not pos_c or not neg_c:
                 raise KeyError(f"Missing positive/negative code fields in {sname}: keys={list(rec.keys())}")
             triples.append((prompt, pos_c, neg_c))
-    assert len(triples) == 124, f"Expected 124 verified 2-turn triples across 9 sealed shards, got {len(triples)}"
+    assert len(triples) == 136, f"Expected 136 verified 2-turn triples across 10 sealed shards, got {len(triples)}"
     return shard_names, triples
 
 
