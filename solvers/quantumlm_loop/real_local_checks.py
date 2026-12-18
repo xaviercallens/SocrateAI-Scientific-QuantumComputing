@@ -420,6 +420,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w16_qc3)
 
+    # 27. QC-W17 (`Q4-23`) Dual-Vendor 0-DSP Space-Time (d_t=3) + [[15,1,3]] Magic-State Controller RTL (19.67 ns ECP5, 1,730 LUTs Artix-7) & #![no_std] Rust Suite
+    r_w17_rtl = _run_check(
+        "python_wave17_spacetime_magic_rtl_nostd_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave17_spacetime_magic_rtl_nostd.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=120.0,
+    )
+    receipts.append(r_w17_rtl)
+
+    # 28. QC-W17 (`Q3-16`) Prompt-Conditioned JEPA ker(V_0) Blind AUROC (0.8125 OOD_W5 Group) & 9th Sealed Shard (124 Verified Triples) Suite
+    r_w17_qc3 = _run_check(
+        "python_wave17_prompt_jepa_auroc_and_124triples_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave17_prompt_jepa_auroc_and_124triples.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w17_qc3)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

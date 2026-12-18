@@ -1,0 +1,40 @@
+{
+  "cpu_only_enforced": true,
+  "experiment_id": "QC-W17-SPACETIME-MAGIC-RTL-PROMPT-JEPA-V23",
+  "gpu_hours_used": 0.0,
+  "leakage_audit": {
+    "length_deconfounding_audit": {
+      "auroc_char_length": 0.506944,
+      "auroc_line_count": 0.5,
+      "auroc_token_count": 0.489583,
+      "length_deconfounded": true,
+      "max_allowed_deviation_from_0_50": 0.08
+    },
+    "max_similarity_overall": 0.5604,
+    "max_similarity_vs_historical_test": 0.3272,
+    "max_similarity_vs_ood_w5": 0.2907,
+    "max_similarity_vs_prior_8_shards": 0.5604,
+    "max_similarity_vs_q1_heldout": 0.3233,
+    "threshold": 0.85
+  },
+  "lean4_classical_choice_count": 0,
+  "lean4_constructive_tasks_count": 6,
+  "milestone": "Q3-16",
+  "preserves_all_8_prior_shards_untouched": true,
+  "preserves_amendment_q1_and_ood_w5_untouched": true,
+  "python_tasks_count": 6,
+  "sealed_records_count": 12,
+  "shard_file": "wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl",
+  "shard_sha256": "a95eff4ac8a84cce116d9464aa4f1dd3aee4cd82103b280b7eb027b58d48b3f6",
+  "tasks_evaluated": 12,
+  "turn1_diagnostic_category_counts": {
+    "assertion_or_runtime_failure": 5,
+    "decide_false_proposition": 4,
+    "stim_detector_or_rec_indexing": 1,
+    "type_mismatch_or_syntax": 2
+  },
+  "turn1_rejections": 12,
+  "turn2_repairs": 12,
+  "view_a_prime_verified": 12,
+  "wave": "wave17_spacetime_magic_rtl_and_jepa"
+}

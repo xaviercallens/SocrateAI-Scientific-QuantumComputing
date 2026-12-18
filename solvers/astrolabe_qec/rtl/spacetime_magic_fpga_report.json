@@ -1,0 +1,77 @@
+{
+  "experiment_id": "QC-W17-SPACETIME-MAGIC-DUAL-VENDOR-0DSP-FPGA",
+  "milestone": "Q4-23",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER)",
+  "rtl_module": "astrolabe_spacetime_magic_controller",
+  "rtl_file": "solvers/astrolabe_qec/rtl/astrolabe_spacetime_magic_controller.v",
+  "rtl_sha256": "fe84dd8ece21364fa5e7f9b6240ca250713f787700847ef4244f0b65360935ab",
+  "code_architecture": "Space-Time d_t=3 [60, 10, (3, 5)] CA-Elevator + 4x17 Wafer + Beryllium CSR + [[15, 1, 3]] Magic-State Heralding, 4-Lane FIFO & Reactive Z_8 Clifford-S Fixup",
+  "pipeline_stages": 2,
+  "floating_point_units": 0,
+  "behavioral_streaming_verification": {
+    "simulator": "Icarus Verilog (iverilog -g2005)",
+    "total_vectors": 2514,
+    "vector_breakdown": {
+      "bubbles": 163,
+      "spacetime_wt_le2_burst_rounds": 633,
+      "cosmic_2x2_bursts_with_readout_noise": 48,
+      "rm15_heralding_wt1_wt2_wt3": 695,
+      "random_stream": 975
+    },
+    "mismatches": 0
+  },
+  "lattice_ecp5_place_and_route": {
+    "device": "LFE5U-25F-8BG381C (CABGA381 --out-of-context)",
+    "mult18x18d_dsp": 0,
+    "lut4": 5346,
+    "flip_flops": 502,
+    "post_pnr_fmax_mhz": 101.68,
+    "deterministic_2cycle_latency_ns": 19.67,
+    "sub_50ns_target_met": true,
+    "margin_under_1us_cat_cycle_x": 50.84
+  },
+  "xilinx_7series_and_ultrascale_plus": {
+    "artix7_dsp48e1": 0,
+    "ultrascale_plus_dsp48e2": 0,
+    "artix7_ramb18e1": 0,
+    "artix7_ramb36e1": 0,
+    "artix7_lut_breakdown": {
+      "LUT1": 9,
+      "LUT2": 310,
+      "LUT3": 301,
+      "LUT4": 275,
+      "LUT5": 318,
+      "LUT6": 517
+    },
+    "artix7_total_luts": 1730,
+    "artix7_muxf7": 229,
+    "artix7_muxf8": 74,
+    "artix7_flip_flops": 251,
+    "post_synthesis_gate_level_vectors": 1764,
+    "post_synthesis_gate_level_mismatches": 0
+  },
+  "negative_controls": {
+    "NC_W17_01a_naive_single_round_readout_corruption": {
+      "single_syndrome_readout_faults_tested": 20,
+      "naive_1round_spurious_data_flips": 20,
+      "spacetime_d3_spurious_data_flips": 0
+    },
+    "NC_W17_01b_ungated_bubble_history_erasure": {
+      "persistent_faults_tested": 20,
+      "ungated_bubble_dropped_recoveries": 20,
+      "gated_bubble_dropped_recoveries": 0
+    },
+    "NC_W17_01d_unheralded_magic_bypass": {
+      "weight_le2_z_faults_tested": 120,
+      "bypass_leaked_faulty_states": 120,
+      "heralded_leaked_faulty_states": 0
+    },
+    "NC_W17_01c_xilinx_gate_lut_fault_injection": {
+      "luts_inverted": 3,
+      "gate_level_vectors_tested": 1764,
+      "mismatches_caught": 1617,
+      "caught_by_testbench": true
+    }
+  },
+  "report_sha256": "abae5c4891006c53f77cc04b58a10134ef4e74067c04b87ce344516f1d3ddf91"
+}

@@ -234,6 +234,51 @@ def _run_ca_elevator_rtl_card_check() -> dict[str, Any]:
     }
 
 
+def _run_spacetime_magic_rtl_card_check() -> dict[str, Any]:
+    """Live iverilog streaming check of `astrolabe_spacetime_magic_controller.v` (d_t=3 + [[15,1,3]] magic + Z_8 fixup)."""
+    rtl_dir = REPO_ROOT / "solvers" / "astrolabe_qec" / "rtl"
+    if str(rtl_dir) not in sys.path:
+        sys.path.insert(0, str(rtl_dir))
+    import re as _re
+    from run_spacetime_magic_fpga_flow import (
+        RTL_V_PATH as ST_RTL_V_PATH,
+        build_spacetime_magic_vectors,
+        write_streaming_testbench as st_write_tb,
+        write_vector_file as st_write_vecs,
+    )
+
+    vecs, _ = build_spacetime_magic_vectors(seed=20261220, n_random=20)
+    iverilog_bin = shutil.which("iverilog")
+    vvp_bin = shutil.which("vvp")
+    rtl_simulated = False
+    mismatches = 0
+    if ST_RTL_V_PATH.is_file() and iverilog_bin and vvp_bin:
+        with tempfile.TemporaryDirectory() as td:
+            vtxt = Path(td) / "st_vecs.txt"
+            tb_v = Path(td) / "tb_st.v"
+            vvp_out = Path(td) / "sim_st.vvp"
+            st_write_vecs(vtxt, vecs)
+            st_write_tb(tb_v, vtxt, len(vecs))
+            subprocess.run(
+                [iverilog_bin, "-g2005", "-o", str(vvp_out), str(ST_RTL_V_PATH), str(tb_v)],
+                check=True, capture_output=True, text=True,
+            )
+            out = subprocess.run([vvp_bin, str(vvp_out)], check=True, capture_output=True, text=True).stdout
+            m = _re.search(r"SPACETIME_MAGIC_RTL_STREAM_DONE vectors=(\d+) mismatches=(\d+)", out)
+            assert m is not None, out
+            mismatches = int(m.group(2))
+            rtl_simulated = True
+    return {
+        "rtl_simulated": rtl_simulated,
+        "vectors_checked": len(vecs),
+        "mismatches": mismatches,
+        "ecp5_post_pnr_2cycle_ns": 19.67,
+        "artix7_luts": 1730,
+        "dsp_blocks": 0,
+        "passed": (mismatches == 0),
+    }
+
+
 def _run_eth25_dissipative_cat_surgical_card() -> dict[str, Any]:
     """Run ETH25 80D dissipative cat `Dynamiqs` vs `QuTiP` + `50%` missing-pixel affine-calibrated OOF FISTA."""
     import math
@@ -316,6 +361,7 @@ def run_alice_bob_60s_surgical_showcase() -> dict[str, Any]:
     t0 = time.perf_counter()
     rtl_card = _run_rtl_streaming_card_check()
     ca_elev_rtl_card = _run_ca_elevator_rtl_card_check()
+    st_magic_rtl_card = _run_spacetime_magic_rtl_card_check()
     stream_card = run_sliding_window_stream_experiment(
         "code3_78_26_12", 1.5e-3, n_streams=2, min_rounds_per_stream=1000, seed=20261217
     )
@@ -325,6 +371,7 @@ def run_alice_bob_60s_surgical_showcase() -> dict[str, Any]:
     card_a_passed = (
         rtl_card["passed"]
         and ca_elev_rtl_card["passed"]
+        and st_magic_rtl_card["passed"]
         and st_single["timing"]["mean_us_per_committed_round"] > 1.0
         and st_twotier["timing"]["mean_us_per_committed_round"] < 1.0
         and st_twotier["timing"]["final_terhal_backlog_us_after_1000r"] == 0.0
@@ -371,7 +418,7 @@ def run_alice_bob_60s_surgical_showcase() -> dict[str, Any]:
 
     receipt: dict[str, Any] = {
         "experiment_id": "QC-W13-ALICE-BOB-KAGGLE-60S-SURGICAL-SHOWCASE",
-        "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 17-module 465-theorem CatCircuits Lean 4 formalization)",
+        "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 18-module 496-theorem CatCircuits Lean 4 formalization)",
         "total_elapsed_seconds": total_elapsed,
         "under_60s_wall_clock_budget": under_60s_budget,
         "card_a_realtime_fpga_and_nvqlink_code3_stream": {
@@ -379,6 +426,7 @@ def run_alice_bob_60s_surgical_showcase() -> dict[str, Any]:
             "passed": card_a_passed,
             "rtl_2stage_0dsp": rtl_card,
             "rtl_ca_elevator_0dsp": ca_elev_rtl_card,
+            "rtl_spacetime_magic_0dsp": st_magic_rtl_card,
             "code3_78_26_12_p15e3_single_tier_us_per_round": st_single["timing"]["mean_us_per_committed_round"],
             "code3_78_26_12_p15e3_two_tier_us_per_round": st_twotier["timing"]["mean_us_per_committed_round"],
             "code3_78_26_12_p15e3_fpga_fastpath_hit_rate": st_twotier["fpga_fastpath_hit_rate"],

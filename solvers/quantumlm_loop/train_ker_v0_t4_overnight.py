@@ -89,6 +89,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
         "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
         "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
         "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl",
+        "wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl",
     ]
     triples: list[tuple[str, str, str]] = []
     for sname in shard_names:
@@ -108,7 +109,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
             if not pos_c or not neg_c:
                 raise KeyError(f"Missing positive/negative code fields in {sname}: keys={list(rec.keys())}")
             triples.append((prompt, pos_c, neg_c))
-    assert len(triples) == 112, f"Expected 112 verified 2-turn triples across 8 sealed shards, got {len(triples)}"
+    assert len(triples) == 124, f"Expected 124 verified 2-turn triples across 9 sealed shards, got {len(triples)}"
     return shard_names, triples
 
 

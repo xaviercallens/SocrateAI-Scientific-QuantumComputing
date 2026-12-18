@@ -39,6 +39,7 @@ LOCKED_MODULES = [
     LEAN_ROOT / "CatCircuits" / "CellularAutomatonWaferAndSlidingWindow.lean",
     LEAN_ROOT / "CatCircuits" / "ElevatorConcatAndCorrelatedBurstQEC.lean",
     LEAN_ROOT / "CatCircuits" / "CaElevatorFastPathAndDirtySelectSwap.lean",
+    LEAN_ROOT / "CatCircuits" / "SpaceTimeFaultTolerantRtlAndMagicFactory.lean",
 ]
 
 
@@ -51,7 +52,7 @@ def _env_with_elan() -> dict[str, str]:
     return env
 
 
-def test_sorry_grep_and_statement_lock_across_15_locked_modules() -> None:
+def test_sorry_grep_and_statement_lock_across_16_locked_modules() -> None:
     env = _env_with_elan()
     p_sorry = subprocess.run(
         [sys.executable, str(TOOLS_DIR / "sorry_grep.py"), str(LEAN_ROOT)],
@@ -63,9 +64,9 @@ def test_sorry_grep_and_statement_lock_across_15_locked_modules() -> None:
     assert p_sorry.returncode == 0, p_sorry.stdout + p_sorry.stderr
 
     lock_json = json.loads((LEAN_ROOT / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
-    assert len(lock_json) >= 15
+    assert len(lock_json) >= 16
     total_locked = sum(len(v) for v in lock_json.values())
-    assert total_locked >= 715
+    assert total_locked >= 780
 
     p_lock = subprocess.run(
         [sys.executable, str(TOOLS_DIR / "statement_lock.py"), "--check", *[str(m) for m in LOCKED_MODULES]],
@@ -78,7 +79,7 @@ def test_sorry_grep_and_statement_lock_across_15_locked_modules() -> None:
     assert "statement lock: OK" in p_lock.stdout
 
 
-def test_full_catcircuits_465_theorem_kernel_axiom_audit_and_litreview() -> None:
+def test_full_catcircuits_496_theorem_kernel_axiom_audit_and_litreview() -> None:
     lit_doc = (REPO_ROOT / "docs" / "LEAN4_QUANTUM_COMPUTING_LITERATURE_REVIEW.md").read_text(encoding="utf-8")
     for anchor in (
         "google-deepmind/formal-quantum-computation",
@@ -111,7 +112,7 @@ def test_full_catcircuits_465_theorem_kernel_axiom_audit_and_litreview() -> None
         assert p_ax.returncode == 0, p_ax.stdout + p_ax.stderr
         m = re.search(r"(\d+)\s+theorems audited,\s+(\d+)\s+failing", p_ax.stdout)
         assert m is not None, p_ax.stdout
-        assert int(m.group(1)) >= 465
+        assert int(m.group(1)) >= 496
         assert int(m.group(2)) == 0
         elev_lines = [ln for ln in p_ax.stdout.splitlines() if "ElevatorBurstQEC." in ln]
         assert len(elev_lines) == 22
@@ -119,4 +120,8 @@ def test_full_catcircuits_465_theorem_kernel_axiom_audit_and_litreview() -> None
         w16_lines = [ln for ln in p_ax.stdout.splitlines() if "CaElevatorRtlSelectSwap." in ln]
         assert len(w16_lines) == 34
         assert all("Classical.choice" not in ln for ln in w16_lines)
+        w17_lines = [ln for ln in p_ax.stdout.splitlines() if "SpaceTimeMagicRtl." in ln]
+        assert len(w17_lines) == 31
+        assert all("Classical.choice" not in ln for ln in w17_lines)
+
 

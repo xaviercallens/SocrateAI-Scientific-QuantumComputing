@@ -124,7 +124,7 @@ if [[ "${SOCRATE_2H_INNER:-0}" != "1" ]]; then
     -- "$0" "${EXTRA_ARGS[@]}"
 fi
 
-echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 15-Module Statement-Lock Gate ==="
+echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 16-Module Statement-Lock Gate ==="
 python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/sorry_grep.py" "${REPO_ROOT}/lean"
 if command -v lean >/dev/null 2>&1; then
   LEAN_PROJECT_ROOT="${REPO_ROOT}/lean" python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/statement_lock.py" --check \
@@ -142,7 +142,8 @@ if command -v lean >/dev/null 2>&1; then
     "${REPO_ROOT}/lean/CatCircuits/KickmixAndUnfoldedDistillation.lean" \
     "${REPO_ROOT}/lean/CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean" \
     "${REPO_ROOT}/lean/CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/CaElevatorFastPathAndDirtySelectSwap.lean"
+    "${REPO_ROOT}/lean/CatCircuits/CaElevatorFastPathAndDirtySelectSwap.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/SpaceTimeFaultTolerantRtlAndMagicFactory.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
@@ -193,14 +194,14 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/dislou_schur" && "${PY_BIN}" -m pytest -q test_quantics_krylov_p5.py)
   (cd "${REPO_ROOT}/solvers/qiskit_floor_callback" && "${PY_BIN}" -m pytest -q test_floor_callback.py)
   git -C "${REPO_ROOT}" checkout -- solvers/qiskit_floor_callback/out_qc1_p4_floor_report.json 2>/dev/null || true
-  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py test_lean4_quantum_formalization.py test_wave15_elevator_cosmic_burst.py test_wave16_ca_elevator_rtl_nostd.py)
+  (cd "${REPO_ROOT}/solvers/astrolabe_qec" && "${PY_BIN}" -m pytest -q test_qc4_p3_felis_xilinx_gudhi.py test_qc4_p4_ldpccat_2d_bp.py test_lean4_quantum_formalization.py test_wave15_elevator_cosmic_burst.py test_wave16_ca_elevator_rtl_nostd.py test_wave17_spacetime_magic_rtl_nostd.py)
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py test_remaining_felis_samples.py test_hackathon_devoxx_anb_examples.py)
   (cd "${REPO_ROOT}/solvers/kickmix_kaggle_benchmarks" && "${PY_BIN}" -m pytest -q test_wave13_kickmix_nvqlink_wigner.py)
-  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py test_wave15_shard_100triples.py test_wave16_unified_auroc_and_112triples.py)
+  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py test_wave15_shard_100triples.py test_wave16_unified_auroc_and_112triples.py test_wave17_prompt_jepa_auroc_and_124triples.py)
   (cd "${REPO_ROOT}/paper" && "${PY_BIN}" -m pytest -q test_foundational_and_experimental_papers.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 26, "total_checks": 26}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 28, "total_checks": 28}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"

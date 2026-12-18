@@ -197,13 +197,23 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W17-SPACETIME-MAGIC-RTL-PROMPT-JEPA-V23",
+      "milestones": ["Q2-28", "Q4-23", "Q3-16", "Q4-24"],
+      "title": "Wave 17 (v2.3.0) — 18th Constructive Lean 4.34.1 Module SpaceTimeFaultTolerantRtlAndMagicFactory.lean (31 thms, 0 Classical.choice; 496 thms / 798 locks across 16 locked modules), 3rd Dual-Vendor 0-DSP Space-Time d_t=3 + [[15,1,3]] Magic-State Controller RTL (ECP5 19.67 ns @ 101.68 MHz, Artix-7 1,730 LUTs / 0 BRAM, 2,514/2,514 & 1,764/1,764 Vectors) + #![no_std] Rust, Prompt-Conditioned JEPA ker(V_0) Blind AUROC (0.8125 OOD_W5 Group / 0.6836 Global) & 9th Sealed Shard (124 Triples), Bilingual v2.3.0 Monographs (28/28 CPU Suites)",
+      "prereg_file": "prereg/QC-W17-SPACETIME-MAGIC-RTL-PROMPT-JEPA-V23.json",
+      "prereg_tag": "prereg/qc-w17",
+      "branch": "wave17/spacetime-ft-magic-rtl-prompt-jepa-auroc-v23",
+      "verification_report": "verification/QC_W17_SPACETIME_MAGIC_RTL_PROMPT_JEPA_V23_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 112 triples across 8 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 124 triples across 9 shards, PR #17 honest ratchet + shuffled-label control arm) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#21)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes companion v2.3.0 PR)",
       "status": "ready_for_t4_dispatch"
     },
     {
