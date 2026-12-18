@@ -1,15 +1,15 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.1.0",
-  "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (431 Theorems), Dual-Vendor 0-DSP Sub-50 ns FPGA Decoding, Concatenated Elevator Cosmic-Ray Burst Immunity, and Closed-Loop Bosonic Validation / Fondements et Validation du Calcul Quantique Optimise par Frustration",
+  "version": "2.2.0",
+  "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (465 Theorems), Dual-Core 0-DSP Sub-50 ns FPGA Decoding (E8 & 20.09 ns CA-Elevator), FeMoco Dirty SelectSwap, and Closed-Loop Bosonic Validation / Fondements et Validation du Calcul Quantique Optimise par Frustration",
   "creators": [
     {
       "name": "Callens, Xavier",
       "affiliation": "SocrateAI Lab (Association Loi 1901), France"
     }
   ],
-  "description": "Bilingual (English and French) Foundational and Experimental Validation monographs (v2.1.0, Waves 1-15) of the SocrateAI-Scientific-QuantumComputing program: (1) standalone Mathlib-free Lean 4.34.1 formal library CatCircuits (16 modules, 8,943 lines, 431 audited public theorems, 659 locked declarations, zero sorry, zero native_decide, depending solely on subsets of propext, Classical.choice, and Quot.sound, including 7 purely constructive modules totaling 181 theorems without Classical.choice); (2) multiplierless Astrolabe-QEC E8 soft-decision decoding lowered bit-for-bit to #![no_std] Rust (95.81 ns median) and dual-vendor 0-DSP Verilog-2005 RTL (Lattice ECP5 at 45.79 ns in 2 cycles with 0 MULT18X18D, and Xilinx Artix-7/UltraScale+ with 0 DSP48E1/E2 and 3,248 LUTs); (3) 2D cellular-automaton LDPC-Cat [78,26,12] OPX1000/NVQLink streaming (0.1899 us/cycle), Beryllium dead-qubit XOR super-stabilizer detours (0/2,500 block errors), and concatenated CSS Rep_3 Elevator [234,26,(3,12)] achieving 0/200 failures across 100% of contiguous 2x2 cosmic-ray wafer bursts under stride-2 interleaving at 0.2014 us/cycle; (4) planar A2 universal optimality, 256-bit Arb symplectic 3-mode GKP obstruction, and complete 24-Niemeier zero certification; (5) 9/9 official Alice & Bob Felis SDK notebooks, Google Kaggle Kickmix compilation (-50.0% to -74.44% Toffolis, 873.06x 2D Unfolded 53q volume compression), and ETH25 Wigner spectraplex tomography under 50% missing pixels; and (6) 7 SHA-256-sealed length-deconfounded shards totaling 100 oracle-verified two-turn triples for orthogonal ker(V_0) learning. Staged strictly offline; external upload remains locked behind human gate H-PUB.",
+  "description": "Bilingual (English and French) Foundational and Experimental Validation monographs (v2.2.0, Waves 1-16) of the SocrateAI-Scientific-QuantumComputing program: (1) standalone Mathlib-free Lean 4.34.1 formal library CatCircuits (17 modules, 9,893 lines, 465 audited public theorems, 739 locked declarations, zero sorry, zero native_decide, depending solely on subsets of propext, Classical.choice, and Quot.sound, including 8 purely constructive modules totaling 215 theorems without Classical.choice); (2) dual-core multiplierless 0-DSP Verilog-2005 RTL and #![no_std] Rust hardware decoding: Astrolabe-QEC E8 (95.81 ns Rust median; Lattice ECP5 at 45.79 ns in 2 cycles with 0 MULT18X18D; Xilinx Artix-7/UltraScale+ with 0 DSP48E1/E2 and 3,248 LUTs) and multi-qubit [60,10,(3,5)] CA-Elevator + 4x17 2x2 cosmic-ray wafer de-interleaver + Beryllium super-stabilizer RTL (123.17 ns Rust; Lattice ECP5 at 20.094 ns in 2 cycles at 99.53 MHz with 0 MULT18X18D and 5,560 LUT4; Xilinx Artix-7/UltraScale+ with 0 DSP48E1/E2, 0 BRAM, 1,596 LUTs, and 1,420/1,420 exact gate-level vectors); (3) 2D cellular-automaton LDPC-Cat [78,26,12] OPX1000/NVQLink streaming (0.1899 us/cycle), Beryllium dead-qubit XOR super-stabilizers (0/2,500 block errors and 19/19 interior live syndrome identifiability), concatenated CSS Rep_3 Elevator [234,26,(3,12)] (0/200 failures on 100% of 2x2 cosmic-ray bursts at 0.2014 us/cycle), and complete 6/6 FeMoco-54 (arXiv:2610.37840) formal coverage via 2x Lookup + 2x SwapNetwork dirty-ancilla SelectSwap and shrinking-address stepwise adjoint MBU; (4) planar A2 universal optimality, 256-bit Arb symplectic 3-mode GKP obstruction, and complete 24-Niemeier zero certification; (5) 9/9 official Alice & Bob Felis SDK notebooks, Google Kaggle Kickmix compilation (-50.0% to -74.44% Toffolis, 873.06x 2D Unfolded 53q volume compression), and ETH25 Wigner spectraplex tomography under 50% missing pixels; and (6) 8 SHA-256-sealed length-deconfounded shards totaling 112 oracle-verified two-turn triples and unified multi-domain ker(V_0) blind AUROC evaluation (0.7813 validation, 0.6143 / 0.6719 within-task blind test_ext). Staged strictly offline; external upload remains locked behind human gate H-PUB.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -21,13 +21,14 @@
     "FPGA sub-microsecond decoding",
     "cat qubits",
     "LDPC-cat and Elevator codes",
+    "dirty-ancilla SelectSwap",
     "cosmic-ray burst interleaving",
     "frustrated optimality",
     "triangular lattice A2",
     "ball arithmetic Arb",
     "2D quantum fluids helium-4"
   ],
-  "notes": "Epistemic protocol: Microscope Epistemique v2 (Tiers A, A-cond, B, L, N/X, C) with independent Producer != Verifier audits and mandatory negative controls. Includes four compiled monographs: English Foundational (17 p.), English Experimental Validation (13 p.), French Foundational (17 p.), and French Experimental Validation (13 p.), plus bilingual summary preprints and 19 vector/300-DPI figures.",
+  "notes": "Epistemic protocol: Microscope Epistemique v2 (Tiers A, A-cond, B, L, N/X, C) with independent Producer != Verifier audits and mandatory negative controls. Includes four compiled monographs: English Foundational, English Experimental Validation, French Foundational, and French Experimental Validation, plus bilingual summary preprints and 19 vector/300-DPI figures.",
   "related_identifiers": [
     {
       "scheme": "url",

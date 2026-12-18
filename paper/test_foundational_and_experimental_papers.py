@@ -61,9 +61,9 @@ def _pdf_page_count(pdf_path: Path) -> int:
 
 def test_compiled_bilingual_pdfs_and_19_figures_integrity() -> None:
     for pdf_path, min_bytes, expected_pages in (
-        (FOUNDATIONAL_PDF_FR, 500_000, 17),
-        (FOUNDATIONAL_PDF_EN, 250_000, 17),
-        (EXPERIMENTAL_PDF_FR, 500_000, 13),
+        (FOUNDATIONAL_PDF_FR, 500_000, 18),
+        (FOUNDATIONAL_PDF_EN, 250_000, 18),
+        (EXPERIMENTAL_PDF_FR, 500_000, 14),
         (EXPERIMENTAL_PDF_EN, 400_000, 13),
     ):
         assert pdf_path.is_file() and pdf_path.stat().st_size > min_bytes, f"Invalid PDF {pdf_path}"
@@ -118,7 +118,7 @@ def _assert_verbatim_lean_identifiers(f_txt: str, lean_corpus: str, label: str) 
     }
     checked_lean_decls = 0
     for tok in sorted(texttt_snake):
-        if tok in non_lean_tokens or tok.endswith((".lean", ".py", ".json")):
+        if tok in non_lean_tokens or tok.endswith((".lean", ".py", ".json", ".v")):
             continue
         if tok.startswith("OAI."):
             assert tok in lean_corpus, f"[{label}] External A-cond identifier {tok} missing from lean/CatCircuits"
@@ -129,7 +129,7 @@ def _assert_verbatim_lean_identifiers(f_txt: str, lean_corpus: str, label: str) 
             is not None
         ), f"[{label}] Cited Lean 4 declaration {tok} not found verbatim in lean/CatCircuits/*.lean"
         checked_lean_decls += 1
-    assert checked_lean_decls >= 75, f"[{label}] Expected >= 75 verified Lean identifiers, got {checked_lean_decls}"
+    assert checked_lean_decls >= 90, f"[{label}] Expected >= 90 verified Lean identifiers, got {checked_lean_decls}"
 
     for lst_thm in re.findall(r"^\s*theorem\s+([A-Za-z0-9_']+)\b", f_txt, flags=re.MULTILINE):
         assert (
@@ -144,26 +144,26 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
     e_en = EXPERIMENTAL_TEX_EN.read_text(encoding="utf-8")
 
     lean_files = sorted((REPO_ROOT / "lean" / "CatCircuits").glob("*.lean"))
-    assert len(lean_files) == 16
+    assert len(lean_files) == 17
     lean_corpus = "\n".join(p.read_text(encoding="utf-8") for p in lean_files)
     total_lean_lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in lean_files)
-    assert total_lean_lines == 8943
+    assert total_lean_lines == 9893
     formatted_lines = f"{total_lean_lines // 1000}\\,{total_lean_lines % 1000:03d}"
     assert formatted_lines in f_fr and formatted_lines in f_en
 
     lock_data = json.loads((REPO_ROOT / "lean" / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
     locked_total = sum(len(v) for v in lock_data.values())
-    assert len(lock_data) == 14 and locked_total == 659
+    assert len(lock_data) == 15 and locked_total == 739
     for txt in (f_fr, f_en):
-        assert "431" in txt and "659" in txt and "181" in txt
+        assert "465" in txt and "739" in txt and "215" in txt
     for txt in (e_fr, e_en):
-        assert "431" in txt
+        assert "465" in txt
 
     _assert_verbatim_lean_identifiers(f_fr, lean_corpus, "FR-Foundational")
     _assert_verbatim_lean_identifiers(f_en, lean_corpus, "EN-Foundational")
 
     shard_metas = sorted((REPO_ROOT / "solvers" / "quantumlm_loop" / "shards").glob("*.sha256.json"))
-    assert len(shard_metas) == 7
+    assert len(shard_metas) == 8
     total_triples = 0
     for p in shard_metas:
         meta = json.loads(p.read_text(encoding="utf-8"))
@@ -171,35 +171,39 @@ def test_exact_metric_alignment_with_lean4_and_sealed_receipts() -> None:
         sha16 = meta["shard_sha256"][:16]
         assert sha16 in e_fr, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from FR Experimental Monograph"
         assert sha16 in e_en, f"Shard {p.name} 16-char SHA-256 prefix {sha16} missing from EN Experimental Monograph"
-    assert total_triples == 100
-    assert "100" in e_fr and "100" in e_en
+    assert total_triples == 112
+    assert "112" in e_fr and "112" in e_en
 
     for token in (
         "45{,}79",
+        "20{,}094",
         "3\\,248",
+        "1\\,596",
         "67\\,108\\,863",
-        "1{,}0429",
         "0{,}1899",
         "0{,}2014",
         "222{,}76",
         "93{,}68",
         "873{,}06",
-        "57{,}12",
+        "54{,}38",
+        "0{,}7813",
         "0{,}7324",
     ):
         assert token in e_fr, f"Missing exact verified FR metric {token}"
 
     for token in (
         "45.79",
+        "20.094",
         "3\\,248",
+        "1\\,596",
         "67\\,108\\,863",
-        "1.0429",
         "0.1899",
         "0.2014",
         "222.76",
         "93.68",
         "873.06",
-        "57.12",
+        "54.38",
+        "0.7813",
         "0.7324",
     ):
         assert token in e_en, f"Missing exact verified EN metric {token}"

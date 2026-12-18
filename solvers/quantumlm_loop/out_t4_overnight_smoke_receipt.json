@@ -19,9 +19,10 @@
       "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl",
       "wave12_lean4_quantum_constructive_2turn_cpu.jsonl",
       "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
-      "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl"
+      "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
+      "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl"
     ],
-    "total_2turn_records": 100
+    "total_2turn_records": 112
   },
   "t4_hardware_profile_checked": {
     "nf4": true,
@@ -62,6 +63,6 @@
     "ece_10bin": null,
     "shuffled_label_auroc_control": 0.469766
   },
-  "elapsed_smoke_seconds": 0.082,
-  "sha256_payload": "1782dce5446c689ae7fbd19156e8d5347e4797296a25d42aebb456bda18e55b4"
+  "elapsed_smoke_seconds": 0.066,
+  "sha256_payload": "d847c84fd6ab5608c89bba65b467472d89d77b1e84aa280faad34c777f912026"
 }

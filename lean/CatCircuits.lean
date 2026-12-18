@@ -14,3 +14,5 @@ import CatCircuits.BiasedCatMagicDistillation
 import CatCircuits.KickmixAndUnfoldedDistillation
 import CatCircuits.CellularAutomatonWaferAndSlidingWindow
 import CatCircuits.ElevatorConcatAndCorrelatedBurstQEC
+import CatCircuits.CaElevatorFastPathAndDirtySelectSwap
+

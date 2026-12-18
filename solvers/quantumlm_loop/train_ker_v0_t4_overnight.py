@@ -88,6 +88,7 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
         "wave12_lean4_quantum_constructive_2turn_cpu.jsonl",
         "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl",
         "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl",
+        "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl",
     ]
     triples: list[tuple[str, str, str]] = []
     for sname in shard_names:
@@ -107,12 +108,12 @@ def load_verified_shard_triples() -> tuple[list[str], list[tuple[str, str, str]]
             if not pos_c or not neg_c:
                 raise KeyError(f"Missing positive/negative code fields in {sname}: keys={list(rec.keys())}")
             triples.append((prompt, pos_c, neg_c))
-    assert len(triples) == 100, f"Expected 100 verified 2-turn triples across 7 sealed shards, got {len(triples)}"
+    assert len(triples) == 112, f"Expected 112 verified 2-turn triples across 8 sealed shards, got {len(triples)}"
     return shard_names, triples
 
 
 def verify_all_input_catalogs_and_shards() -> dict[str, Any]:
-    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 100 CPU repair triples."""
+    """Fail-closed SHA-256 verification of Q1 tasks, OOD_W5 tasks, and all 112 CPU repair triples."""
     q1_man = json.loads((TASKS_DIR / "amendment_q1_manifest.sha256.json").read_text(encoding="utf-8"))
     q1_bytes = (TASKS_DIR / "amendment_q1_tasks.json").read_bytes()
     if hashlib.sha256(q1_bytes).hexdigest() != q1_man["catalog_sha256"]:
