@@ -1,0 +1,33 @@
+{
+  "prereg_id": "QC-W18-FOUR-DOMAIN-QUANTUM-ALGORITHMS-V24",
+  "version": "1.0.0",
+  "date_utc": "2026-12-18T12:25:00Z",
+  "wave": 18,
+  "target_release": "v2.4.0",
+  "milestones": ["Q2-29", "Q4-25", "Q3-17", "Q4-26"],
+  "two_track_methodology": {
+    "track_A_pure_algorithmic": "Evaluate every improvement purely at the logical quantum algorithm level (without relying on Lean 4, QEC error mechanism, or FPGA latency) against its published baseline.",
+    "track_B_fullstack_codesign": "Certify core discrete algebraic invariants in constructive Lean 4.34.1 (0 sorry, 0 native_decide, 0 Classical.choice) and compile onto biased-cat QEC (LDPC-cat / CA-Elevator) + 19.67 ns 0-DSP FPGA reaction time vs 10 us baseline (arXiv:2610.37839, arXiv:2610.37840)."
+  },
+  "hypotheses": {
+    "H1_decryption_zeckendorf_regev_lll": "For multi-dimensional Regev factoring (arXiv:2308.06572, arXiv:2310.00899v5), reversible Zeckendorf-Fibonacci modular exponentiation decomposes every exponent >= 0 uniquely with zero adjacent active bits (z_k * z_{k+1} = 0), cutting active controlled-multiply stages by >= 20% relative to dense Fibonacci bits and keeping logical workspace O(n) vs O(n^{3/2}) square-tree storage; subset-consensus integer LLL post-processing recovers exact prime factors of semiprimes (N in {35, 77, 143}) under 25% corrupted quantum shots where full-batch LLL fails.",
+    "H2_physics_a2_commutator_strang_anderson": "On the frustrated 2D triangular (A_2) Heisenberg spin liquid (N=9 3x3 torus, 27 bonds), edge-colored commuting-matching symmetric Strang decomposition ordered by minimum nested commutator norm reduces unitary Trotter spectral error ||U_exact(t) - U_Trotter(t)||_2 by >= 10x at equal two-qubit gate budget over uncolored first-order Trotterization, while exact triangle-cluster Anderson decomposition provides a strict lower bound E_Anderson <= E_0 <= E_var.",
+    "H3_biology_bliss_qubitization_p450": "On an executable multi-orbital Fe-heme active-site electronic Hamiltonian, L1-optimized Block-Invariant Symmetry Shifts S(N_hat - N_e) preserve all physical N_e-electron eigenvalues within < 1e-12 Eh while reducing the qubitization LCU 1-norm lambda by >= 2.0x (and reproducing published Cytochrome P450 (63e,58o) arXiv:2501.06165 Table 2 scaling: lambda 388.9 -> 130.9 Eh, Toffolis 7.8e9 -> 1.7e9, memory qubits 4,922 -> 999), with exact QPE walk eigenvalues arccos(E_k / lambda_tilde).",
+    "H4_cosmology_sparse_syk_wormhole_desitter": "In 9-qubit Left-Right-Reference exact statevector simulation of the binary sparse N=8 Majorana (4-qubit Jordan-Wigner) SYK traversable wormhole (Nature 612, 51; arXiv:2603.26051; arXiv:2604.10090), clique-colored non-commuting 4-Majorana interactions pass the Kobrin-Schuster-Yao non-commutativity & OTOC-scrambling gate (arXiv:2302.07897), produce strict causal sign asymmetry I(R:L | g > 0) - I(R:L | g < 0) >= 0.05 bits peaking near scrambling time t_*, and match analytical de Sitter Bogoliubov mode squeezing sinh^2(r_k) within < 1e-12.",
+    "H5_lean4_and_136_triples": "19th Lean 4.34.1 module lean/CatCircuits/FourDomainQuantumAlgorithms.lean compiles with >= 24 public theorems, 0 sorry, 0 native_decide, and 0 Classical.choice, and Shard #10 seals 12 new 2-turn oracle-verified triples (6 Python + 6 Constructive Lean 4, bringing the corpus to 136 triples across 10 shards) with length AUROC in [0.42, 0.58] and difflib < 0.85."
+  },
+  "negative_controls": [
+    "NC-W18-P1: Unfiltered full-batch Regev LLL post-processing fails to recover factors when >= 20% of multidimensional QFT shots suffer bit/phase corruption, whereas subset-consensus LLL recovers exact factors.",
+    "NC-W18-P2a: Uncolored lexicographic 1st-order Trotterization on A_2 incurs >= 10x larger unitary spectral error at matched bond-gate count.",
+    "NC-W18-P2b: Over-mitigated unphysical variational/ZNE energy below E_Anderson is flagged and rejected by the certified Anderson cluster floor.",
+    "NC-W18-P3: Non-block-invariant Hamiltonian shift (violating N_hat = N_e annihilation) alters physical N_e-electron ground-state energy by > 0.05 Eh and is rejected by the sector-invariance oracle.",
+    "NC-W18-P4a: Purely commuting 4-Majorana sparse Hamiltonian (Kobrin-Schuster-Yao trap, arXiv:2302.07897) exhibits periodic single-sided OTOC revival > 0.90 and is rejected by the commutator-scrambling gate.",
+    "NC-W18-P4b: Zero or wrong-sign shockwave coupling (g <= 0) suppresses traversable wormhole mutual information relative to g > 0."
+  ],
+  "kill_criteria": [
+    "STOP immediately and log in LL.md if any Lean 4 theorem introduces sorry, native_decide, or Classical.choice, or modifies any of the 18 prior CatCircuits modules.",
+    "STOP if any Track-A pure algorithmic metric fails its pre-registered threshold (Zeckendorf stage reduction < 20%, A_2 Strang commutator speedup < 10x, BLISS active-site 1-norm reduction < 2.0x or eigenvalue drift >= 1e-12, or wormhole causal asymmetry < 0.05 bits).",
+    "STOP if Shard #10 has difflib >= 0.85 against held-out benchmarks or length AUROC outside [0.40, 0.60]."
+  ],
+  "human_gates_enforced": ["H-TIER", "H-PUB", "H-EXT", "H-GCP"]
+}
