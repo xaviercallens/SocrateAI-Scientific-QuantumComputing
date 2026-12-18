@@ -16,4 +16,5 @@ import CatCircuits.CellularAutomatonWaferAndSlidingWindow
 import CatCircuits.ElevatorConcatAndCorrelatedBurstQEC
 import CatCircuits.CaElevatorFastPathAndDirtySelectSwap
 import CatCircuits.SpaceTimeFaultTolerantRtlAndMagicFactory
+import CatCircuits.FourDomainQuantumAlgorithms
 

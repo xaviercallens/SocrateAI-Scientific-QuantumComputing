@@ -438,6 +438,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w17_qc3)
 
+    # 29. QC-W18 (`Q4-25`) Two-Track Four-Domain Complex Quantum Algorithms (Zeckendorf-Regev, A2 Strang/Anderson, BLISS-P450, Sparse SYK/de Sitter) Suite
+    r_w18_algo = _run_check(
+        "python_wave18_four_domain_quantum_algorithms_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_four_domain_quantum_algorithms.py"],
+        repo_root / "solvers" / "four_domain_algorithms",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w18_algo)
+
+    # 30. QC-W18 (`Q3-17`) 10th Sealed Hybrid Shard (136 Cumulative Verified Triples) & Live Python/Lean4 Oracle Replay Suite
+    r_w18_qc3 = _run_check(
+        "python_wave18_four_domain_shard_136triples_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave18_four_domain_shard_136triples.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w18_qc3)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

@@ -40,6 +40,7 @@ LOCKED_MODULES = [
     LEAN_ROOT / "CatCircuits" / "ElevatorConcatAndCorrelatedBurstQEC.lean",
     LEAN_ROOT / "CatCircuits" / "CaElevatorFastPathAndDirtySelectSwap.lean",
     LEAN_ROOT / "CatCircuits" / "SpaceTimeFaultTolerantRtlAndMagicFactory.lean",
+    LEAN_ROOT / "CatCircuits" / "FourDomainQuantumAlgorithms.lean",
 ]
 
 
@@ -64,9 +65,9 @@ def test_sorry_grep_and_statement_lock_across_16_locked_modules() -> None:
     assert p_sorry.returncode == 0, p_sorry.stdout + p_sorry.stderr
 
     lock_json = json.loads((LEAN_ROOT / "docs" / "statement_lock.json").read_text(encoding="utf-8"))
-    assert len(lock_json) >= 16
+    assert len(lock_json) >= 17
     total_locked = sum(len(v) for v in lock_json.values())
-    assert total_locked >= 780
+    assert total_locked >= 840
 
     p_lock = subprocess.run(
         [sys.executable, str(TOOLS_DIR / "statement_lock.py"), "--check", *[str(m) for m in LOCKED_MODULES]],
@@ -112,7 +113,7 @@ def test_full_catcircuits_496_theorem_kernel_axiom_audit_and_litreview() -> None
         assert p_ax.returncode == 0, p_ax.stdout + p_ax.stderr
         m = re.search(r"(\d+)\s+theorems audited,\s+(\d+)\s+failing", p_ax.stdout)
         assert m is not None, p_ax.stdout
-        assert int(m.group(1)) >= 496
+        assert int(m.group(1)) >= 528
         assert int(m.group(2)) == 0
         elev_lines = [ln for ln in p_ax.stdout.splitlines() if "ElevatorBurstQEC." in ln]
         assert len(elev_lines) == 22
@@ -123,5 +124,9 @@ def test_full_catcircuits_496_theorem_kernel_axiom_audit_and_litreview() -> None
         w17_lines = [ln for ln in p_ax.stdout.splitlines() if "SpaceTimeMagicRtl." in ln]
         assert len(w17_lines) == 31
         assert all("Classical.choice" not in ln for ln in w17_lines)
+        w18_lines = [ln for ln in p_ax.stdout.splitlines() if "FourDomainQuantumAlgorithms." in ln]
+        assert len(w18_lines) == 32
+        assert all("Classical.choice" not in ln for ln in w18_lines)
+
 
 

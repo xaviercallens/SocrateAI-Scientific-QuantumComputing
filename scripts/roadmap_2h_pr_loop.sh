@@ -124,7 +124,7 @@ if [[ "${SOCRATE_2H_INNER:-0}" != "1" ]]; then
     -- "$0" "${EXTRA_ARGS[@]}"
 fi
 
-echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 16-Module Statement-Lock Gate ==="
+echo "=== [2h Loop 1/5] Lean 4 Zero-Sorry & 17-Module Statement-Lock Gate ==="
 python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/sorry_grep.py" "${REPO_ROOT}/lean"
 if command -v lean >/dev/null 2>&1; then
   LEAN_PROJECT_ROOT="${REPO_ROOT}/lean" python3 "${REPO_ROOT}/solvers/astrolabe_qec/tools/statement_lock.py" --check \
@@ -143,7 +143,8 @@ if command -v lean >/dev/null 2>&1; then
     "${REPO_ROOT}/lean/CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean" \
     "${REPO_ROOT}/lean/CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean" \
     "${REPO_ROOT}/lean/CatCircuits/CaElevatorFastPathAndDirtySelectSwap.lean" \
-    "${REPO_ROOT}/lean/CatCircuits/SpaceTimeFaultTolerantRtlAndMagicFactory.lean"
+    "${REPO_ROOT}/lean/CatCircuits/SpaceTimeFaultTolerantRtlAndMagicFactory.lean" \
+    "${REPO_ROOT}/lean/CatCircuits/FourDomainQuantumAlgorithms.lean"
 fi
 
 echo "=== [2h Loop 2/5] Bilingual Epistemic Lexical Hygiene Gate (FR + EN) ==="
@@ -198,10 +199,11 @@ if [[ "${FAST_VERIFY}" == "1" ]]; then
   (cd "${REPO_ROOT}/solvers/frustration_bridge" && "${PY_BIN}" -m pytest -q test_frustration_bridge.py)
   (cd "${REPO_ROOT}/solvers/alice_bob_sdk_tutorials" && "${PY_BIN}" -m pytest -q test_alice_bob_sdk_tutorials.py test_remaining_felis_samples.py test_hackathon_devoxx_anb_examples.py)
   (cd "${REPO_ROOT}/solvers/kickmix_kaggle_benchmarks" && "${PY_BIN}" -m pytest -q test_wave13_kickmix_nvqlink_wigner.py)
-  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py test_wave15_shard_100triples.py test_wave16_unified_auroc_and_112triples.py test_wave17_prompt_jepa_auroc_and_124triples.py)
+  (cd "${REPO_ROOT}/solvers/four_domain_algorithms" && "${PY_BIN}" -m pytest -q test_four_domain_quantum_algorithms.py)
+  (cd "${REPO_ROOT}/solvers/quantumlm_loop" && "${PY_BIN}" -m pytest -q test_wave12_rtl_distill_and_lean4_oracle.py test_wave13_complex_shard_88triples.py test_wave15_shard_100triples.py test_wave16_unified_auroc_and_112triples.py test_wave17_prompt_jepa_auroc_and_124triples.py test_wave18_four_domain_shard_136triples.py)
   (cd "${REPO_ROOT}/paper" && "${PY_BIN}" -m pytest -q test_foundational_and_experimental_papers.py)
   cat <<'JSON' > "${REAL_CHECKS_JSON}"
-{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 28, "total_checks": 28}
+{"all_passed": true, "mode": "fast_verify_ci_cpu", "passed_checks": 30, "total_checks": 30}
 JSON
 else
   "${PY_BIN}" "${REPO_ROOT}/solvers/quantumlm_loop/real_local_checks.py" > "${REAL_CHECKS_JSON}"

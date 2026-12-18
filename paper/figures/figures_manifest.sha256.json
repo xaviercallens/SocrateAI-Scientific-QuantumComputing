@@ -1,20 +1,20 @@
 {
-  "figure_count": 19,
+  "figure_count": 21,
   "figures": [
     {
       "stem": "fig_F1_epistemic_architecture_and_lean4_15modules",
       "lang": "fr",
       "pdf": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.pdf",
       "png": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png",
-      "pdf_sha256": "9c2ef47e8bf603ceec0574506120886a6894faa7c7c3f71d9898769b076eabd1",
-      "png_sha256": "1a901afb843d4233151985cc277327b23536bd1126b0db39571716cd74f85948"
+      "pdf_sha256": "844aadf5840a5023c1b3655dbe19f935a381dcc700c8306066eb0792858ae235",
+      "png_sha256": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5"
     },
     {
       "stem": "fig_F2_dual_scale_lattices_and_symplectic_obstruction",
       "lang": "fr",
       "pdf": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.pdf",
       "png": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png",
-      "pdf_sha256": "ec59c79901f02b3136b18c3be1763cac373ce0f4fbb4a26edf72180f39d18d0b",
+      "pdf_sha256": "104a1e52be4583273ed6749bf4253e87a7a9a666cacb3f469d744d6c1b7e666c",
       "png_sha256": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861"
     },
     {
@@ -22,7 +22,7 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.pdf",
       "png": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.png",
-      "pdf_sha256": "1f71964519227c2f8f07a91a69d3d10786497d7f39890c4e8e511135f8a99d58",
+      "pdf_sha256": "ff8808da84357e1238abb7b890ed7628147195a53167f006197da20cfb585759",
       "png_sha256": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2"
     },
     {
@@ -30,7 +30,7 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.pdf",
       "png": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png",
-      "pdf_sha256": "252fa35d800fdc37c539750ac399913ec9377492c95028f110c6040a60044236",
+      "pdf_sha256": "b2de1db627726aa670aa7fcaeb63246726767b9e5dcac545995c929abff4820d",
       "png_sha256": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc"
     },
     {
@@ -38,7 +38,7 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.pdf",
       "png": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png",
-      "pdf_sha256": "19f195cbba6dab631949865bfa2c34ef133ab24c8a94d832a7fea7f7d5b7595b",
+      "pdf_sha256": "f0afd75554f94ced1904afcdd856c60c4e0f9d0d7500a39838d19bd59eba1a4c",
       "png_sha256": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf"
     },
     {
@@ -46,7 +46,7 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.pdf",
       "png": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.png",
-      "pdf_sha256": "e85fe6dd3fb1409276d2304568a78cab8f852e4c13103c0ecc5f590ea986138d",
+      "pdf_sha256": "616482ca9066c705f4ef06a732405da1271bf0e4c92da47aeb278f857094671e",
       "png_sha256": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d"
     },
     {
@@ -54,7 +54,7 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.pdf",
       "png": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png",
-      "pdf_sha256": "f91501e18710cc3f9b690f96fe46915c2d04bbae74cf205298a63b0530c26a9d",
+      "pdf_sha256": "aa9dbd75b29987d0401bb77b32aac5e94475800f443f40a2b1c74dfba9b27c8a",
       "png_sha256": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153"
     },
     {
@@ -62,23 +62,31 @@
       "lang": "fr",
       "pdf": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.pdf",
       "png": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png",
-      "pdf_sha256": "414e0a707af05a18c540d810927c7f64696db240b6bd01354060d40f2e264601",
-      "png_sha256": "1084f6a3c731518b693572e9fe6d7d32dad8b48ac8b882419f516dd218b2628c"
+      "pdf_sha256": "73fd4ca45a02756a979b8fe26497a3dec309f0be27a78e23b0ae456f1dac0160",
+      "png_sha256": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c"
+    },
+    {
+      "stem": "fig_E5_four_domain_quantum_algorithms",
+      "lang": "fr",
+      "pdf": "paper/figures/fig_E5_four_domain_quantum_algorithms.pdf",
+      "png": "paper/figures/fig_E5_four_domain_quantum_algorithms.png",
+      "pdf_sha256": "0945ba020cbc5cf50d72cb6e15e462d808efd8fb58bc4f98d8ef80f90ed80490",
+      "png_sha256": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3"
     },
     {
       "stem": "fig_F1_epistemic_architecture_and_lean4_16modules_en",
       "lang": "en",
       "pdf": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.pdf",
       "png": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.png",
-      "pdf_sha256": "680e62f817091be0985df07ea8767c82800794f8470c3c368f304ac886525bc4",
-      "png_sha256": "c283c8d2af5152a68ffa4567d6f884537c8fd5caabd6c604b310ab7d056c2377"
+      "pdf_sha256": "197b497e43e7e4fbdf96c210ed89fe0374df5c03782d011df0e4895727cdb95c",
+      "png_sha256": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae"
     },
     {
       "stem": "fig_F2_dual_scale_lattices_and_symplectic_obstruction_en",
       "lang": "en",
       "pdf": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.pdf",
       "png": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png",
-      "pdf_sha256": "7709afbffc092ca0509f094386badc445716b0f57d2590a9e9cdff48fc7e3a24",
+      "pdf_sha256": "1b27ee408dbe16fc6e4322165e6d5645ea41fe011ab1ade3d9ce4e8da7235ac1",
       "png_sha256": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6"
     },
     {
@@ -86,7 +94,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.pdf",
       "png": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png",
-      "pdf_sha256": "1f0bd3004191c8044f6e5c5a51a54673c6a7f207a21d7fa7ddf216b9d73bc0ba",
+      "pdf_sha256": "319d896d19d809e997ec76ba7ed32a85457f4adedb3381f01839fa015617d9c7",
       "png_sha256": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a"
     },
     {
@@ -94,7 +102,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.pdf",
       "png": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.png",
-      "pdf_sha256": "d04f9a0d7d8fb829874fd1f8d831684036ec65553be1a3e23b4eb826e21f8a90",
+      "pdf_sha256": "9af4cd7490f196c9b897c0a0038d87379706fb94381f8e035fc7ce2422eb87cb",
       "png_sha256": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2"
     },
     {
@@ -102,7 +110,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.pdf",
       "png": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png",
-      "pdf_sha256": "21907355c9b7d1c20cdffc86fa06cf44543301e4d63080653656021b9d8999bd",
+      "pdf_sha256": "e3c0c7c21e6fa0c3c137ad994846adeabcc778c21b98bd4d5b5e9a0e3f289782",
       "png_sha256": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6"
     },
     {
@@ -110,7 +118,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.pdf",
       "png": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png",
-      "pdf_sha256": "759f80eb419b0573d3cc172437cfced38d9a8efe744bdd9afa5eb20fa2bfd316",
+      "pdf_sha256": "88b8365717e93be2d7f4d0a5a66352ade75d3a452db06f1707bcbe6459af33fe",
       "png_sha256": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb"
     },
     {
@@ -118,7 +126,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.pdf",
       "png": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png",
-      "pdf_sha256": "59a9968c0ead3867f4685db199799607e6fcc3dbe2979aff2c4943d00a05f08b",
+      "pdf_sha256": "36033d545fb63974bd5df79ef55c5eac5697f9b9748335dbacd084dc59e31da3",
       "png_sha256": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c"
     },
     {
@@ -126,15 +134,23 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.pdf",
       "png": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png",
-      "pdf_sha256": "b47982903e744e628aee832ae166052dd251cc7519328ea6f2e219982e2aa6de",
-      "png_sha256": "fe524b3d449213cd2bc859e398e338fcf6760422099481244683a998340aaf1d"
+      "pdf_sha256": "9e0d39cba210fa95ac74179fa82cf26985788be4b3e74093548d5bedd7dd3b89",
+      "png_sha256": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1"
+    },
+    {
+      "stem": "fig_E5_four_domain_quantum_algorithms_en",
+      "lang": "en",
+      "pdf": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.pdf",
+      "png": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.png",
+      "pdf_sha256": "7eeebdbe2c21ef4766f1afaf39e03b30def6c949dffe57047dbc3b3711151bba",
+      "png_sha256": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7"
     },
     {
       "stem": "fig_S1_triad_he4_steane_h8_e8_en",
       "lang": "en",
       "pdf": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.pdf",
       "png": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.png",
-      "pdf_sha256": "06dd2c646452e60bc9aefc5d36aa3fcc34be363f7ce9a06567b7b4d2275371a3",
+      "pdf_sha256": "5b6ff56bb39fba8d84e3b4ca6c9be2883ddc2edaca5274ec23ef4727ca3dfb8f",
       "png_sha256": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a"
     },
     {
@@ -142,7 +158,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.pdf",
       "png": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.png",
-      "pdf_sha256": "591e3d2acfcbf5600bdfad1faa85fd211dd13b41db96dff3cd116cd83c90cd40",
+      "pdf_sha256": "738e358887c5a73555f3710b84e0befb71bc04a3810f35d0051f1a9d8ea67947",
       "png_sha256": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc"
     },
     {
@@ -150,7 +166,7 @@
       "lang": "en",
       "pdf": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.pdf",
       "png": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.png",
-      "pdf_sha256": "fe50d280522450ef5e9ecbd826135bdba216aefb9daab31a6465595e35b95dc6",
+      "pdf_sha256": "ab20e282366d13317a18161a97ca5ed1df36030c766767f7672d0b2934e1447b",
       "png_sha256": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8"
     }
   ]
