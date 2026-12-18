@@ -1,12 +1,12 @@
 {
   "all_3_surgical_cards_passed": true,
-  "artifact_sha256": "6f4cd495de66dc4f89acf7f2c8fa69148b14c2c7b5fed49d6300c0eb83893d7e",
+  "artifact_sha256": "c10b53bc927f441e54e00804e2364379a3aa697de29d01abb8cc43a50b599485",
   "card_a_realtime_fpga_and_nvqlink_code3_stream": {
     "code3_78_26_12_p15e3_fpga_fastpath_hit_rate": 0.9464,
     "code3_78_26_12_p15e3_single_tier_us_per_round": 1.0925,
     "code3_78_26_12_p15e3_two_tier_final_backlog_us": 0.0,
     "code3_78_26_12_p15e3_two_tier_us_per_round": 0.1977,
-    "elapsed_s": 28.526,
+    "elapsed_s": 25.827,
     "nc_w13_02b_unfolded_boundary_frame_glitches": 3069,
     "passed": true,
     "rtl_2stage_0dsp": {
@@ -17,11 +17,20 @@
       "pipeline_latency_ns_at_100mhz": 20.0,
       "rtl_vs_lean_mismatches": 0,
       "vectors_tested": 64
+    },
+    "rtl_ca_elevator_0dsp": {
+      "artix7_luts": 1596,
+      "dsp_blocks": 0,
+      "ecp5_post_pnr_2cycle_ns": 20.094,
+      "mismatches": 0,
+      "passed": true,
+      "rtl_simulated": true,
+      "vectors_checked": 1310
     }
   },
   "card_b_kickmix_delayed_mbu_and_53q_unfolded_distillation": {
     "dqi_gf16_toffoli_compression_pct": 74.44,
-    "elapsed_s": 15.428,
+    "elapsed_s": 14.694,
     "femoco_selectswap_toffoli_compression_pct": 73.81,
     "fusion_toffoli_compression_pct": 50.0,
     "nc_w13_01b_128shot_fuzz_miss_rate_on_4096_carry_bug": 0.97,
@@ -31,7 +40,7 @@
   "card_c_beryllium_wafer_detour_and_eth25_wigner_tomography": {
     "all_3_table_ii_ca_ldpccat_codes_exact": true,
     "beryllium_wafer_detour_ler_gain_x": 96250.0,
-    "elapsed_s": 13.165,
+    "elapsed_s": 13.856,
     "eth25_dissipative_cat_wigner_tomography": {
       "calibrated_spectraplex_fidelity": 0.96868,
       "calibrated_spectraplex_trace_distance": 0.054482,
@@ -44,8 +53,8 @@
     },
     "passed": true
   },
-  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 15-module 409-theorem CatCircuits Lean 4 formalization)",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER; paired with 17-module 465-theorem CatCircuits Lean 4 formalization)",
   "experiment_id": "QC-W13-ALICE-BOB-KAGGLE-60S-SURGICAL-SHOWCASE",
-  "total_elapsed_seconds": 57.118,
+  "total_elapsed_seconds": 54.377,
   "under_60s_wall_clock_budget": true
 }

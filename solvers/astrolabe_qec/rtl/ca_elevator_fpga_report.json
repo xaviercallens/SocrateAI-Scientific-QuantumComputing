@@ -1,0 +1,78 @@
+{
+  "experiment_id": "QC-W16-CA-ELEVATOR-DUAL-VENDOR-0DSP-FPGA",
+  "milestone": "Q4-21",
+  "epistemic_tier": "proposed tier B / N [Tier X] (awaiting H-TIER)",
+  "rtl_module": "astrolabe_ca_elevator_fastpath",
+  "rtl_file": "solvers/astrolabe_qec/rtl/astrolabe_ca_elevator_fastpath.v",
+  "rtl_sha256": "3f24f4288781a52aa59949c90852c22c95adb4c7d48d1b272d1ad23442b1c542",
+  "code_architecture": "Rep_3 (x) CA-[20, 10, 5] -> [60, 10, (d_X=3, d_Z=5)] on 4x17 guarded stride-2 wafer + Beryllium super-stabilizer CSR",
+  "pipeline_stages": 2,
+  "floating_point_units": 0,
+  "behavioral_streaming_verification": {
+    "simulator": "Icarus Verilog (iverilog -g2005)",
+    "total_vectors": 2270,
+    "pipeline_bubbles_tested": 240,
+    "single_z_faults_tested": 120,
+    "double_z_faults_tested": 760,
+    "cosmic_2x2_bursts_tested": 48,
+    "beryllium_live_faults_tested": 100,
+    "mismatches": 0
+  },
+  "lattice_ecp5_place_and_route": {
+    "device": "LFE5U-25F-8BG381C (CABGA381 --out-of-context)",
+    "mult18x18d_dsp": 0,
+    "lut4": 5560,
+    "flip_flops": 436,
+    "post_pnr_fmax_mhz": 99.53,
+    "deterministic_2cycle_latency_ns": 20.094,
+    "sub_100ns_target_met": true,
+    "margin_under_1us_cat_cycle_x": 49.77
+  },
+  "xilinx_7series_and_ultrascale_plus": {
+    "artix7_dsp48e1": 0,
+    "ultrascale_plus_dsp48e2": 0,
+    "artix7_ramb18e1": 0,
+    "artix7_ramb36e1": 0,
+    "artix7_lut_breakdown": {
+      "LUT1": 4,
+      "LUT2": 256,
+      "LUT3": 259,
+      "LUT4": 254,
+      "LUT5": 243,
+      "LUT6": 580
+    },
+    "artix7_total_luts": 1596,
+    "artix7_muxf7": 192,
+    "artix7_muxf8": 63,
+    "artix7_flip_flops": 218,
+    "post_synthesis_gate_level_vectors": 1420,
+    "post_synthesis_gate_level_mismatches": 0
+  },
+  "negative_controls": {
+    "NC_W16_01a_unguarded_bitflip": {
+      "weight2_pairs_tested": 190,
+      "unguarded_silent_corruptions": 190,
+      "pair_15_16_spurious_q6_verified": true,
+      "guarded_fastpath_miscommits": 0
+    },
+    "NC_W16_01b_naive_4x15_wafer_wiring": {
+      "naive_4x15_bursts_tested": 42,
+      "naive_4x15_logical_failures": 38,
+      "naive_4x15_failure_rate": 0.904762,
+      "guarded_4x17_bursts_tested": 48,
+      "guarded_4x17_logical_failures": 0
+    },
+    "NC_W16_01d_naive_dead_check_drop": {
+      "interior_dead_resonators_tested": 5,
+      "naive_drop_orphaned_live_resonators": 5,
+      "beryllium_live_identifiable_per_case": "19/19"
+    },
+    "NC_W16_01c_xilinx_gate_lut_fault_injection": {
+      "luts_inverted": 3,
+      "gate_level_vectors_tested": 1420,
+      "mismatches_caught": 81,
+      "caught_by_testbench": true
+    }
+  },
+  "report_sha256": "61ce5f9f1db69153a35d9a973563d669f412bc4bc0c6b11c8b664f0fbc9f485b"
+}

@@ -402,6 +402,24 @@ def run_real_executed_local_checks(repo_root: Path = REPO_ROOT) -> dict[str, obj
     )
     receipts.append(r_w15_shard)
 
+    # 25. QC-W16 (`Q4-21`) Dual-Vendor 0-DSP Synthesized Multi-Qubit [60,10,(3,5)] CA-Elevator RTL & #![no_std] Rust Suite
+    r_w16_rtl = _run_check(
+        "python_wave16_ca_elevator_rtl_nostd_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave16_ca_elevator_rtl_nostd.py"],
+        repo_root / "solvers" / "astrolabe_qec",
+        timeout_s=120.0,
+    )
+    receipts.append(r_w16_rtl)
+
+    # 26. QC-W16 (`Q3-15`) Unified Multi-Domain ker(V_0) Blind AUROC & 8th Sealed Shard (112 Verified Triples) Suite
+    r_w16_qc3 = _run_check(
+        "python_wave16_unified_auroc_and_112triples_pytest",
+        [sys.executable, "-m", "pytest", "-q", "test_wave16_unified_auroc_and_112triples.py"],
+        repo_root / "solvers" / "quantumlm_loop",
+        timeout_s=180.0,
+    )
+    receipts.append(r_w16_qc3)
+
     passed_count = sum(1 for r in receipts if r.passed)
     total_count = len(receipts)
     pass_rate = passed_count / total_count if total_count else 0.0

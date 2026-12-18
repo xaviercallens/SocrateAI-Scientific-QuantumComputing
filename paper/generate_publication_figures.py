@@ -139,14 +139,14 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         [
             (
                 "1. T0-Architect: Pre-Registration & Statement Locks",
-                "prereg/QC*.json + git tag  |  statement_lock.json (659 decls, 14 modules)",
+                "prereg/QC*.json + git tag  |  statement_lock.json (739 decls, 15 modules)",
                 PALETTE["soft_blue"],
                 PALETTE["navy"],
                 PALETTE["navy"],
             ),
             (
                 "2. Specialized Producer Agents (Isolated Branches + VM Auto-Stop)",
-                "Lean 4.34.1 (16 mod.)  •  256-bit Arb  •  Rust #![no_std] / 0-DSP RTL  •  Felis/Dynamiqs",
+                "Lean 4.34.1 (17 mod.)  •  256-bit Arb  •  Rust #![no_std] / 2× 0-DSP RTL  •  Felis/Dynamiqs",
                 PALETTE["soft_green"],
                 PALETTE["emerald"],
                 PALETTE["emerald"],
@@ -166,7 +166,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
                 "#7E5109",
             ),
             (
-                "5. Sovereign Human Gates & Lessons Log (LL-01 to LL-31)",
+                "5. Sovereign Human Gates & Lessons Log (LL-01 to LL-32)",
                 "H-TIER (promotion)  •  H-EXT (upstream)  •  H-PUB (offline Zenodo)  •  H-GCP (T4 fuse)",
                 PALETTE["soft_red"],
                 PALETTE["crimson"],
@@ -177,14 +177,14 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         else [
             (
                 "1. T0-Architect : Pré-enregistrement & Verrouillage Énoncés",
-                "prereg/QC*.json + tag git  |  statement_lock.json (659 déclarations, 14 modules)",
+                "prereg/QC*.json + tag git  |  statement_lock.json (739 déclarations, 15 modules)",
                 PALETTE["soft_blue"],
                 PALETTE["navy"],
                 PALETTE["navy"],
             ),
             (
                 "2. Agents Producteurs Spécialisés (Branches Isolées + VM Auto-Stop)",
-                "Lean 4.34.1 (16 mod.)  •  Arb 256 bits  •  Rust #![no_std] / RTL 0-DSP  •  Felis/Dynamiqs",
+                "Lean 4.34.1 (17 mod.)  •  Arb 256 bits  •  Rust #![no_std] / 2× RTL 0-DSP  •  Felis/Dynamiqs",
                 PALETTE["soft_green"],
                 PALETTE["emerald"],
                 PALETTE["emerald"],
@@ -204,7 +204,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
                 "#7E5109",
             ),
             (
-                "5. Portes Humaines Souveraines & Journal des Leçons (LL-01 à LL-31)",
+                "5. Portes Humaines Souveraines & Journal des Leçons (LL-01 à LL-32)",
                 "H-TIER (promotion)  •  H-EXT (tiers)  •  H-PUB (Zenodo hors-ligne)  •  H-GCP (plafond T4)",
                 PALETTE["soft_red"],
                 PALETTE["crimson"],
@@ -229,6 +229,7 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
         ("QuantumHoareResource (W11B)*", 10, 33, 0),
         ("DelayedMBU (W4 schar-code)", 12, 20, 3),
         ("AstrolabeQEC_Temporal8 (QC4)", 5, 16, 14),
+        ("CaElevatorSelectSwap (W16)*", 8, 26, 0),
         ("ProductCodeLDPCCat (W11A)", 3, 27, 2),
         ("AstrolabeFpgaPipeline (W12)", 2, 9, 20),
         ("BiasedCatMagicDistill (W12)*", 8, 23, 0),
@@ -282,20 +283,20 @@ def fig_f1_architecture_and_lean4(lang: str, manifest: list[dict]) -> None:
 
     totals = c_pure + c_con + c_cls
     for yi, tot in enumerate(totals):
-        ax1.text(tot + 0.7, yi, f"{int(tot)}", va="center", fontsize=7.9, fontweight="bold", color=PALETTE["navy"])
+        ax1.text(tot + 0.7, yi, f"{int(tot)}", va="center", fontsize=7.7, fontweight="bold", color=PALETTE["navy"])
 
     ax1.set_yticks(y)
-    ax1.set_yticklabels(labels, fontsize=7.9)
+    ax1.set_yticklabels(labels, fontsize=7.7)
     ax1.set_xlim(0, 59)
     ax1.set_xlabel(
-        "Public theorems audited via #print axioms (431 theorems, 8,943 lines, 0 sorry)"
+        "Public theorems audited via #print axioms (465 theorems, 9,893 lines, 0 sorry)"
         if en
-        else "Théorèmes publics audités par #print axioms (431 théorèmes, 8 943 lignes, 0 sorry)"
+        else "Théorèmes publics audités par #print axioms (465 théorèmes, 9 893 lignes, 0 sorry)"
     )
     ax1.set_title(
-        "(b) Lean 4.34.1 CatCircuits Formal Library\n(* = 7 purely constructive modules with 0 Classical.choice)"
+        "(b) Lean 4.34.1 CatCircuits Formal Library\n(* = 8 purely constructive modules with 0 Classical.choice)"
         if en
-        else "(b) Bibliothèque Lean 4.34.1 CatCircuits\n(* = 7 modules purement constructifs à 0 Classical.choice)",
+        else "(b) Bibliothèque Lean 4.34.1 CatCircuits\n(* = 8 modules purement constructifs à 0 Classical.choice)",
         fontweight="bold",
         pad=8,
     )
@@ -654,14 +655,14 @@ def fig_f4_formal_triad_diagram(lang: str, manifest: list[dict]) -> None:
             [
                 ("State & Z₈ Phase Machine", "Kickmix (arXiv:2610.23832) + Hoare", PALETTE["soft_blue"], PALETTE["navy"]),
                 ("Gidney TEMP_AND + HMR", "−50% to −74.4% Toffolis (0 dirty ancillas)", PALETTE["soft_green"], PALETTE["emerald"]),
-                ("Merged DelayedMBU (schar-code)", "Commuted Phaseup: RSA-2048 & FeMoco", PALETTE["soft_amber"], PALETTE["amber"]),
+                ("DelayedMBU & Dirty SelectSwap", "schar-code + 6/6 FeMoco (2× SelectSwap)", PALETTE["soft_amber"], PALETTE["amber"]),
                 ("Biased Distillation (47 thm)", "[[15,1,3]] Reed-Muller (35 wt-3 faults)\n& 2D Unfolded 19q/53q (873.06× gain)", PALETTE["soft_purple"], PALETTE["purple"]),
             ],
             [
-                ("Pointed 3×3 CA & Elevator CSS", "[20,10,5] • [78,26,12] × Rep₃ [234,26,(3,12)]", PALETTE["soft_blue"], PALETTE["navy"]),
-                ("Exhaustive 2²⁶−1 Enumeration", "67,108,863 words + w_Z = 15 fractal basis", PALETTE["soft_green"], PALETTE["emerald"]),
-                ("1,008-Cycle Stream + Elevator", "FPGA fast-path (95.24%) + NVQLink + XOR\n1.079 µs → 0.201 µs/cycle (0 µs backlog)", PALETTE["soft_amber"], PALETTE["amber"]),
-                ("Wafer Detour & 2×2 Cosmic Bursts", "Dead (31,57): [76,26,10] (0/2500 err)\nStride-2 2×2 bursts: 0/200 vs 93.7% naive", PALETTE["soft_purple"], PALETTE["purple"]),
+                ("Pointed 3×3 CA & Elevator CSS", "[20,10,5] • [60,10,(3,5)] • [234,26,(3,12)]", PALETTE["soft_blue"], PALETTE["navy"]),
+                ("MitM d_Z=5 & 2²⁶−1 Search", "211 wt-≤2 syndromes + w_Z=15 fractal", PALETTE["soft_green"], PALETTE["emerald"]),
+                ("0-DSP CA-Elevator RTL & Stream", "ECP5: 20.09 ns • Artix-7: 1,596 LUTs\nTwo-tier: 0.201 µs/cycle (0 µs backlog)", PALETTE["soft_amber"], PALETTE["amber"]),
+                ("Wafer Detour & 2×2 Cosmic Bursts", "Beryllium 19/19 & [76,26,10] (0/2500)\n4×17 & Stride-2 2×2 bursts: 0 failures", PALETTE["soft_purple"], PALETTE["purple"]),
             ],
         ]
         if en
@@ -675,14 +676,14 @@ def fig_f4_formal_triad_diagram(lang: str, manifest: list[dict]) -> None:
             [
                 ("Machine d'État & Phase Z₈", "Kickmix (arXiv:2610.23832) + Hoare", PALETTE["soft_blue"], PALETTE["navy"]),
                 ("Gidney TEMP_AND + HMR", "−50 % à −74,4 % Toffolis (0 ancille sale)", PALETTE["soft_green"], PALETTE["emerald"]),
-                ("DelayedMBU Fusionné (schar-code)", "Phaseup commuté : RSA-2048 & FeMoco", PALETTE["soft_amber"], PALETTE["amber"]),
+                ("DelayedMBU & SelectSwap Sale", "schar-code + 6/6 FeMoco (2× SelectSwap)", PALETTE["soft_amber"], PALETTE["amber"]),
                 ("Distillation Biaisée (47 thm)", "[[15,1,3]] Reed-Muller (35 fautes pds 3)\n& Unfolded 2D 19q/53q (gain 873,06×)", PALETTE["soft_purple"], PALETTE["purple"]),
             ],
             [
-                ("Automate 3×3 & Elevator CSS", "[20,10,5] • [78,26,12] × Rep₃ [234,26,(3,12)]", PALETTE["soft_blue"], PALETTE["navy"]),
-                ("Énumération Exhaustive 2²⁶−1", "67 108 863 mots + poids fractal w_Z = 15", PALETTE["soft_green"], PALETTE["emerald"]),
-                ("Flux 1 008 Cycles + Elevator", "Voie rapide FPGA (95,24 %) + NVQLink + XOR\n1,079 µs → 0,201 µs/cycle (arriéré 0 µs)", PALETTE["soft_amber"], PALETTE["amber"]),
-                ("Détours Wafer & Rafales 2×2", "Morts (31,57) : [76,26,10] (0/2500 err)\nRafales 2×2 : 0/200 err vs 93,7 % naïf", PALETTE["soft_purple"], PALETTE["purple"]),
+                ("Automate 3×3 & Elevator CSS", "[20,10,5] • [60,10,(3,5)] • [234,26,(3,12)]", PALETTE["soft_blue"], PALETTE["navy"]),
+                ("MitM d_Z=5 & 2²⁶−1 Mots", "211 syndromes pds≤2 + poids w_Z=15", PALETTE["soft_green"], PALETTE["emerald"]),
+                ("RTL CA-Elevator 0-DSP & Flux", "ECP5 : 20,09 ns • Artix-7 : 1 596 LUT\nBi-niveau : 0,201 µs/cycle (arriéré 0 µs)", PALETTE["soft_amber"], PALETTE["amber"]),
+                ("Détours Wafer & Rafales 2×2", "Beryllium 19/19 & [76,26,10] (0/2500)\nRafales 2×2 (4×17 & pas 2) : 0 échec", PALETTE["soft_purple"], PALETTE["purple"]),
             ],
         ]
     )
@@ -843,10 +844,11 @@ def fig_s1_s2_english_schematics(manifest: list[dict]) -> None:
 
 
 def fig_e1_fpga_and_nvqlink_stream(lang: str, manifest: list[dict]) -> None:
-    """Figure E1: Sub-microsecond hardware latency cliff (incl. Elevator) + 2D LDPC-cat / Wafer LER."""
+    """Figure E1: Sub-microsecond hardware latency cliff (dual 0-DSP RTL + Elevator) + 2D LDPC-cat / Wafer LER."""
     en = lang == "en"
     rust_rec = load_json("solvers/astrolabe_qec/rust_nostd/latency_receipt.json")
     ecp5_rec = load_json("solvers/astrolabe_qec/rtl/fpga_synthesis_report.json")
+    ca_rtl_rec = load_json("solvers/astrolabe_qec/rtl/ca_elevator_fpga_report.json")
     w13_ca = load_json("solvers/astrolabe_qec/out_w13_ca_ldpccat_nvqlink_stream.json")
     w15_el = load_json("solvers/astrolabe_qec/out_w15_elevator_cosmic_burst_e2e.json")
     w6_bp = load_json("solvers/astrolabe_qec/out_qc4_p4_ldpccat_2d_bp_results.json")
@@ -858,33 +860,36 @@ def fig_e1_fpga_and_nvqlink_stream(lang: str, manifest: list[dict]) -> None:
     ][0]
     w15_c3 = w15_el["code_reports"]["code3_78_26_12"]
 
-    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13.7, 5.2), layout="constrained")
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13.7, 5.4), layout="constrained")
 
     lat_labels = (
         [
-            "Lattice ECP5 FPGA\n(2 cycles @ 43.68 MHz\n0 DSP, 4,775 LUT4)",
-            "Rust #![no_std]\n(CPU median\n0 float, 0 mult)",
+            "CA-Elevator [60,10,(3,5)] RTL\n(ECP5 @ 99.53 MHz, 0 DSP\nArtix-7: 1,596 LUTs)",
+            "Astrolabe E₈ Soft RTL\n(ECP5 @ 43.68 MHz, 0 DSP\nArtix-7: 3,248 LUTs)",
+            "Rust #![no_std] E₈\n(CPU median\n0 float, 0 mult)",
             "CA [78,26,12] Two-Tier\n(FPGA 95.24% +\nNVQLink Relay-BP)",
             "Elevator [234,26,(3,12)]\n(Two-Tier + 0-DSP\nOuter Rep₃ XOR)",
             "CA [78,26,12] Single-Tier\n(Hard Min-Sum + OSD-0\nno FPGA fast-path)",
         ]
         if en
         else [
-            "FPGA Lattice ECP5\n(2 cycles @ 43,68 MHz\n0 DSP, 4 775 LUT4)",
-            "Rust #![no_std]\n(CPU médiane\n0 float, 0 mult)",
+            "RTL CA-Elevator [60,10,(3,5)]\n(ECP5 @ 99,53 MHz, 0 DSP\nArtix-7 : 1 596 LUT)",
+            "RTL Astrolabe E₈ Souple\n(ECP5 @ 43,68 MHz, 0 DSP\nArtix-7 : 3 248 LUT)",
+            "Rust #![no_std] E₈\n(CPU médiane\n0 float, 0 mult)",
             "CA [78,26,12] Bi-Niveau\n(FPGA 95,24 % +\nNVQLink Relay-BP)",
             "Elevator [234,26,(3,12)]\n(Bi-Niveau + XOR\nexterne Rep₃ 0-DSP)",
             "CA [78,26,12] Mono-Niveau\n(Min-Sum + OSD-0\nsans filtre FPGA)",
         ]
     )
     lat_ns = [
+        ca_rtl_rec["lattice_ecp5_place_and_route"]["deterministic_2cycle_latency_ns"],
         ecp5_rec["nextpnr_ecp5_timing"]["deterministic_pipeline_latency_ns"],
         rust_rec["median_latency_ns"],
         code3_15e3["two_tier_astrolabe_fpga_nvqlink_d2"]["timing"]["mean_us_per_committed_round"] * 1000.0,
         w15_c3["sub_microsecond_two_tier_latency"]["concatenated_total_us_at_pz_15e4"] * 1000.0,
         code3_15e3["single_tier_hard_d2_lookahead"]["timing"]["mean_us_per_committed_round"] * 1000.0,
     ]
-    cols = [PALETTE["emerald"], PALETTE["teal"], PALETTE["navy"], PALETTE["purple"], PALETTE["crimson"]]
+    cols = [PALETTE["emerald"], "#27AE60", PALETTE["teal"], PALETTE["navy"], PALETTE["purple"], PALETTE["crimson"]]
     y = np.arange(len(lat_labels))
     bars = ax0.barh(y, lat_ns, color=cols, height=0.56)
     ax0.axvline(
@@ -1273,50 +1278,55 @@ def fig_e3_kickmix_and_eth25_wigner(lang: str, manifest: list[dict]) -> None:
 
 
 def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
-    """Figure E4: 7-shard (100-triple) hybrid corpus growth + honest deconfounded AUROC & ker(V0)."""
+    """Figure E4: 8-shard (112-triple) hybrid corpus growth + honest deconfounded AUROC & ker(V0)."""
     en = lang == "en"
     w6_auroc = load_json("solvers/quantumlm_loop/out_qc3_honest_auroc_loop_report.json")
-    w7_dag = load_json("solvers/quantumlm_loop/out_qc3_w7_cpu_wire_dag_auroc_report.json")
+    w16_dag = load_json("solvers/quantumlm_loop/out_qc3_w16_unified_dag_ker_v0_auroc.json")
     agora_rec = load_json("solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json")
     shards = [
         (
-            "S1 (W1)\nQ1 Boot" if en else "Lot 1 (W1)\nBoot Q1",
+            "S1 (W1)\nQ1" if en else "L1 (W1)\nQ1",
             load_json("solvers/quantumlm_loop/shards/q1_cpu_bootstrap_shard.jsonl.sha256.json")["sealed_records_count"],
             "Python",
         ),
         (
-            "S2 (W3)\nQC1–2" if en else "Lot 2 (W3)\nQC1–2",
+            "S2 (W3)\nQC1–2" if en else "L2 (W3)\nQC1–2",
             load_json("solvers/quantumlm_loop/shards/wave3_qc1_qc2_expansion_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Python",
         ),
         (
-            "S3 (W4)\nQC4" if en else "Lot 3 (W4)\nQC4",
+            "S3 (W4)\nQC4" if en else "L3 (W4)\nQC4",
             load_json("solvers/quantumlm_loop/shards/wave4_qc4_frustration_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Python",
         ),
         (
-            "S4 (W10)\nA&B SDK" if en else "Lot 4 (W10)\nSDK A&B",
+            "S4 (W10)\nA&B" if en else "L4 (W10)\nA&B",
             load_json("solvers/quantumlm_loop/shards/wave10_alice_bob_sdk_examples_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Python",
         ),
         (
-            "S5 (W12)\nLean 4" if en else "Lot 5 (W12)\nLean 4",
+            "S5 (W12)\nLean 4" if en else "L5 (W12)\nLean 4",
             load_json("solvers/quantumlm_loop/shards/wave12_lean4_quantum_constructive_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Lean 4",
         ),
         (
-            "S6 (W13)\nHybrid" if en else "Lot 6 (W13)\nHybride",
+            "S6 (W13)\nHybrid" if en else "L6 (W13)\nHybride",
             load_json("solvers/quantumlm_loop/shards/wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Hybrid",
         ),
         (
-            "S7 (W15)\nElevator" if en else "Lot 7 (W15)\nElevator",
+            "S7 (W15)\nElev." if en else "L7 (W15)\nElev.",
             load_json("solvers/quantumlm_loop/shards/wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
+            "Hybrid",
+        ),
+        (
+            "S8 (W16)\nRTL+SS" if en else "L8 (W16)\nRTL+SS",
+            load_json("solvers/quantumlm_loop/shards/wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl.sha256.json")["sealed_records_count"],
             "Hybrid",
         ),
     ]
 
-    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13.7, 5.1), layout="constrained")
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13.8, 5.1), layout="constrained")
 
     s_names = [s[0] for s in shards]
     s_counts = [s[1] for s in shards]
@@ -1344,32 +1354,32 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
         marker="o",
         lw=2.3,
         label=(
-            "Cumulative SHA-256 corpus (Total = 100 2-turn triples)"
+            "Cumulative SHA-256 corpus (Total = 112 2-turn triples)"
             if en
-            else "Cumul scellé SHA-256 (Total = 100 triplets 2-tours)"
+            else "Cumul scellé SHA-256 (Total = 112 triplets 2-tours)"
         ),
     )
     for xi, (sc, cc) in enumerate(zip(s_counts, cum_counts)):
         if xi == 0:
-            ax0.text(xi, sc * 0.48, f"+{sc}", ha="center", va="center", fontsize=7.9, fontweight="bold", color="white")
+            ax0.text(xi, sc * 0.48, f"+{sc}", ha="center", va="center", fontsize=7.8, fontweight="bold", color="white")
         else:
-            ax0.text(xi, sc + 1.6, f"+{sc}", ha="center", fontsize=7.8, fontweight="bold")
-        ax0.text(xi, cc + 3.2, f"{int(cc)}", ha="center", fontsize=8.2, fontweight="bold", color="#9A6300")
+            ax0.text(xi, sc + 1.6, f"+{sc}", ha="center", fontsize=7.6, fontweight="bold")
+        ax0.text(xi, cc + 3.2, f"{int(cc)}", ha="center", fontsize=8.0, fontweight="bold", color="#9A6300")
     ax0.set_xticks(xs)
-    ax0.set_xticklabels(s_names, fontsize=7.6)
-    ax0.set_ylim(0, 118)
+    ax0.set_xticklabels(s_names, fontsize=7.4)
+    ax0.set_ylim(0, 132)
     ax0.set_ylabel(
         "Oracle-verified triples (Turn-1 FAIL, Turn-2 PASS, View A' PASS)"
         if en
         else "Triplets vérifiés (Tour-1 FAIL, Tour-2 PASS, Vue A' PASS)"
     )
     ax0.set_title(
-        "(a) Growth of 7 Sealed JEPA-QuantumLM Shards\n(Strict difflib < 0.85 deduplication, 100 triples)"
+        "(a) Growth of 8 Sealed JEPA-QuantumLM Shards\n(Strict difflib < 0.85 deduplication, 112 triples)"
         if en
-        else "(a) Croissance des 7 lots scellés JEPA-QuantumLM\n(Déduplication stricte difflib < 0,85, 100 triplets)",
+        else "(a) Croissance des 8 lots scellés JEPA-QuantumLM\n(Déduplication stricte difflib < 0,85, 112 triplets)",
         fontweight="bold",
     )
-    ax0.legend(loc="upper left", frameon=True, fontsize=7.6)
+    ax0.legend(loc="upper left", frameon=True, fontsize=7.5)
     ax0.grid(axis="y", linestyle=":", alpha=0.5)
 
     auroc_labels = (
@@ -1377,45 +1387,49 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
             "Raw length shortcut (LL-21)",
             "Deconfounded length OOD_W5",
             "Shuffled-label control",
-            "Wire-DAG ker(V₀) Validation",
-            "Wire-DAG ker(V₀) Blind OOD",
-            "100-Triple ker(V₀) Lean 4",
+            "Unified ker(V₀) Validation",
+            "Unified Blind test_ext (Group)",
+            "Unified Blind OOD_W5 (Group)",
+            "T4 Coexist ker(V₀) Lean 4",
         ]
         if en
         else [
             "Raccourci longueur brut (LL-21)",
             "Longueur désenchevêtrée OOD_W5",
             "Contrôle étiquettes permutées",
-            "Wire-DAG ker(V₀) Validation",
-            "Wire-DAG ker(V₀) Test & OOD",
-            "ker(V₀) 100 triplets Lean 4",
+            "ker(V₀) Unifié Validation",
+            "Test aveugle test_ext (Intra)",
+            "Test aveugle OOD_W5 (Intra)",
+            "ker(V₀) T4 Lean 4",
         ]
     )
     raw_len_auroc = float(w6_auroc["raw_amendment_q1_length_shortcut_exposed_LL21"]["auroc_char_length"])
     shuf_nc_auroc = float(
-        w7_dag["negative_controls"]["NC_W7_DAG_02_shuffled_label_controls"]["combined_blind_shuffled_auroc"]
+        w16_dag["negative_controls"]["NC_W16_03b_shuffled_label_controls"]["combined_blind_shuffled_auroc"]
     )
-    lean4_100_auroc = float(
+    lean4_t4_auroc = float(
         agora_rec["workload_2_ker_v0_fp16_and_honest_auroc"]["wave12_lean4_16pair_honest_auroc"]["auroc_mann_whitney"]
     )
     auroc_vals = [
         raw_len_auroc,
-        float(w6_auroc["deconfounded_split_length_audits"]["ood_w5_deconfounded"]["auroc_char_length"]),
+        float(w16_dag["deconfounded_split_length_audits"]["ood_w5_deconfounded"]["auroc_char_length"]),
         shuf_nc_auroc,
-        float(w7_dag["selected_on_validation"]["validation_within_task_group_auroc"]),
-        float(w7_dag["blind_heldout_results"]["ood_w5_within_task_group_auroc"]),
-        lean4_100_auroc,
+        float(w16_dag["selected_hyperparameters"]["validation_auroc_mann_whitney"]),
+        float(w16_dag["blind_heldout_results"]["test_ext_within_task_group_auroc"]),
+        float(w16_dag["blind_heldout_results"]["ood_w5_within_task_group_auroc"]),
+        lean4_t4_auroc,
     ]
     a_cols = [
         PALETTE["crimson"],
         PALETTE["slate"],
         PALETTE["amber"],
         PALETTE["emerald"],
+        PALETTE["teal"],
         PALETTE["navy"],
         PALETTE["purple"],
     ]
     xa = np.arange(len(auroc_labels))
-    bars_a = ax1.bar(xa, auroc_vals, color=a_cols, width=0.54)
+    bars_a = ax1.bar(xa, auroc_vals, color=a_cols, width=0.55)
     ax1.axhline(
         0.50,
         color="#444444",
@@ -1424,20 +1438,20 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
         label="Chance baseline (AUROC = 0.50)" if en else "Niveau du hasard (AUROC = 0,50)",
     )
     for b, v in zip(bars_a, auroc_vals):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.4f}", ha="center", fontsize=7.7, fontweight="bold")
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.4f}", ha="center", fontsize=7.4, fontweight="bold")
     ax1.annotate(
         (
-            "Strict ker(V₀) orthogonality:\n$\\|B A V_0^\\top\\|_F \\leq 2.82\\times 10^{-17} < 10^{-5}$\nWire-relabeling drift: $\\Delta = 0.0$"
+            "Strict ker(V₀) orthogonality:\n$\\|W V_0^\\top\\|_2 = 1.74\\times 10^{-17} < 10^{-5}$\nWire/alpha drift: $\\Delta = 0.0$"
             if en
-            else "Orthogonalité stricte ker(V₀) :\n$\\|B A V_0^\\top\\|_F \\leq 2,82\\times 10^{-17} < 10^{-5}$\nInvariance permutation fils : $\\Delta = 0,0$"
+            else "Orthogonalité stricte ker(V₀) :\n$\\|W V_0^\\top\\|_2 = 1,74\\times 10^{-17} < 10^{-5}$\nInvariance fils/alpha : $\\Delta = 0,0$"
         ),
-        xy=(4, auroc_vals[4]),
-        xytext=(1.45, 0.87),
-        fontsize=7.8,
+        xy=(5, auroc_vals[5]),
+        xytext=(1.75, 0.87),
+        fontsize=7.7,
         bbox=dict(boxstyle="round,pad=0.32", fc=PALETTE["soft_green"], ec=PALETTE["emerald"]),
     )
     ax1.set_xticks(xa)
-    ax1.set_xticklabels(auroc_labels, rotation=20, ha="right", fontsize=7.6)
+    ax1.set_xticklabels(auroc_labels, rotation=20, ha="right", fontsize=7.4)
     ax1.set_ylim(0.0, 1.09)
     ax1.set_ylabel(
         "Exact AUROC (Mann–Whitney = ROC Trapezoid)"
@@ -1445,12 +1459,12 @@ def fig_e4_jepa_quantumlm_loop(lang: str, manifest: list[dict]) -> None:
         else "AUROC exact (Mann–Whitney = Trapèzes ROC)"
     )
     ax1.set_title(
-        "(b) Length-Deconfounded Honest AUROC\n& Orthogonal ker(V₀) Predictor"
+        "(b) Length-Deconfounded Honest AUROC\n& Unified Multi-Domain ker(V₀) Predictor"
         if en
-        else "(b) Évaluation AUROC honnête désenchevêtrée\n& Prédicteur orthogonal dans ker(V₀)",
+        else "(b) Évaluation AUROC honnête désenchevêtrée\n& Prédicteur multi-domaine unifié dans ker(V₀)",
         fontweight="bold",
     )
-    ax1.legend(loc="lower right", frameon=True, fontsize=7.7)
+    ax1.legend(loc="lower right", frameon=True, fontsize=7.6)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
 
     out_dir = FIG_EN_DIR if en else FIG_DIR

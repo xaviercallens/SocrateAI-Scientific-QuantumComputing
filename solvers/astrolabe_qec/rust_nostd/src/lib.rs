@@ -258,3 +258,231 @@ pub fn is_valid_e8_half(w: &[i32; 8]) -> bool {
     let sum = w[0] + w[1] + w[2] + w[3] + w[4] + w[5] + w[6] + w[7];
     sum.rem_euclid(4) == 0
 }
+
+// ============================================================================
+// Wave 16 (`Q4-21` / `Q2-27`): Concatenated `[60, 10, (3, 5)]` CA-Elevator
+// `0-DSP` Fast-Path Hardware Mirror (`astrolabe_ca_elevator_fastpath.v` &
+// `lean/CatCircuits/CaElevatorFastPathAndDirtySelectSwap.lean`)
+// Zero floating-point operations and zero `*` multiplications in code.
+// ============================================================================
+
+/// Canonical 10-bit column syndrome masks of `code1 [20, 10, 5]`.
+pub const CA20_COL_MASK: [u16; 20] = [
+    0x003, 0x006, 0x00c, 0x018, 0x011, 0x222, 0x064, 0x0c8, 0x190, 0x301,
+    0x041, 0x082, 0x104, 0x208, 0x030, 0x020, 0x040, 0x080, 0x100, 0x200,
+];
+
+/// Canonical 20-bit fractal logical-Z row masks `G_CA20` (uniform weight 5).
+pub const CA20_LOGICAL_Z_MASK: [u32; 10] = [
+    0x30c01, 0x61802, 0xc3004, 0x8e008, 0x1c410,
+    0xa8820, 0x59040, 0xb2080, 0x6c100, 0xd0600,
+];
+
+/// Precomputed `4 x 17` guarded stride-2 physical wafer linear bit indices `r * 17 + (6 * t + c)`
+/// for each outer Elevator tile `t in 0..3` and local CA qubit `q in 0..20` (guard columns 5 and 11).
+pub const WAFER_4X17_INDEX: [[u8; 20]; 3] = [
+    [0, 1, 2, 3, 4, 17, 18, 19, 20, 21, 34, 35, 36, 37, 38, 51, 52, 53, 54, 55],
+    [6, 7, 8, 9, 10, 23, 24, 25, 26, 27, 40, 41, 42, 43, 44, 57, 58, 59, 60, 61],
+    [12, 13, 14, 15, 16, 29, 30, 31, 32, 33, 46, 47, 48, 49, 50, 63, 64, 65, 66, 67],
+];
+
+/// Incident `r1 = 5 + ((d + 1) mod 5)` check table for `Beryllium` dead resonator `10 + d` (`d in 0..5`).
+const BERYLLIUM_R1_CHECK: [u8; 5] = [6, 7, 8, 9, 5];
+
+/// Cycle-exact output packet of `astrolabe_ca_elevator_fastpath.v` (registered at `t + 2`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CaElevatorFastPathResult {
+    /// Post-correction 20-bit phase-flip words for outer Elevator tiles `0, 1, 2`.
+    pub corr_z_tiles: [u32; 3],
+    /// Extracted 10-bit inner CA syndromes `(syn0, syn1, syn2)` (with `Beryllium` merger on Tile 0 if active).
+    pub tile_syndromes: [u16; 3],
+    /// Extracted 10-bit per-tile logical-X parity observables `(L0, L1, L2)`.
+    pub tile_x_flips10: [u16; 3],
+    /// 1-cycle `0-DSP` outer `Rep_3` Elevator 10-lane majority bit-flip correction.
+    pub outer_maj_x10: u16,
+    /// Outer `Rep_3` Elevator 10-lane parity syndromes `(L0 ^ L1, L1 ^ L2)`.
+    pub outer_syn01_10: u16,
+    pub outer_syn12_10: u16,
+    /// `true` iff at least one inner tile encountered an uncorrectable multi-fault syndrome requiring `NVQLink`.
+    pub escalate_nvqlink: bool,
+}
+
+/// Extract 20-bit tile word from 68-bit physical `4 x 17` guarded stride-2 wafer word (`0` multiplications).
+#[inline(always)]
+pub const fn extract_tile20_from_wafer68(wafer68: u128, tile: usize) -> u32 {
+    let map = &WAFER_4X17_INDEX[tile];
+    let mut out: u32 = 0;
+    let mut q: usize = 0;
+    while q < 20 {
+        let bit = ((wafer68 >> map[q]) & 1) as u32;
+        out |= bit << q;
+        q += 1;
+    }
+    out
+}
+
+/// Compute 10-bit `H_CA20` syndrome of a 20-bit tile phase-flip word (`0` multiplications).
+#[inline(always)]
+pub const fn ca20_syndrome10(word20: u32) -> u16 {
+    let mut syn: u16 = 0;
+    let mut q: usize = 0;
+    while q < 20 {
+        if ((word20 >> q) & 1) == 1 {
+            syn ^= CA20_COL_MASK[q];
+        }
+        q += 1;
+    }
+    syn
+}
+
+/// Apply `Beryllium` super-stabilizer XOR merger `chk[d] ^= chk[r1]; chk[r1] = 0` for `d in 0..5`.
+#[inline(always)]
+pub const fn beryllium_merge_syndrome10(raw_syn10: u16, dead_col: u8) -> u16 {
+    let d = if dead_col < 5 { dead_col as usize } else { 0 };
+    let r0 = d as u8;
+    let r1 = BERYLLIUM_R1_CHECK[d];
+    let b0 = (raw_syn10 >> r0) & 1;
+    let b1 = (raw_syn10 >> r1) & 1;
+    let merged = b0 ^ b1;
+    let clear_mask = !((1u16 << r0) | (1u16 << r1));
+    (raw_syn10 & clear_mask) | (merged << r0)
+}
+
+/// Compute 10-bit logical-X flip mask `(word20 · G_CA20^T) mod 2` via odd-popcount parity (`0` multiplications).
+#[inline(always)]
+pub const fn ca20_logical_x_flip10(word20: u32) -> u16 {
+    let mut out: u16 = 0;
+    let mut lane: usize = 0;
+    while lane < 10 {
+        let mut overlap = word20 & CA20_LOGICAL_Z_MASK[lane];
+        overlap ^= overlap >> 16;
+        overlap ^= overlap >> 8;
+        overlap ^= overlap >> 4;
+        overlap ^= overlap >> 2;
+        overlap ^= overlap >> 1;
+        out |= ((overlap & 1) as u16) << lane;
+        lane += 1;
+    }
+    out
+}
+
+/// Compile-time `1024`-entry `O(1)` syndrome table (`bits [19:0]` = correction mask,
+/// `bit 20` = weight-1 hit, `bit 21` = weight-2 hit; `0` multiplications).
+const fn build_ca20_fast_lut1024() -> [u32; 1024] {
+    let mut table = [0u32; 1024];
+    let mut q1: usize = 0;
+    while q1 < 20 {
+        let s1 = CA20_COL_MASK[q1] as usize;
+        table[s1] = (1u32 << q1) | (1u32 << 20);
+        q1 += 1;
+    }
+    let mut p1: usize = 0;
+    while p1 < 20 {
+        let mut p2: usize = p1 + 1;
+        while p2 < 20 {
+            let s2 = (CA20_COL_MASK[p1] ^ CA20_COL_MASK[p2]) as usize;
+            table[s2] = (1u32 << p1) | (1u32 << p2) | (1u32 << 21);
+            p2 += 1;
+        }
+        p1 += 1;
+    }
+    table
+}
+
+const CA20_FAST_LUT1024: [u32; 1024] = build_ca20_fast_lut1024();
+
+/// Single-tile `CA20` hardware fast-path (`0-DSP` parallel syndrome lookup):
+/// - If `beryllium_enable`: decodes all `19` distinct non-zero 9-bit `Beryllium` live single-fault syndromes.
+/// - Else: `O(1)` table lookup decoding `syn == 0`, all `20` weight-1 syndromes, and (when `allow_wt2_commit`)
+///   all `190` weight-2 syndromes (`211` total unique syndromes), setting `escalate = true` otherwise.
+#[inline(always)]
+pub const fn decode_ca20_tile_fastpath(
+    syn10: u16,
+    allow_wt2_commit: bool,
+    beryllium_enable: bool,
+    beryllium_dead_col: u8,
+) -> (u32, bool) {
+    if syn10 == 0 {
+        return (0, false);
+    }
+    if beryllium_enable {
+        let d = if beryllium_dead_col < 5 { beryllium_dead_col } else { 0 };
+        let q_dead = 10usize + (d as usize);
+        let mut q: usize = 0;
+        while q < 20 {
+            if q != q_dead {
+                let col_syn = beryllium_merge_syndrome10(CA20_COL_MASK[q], d);
+                if syn10 == col_syn {
+                    return (1u32 << q, false);
+                }
+            }
+            q += 1;
+        }
+        return (0, true);
+    }
+
+    let entry = CA20_FAST_LUT1024[(syn10 & 0x3ff) as usize];
+    if (entry & (1u32 << 20)) != 0 {
+        return (entry & 0xfffff, false);
+    }
+    if allow_wt2_commit && ((entry & (1u32 << 21)) != 0) {
+        return (entry & 0xfffff, false);
+    }
+
+    (0, true)
+}
+
+/// Full `#![no_std]` bit-exact reference of `astrolabe_ca_elevator_fastpath.v` (`[60, 10, (3, 5)]`).
+#[inline(always)]
+pub const fn decode_ca_elevator_fastpath_nostd(
+    wafer68_z_in: u128,
+    wafer68_x_in: u128,
+    allow_wt2_commit: bool,
+    beryllium_enable: bool,
+    beryllium_dead_col: u8,
+) -> CaElevatorFastPathResult {
+    let d_col = if beryllium_dead_col < 5 { beryllium_dead_col } else { 0 };
+    let mut z0 = extract_tile20_from_wafer68(wafer68_z_in, 0);
+    if beryllium_enable {
+        let q_dead = 10u8 + d_col;
+        z0 &= !(1u32 << q_dead);
+    }
+    let z1 = extract_tile20_from_wafer68(wafer68_z_in, 1);
+    let z2 = extract_tile20_from_wafer68(wafer68_z_in, 2);
+
+    let x0 = extract_tile20_from_wafer68(wafer68_x_in, 0);
+    let x1 = extract_tile20_from_wafer68(wafer68_x_in, 1);
+    let x2 = extract_tile20_from_wafer68(wafer68_x_in, 2);
+
+    let syn0_raw = ca20_syndrome10(z0);
+    let syn0 = if beryllium_enable {
+        beryllium_merge_syndrome10(syn0_raw, d_col)
+    } else {
+        syn0_raw
+    };
+    let syn1 = ca20_syndrome10(z1);
+    let syn2 = ca20_syndrome10(z2);
+
+    let xf0 = ca20_logical_x_flip10(x0);
+    let xf1 = ca20_logical_x_flip10(x1);
+    let xf2 = ca20_logical_x_flip10(x2);
+
+    let (c0, esc0) = decode_ca20_tile_fastpath(syn0, allow_wt2_commit, beryllium_enable, d_col);
+    let (c1, esc1) = decode_ca20_tile_fastpath(syn1, allow_wt2_commit, false, 0);
+    let (c2, esc2) = decode_ca20_tile_fastpath(syn2, allow_wt2_commit, false, 0);
+
+    let outer_maj_x10 = (xf0 & xf1) | (xf0 & xf2) | (xf1 & xf2);
+    let outer_syn01_10 = xf0 ^ xf1;
+    let outer_syn12_10 = xf1 ^ xf2;
+
+    CaElevatorFastPathResult {
+        corr_z_tiles: [z0 ^ c0, z1 ^ c1, z2 ^ c2],
+        tile_syndromes: [syn0, syn1, syn2],
+        tile_x_flips10: [xf0, xf1, xf2],
+        outer_maj_x10,
+        outer_syn01_10,
+        outer_syn12_10,
+        escalate_nvqlink: esc0 || esc1 || esc2,
+    }
+}
+

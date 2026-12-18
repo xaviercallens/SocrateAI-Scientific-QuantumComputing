@@ -187,13 +187,23 @@
       "status": "completed_in_pr"
     },
     {
+      "slice_id": "QC-W16-CA-ELEVATOR-RTL-DIRTY-SELECTSWAP-V22",
+      "milestones": ["Q2-27", "Q4-21", "Q3-15", "Q4-22"],
+      "title": "Wave 16 (v2.2.0) — 17th Constructive Lean 4.34.1 Module CaElevatorFastPathAndDirtySelectSwap.lean (34 thms, 0 Classical.choice; 465 thms / 739 locks total, FeMoco 6/6 Dirty SelectSwap & Shrinking-Address MBU), Dual-Vendor 0-DSP [60,10,(3,5)] CA-Elevator RTL (ECP5 20.094 ns @ 99.53 MHz, Artix-7 1,596 LUTs, 2,270/2,270 & 1,420/1,420 Exact Vectors) + #![no_std] Rust, Unified ker(V_0) Blind AUROC & 8th Sealed Shard (112 Triples), Bilingual v2.2.0 Monographs (26/26 CPU Suites)",
+      "prereg_file": "prereg/QC-W16-CA-ELEVATOR-RTL-DIRTY-SELECTSWAP-V22.json",
+      "prereg_tag": "prereg/qc-w16",
+      "branch": "wave16/ca-elevator-rtl-nostd-dirty-selectswap-unified-auroc-v22",
+      "verification_report": "verification/QC_W16_CA_ELEVATOR_RTL_SELECTSWAP_AUROC_V22_audit.md",
+      "status": "completed_in_pr"
+    },
+    {
       "slice_id": "QC3-T4-Q1",
       "milestones": ["Q3-03", "Q3-04", "Q3-05"],
-      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 100 triples across 7 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
+      "title": "Coexistence-Safe GCP Tesla T4 (<= 4,800 MiB VRAM preserving >= 4,300 MiB free on AgoraSwarmHermes T4, cores 2-7, Disk 2, gpu_lease.py, 112 triples across 8 shards) & Ephemeral Spot T4 ker(V_0) Training + Honest AUROC Gate",
       "prereg_file": "prereg/QC3-W5-AUROC-T4.json",
       "prereg_tag": "prereg/qc3-W5-auroc-t4",
       "launcher": "scripts/run_agora_t4_quantum_pr.sh",
-      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#20)",
+      "human_gate_required": "H-GCP (ready to execute in 1 command on AgoraSwarmHermes GCP Tesla T4 via AgoraSwarmHermes#12 & QuantumComputing#21)",
       "status": "ready_for_t4_dispatch"
     },
     {
