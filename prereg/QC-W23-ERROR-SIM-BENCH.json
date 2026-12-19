@@ -1,0 +1,19 @@
+{
+ "id": "QC-W23-ERROR-SIM-BENCH",
+ "date": "2026-12-19",
+ "hypotheses": {
+  "H-A": "A pure-stdlib Monte-Carlo repetition-code simulator (majority decoder, iid flips) agrees with the exact binomial tail P(Bin(d,p) >= (d+1)/2) within 4 sigma at all 12 grid points d in {3,5,7}, p in {0.02,0.05,0.1,0.2}, 100000 shots, seed 20261219.",
+  "H-B": "The suppression exponent (d+1)/2 used by solvers/cat_noise_models (phase term ratio**((d+1)//2)) equals the small-p log-log slope of the exact majority-vote tail (|slope - (d+1)/2| < 0.05 at p<=1e-3) and the MC slope at moderate p is within 0.25 of the exact slope.",
+  "H-C": "The reference cat model rep_cat_ler_2302_06639 is monotone increasing in k1/k2, returns None at/above threshold, and its LER at fixed (alpha_sq, k1/k2) below threshold has its phase-term ratio strictly increasing with k1/k2."
+ },
+ "metrics": ["|z| per grid point", "slope error", "model monotonicity violations"],
+ "negative_controls": {
+  "NC-A": "decoder that reads only the first bit must be rejected (|z|>5) at every grid point where the exact tail differs from p by >5 sigma",
+  "NC-B": "wrong exponent d instead of (d+1)/2 must be rejected by H-B"
+ },
+ "informational_only_not_tested": "spread of the reference model across calibration profiles flagged UNSOURCED (no physical constant is asserted)",
+ "stop_criterion": "any H failing or any negative control not rejected: stop and log in LL.md before further use of the simulators",
+ "limits": "iid code-capacity channel only; it validates the simulator machinery and the exponent structure, NOT the physical cat-qubit constants (prefactor 5.6e-2, alpha exponent 0.86, threshold 0.013), which stay Tier L as stated in arXiv:2302.06639 per codes.rs",
+ "tier": "N (proposed, awaiting review)",
+ "declared": "written before solvers/error_benchmark code"
+}
