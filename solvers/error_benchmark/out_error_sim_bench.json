@@ -1,0 +1,247 @@
+{
+ "H_A": {
+  "max_abs_z": 1.876,
+  "passed": true,
+  "points": [
+   {
+    "d": 3,
+    "exact": 0.0011840000000000002,
+    "mc": 0.00098,
+    "p": 0.02,
+    "z": -1.876
+   },
+   {
+    "d": 3,
+    "exact": 0.007250000000000001,
+    "mc": 0.00754,
+    "p": 0.05,
+    "z": 1.081
+   },
+   {
+    "d": 3,
+    "exact": 0.028000000000000008,
+    "mc": 0.02764,
+    "p": 0.1,
+    "z": -0.69
+   },
+   {
+    "d": 3,
+    "exact": 0.10400000000000004,
+    "mc": 0.10554,
+    "p": 0.2,
+    "z": 1.595
+   },
+   {
+    "d": 5,
+    "exact": 7.761920000000002e-05,
+    "mc": 9e-05,
+    "p": 0.02,
+    "z": 0.444
+   },
+   {
+    "d": 5,
+    "exact": 0.0011581250000000003,
+    "mc": 0.00129,
+    "p": 0.05,
+    "z": 1.226
+   },
+   {
+    "d": 5,
+    "exact": 0.008560000000000002,
+    "mc": 0.00864,
+    "p": 0.1,
+    "z": 0.275
+   },
+   {
+    "d": 5,
+    "exact": 0.05792000000000003,
+    "mc": 0.05754,
+    "p": 0.2,
+    "z": -0.514
+   },
+   {
+    "d": 7,
+    "exact": 5.335654399999999e-06,
+    "mc": 1e-05,
+    "p": 0.02,
+    "z": 0.639
+   },
+   {
+    "d": 7,
+    "exact": 0.000193578125,
+    "mc": 0.00016,
+    "p": 0.05,
+    "z": -0.763
+   },
+   {
+    "d": 7,
+    "exact": 0.002728000000000001,
+    "mc": 0.00279,
+    "p": 0.1,
+    "z": 0.376
+   },
+   {
+    "d": 7,
+    "exact": 0.03334400000000001,
+    "mc": 0.03321,
+    "p": 0.2,
+    "z": -0.236
+   }
+  ]
+ },
+ "H_B": {
+  "NC_B_rejected": true,
+  "passed": true,
+  "points": [
+   {
+    "d": 3,
+    "exact_mid_slope": 1.9489,
+    "exact_small_p_slope": 1.999,
+    "mc_mid_slope": 1.9139,
+    "model_exponent": 2,
+    "nc_wrong_exponent_d_rejected": true,
+    "ok_mc": true,
+    "ok_small": true
+   },
+   {
+    "d": 5,
+    "exact_mid_slope": 2.8847,
+    "exact_small_p_slope": 2.9978,
+    "mc_mid_slope": 2.7774,
+    "model_exponent": 3,
+    "nc_wrong_exponent_d_rejected": true,
+    "ok_mc": true,
+    "ok_small": true
+   }
+  ]
+ },
+ "H_C": {
+  "monotonicity_violations": 0,
+  "passed": true,
+  "points": 40,
+  "returns_none_at_threshold": true
+ },
+ "NC_A": {
+  "n_required": 12,
+  "points": [
+   {
+    "d": 3,
+    "differs_by_5sigma": true,
+    "p": 0.02,
+    "z_first_bit": 172.01
+   },
+   {
+    "d": 3,
+    "differs_by_5sigma": true,
+    "p": 0.05,
+    "z_first_bit": 162.67
+   },
+   {
+    "d": 3,
+    "differs_by_5sigma": true,
+    "p": 0.1,
+    "z_first_bit": 140.39
+   },
+   {
+    "d": 3,
+    "differs_by_5sigma": true,
+    "p": 0.2,
+    "z_first_bit": 101.55
+   },
+   {
+    "d": 5,
+    "differs_by_5sigma": true,
+    "p": 0.02,
+    "z_first_bit": 718.34
+   },
+   {
+    "d": 5,
+    "differs_by_5sigma": true,
+    "p": 0.05,
+    "z_first_bit": 452.63
+   },
+   {
+    "d": 5,
+    "differs_by_5sigma": true,
+    "p": 0.1,
+    "z_first_bit": 315.29
+   },
+   {
+    "d": 5,
+    "differs_by_5sigma": true,
+    "p": 0.2,
+    "z_first_bit": 191.35
+   },
+   {
+    "d": 7,
+    "differs_by_5sigma": true,
+    "p": 0.02,
+    "z_first_bit": 2787.95
+   },
+   {
+    "d": 7,
+    "differs_by_5sigma": true,
+    "p": 0.05,
+    "z_first_bit": 1151.0
+   },
+   {
+    "d": 7,
+    "differs_by_5sigma": true,
+    "p": 0.1,
+    "z_first_bit": 579.67
+   },
+   {
+    "d": 7,
+    "differs_by_5sigma": true,
+    "p": 0.2,
+    "z_first_bit": 291.77
+   }
+  ],
+  "rejected_where_required": true
+ },
+ "all_passed": true,
+ "informational_profile_spread": {
+  "anb_2023_default": {
+   "ref_ler_d15_alpha2_8": [
+    2.3632386691044585e-05
+   ],
+   "unsourced": false
+  },
+  "dislou_julia": {
+   "ref_ler_d15_alpha2_8": [
+    0.0017062738174701455
+   ],
+   "unsourced": true
+  },
+  "dislou_quantics": {
+   "ref_ler_d15_alpha2_8": [
+    0.43077983866614095
+   ],
+   "unsourced": true
+  },
+  "felis_40cat": {
+   "ref_ler_d15_alpha2_8": [
+    2.3632403517458722e-05,
+    null,
+    null
+   ],
+   "unsourced": true
+  },
+  "ldpccat_2d": {
+   "ref_ler_d15_alpha2_8": [
+    null
+   ],
+   "unsourced": true
+  },
+  "temporal8_bench": {
+   "ref_ler_d15_alpha2_8": [
+    0.0017062738174701455
+   ],
+   "unsourced": true
+  }
+ },
+ "prereg": "QC-W23-ERROR-SIM-BENCH",
+ "seed": 20261219,
+ "shots": 100000,
+ "tier": "N (proposed, awaiting review)"
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """QC-W21: build 32 CPU hard-negative tasks (4 families x 8 parameters), each executed against an objective oracle:
 the chosen code must pass the harness, the rejected code (planted bug) must FAIL it. Producer script; independent
-leakage verification is in independent_leakage_w21.py. Output: shards/wave21_hardneg_cpu.jsonl (+ .sha256.json)."""
+leakage verification is in independent_leakage_w21.py. Output: shards_candidate/wave21_hardneg_cpu.jsonl (+ .sha256.json)."""
 import hashlib, json, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'shards' / 'wave21_hardneg_cpu.jsonl'
+OUT = HERE / 'shards_candidate' / 'wave21_hardneg_cpu.jsonl'
 
 def fam_carry(w):
     n = 10

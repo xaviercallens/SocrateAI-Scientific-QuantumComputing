@@ -410,6 +410,15 @@ Trois r\'esultats m\'ethodologiques majeurs ressortent de la boucle \texttt{QC3}
 \end{enumerate}
 
 % =============================================================================
+\section{Addendum : cinq cas d'usage par domaine et d\'ecodeur de Leech (\texttt{W19}--\texttt{W22})}
+% =============================================================================
+Les quatre domaines de \texttt{W18} (d\'ecryptage, physique, biologie, cosmologie) sont compl\'et\'es par un cinqui\`eme, les communications, via le d\'ecodeur du r\'eseau de Leech (\texttt{Q5-02}/\texttt{Q5-03} ; \texttt{docs/Q5-03\_LEECH\_BIASED\_INTEGER\_THETA\_RESULTS.md}). Tous les chiffres ci-dessous sont de palier~N/B et \emph{propos\'es} (\emph{awaiting review}) ; aucun n'est v\'erifi\'e par un agent distinct de son producteur. Les grilles compl\`etes par cas, avec contr\^oles n\'egatifs et crit\`eres d'arr\^et, sont dans \texttt{paper/usecases/cinq\_cas\_usage\_fr.tex}.
+\begin{itemize}
+  \item \textbf{D\'ecodeur de Leech (canal gaussien).} Les $196\,560$ vecteurs minimaux sont d\'ecod\'es sans erreur ; un code de Golay permut\'e \'echoue ($195\,232$ erreurs). Le gain \`a $10^{-3}$ est de $3{,}31$~dB sur $\mathbb{Z}^{24}$ et $1{,}36$~dB sur $E_8^3$ : l'objectif pr\'e-enregistr\'e de $1{,}5$~dB est \emph{r\'efut\'e}. Sous bruit anisotrope, l'avance de Leech sur $E_8^3$ passe de $1{,}37$~dB \`a environ $2{,}5$--$3{,}0$~dB ; les bornes inf\'erieures par s\'erie th\^eta valent $3{,}107$~dB (Leech) et $1{,}843$~dB ($E_8^3$). Un treillis entier de $512$ \'etats co\^ute $57\,264$ op\'erations par bloc ; un RTL partiel atteint $57{,}2$~MHz \`a $32$ voies, sans latence inf\'erieure \`a la microseconde d\'emontr\'ee.
+  \item \textbf{Le\c{c}ons d'audit \texttt{LL-35} \`a \texttt{LL-38}.} Les pr\'edictions de gain de Leech et $E_8^3$ contre $\mathbb{Z}^{24}$ ont \'et\'e r\'efut\'ees et conserv\'ees ; un contr\^ole n\'egatif faible et des mutants plant\'es non rares ont \'et\'e trouv\'es dans le shard candidat \texttt{W21} (\texttt{LL-36}, \texttt{LL-37}) ; le bug de fen\^etre \'etait d\'etectable par la longueur et un shard \texttt{W22} v2 durci a \'et\'e ajout\'e \`a c\^ot\'e (\texttt{LL-38}). Les shards candidats sont hors des dix shards scell\'es et des $136$ triplets.
+\end{itemize}
+
+% =============================================================================
 \section{Synth\`ese des Le\c{c}ons d'Audit (\texttt{LL-01} \`a \texttt{LL-34}) et Perspectives Mat\'erielles}
 % =============================================================================
 

@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,geometry,array,tabularx}
+\geometry{margin=2.2cm}
+\title{Five use cases, one per domain\\\large Decryption, physics, biology, cosmology, communications}
+\author{SocrateAI Lab --- draft by a producer agent\\not verified by a third party; no tier promoted}
+\date{19 December 2026}
+\emergencystretch=3em\sloppy
+\begin{document}
+\maketitle
+\begin{abstract}
+Each use case follows one grid: problem, contribution of frustration geometry or the lattice, numerical result with its source, negative control, limit and next step. Tiers follow \texttt{AGENTS.md}; all are \emph{proposed} (awaiting review). Cases 1--4 come from Wave~18 (\texttt{docs/FOUR\_DOMAIN\_QUANTUM\_ALGORITHMS\_REVIEW.md}), case 5 from Q5-03 (\texttt{docs/Q5-03\_LEECH\_BIASED\_INTEGER\_THETA\_RESULTS.md}).
+\end{abstract}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+Domain & Case & Key result & Proposed tier\\
+\midrule
+Decryption & Regev, Zeckendorf--Fibonacci & $-43.7904\,\%$ active stages; RSA-2048 $100{,}352\to14{,}400$ qubits & A / B\\
+Physics & Coloured Strang on $A_2$ & spectral error $/12.1108$; $756$ gates vs $864$ & A / B\\
+Biology & \texttt{BLISS-THC}, P450 & $L_1$ norm $36.33\to5.48\,E_h$ ($6.6296\times$) & B / L\\
+Cosmology & SYK $N=8$, wormhole & causal asymmetry $0.129603$ bit & N (Tier X)\\
+Communications & Leech decoder $\Lambda_{24}$ & certified gain $\ge 3.107$~dB over $\mathbb{Z}^{24}$ & N / B\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Decryption: Regev factoring}
+\textbf{Problem.} Lower the cost of Regev's quantum factoring. \textbf{Contribution.} Zeckendorf coding forbids adjacent active bits, cutting active multiplication stages from $3{,}245$ to $1{,}824$. \textbf{Result.} Exhaustive check over $511$ exponents (0 violations); RSA-2048 goes from $100{,}352$ to $14{,}400$ qubits ($6.9689\times$). Subset LLL consensus recovers $3/3$ factorisations under $25\,\%$ corruption. \textbf{Negative control} \texttt{NC-W18-P1}: full-batch LLL fails ($0/3$). \textbf{Limit.} Resource estimate, no QPU run; the FPGA track ($508.39\times$ at $19.67$~ns) is an emulation bench. \textbf{Next step / stop criterion.} Run on a real QPU before any practical claim; drop if a second implementation does not confirm the estimate.
+
+\section{Physics of frustrated materials: the $A_2$ lattice}
+\textbf{Problem.} Simulate a frustrated triangular torus ($9$ sites, $27$ links, $18$ triangles). \textbf{Contribution.} An $8$-matching commuting colouring cancels intra-layer commutators; palindromic Strang ordering lowers the spectral error from $0.2061$ to $0.017018$ ($12.1108\times$). \textbf{Result.} Anderson duality brackets the energy: $-27.0\,J\le E_0=-21.0\,J\le-20.5264\,J$. \textbf{Controls}: \texttt{NC-W18-P2a} (no colouring) and \texttt{NC-W18-P2b} (ZNE over-mitigation at $-28.45\,J$, rejected). \textbf{Limit.} Tiny size; no extrapolation to a real material is claimed. \textbf{Next step / stop criterion.} Repeat on a larger torus; drop if the gain vanishes as size grows.
+
+\section{Quantum biology: Cytochrome P450}
+\textbf{Problem.} Lower the qubitization cost of an Fe-heme site. \textbf{Contribution.} A block-invariant \texttt{BLISS-THC} shift reduces the $L_1$ norm from $36.33$ to $5.48\,E_h$ ($6.6296\times$) with zero spectral drift, versus $0.6\,E_h$ without projection (\texttt{NC-W18-P3}). QPE queries at $1.6$~mHa drop from $35{,}667$ to $5{,}380$. For P450 $(63e,58o)$ the LDPC-Cat track needs $3{,}526$ memory cats versus $28{,}971$ for \texttt{Rep-Cat}. \textbf{Limit.} The exact test covers $8$ spin-orbitals; P450 figures come from the literature (\texttt{caesura2025bliss}) and a resource compilation. \textbf{Next step / stop criterion.} Validate the shift on a sector larger than $8$ spin-orbitals; drop if spectral drift stops being zero.
+
+\section{Quantum cosmology: SYK wormhole}
+\textbf{Problem.} Reproduce, on an exact $N=8$ bench, the causal asymmetry of a traversable wormhole. \textbf{Result.} On $10$ qubits, non-commuting sparse binary couplings pass the Kobrin--Schuster--Yao scrambling gate; the asymmetry is $0.204985-0.075382=0.129603$ bit at $t_*=1.8$, $|g|=4.5$, and $0$ bit at $g=0$ (\texttt{NC-W18-P4b}). The commuting $H_8$ trap fails (OTOC $0.9993$, \texttt{NC-W18-P4a}). \textbf{Limit.} Toy model; no link to the geometry of the real Universe is claimed. Quarantined conjectures (\texttt{QU-1}, roton--K3 link) are not used. \textbf{Next step / stop criterion.} Test the asymmetry on other binary-coupling draws; drop if it vanishes outside the chosen $t_*$, $|g|$ setting.
+
+\section{Communications and error correction: Leech lattice decoder}
+\textbf{Problem.} Nearest-point decoding in $\Lambda_{24}$ (Golay $[24,12,8]$) for $24$-dimensional blocks. \textbf{Q5-02 result.} All $196{,}560$ minimal vectors decode without error; the permuted Golay code makes the test fail ($195{,}232$ errors, negative control). The measured gain at $10^{-3}$ is $3.31$~dB over $\mathbb{Z}^{24}$ and $1.36$~dB over $E_8^3$: the pre-registered $1.5$~dB target was \emph{refuted}. \textbf{Q5-03 result.} Under anisotropic noise the Leech lead over $E_8^3$ grows from $1.37$~dB (isotropic) to about $2.5$--$3.0$~dB. Theta-series certified lower bounds give $3.107$~dB (Leech) and $1.843$~dB ($E_8^3$) over $\mathbb{Z}^{24}$. A $512$-state integer trellis costs $57{,}264$ operations per block; a partial RTL reaches $57.2$~MHz at $32$ lanes. \textbf{Limit.} Gaussian channel, no GKP code with a real qubit noise model; no sub-microsecond latency is demonstrated; the cat channel model has no exact arXiv source. \textbf{Next step / stop criterion.} Independent Vardy--Be'ery decoder, then full RTL; drop the Leech-lead argument if it disappears under a sourced cat noise model.
+
+\section*{Cross-cutting lessons}
+\begin{itemize}
+\item Two cases refuted a pre-registered prediction (Leech gain, $E_8^3$ vs $\mathbb{Z}^{24}$): they stay published with their gap (\texttt{LL-35}).
+\item The W20/W21 audits exposed a weak negative control and non-rare mutants (\texttt{LL-36}, \texttt{LL-37}).
+\item Nothing here is verified by an agent distinct from the producer: the tier assignment remains a \emph{proposal}.
+\end{itemize}
+\end{document}

@@ -2,7 +2,7 @@
 import hashlib, json, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-SHARD = HERE / 'shards' / 'wave21_hardneg_cpu.jsonl'
+SHARD = HERE / 'shards_candidate' / 'wave21_hardneg_cpu.jsonl'
 sys.path.insert(0, str(HERE))
 
 def _run(code, test):

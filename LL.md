@@ -239,3 +239,14 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
   3. *Oracle :* deux mutants de retenue étaient équivalents au code correct (bit 0 et bit du haut) ; détectés par l'exécution et remplacés.
   4. *Métrique de fuite :* le vérificateur AST normalisé signale 0,977 (q1_cpu_bootstrap vs held-out) et 0,851 (wave4) ; la paire inspectée (constructeurs de circuits courts) est un artefact probable de la métrique, non une fuite sémantique démontrée. Les shards existants ne sont pas modifiés ; la métrique doit être enrichie avant d'être une porte.
   5. *Limites :* évaluation multi-graines ETH25/kickmix, étiquettes de palier de la démo et test de fumée CI non faits ; aucun vérificateur distinct.
+
+## LL-38 — Window-fold hard negatives were length-detectable, not rare (W21 → W22 v2)
+- **Constat** : dans `wave21_hardneg_cpu.jsonl`, les 8 tâches `w21_window_fold_k*` plantaient un bug qui raccourcit toujours la sortie : différence sur 5000/5000 entrées. Ce n'était pas un bug « rare » malgré l'étiquette `planted_rare_bug`.
+- **Correction (ajoutée à côté, v1 inchangé)** : `build_w22_hardneg_v2_shard.py` → `shards_candidate/wave22_hardneg_v2_cpu.jsonl` ; le bug ne retire la dernière fenêtre que si `len(bits) % k == 0`. Différences sur 5000 entrées : 371 à 1890 selon k (7 % à 38 %), minimum global 371 ; aucune tâche équivalente ; oracle : chosen passe, rejected échoue (32/32).
+- **Régression associée** : le reçu du shard W21 placé dans `shards/` faisait échouer `paper/test_foundational_and_experimental_papers.py` (11 reçus au lieu de 10) ; shards candidats déplacés dans `shards_candidate/`.
+- **Statut** : auto-audit du producteur ; proposed tier N (awaiting review) ; pré-enregistrement `prereg/QC-W22-HARDNEG-V2.json` écrit après l'observation (déclaré).
+
+## LL-39 — Valeurs de latence CPU des papiers A&B sans reçu archivé (corrigé)
+- **Constat** : `paper/{en,fr}/astrolabe_frustration_quantum_*.tex` (et `ARTICLE_*.md`) citaient une latence Rust médiane `99,43 ns` (moyenne `108,88`, p99 `224,11`, marge `10,06×`). Aucun reçu archivé ne les porte ; `solvers/astrolabe_qec/rust_nostd/latency_receipt.json` donne médiane `95,807`, moyenne `102,277`, p99 `205,045` ns (200 000 itérations). Violation de la Règle 4 (aucun nombre sans source).
+- **Correction** : textes alignés sur le reçu (marge `10,44×`), paragraphe de correction ajouté (EN/FR), nouveau contrôle `scripts/repro_ab_claims.py` (17 nombres relus depuis les reçus, valeurs périmées interdites). La latence logicielle dépend de la machine : à re-mesurer sur l'hôte cible.
+- **Statut** : auto-audit du producteur ; non vérifié par un modèle distinct ; proposed tier N (awaiting review).

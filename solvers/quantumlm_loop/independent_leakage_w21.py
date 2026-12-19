@@ -69,7 +69,7 @@ def main():
     floors = {'validation': counts.get('validation', 0), 'test_ext': counts.get('test_ext', 0)}
     report = {'floors': floors, 'shards': {}}
     ok = floors['validation'] >= 16 and floors['test_ext'] >= 16
-    for f in sorted(glob.glob(str(HERE / 'shards' / '*.jsonl'))):
+    for f in sorted(glob.glob(str(HERE / 'shards' / '*.jsonl')) + glob.glob(str(HERE / 'shards_candidate' / '*.jsonl'))):
         rows = [json.loads(l) for l in open(f)]
         cand = [(r['task_id'], x) for r in rows for x in texts(r)]
         mx, who = 0.0, None
