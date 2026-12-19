@@ -1,0 +1,79 @@
+{
+  "K": 400,
+  "target": 0.001,
+  "grid": [
+    {
+      "sigma": 0.1,
+      "leech_bound_upper": 1.4977583118829317e-18,
+      "e8x3_bound_upper": 5.534855273601814e-10,
+      "z24_exact_upper": 1.375918473587019e-05,
+      "z24_exact_lower": 1.375918473587019e-05
+    },
+    {
+      "sigma": 0.12,
+      "leech_bound_upper": 7.724574822010415e-12,
+      "e8x3_bound_upper": 1.3689646049062355e-06,
+      "z24_exact_upper": 0.0007415426359431863,
+      "z24_exact_lower": 0.0007415426359431863
+    },
+    {
+      "sigma": 0.1217,
+      "leech_bound_upper": 2.0519387769083833e-11,
+      "e8x3_bound_upper": 2.2457559998902264e-06,
+      "z24_exact_upper": 0.0009554828709872804,
+      "z24_exact_lower": 0.0009554828709872804
+    },
+    {
+      "sigma": 0.14,
+      "leech_bound_upper": 8.985653924162768e-08,
+      "e8x3_bound_upper": 0.00015849974801346783,
+      "z24_exact_upper": 0.008486244933468128,
+      "z24_exact_lower": 0.008486244933468128
+    },
+    {
+      "sigma": 0.1523,
+      "leech_bound_upper": 5.087422794928691e-06,
+      "e8x3_bound_upper": 0.0012417013553766175,
+      "z24_exact_upper": 0.024361611282173803,
+      "z24_exact_lower": 0.024361611282173803
+    },
+    {
+      "sigma": 0.16,
+      "leech_bound_upper": 4.050204021523497e-05,
+      "e8x3_bound_upper": 0.0035997819520292994,
+      "z24_exact_upper": 0.04181192225386546,
+      "z24_exact_lower": 0.04181192225386546
+    },
+    {
+      "sigma": 0.1781,
+      "leech_bound_upper": 0.0019855553567636247,
+      "e8x3_bound_upper": 0.02765991715965034,
+      "z24_exact_upper": 0.11322113415997077,
+      "z24_exact_lower": 0.11322113415997077
+    },
+    {
+      "sigma": 0.19,
+      "leech_bound_upper": 0.014899342837942213,
+      "e8x3_bound_upper": 0.08494933347155975,
+      "z24_exact_upper": 0.18522689683657365,
+      "z24_exact_lower": 0.18522689683657365
+    },
+    {
+      "sigma": 0.2,
+      "leech_bound_upper": 0.06432286753195773,
+      "e8x3_bound_upper": 0.2059543744011762,
+      "z24_exact_upper": 0.2591301288076658,
+      "z24_exact_lower": 0.2591301288076658
+    }
+  ],
+  "sigma_cert_P_le_1e-3": {
+    "leech": 0.17448923635450628,
+    "e8x3": 0.15085827745703762,
+    "z24_exact": 0.12201290636650437
+  },
+  "certified_gain_lower_bounds_dB_over_Z24": {
+    "leech": 3.1072573953423572,
+    "e8x3": 1.8432674459940865
+  },
+  "note": "Union bound upper-bounds ML error. sigma_cert is a certified sigma with P<=1e-3; the true sigma at 1e-3 is larger, so gains over Z24 are certified LOWER bounds."
+}

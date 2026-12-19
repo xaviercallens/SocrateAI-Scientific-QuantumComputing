@@ -1,0 +1,5 @@
+target/
+*.done
+rtl/stage.json
+rtl/stage32.json
+rtl/yosys.log

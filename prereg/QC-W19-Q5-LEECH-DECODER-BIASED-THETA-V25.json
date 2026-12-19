@@ -1,0 +1,37 @@
+{
+  "prereg_id": "QC-W19-Q5-LEECH-DECODER-BIASED-THETA-V25",
+  "version": "1.0.0",
+  "date_utc": "2026-12-19T00:10:00Z",
+  "wave": 19,
+  "milestones": ["Q5-02b", "Q5-03", "Q5-04", "Q5-05", "Q5-06"],
+  "status": "proposed tier N/B (awaiting H-TIER); producer = main agent; independent verifier = pending (different model required, Rule 2)",
+  "scope": "CPU only. No cloud VM (H-GCP closed). No external publication (H-EXT/H-PUB closed). Code under solvers/leech_decoder/ (outside solvers/astrolabe_qec/, so H-GO-3 is not crossed).",
+  "reference_result": "docs/Q5-02_LEECH_REFERENCE_DECODER_RESULTS.md (isotropic Gaussian: Leech vs E8^3 gain 1.36 dB at P=1e-3, Z^24 -> E8^3 1.95 dB; reported by an external session, to be re-measured here, not assumed).",
+  "noise_model_biased": {
+    "definition": "Abstract anisotropic Gaussian model, NOT a validated cat-qubit channel. Half of the 24 coordinates (set S) carry sigma_hi = sigma*eta^(1/4), the other half sigma_lo = sigma*eta^(-1/4); geometric mean of sigma_i is fixed to sigma, so the noise 'volume' is eta-independent. eta = sigma_hi^2/sigma_lo^2 in {1, 4, 16, 64}.",
+    "coordinate_sets": ["S_even = even coordinate indices", "S_first = indices 0..11"],
+    "normalisation": "All lattices scaled to unit cell volume (Leech, E8^3, Z^24). Error = decoded point != transmitted point (all-zero word), per 24-dim block.",
+    "decoders": ["matched (metric weights 1/sigma_i^2, exact ML)", "mismatched (Euclidean)"],
+    "sources_for_eta": "eta is a swept parameter, not a physical constant; no cat-qubit rate is asserted (Rule 4)."
+  },
+  "predictions": {
+    "P5-1_replication": "Isotropic (eta=1): Rust MC reproduces the reported gains within +-0.15 dB (Leech-E8^3 in [1.21,1.51] dB; E8^3-Z^24 in [1.80,2.10] dB at P=1e-3). Kill: outside -> divergence logged in LL.md, stop.",
+    "P5-2_bias_shrinks": "With the matched decoder, the Leech-over-E8^3 gain at P=1e-3 for eta=64 is at least 0.30 dB LOWER than at eta=1 (the advantage melts under strong bias), for both coordinate sets. Kill: if gain(64) >= gain(1) - 0.30 dB for either set, the prediction is refuted and recorded as such.",
+    "P5-3_positive": "Leech gain over E8^3 stays > 0 dB for every eta in the grid (matched decoder).",
+    "P5-4_decoder_matters": "At eta=64 the matched decoder beats the mismatched one by >= 0.5 dB for Leech (negative control for the weighting).",
+    "P5-5_parity": "Integer exhaustive decoder (square LUT, no multiplier) and integer minimal-trellis Viterbi agree on the best cost for 100000 random inputs (0 mismatch), and on the decoded vector whenever the minimum is unique. Float reference vs integer decoder: identical decoded vector on >= 99.5% of inputs (difference only from quantisation).",
+    "P5-6_ops": "Trellis decoder uses <= 6000 add/compare operations per block (vs 98304+ for exhaustive). Cycle/latency numbers from the op count are Tier C estimates until RTL is measured.",
+    "P5-7_theta_bound": "The certified theta-series union bound P_e <= sum_{k>=2} N_{2k} Q(sqrt(2k)/(2 sigma)) (isotropic) is >= every Monte Carlo estimate (within 3 sigma) for all three lattices. Kill: any bound below MC -> bug/divergence, stop. Report the ratio bound/MC at P=1e-3 (expected loose, factor >1).",
+    "P5-8_independent": "A separately written Python/numpy decoder (Golay built from the quadratic-residue code, different coordinate conventions) returns the same lattice vectors as the Rust reference on 20000 shared inputs (0 mismatch)."
+  },
+  "negative_controls": [
+    "Permuted Golay code must fail the min-vector decoding test (as in Q5-02).",
+    "sigma -> 0 gives zero errors.",
+    "Mutant theta coefficient (N_4 off by 1) must break the bound-vs-MC consistency check or the exact-count check.",
+    "Unweighted decoder under strong bias is worse than matched (P5-4)."
+  ],
+  "stop_criteria": "5 iterations without closing a milestone, or any divergence between two independent paths (Rust/Python, float/integer, bound/MC) -> stop + LL.md entry.",
+  "deviation_declared_in_advance": "The fast decoder is a minimal-trellis (Forney) Viterbi over the extended Golay code with a parity bit, NOT the Vardy-Be'ery hexacode decomposition requested. Reason: exactness and implementation simplicity; Vardy-Be'ery remains a follow-up. Declared before coding.",
+  "rtl_milestone": "Q5-04: yosys + nextpnr-ecp5 are available locally. RTL latency is only claimed if a synthesised netlist and a timing report are produced and archived; otherwise reported as 'not measured'.",
+  "tier_policy": "No promotion by the producer. All results 'proposed tier N' (Monte Carlo), 'proposed tier B' only for the Arb-certified bound."
+}
