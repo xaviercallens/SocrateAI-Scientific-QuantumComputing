@@ -1,0 +1,11 @@
+[package]
+name = "leech_decoder"
+version = "0.1.0"
+edition = "2021"
+description = "Q5: Leech lattice decoders (exhaustive reference, minimal-trellis Viterbi, integer LUT), biased-noise Monte Carlo"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false

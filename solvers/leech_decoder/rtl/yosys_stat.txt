@@ -1,0 +1,19 @@
+
+3. Printing statistics.
+
+=== leech_trellis_stage ===
+
+   Number of wires:              73384
+   Number of wire bits:         318565
+   Number of public wires:       73384
+   Number of public wire bits:  318565
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             134670
+     CCU2C                       18456
+     DP16KD                          6
+     LUT4                        81136
+     PFUMX                       22224
+     TRELLIS_FF                  12848
+

@@ -221,3 +221,8 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
   2. *Two-Track quatre domaines (Regev, A2, BLISS-P450, SYK) :* les contrôles négatifs `NC-W18-P1..P4b` sont publiés avec les résultats ; ZNE `-28,45` rejeté face à l'encadrement Anderson `-27 <= -21 <= -20,5264`.
   3. *Audit :* le sous-agent vérificateur a échoué (quota) ; l'audit a été fait par l'agent principal, limite d'indépendance consignée dans `verification/QC_W18_FOUR_DOMAIN_QUANTUM_ALGORITHMS_V24_audit.md`.
   4. *Monographies `v2.4.0` :* 4 PDF bilingues, `21` figures, tier proposé en attente de H-TIER.
+
+### `LL-35` (2026-12-19 · Vague 19 `QC-W19-Q5-LEECH-DECODER-BIASED-THETA-V25` · `solvers/leech_decoder/`, rapport `docs/Q5-03_LEECH_BIASED_INTEGER_THETA_RESULTS.md`)
+  1. *Prédictions réfutées (consignées, non retouchées) :* P5-2 (l'avance Leech sur E8³ **augmente** sous bruit anisotrope, 1,37 → ≈ 2,5-3,0 dB), P5-4 (gain adapté/euclidien 0,24-0,36 dB au lieu de ≥ 0,5), P5-6 (57 264 opérations par bloc au lieu de ≤ 6000), P5-5 sur les vecteurs à σ=3 (6,47 % de différences flottant/entier ; ≤ 0,5 % à σ=0,6). Cause probable de P5-5 : égalités de coût après quantification Q=16, non démontrée.
+  2. *Piège :* l'ordre des coordonnées gouverne la taille du treillis (cyclique 4096 états, recuit 512). Un test d'assertion initial sur le nombre d'égalités était mal posé et a été remplacé par un décompte rapporté.
+  3. *Dettes :* Vardy–Be'ery non implémenté ; `leech.c` de Q5-02 absent du dépôt (pas de parité C) ; contrôle négatif « N₄ décalé » non exécuté ; RTL limité à une section (nextpnr à 512 voies non abouti, 57,2 MHz à 32 voies) ; aucune vérification par agent distinct ; modèle de bruit non issu d'un canal de chat documenté.
