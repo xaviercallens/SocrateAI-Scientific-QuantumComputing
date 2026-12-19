@@ -1,0 +1,30 @@
+{
+ "id": "QC-W24-BIASED-NOISE-OPT-LOOP",
+ "date": "2026-12-19",
+ "goal_links": ["Q4-27", "Q4-28"],
+ "hypotheses": {
+  "H-1": "At fixed physical qubit budget (N <= 25) under biased Pauli noise (p_Z = 0.05, p_X = p_Z / eta), optimizing the asymmetric code allocation (d_X, d_Z) with d_X * d_Z <= 25 strictly lowers total logical error rate vs symmetric (5, 5) for every bias eta in {10, 100, 1000}, and Monte-Carlo (50000 shots, seed 20261224) agrees with the exact independent-channel formula within |z| < 4 at every evaluated point.",
+  "H-2": "An iterative minimax optimizer (coarse grid -> coordinate refinement -> worst-case corner tightening) over (d, alpha_sq) using the reference arXiv:2302.06639 model (solvers/cat_noise_models) finds feasible designs with LER <= target for targets {1e-6, 1e-9, 1e-12} across kappa1/kappa2 in [1e-5, 1e-4] and px_sat in {0.0, 1e-8}, achieving monotone non-increasing feasible objective d across loop iterations.",
+  "H-3": "For a 1D block of d=7 bits facing a single contiguous burst of length b in {2, 3, 4}, exact exhaustive enumeration over all burst starts finds minimum stride s*(b) achieving conditional failure rate 0.0; Monte-Carlo (30000 shots, seed 20261225) matches exact failure probability within |z| < 4.",
+  "H-4": "On heterogeneous AWGN H_8=[8,4,4] blocks (4 clean + 4 noisy bits, noise ratio r in {2.0, 3.0}), coordinate-descent optimization of zero-multiplier dyadic integer shifts s in {0,1,2,3,4}^8 on a calibration seed reduces block LER on a disjoint test seed strictly below hard 1-bit decoding and strictly below uniform soft decoding (s=0), approaching the exact float-LLR MAP bound.",
+  "H-5": "For every integer T in 1..100, T = h^2 + h*k + k^2 (h,k >= 0) holds iff every prime factor p == 2 (mod 3) appears with even exponent in T, matching direct A_2 squared-norm counting (r_{A_2}(T) > 0)."
+ },
+ "negative_controls": {
+  "NC-1": "At eta = 1 (unbiased), symmetric (5, 5) beats or ties skewed (1, 25) and (3, 7) allocations; conversely, ignoring bias by fixing (5, 5) at eta = 1000 yields strictly higher LER than the optimized asymmetric allocation.",
+  "NC-2": "Nominal-only sizing at kappa1/kappa2 = 1e-5 fails the target LER at the worst-case box corner kappa1/kappa2 = 1e-4.",
+  "NC-3": "Naive contiguous placement (stride=1) suffers strictly positive failure rate (> 0) for burst length b = 4 on d = 7.",
+  "NC-4": "Inverted dyadic shifts (up-weighting noisy bits, down-weighting clean bits) yield strictly higher block LER than uniform soft decoding on the disjoint test seed when noise ratio r >= 2.0.",
+  "NC-5": "Known non-A_2 norms T in {2, 5, 6, 8, 10, 11, 14, 15} are rejected by all three independent checks."
+ },
+ "metrics": [
+  "H-1: asymmetric vs symmetric LER ratio, max |z|",
+  "H-2: feasible d trajectory per iteration, nominal vs minimax worst-case LER",
+  "H-3: s*(b), exact vs MC conditional burst failure probability",
+  "H-4: disjoint test-seed H_8 block LER (hard, uniform, dyadic-opt, float-MAP, inverted-NC)",
+  "H-5: 100/100 integer equivalence across 3 independent characterizations"
+ },
+ "stop_criterion": "Any hypothesis failing or any negative control not rejected stops the loop immediately for diagnostic logging in LL.md.",
+ "limits": "Pure stdlib CPU code-capacity / toy AWGN / resource-model benchmarks. Does NOT verify physical cat-qubit constants (Tier L, arXiv:2302.06639 via codes.rs), hardware resonator non-Markovian dynamics, or biological protein-folding claims (Tier C).",
+ "tier": "N / B (proposed, awaiting H-TIER review)",
+ "declared": "committed and tagged prereg/qc-w24 BEFORE writing solvers/error_benchmark/bench_w24_loop.py"
+}

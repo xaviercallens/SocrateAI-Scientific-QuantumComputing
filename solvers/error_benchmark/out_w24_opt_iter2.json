@@ -1,0 +1,69 @@
+{
+ "all_improved_or_matched": true,
+ "cases": [
+  {
+   "float_map_test_ler": 0.0379,
+   "hard_1bit_test_ler": 0.17705,
+   "noise_ratio_r": 2.0,
+   "v1_shifts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "v1_test_ler": 0.0501,
+   "v2_gain_vs_hard_x": 4.6715,
+   "v2_gain_vs_v1_x": 1.3219,
+   "v2_gap_to_map_abs": 0.0,
+   "v2_not_worse_than_v1": true,
+   "v2_shifts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2
+   ],
+   "v2_test_ler": 0.0379
+  },
+  {
+   "float_map_test_ler": 0.07135,
+   "hard_1bit_test_ler": 0.3186,
+   "noise_ratio_r": 3.0,
+   "v1_shifts": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   "v1_test_ler": 0.0719,
+   "v2_gain_vs_hard_x": 4.4312,
+   "v2_gain_vs_v1_x": 1.0,
+   "v2_gap_to_map_abs": 0.00055,
+   "v2_not_worse_than_v1": true,
+   "v2_shifts": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   "v2_test_ler": 0.0719
+  }
+ ],
+ "experiment_id": "QC-W24-LOOP4-ITER2",
+ "tier": "N (proposed, awaiting H-TIER review)"
+}

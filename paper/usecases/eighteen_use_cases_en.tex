@@ -1,0 +1,126 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,geometry,array,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\geometry{margin=2.0cm}
+\emergencystretch=3em\sloppy
+
+\title{\textbf{Eighteen Quantum Use Cases: 6 Domains $\times$ 3 Cases}\\[0.3em]
+\large Cryptography, Physics, Biology, Cosmology, Materials, Communications / QEC}
+\author{SocrateAI Lab --- producer-agent draft\\
+not verified by an independent third party; no tier promoted (\emph{awaiting H-TIER})}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document extends the earlier five-case note (\texttt{five\_use\_cases\_en.tex}, kept untouched) to \textbf{six domains with three use cases each} (18~cases total): cryptography, physics, biology/quantum chemistry, cosmology, materials, and communications/error correction (QEC). Every case follows one grid: problem, geometric or lattice contribution, sourced numerical result from this repository, negative control, honest limit, and stop criterion. Tiers follow \texttt{AGENTS.md} (A, A-cond, B, L, N/X, C); all remain \emph{proposed} (awaiting review). Results from the \texttt{QC-W24} optimization loop (biased noise, minimax sizing, burst interleaving, dyadic $H_8$ optimization, and exact Caspar--Klug / $A_2$ identity) are included.
+\end{abstract}
+
+\section*{Overview (6 Domains $\times$ 3 Cases = 18)}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+\textbf{Domain} & \textbf{Code / Case} & \textbf{Sourced key result} & \textbf{Proposed tier} \\
+\midrule
+Crypto & C1 Regev (Zeckendorf) & $-43.7904\,\%$ stages; RSA-2048 $100{,}352\to 14{,}400$ LQ & A / B \\
+Crypto & C2 \texttt{secp256k1} (\texttt{schar-code}) & \texttt{DelayedMBU} Lean 4; $126{,}260$ phys.\ q., $7.57$~h & A / B / N \\
+Crypto & C3 Shor $N=15$ (\texttt{Qrisp}) & 13~q., 4~QPE peaks (err.\ $8.83\cdot 10^{-15}$), \texttt{EARLY} $400.14\times$ ERUB & N (X) / B \\
+\midrule
+Physics & P1 $A_2$ torus (Strang) & err.\ $/12.1108$; $756$ vs $864$ gates; Anderson bound & A / B \\
+Physics & P2 Rydberg \texttt{QMBS} $A_2$ & fidelity $0.7615$ vs $0.7485$ ($\mathbb{Z}^2$); $\beta_1(C_6=0)=0$ & N (X) \\
+Physics & P3 Fusion Coulomb $1/\sqrt{x}$ & $720\to 360$ Toffolis ($-50.0\,\%$), $4{,}096$ Fiat--Shamir shots & B / N \\
+\midrule
+Biology & B1 P450 (\texttt{BLISS-THC}) & $L_1$ $36.33\to 5.48\,E_h$ ($6.6296\times$), $3{,}526$ LDPC-Cat & B / L \\
+Biology & B2 \texttt{FeMoco-54} (\texttt{SelectSwap}) & $252\to 66$ Toffolis ($-73.81\,\%$); $873.06\times$ vs surface $15\text{-to-}1$ & A / B / L \\
+Biology & B3 Caspar--Klug capsids & $36/36$ integers $T\in[1,100]$ $\iff r_{A_2}(T)>0$ (NC-5 ok) & B (bio: C) \\
+\midrule
+Cosmology & O1 SYK $N=8$ wormhole & causal asymmetry $0.129603$~bit (KSY gate) & N (X) \\
+Cosmology & O2 de Sitter squeezing & $75$ levels, occ.\ err.\ $9.99\cdot 10^{-16}$, $7.68\cdot 10^{-14}$~nats & N (X) \\
+Cosmology & O3 24 Niemeier lattices & $24/24$ Bohr--Rouch\'e disks; $23/23$ non-multiplicative & B (strings: C) \\
+\midrule
+Materials & M1 Gated Coulomb & 5/5 Coulomb + 5/5 dipolar $E_{A_2}<E_{\mathbb{Z}^2}<E_{\mathrm{hex}}$ (Arb 256) & A / B \\
+Materials & M2 $A_2$ Riesz-6 defects & monovacancy \& 5-7 ($L=6,8,10$); elast.\ gain $\ge 1.5575$ & B / N \\
+Materials & M3 Siegel $\mathbb{H}_3$ \& 2D crosstalk & regret $6.57\to 2.64$; crosstalk $-52.56\,\%$ ($\xi/a=0.1$) & B / N \\
+\midrule
+Comm./QEC & Q1 Leech $\Lambda_{24}$ & $+3.31$~dB vs $\mathbb{Z}^{24}$ ($1.36$ vs $E_8^3$, refutes $1.5$); $\ge 3.107$ theta & N / B \\
+Comm./QEC & Q2 \texttt{Astrolabe} $E_8$ \& $H_8$ & $45.788$~ns, 0~DSP, $652\times$ glitch; dyadic $H_8$ opt. & A / B / N \\
+Comm./QEC & Q3 \texttt{CA-Elevator}, \texttt{Magic}, \texttt{DQI} & $19.67$~ns, 0~DSP; burst $0/48$; DQI $-74.44\,\%$; W24 & A / B / N \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Cryptography and Decryption (\texttt{C1}--\texttt{C3})}
+\begin{enumerate}
+  \item \textbf{\texttt{C1} Regev factoring (Zeckendorf--Fibonacci \& subset LLL consensus)} --- \emph{Source}: \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}, \texttt{FourDomainQuantumAlgorithms.lean}. Zeckendorf coding forbids adjacent active bits (511 exponents checked, 0 violations) and cuts active stages from $3{,}245$ to $1{,}824$ ($-43.7904\,\%$), lowering RSA-2048 from $100{,}352$ to $14{,}400$ logical qubits ($6.9689\times$). Subset LLL consensus recovers $3/3$ factorizations under $25\,\%$ corruption. \emph{Negative control}: \texttt{NC-W18-P1} (full-batch LLL: $0/3$). \emph{Limit / stop}: resource estimate, no QPU; drop if a second implementation fails to confirm the factor.
+
+  \item \textbf{\texttt{C2} \texttt{secp256k1} ECDLP (\texttt{schar-code} / \texttt{DelayedMBU} \& minimax sizing)} --- \emph{Sources}: \texttt{out\_schar\_audit\_report.json} (commit \texttt{a1098359}), \texttt{out\_wave1\_minimax\_report.json} (\texttt{anb-estimator} / \texttt{arXiv:2302.06639}). Auditing the \texttt{ComputeExponent} DAG validates the Lean~4 phase-commutation theorem (\texttt{delayed\_mbu\_phase\_equiv}) and logs one minor docstring mismatch (\texttt{FINDING-SCHAR-01}). The \texttt{anb-estimator} regression reproduces ECDLP-256 at $126{,}260$ physical qubits ($7.5737$~h, total error $0.1590$). \emph{Negative control}: \texttt{NC-W24-2} (nominal-only sizing at $\kappa_1/\kappa_2=10^{-5}$ fails the $10^{-6}$ target at corner $10^{-4}$: $6.02\cdot 10^{-5}$). \emph{Limit / stop}: Tier~L cat constants not measured on device; owner decision pending on \texttt{LL-36}.
+
+  \item \textbf{\texttt{C3} Shor $N=15$ on logical cat qubits (\texttt{Qrisp 0.9.10}, \texttt{T10})} --- \emph{Source}: \texttt{out\_felis\_samples\_9of9\_completion.json}. Circuit compiled to QASM2 (width~13, depth~393, SHA-256 \texttt{0949c941...}). Statevector QPE produces four peaks at $0.25$ within $8.83\cdot 10^{-15}$ (period $r=4$, factors $(3,5)$). Under \texttt{EMU:40Q:LOGICAL\_TARGET} ($d=15$, $|\alpha|^2=19$, $\kappa_1/\kappa_2=10^{-5}$), the estimated LER is $6.66\cdot 10^{-15}$ against \texttt{ERUB} $3.87\cdot 10^{-6}$. \emph{Negative control}: \texttt{NC-AB-TUT-08} ($a=4, N=21$ and $a=14, N=15$ rejected; \texttt{EARLY} exceeds \texttt{ERUB} by $400.14\times$). \emph{Limit / stop}: toy $N=15$ on local emulator, not a \texttt{Boson~4} run (\texttt{H-GCP} closed).
+\end{enumerate}
+
+\section{Physics of Frustrated Systems and Plasmas (\texttt{P1}--\texttt{P3})}
+\begin{enumerate}
+  \item \textbf{\texttt{P1} Frustrated triangular torus $A_2$ (coloured Strang \& Anderson duality)} --- \emph{Source}: \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. On $9$~sites ($27$~links, $18$~triangles), an $8$-matching commuting colouring cancels intra-layer commutators and palindromic Strang ordering cuts spectral error from $0.2061$ to $0.017018$ ($12.1108\times$) with $756$ gates vs $864$. Anderson duality brackets $-27.0\,J \le E_0 = -21.0\,J \le -20.5264\,J$. \emph{Controls}: \texttt{NC-W18-P2a} (uncoloured), \texttt{NC-W18-P2b} (ZNE over-mitigation $-28.45\,J$ rejected). \emph{Limit / stop}: tiny size; drop if the Strang gain vanishes on a larger torus.
+
+  \item \textbf{\texttt{P2} Rydberg \texttt{QMBS} scars on $A_2$ vs $\mathbb{Z}^2$ (\texttt{Q4-07})} --- \emph{Source}: \texttt{axes12\_frustration\_results.json}. The Riesz-6 next-nearest-shell ratio is $0.037037$ ($1/27$) on $A_2$ vs $0.125$ ($1/8$) on $\mathbb{Z}^2$. First-revival \texttt{QMBS} fidelity reaches $0.7615$ ($A_2$) vs $0.7485$ (anisotropic $\mathbb{Z}^2$), with persistent homology $\beta_1=1$ when interacting. \emph{Negative control}: \texttt{NC-QC4-08} ($C_6=0$) yields $\beta_1=0$ and max mutual information $5.69\cdot 10^{-15}$~bits. \emph{Limit / stop}: modest gap ($+0.013$) on simulated ring; drop any geometric-advantage claim if reversed on \texttt{Pulser} or \texttt{Aquila}.
+
+  \item \textbf{\texttt{P3} Plasma fusion: Coulomb $1/\sqrt{x}$ approximation (\texttt{kickmix} HMR)} --- \emph{Source}: \texttt{out\_kickmix\_kaggle\_e2e\_report.json}. Measurement-and-reset (HMR) reversible compilation over domain size $4{,}080$ cuts cost from $720$ to $360$ Toffolis ($-50.0\,\%$) with exhaustive max phase error $0.006136$~rad. Fiat--Shamir verification over $4{,}096$ shots records $0$ bit failures, $0$ phase failures, and $0$ dirty ancillas. \emph{Negative controls}: \texttt{NC-W13-01a} (missing CZ fixup: $2{,}057/4{,}096$ phase failures) and \texttt{NC-W13-01b} (boundary bug $4095$: $97.0\,\%$ evasion at $128$ shots, caught by exhaustive sweep). \emph{Limit / stop}: isolated subroutine; test inside a full plasma simulation loop.
+\end{enumerate}
+
+\section{Biology and Quantum Chemistry (\texttt{B1}--\texttt{B3})}
+\begin{enumerate}
+  \item \textbf{\texttt{B1} Cytochrome P450 / Fe-heme (\texttt{BLISS-THC})} --- \emph{Source}: \texttt{out\_w18\_four\_domain\_\allowbreak quantum\_algorithms.json}. On $8$ spin-orbitals ($4$ electrons, $70$ determinants), the block-invariant shift cuts LCU $L_1$ norm from $36.33$ to $5.48\,E_h$ ($6.6296\times$) with zero spectral drift, lowering QPE queries at $1.6$~mHa from $35{,}667$ to $5{,}380$. The P450 $(63e,58o)$ compilation (\texttt{caesura2025bliss}) uses $3{,}526$ LDPC-Cat qubits vs $28{,}971$ \texttt{Rep-Cat}. \emph{Negative control}: \texttt{NC-W18-P3} (unprojected: $0.6\,E_h$ drift). \emph{Limit / stop}: tiny exact sector; drop if drift becomes nonzero beyond $8$ spin-orbitals.
+
+  \item \textbf{\texttt{B2} \texttt{FeMoco-54}: \texttt{SelectSwap} QROM + \texttt{delayed\_mbu} \& \emph{Unfolded}} --- \emph{Sources}: \texttt{out\_kickmix\_kaggle\_e2e\_report.json}, \texttt{out\_femoco\_portability.json} (\texttt{arXiv:2610.37840v2}). On a $64\times 6$ table, \texttt{SelectSwap} lowers QROM from $252$ to $66$ Toffolis ($-73.81\,\%$). Out of $6$ \texttt{FeMoco-54} subroutines, $4$ are covered by \texttt{delayed\_mbu\_phase\_equiv} (Lean~4) and $2$ sit at precondition boundaries. Paired with \emph{Unfolded} $53$q distillation, subroutine spacetime volume drops from $67{,}186{,}944$ (surface $15\text{-to-}1$ $d=11$) to $76{,}956$ ($873.06\times$). \emph{Control}: $0$ uncompensated violations. \emph{Limit / stop}: mixes literature factory estimates with an isolated subroutine; no full circuit executed.
+
+  \item \textbf{\texttt{B3} Icosahedral viral capsids: Caspar--Klug / $A_2$ norm identity} --- \emph{Source}: \texttt{out\_w24\_loop\_report.json} (\texttt{Loop~5}, proposed tier~B). For every integer $T\in[1,100]$, three independent checks confirm $T=h^2+hk+k^2$ ($h,k\ge 0$) $\iff r_{A_2}(T)>0 \iff$ every prime factor $p\equiv 2\pmod 3$ has even exponent ($36$ admissible integers: $1,3,4,7,9,12,13,16\dots$). \emph{Negative control}: \texttt{NC-5} rejects $\{2,5,6,8,10,11,14,15\}$ on all three paths. \emph{Limit / stop}: classical mathematical identity (tier~B); any hypothesis on non-CK viruses or protein frustration (minimal-frustration principle) stays \textbf{untested tier~C} (no invented protein numbers).
+\end{enumerate}
+
+\section{Cosmology and Quantum Gravity (\texttt{O1}--\texttt{O3})}
+\begin{enumerate}
+  \item \textbf{\texttt{O1} Sparse binary $N=8$ SYK traversable wormhole} --- \emph{Source}: \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. On $10$ qubits ($1{,}024$ states), non-commuting sparse binary couplings pass the Kobrin--Schuster--Yao scrambling gate and show causal asymmetry $I(R:L\mid g<0)-I(R:L\mid g>0)=0.204985-0.075382=0.129603$~bit at $t_*=1.8$, $|g|=4.5$. \emph{Negative controls}: \texttt{NC-W18-P4a} (commuting $H_8$ trap: OTOC~$0.9993$) and \texttt{NC-W18-P4b} ($g=0$: $0$~bit). \emph{Limit / stop}: toy model; test on additional coupling draws and drop if asymmetry vanishes outside the chosen tuning.
+
+  \item \textbf{\texttt{O2} de Sitter mode squeezing compression ($75$ levels)} --- \emph{Source}: \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. Across $75$ squeezing levels ($r_k\in\{0.35, 0.70, 1.00\}$), occupation $\sinh^2(r_k)$ matches to $9.99\cdot 10^{-16}$ and Bogoliubov entropy to $7.68\cdot 10^{-14}$~nats. \emph{Control}: exact analytical Gaussian moment check. \emph{Limit / stop}: free Gaussian numerical bench without gravitational backreaction; no observational cosmological claim.
+
+  \item \textbf{\texttt{O3} Frustration spectrum of the 24 Niemeier lattices (Bohr--Rouch\'e)} --- \emph{Source}: \texttt{out\_qc\_bridge\_1\_report.json}. All $24/24$ even unimodular lattices in dimension~$24$ are certified via Bohr--Rouch\'e disks. The $3$ eigenform lattices ($A_2, D_4, E_8$) have exact zero Euler and M\"obius defects ($0.0$), whereas all $23/23$ rooted Niemeier lattices are strictly non-multiplicative (minimum Euler defect $3.60\cdot 10^{24}$). \emph{Controls}: \texttt{nc\_qb\_01..03} passed. \emph{Limit / stop}: proposed tier~B lattice result; any link to string-theory S-duality (and quarantined \texttt{QU-1} / roton--K3) remains strictly \textbf{tier~C / quarantined}.
+\end{enumerate}
+
+\section{Materials (\texttt{M1}--\texttt{M3})}
+\begin{enumerate}
+  \item \textbf{\texttt{M1} Gated 2D Coulomb and dipolar lattice envelope (\texttt{QC1-P3})} --- \emph{Source}: \texttt{out\_qc1\_p3\_gated\_envelope.json} (256-bit Arb, Lean bridge \texttt{GatedImageCM}). Across all $5/5$ Coulomb gate distances ($d\in\{0.2, 0.5, 1.0, 2.0, 5.0\}$) and $5/5$ dipolar distances, Arb balls are strictly disjoint with $E_{A_2} < E_{\mathbb{Z}^2} < E_{\mathrm{hex}}$ (e.g.\ at $d=0.2$: lower bounds $0.3352 < 0.3394 < 0.3607$). \emph{Control}: strict 256-bit interval disjointness. \emph{Limit / stop}: idealized flat metallic plane without roughness or disorder.
+
+  \item \textbf{\texttt{M2} Defect relaxation on $A_2$ Riesz-6 crystals (\texttt{QC1-P6})} --- \emph{Source}: \texttt{out\_qc1\_p6\_arb\_defect\_relaxation.json} (256-bit Arb). Monovacancy ($L=6,8,10$) and Stone--Wales 5-7 quadrupole ($L=8, N=64$) relaxed under $(r^{-2}-R_c^{-2})^3$: at $L=8$, energy per particle satisfies $\mathbb{Z}^2$ ($1.3463$) $>$ $A_2$ 5-7 ($1.1816$) $>$ pristine $A_2$ ($1.1381$), with Stone--Wales elastic relaxation gain $\ge 1.5575$. \emph{Negative controls}: \texttt{NC\_QC1\_P6\_01} (unrelaxed residual force $2.5189$) and \texttt{NC\_QC1\_P6\_02} ($\mathbb{Z}^2$ shear-unstable). \emph{Limit / stop}: per Rule~7, a vacancy or disclination \textbf{is not an anyon}.
+
+  \item \textbf{\texttt{M3} 3-mode symplectic obstruction (Siegel $\mathbb{H}_3$) \& 2D chip crosstalk (\texttt{QC2-W2})} --- \emph{Sources}: \texttt{out\_w2\_bosonic\_report.json}, \texttt{out\_qc1\_p2\_riesz6\_report.json}. Over scale window $[1/4, 4]$, minimax regret drops from $6.5695$ ($\mathbb{Z}^6$) and $5.2755$ ($A_2^3$) to $2.6395$ ($\mathbb{H}_3^*$). On a 758-qubit 2D chip (evanescent $\xi/a=0.1$), the $A_2$ layout cuts nearest-neighbor crosstalk peak by $52.56\,\%$ (bulk sum $-29.93\,\%$). Under Riesz-6 ($k=16$), $A_2$ minimum interaction is $3.54\,\%$ below $\mathbb{Z}^2$. \emph{Control}: planar CPW anisotropy check. \emph{Limit / stop}: idealized geometry without full cryo-routing; do not conflate a 1D cat qubit with a 2D GKP code.
+\end{enumerate}
+
+\section{Communications and Error Correction (\texttt{Q1}--\texttt{Q3})}
+\begin{enumerate}
+  \item \textbf{\texttt{Q1} Leech lattice decoder $\Lambda_{24}$ (\texttt{Q5-02}/\texttt{Q5-03})} --- \emph{Source}: \texttt{docs/Q5-03\_LEECH\_BIASED\_\allowbreak INTEGER\_THETA\_RESULTS.md}. All $196{,}560$ minimal vectors decode without error; a permuted Golay code fails ($195{,}232$ errors). At $10^{-3}$ on a Gaussian channel, gain is $3.31$~dB vs $\mathbb{Z}^{24}$ and $1.36$~dB vs $E_8^3$ (the pre-registered $1.5$~dB target was \emph{refuted}). Theta-series lower bounds are $\ge 3.107$~dB (Leech) and $\ge 1.843$~dB ($E_8^3$). A $512$-state integer trellis costs $57{,}264$~ops/block; a partial RTL hits $57.2$~MHz at $32$ lanes. \emph{Limit / stop}: no sub-microsecond latency demonstrated; drop the lead argument if it disappears under a sourced cat noise model.
+
+  \item \textbf{\texttt{Q2} Temporal \texttt{Astrolabe-QEC} $E_8$ \texttt{0-DSP} \& dyadic $H_8$} --- \emph{Sources}: \texttt{fpga\_synthesis\_report.json}, \texttt{temporal8\_cat\_benchmark\_results.json}, \texttt{axes12\_frustration\_results.json}, \texttt{out\_w24\_opt\_iter2.json}. Lattice ECP5 synthesis: $0$~DSP, $4{,}775$~\texttt{LUT4}, $43.68$~MHz, pipeline latency $45.788$~ns ($21.84\times < 1\,\mu$s), $2{,}247/2{,}247$ \texttt{iverilog} vectors (Rust$\leftrightarrow$RTL parity verified for $|y|\le 4096$, \texttt{LL-37}). On 8-slice Lindblad readout, $652\times$ glitch reduction ($0.05\,\%$ vs $32.60\,\%$), jumps $F_1=0.9977$ (vs permuted \texttt{NC-QC4-02}: $0.0531$). On multi-qubit $H_8=[8,4,4]$, \texttt{Cat-LLR} cuts LER by $12.11\times$. In \texttt{W24 Loop~4} ($r=2.0$), Iteration~2 grouped shifts escape the v1 local optimum ($0.0501\to 0.0379$, MAP gap $0.00000$, $4.67\times$ vs hard). \emph{Limit / stop}: no \texttt{Boson~4} run; Rust CPU latency is host-dependent ($95.807$~ns in \texttt{latency\_receipt.json}, \texttt{LL-39}).
+
+  \item \textbf{\texttt{Q3} \texttt{CA-Elevator}, $2\times 2$ cosmic bursts, \texttt{Space-Time Magic} \& \texttt{DQI}} --- \emph{Sources}: \texttt{ca\_elevator\_fpga\_report.json}, \texttt{spacetime\_magic\_fpga\_report.json}, \texttt{out\_w15\_elevator\_cosmic\_burst\_e2e.json}, \texttt{out\_kickmix\_kaggle\_e2e\_report.json}. ECP5 \texttt{0-DSP} synthesis: \texttt{CA-Elevator} $[60,10,(3,5)]$ at $20.094$~ns ($99.53$~MHz, $5{,}560$~\texttt{LUT4}) and \texttt{Space-Time Magic} at $19.67$~ns ($101.68$~MHz, $5{,}346$~\texttt{LUT4}, $50.84\times < 1\,\mu$s). The $4\times 17$ tile suffers $0/48$ $2\times 2$ burst failures vs $38/42$ ($90.48\,\%$) on naive $4\times 15$ (\texttt{NC-W15-01a}). The \texttt{DQI} $[15,11,3]$ decoder over $\mathbb{F}_{2^4}$ compresses Toffolis from $90$ to $23$ ($-74.44\,\%$). \emph{Limit / stop}: out-of-context synthesis without oscilloscope measurement on physical silicon.
+\end{enumerate}
+
+\section*{\texttt{QC-W24} Optimization Loop Summary}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Loop} & \textbf{Main result (\texttt{out\_w24\_loop\_report.json} \& \texttt{iter2})} & \textbf{Negative control} \\
+\midrule
+L1 Biased Shor & At $\eta=1000$ ($p_Z=0.05$), $(1,9)$ ($9$~q.) beats $(5,5)$ ($25$~q.) by $11.96\times$ (max $|z|=2.117$) & \texttt{NC-1} ok ($\eta=1$: $(5,5)\le(1,25),(3,7)$) \\
+L2 Minimax cat & Monotone $d$ trajectory: $d=9$ ($10^{-6}$), $15$ ($10^{-9}$), $23$ ($10^{-12}$); $p_X^{\mathrm{sat}}=10^{-8}$ floor detected & \texttt{NC-2} nominal fails at $\kappa_1/\kappa_2=10^{-4}$ \\
+L3 Interleaving & $d=7$, burst $b=4$: optimal stride $s^*=2$ ($0/10$ failures, max $|z|=0.0$) & \texttt{NC-3} $s=1$: $100\,\%$ failure ($4/4$) \\
+L4 Dyadic $H_8$ & $r=2.0$ iter\,2: $0.0501\to 0.0379$ (MAP gap $0.00000$, $4.67\times$ vs hard); $r=3.0$: $0.0719$ ($4.43\times$) & \texttt{NC-4} inverted shifts: $0.6136$ ($r=3$) \\
+L5 Caspar--Klug & $36$ integers $T\in[1,100]$, exact 3-way equivalence & \texttt{NC-5} rejects $\{2,5,6,8,10,11,14,15\}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Epistemic status.} Every figure is taken from JSON receipts in this repository; nothing is yet verified by an agent distinct from its producer (\texttt{T1-Verifier} blocked by quota, see \texttt{verification/REPRO\_PROTOCOL\_INDEPENDENT\_MODEL.md}). No tier is promoted (\texttt{H-TIER} closed) and no external action (\texttt{H-EXT}, \texttt{H-PUB}, \texttt{H-GCP}) has been taken.
+\end{document}
