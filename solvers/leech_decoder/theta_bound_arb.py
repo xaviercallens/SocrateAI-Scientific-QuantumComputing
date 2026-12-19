@@ -55,16 +55,19 @@ S11 = [0] + [sigma11(k) for k in range(1, K + 1)]
 assert TAU[1] == 1 and TAU[2] == -24 and TAU[3] == 252 and TAU[4] == -1472
 
 
+MUT = __import__("os").environ.get("THETA_MUTANT") == "1"  # negative control: shift N_4 by +1
+
+
 def leech_N(k):
     v = fmpq(65520, 691) * (S11[k] - TAU[k])
     assert v.q == 1, "Leech coefficient must be an integer"
-    return int(v.p)
+    return int(v.p) + (1 if MUT and k == 4 else 0)
 
 
 def e8x3_N(k):
     v = fmpq(65520, 691) * S11[k] + fmpq(432000, 691) * TAU[k]
     assert v.q == 1
-    return int(v.p)
+    return int(v.p) + (1 if MUT and k == 4 else 0)
 
 
 assert leech_N(1) == 0 and leech_N(2) == 196560 and leech_N(3) == 16773120 and leech_N(4) == 398034000

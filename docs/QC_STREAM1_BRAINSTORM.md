@@ -47,11 +47,11 @@ Here is a deep-thinking brainstorming session outlining 5 ways the findings from
 
 #### 2. Passive Self-Assembly for Qubit Scaling (Fighting the Square Grid)
 
-**The Insight:** The theorem guarantees that any planar system of particles interacting via a completely monotone potential (like Coulomb or van der Waals) will unconditionally seek a triangular lattice. The numerical controls also proved the square lattice is a highly unstable saddle point with dozens of negative Hessian eigenvalues.
+**The Insight:** The theorem (Tier A-cond, conditional on the imported planar-optimality theorem) implies that any planar system of particles interacting via a completely monotone potential (like Coulomb or van der Waals) will unconditionally seek a triangular lattice. The numerical controls also proved the square lattice is a highly unstable saddle point with dozens of negative Hessian eigenvalues.
 
 **The QC Application:** Companies building neutral atom or trapped ion arrays use incredibly complex active laser systems (optical tweezers) to force qubits into 2D arrays—often attempting to build square grids to match standard quantum circuits. Fighting thermodynamics to hold repelling qubits in a square grid introduces immense physical stress, requiring higher laser power and leading to phononic noise (vibrational decoherence).
 
-**The Innovation:** If QC hardware transitions natively to triangular/hexagonal optical tweezer arrays, the physical layout aligns exactly with the universal thermodynamic minimum. Hardware designers could leverage passive self-assembly: by applying a simple global confining trap and letting the atoms cool, the mathematics guarantees they will auto-assemble into a flawless triangular lattice. (Conveniently, Topological Color Codes for error correction map perfectly onto hexagonal/triangular lattices).
+**The Innovation:** If QC hardware transitions natively to triangular/hexagonal optical tweezer arrays, the physical layout aligns exactly with the universal thermodynamic minimum. Hardware designers could leverage passive self-assembly: by applying a simple global confining trap and letting the atoms cool, the mathematics implies they will auto-assemble into a flawless triangular lattice. (Conveniently, Topological Color Codes for error correction map perfectly onto hexagonal/triangular lattices).
 
 #### 3. "Zero-Cost" Defect Qubits for Topological Braiding
 
@@ -59,7 +59,7 @@ Here is a deep-thinking brainstorming session outlining 5 ways the findings from
 
 **The QC Application:** Topological quantum computing relies on moving "holes" or quasiparticles around each other (braiding) to execute quantum gates that are immune to local noise.
 
-**The Innovation:** If we use a 2D Wigner crystal (like a gated TMD exciton fluid or electrons on liquid helium) as a qubit substrate, the Lean 4 proof guarantees that introducing vacancies does not pump macroscopic thermodynamic energy into the lattice. These highly stable vacancy defects can act as robust, isolated qubits. Because they cost "zero" bulk energy, quantum engineers could theoretically program dynamic routing paths to gently push these vacancies through the rigid crystal to execute topological braiding, without the risk of melting the surrounding bulk crystal.
+**The Innovation:** If we use a 2D Wigner crystal (like a gated TMD exciton fluid or electrons on liquid helium) as a qubit substrate, the Lean 4 proof (Tier A-cond) shows that introducing vacancies does not pump macroscopic thermodynamic energy into the lattice. These highly stable vacancy defects can act as robust, isolated qubits. Because they cost "zero" bulk energy, quantum engineers could theoretically program dynamic routing paths to gently push these vacancies through the rigid crystal to execute topological braiding, without the risk of melting the surrounding bulk crystal.
 
 #### 4. De-Risking Metal Gate Architectures (Electrons on Helium)
 
@@ -67,7 +67,7 @@ Here is a deep-thinking brainstorming session outlining 5 ways the findings from
 
 **The QC Application:** "Electrons on liquid helium" and solid-state spin qubits are highly promising QC architectures. To control these qubits and execute gates, engineers must pack dense grids of metallic electrodes nanometers away from the quantum fluid. A major fear has been that complex metallic screening will create attractive interference, destroying the stability of the underlying electron crystal.
 
-**The Innovation:** This proof provides a mathematically protected operating envelope for quantum chip architects. It mathematically guarantees that no matter how close or complex the grounded metallic gates are, they cannot classically destroy the fundamental optimality of the 2D fluid. If an experimentalist observes the lattice melting in the lab, they instantly know the cause is quantum zero-point fluctuations (the Lindemann melting criterion) or thermal noise, because the classical bulk electrostatics have been exonerated.
+**The Innovation:** This proof provides a mathematically protected operating envelope for quantum chip architects. It shows (Tier A-cond) that no matter how close or complex the grounded metallic gates are, they cannot classically destroy the fundamental optimality of the 2D fluid. If an experimentalist observes the lattice melting in the lab, they instantly know the cause is quantum zero-point fluctuations (the Lindemann melting criterion) or thermal noise, because the classical bulk electrostatics have been exonerated.
 
 #### 5. Verified "Floor Checks" for Quantum Compilers (VQE Mitigation)
 
@@ -198,7 +198,7 @@ re-scoped to what is actually proved.
 
 - Neutral-atom experimentalists: can a lattice-gas encoding of a soft repulsive potential fit
   current blockade-radius and atom-count limits?
-- Trapped-ion and e⁻-on-He groups: is the triangular-crystal guarantee useful for your layout or
+- Trapped-ion and e⁻-on-He groups: is the triangular-crystal result useful for your layout or
   stability analysis, and what finite-size form would you need?
 - Compiler engineers: where in a Qiskit/Cirq pipeline would a physics-derived energy floor plug in?
 
