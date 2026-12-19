@@ -4,7 +4,7 @@ For each task, chosen and rejected are exec'd and compared on 5000 random inputs
 outputs never differ would be an equivalent mutant (invalid hard negative)."""
 import json, random, sys
 from pathlib import Path
-SHARD = Path(__file__).resolve().parent / 'shards' / 'wave21_hardneg_cpu.jsonl'
+SHARD = Path(__file__).resolve().parent / 'shards_candidate' / 'wave21_hardneg_cpu.jsonl'
 
 def gen(tid, rng):
     if tid.startswith('w21_carry'):
