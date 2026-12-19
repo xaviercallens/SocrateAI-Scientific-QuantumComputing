@@ -1,0 +1,7 @@
+{
+ "file": "wave22_hardneg_v2_cpu.jsonl",
+ "sha256": "d4c8525876cb0ef5bcfa940ebaf9362be5164d4033db4d46323660fd52bb6375",
+ "n_tasks": 32,
+ "cpu_only": true,
+ "supersedes_beside": "wave21_hardneg_cpu.jsonl"
+}

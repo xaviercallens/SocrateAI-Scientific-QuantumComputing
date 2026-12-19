@@ -1,0 +1,10 @@
+{
+ "id": "QC-W22-HARDNEG-V2",
+ "date": "2026-12-19",
+ "hypothesis": "Window-fold hard negatives whose planted bug drops the last window only when len(bits)%k==0 are rare (differ on <5000/5000 random inputs, >0) yet always caught by the harness; chosen passes, rejected fails.",
+ "metric": "per-task diffs of 5000 random inputs (lengths 12..24); oracle verdict",
+ "negative_control": "v1 shard (always-shortening bug) differs on 5000/5000 and is kept unchanged beside v2",
+ "stop_criterion": "any task with 0 diffs, or any oracle failure, aborts and is logged in LL.md",
+ "declared": "written after the LL-38 observation on v1; code written after this file",
+ "tier": "N (proposed, awaiting review)"
+}
