@@ -1,0 +1,104 @@
+{
+ "floors": {
+  "validation": 24,
+  "test_ext": 24
+ },
+ "shards": {
+  "q1_cpu_bootstrap_shard.jsonl": {
+   "n_tasks": 32,
+   "max_vs_heldout": 0.9769,
+   "argmax": [
+    "q1_qiskit_cy_from_s_sdg_cx_r8",
+    "q1_qiskit_imag_ghz3_phase_r2"
+   ],
+   "max_within_shard_info": 0.8854
+  },
+  "wave10_alice_bob_sdk_examples_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.7588,
+   "argmax": [
+    "w10_felis_scalar_measure_x_cycle_r2",
+    "ood5_felis_xbasis_rep3_circuit"
+   ],
+   "max_within_shard_info": 0.6297
+  },
+  "wave12_lean4_quantum_constructive_2turn_cpu.jsonl": {
+   "n_tasks": 16,
+   "max_vs_heldout": 0.0,
+   "argmax": null,
+   "max_within_shard_info": 0.3357
+  },
+  "wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.644,
+   "argmax": [
+    "w13_femoco_selectswap_optimal_lambda_r7",
+    "ood5_felis_minimax_nbar_opt_r5"
+   ],
+   "max_within_shard_info": 0.5941
+  },
+  "wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.6663,
+   "argmax": [
+    "w15_py_04_pauli_frame_inner_outer_feedforward",
+    "ood5_felis_cat_bias_ratio"
+   ],
+   "max_within_shard_info": 0.5965
+  },
+  "wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.6013,
+   "argmax": [
+    "w16_py_06_two_stage_rtl_pipeline_bubble_trace",
+    "ood5_arb_certified_floor_prune"
+   ],
+   "max_within_shard_info": 0.5859
+  },
+  "wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.5881,
+   "argmax": [
+    "w17_py_05_stim_spacetime_rep3_cat_detectors",
+    "ood5_stim_spacetime_rep_cat_r5"
+   ],
+   "max_within_shard_info": 0.625
+  },
+  "wave18_four_domain_quantum_algorithms_2turn_cpu.jsonl": {
+   "n_tasks": 12,
+   "max_vs_heldout": 0.6857,
+   "argmax": [
+    "w18_py_04_anderson_triangle_dual_bracket_gate",
+    "ood5_felis_minimax_nbar_opt_r5"
+   ],
+   "max_within_shard_info": 0.5846
+  },
+  "wave21_hardneg_cpu.jsonl": {
+   "n_tasks": 32,
+   "max_vs_heldout": 0.5534,
+   "argmax": [
+    "w21_hamming_skip_pos5",
+    "ood5_frank_disclination_charge_r7"
+   ],
+   "max_within_shard_info": 1.0
+  },
+  "wave3_qc1_qc2_expansion_2turn_cpu.jsonl": {
+   "n_tasks": 8,
+   "max_vs_heldout": 0.7002,
+   "argmax": [
+    "w3_stim_hex_color_plaquette",
+    "ood5_stim_422_css_detector_r3"
+   ],
+   "max_within_shard_info": 0.5796
+  },
+  "wave4_qc4_frustration_2turn_cpu.jsonl": {
+   "n_tasks": 8,
+   "max_vs_heldout": 0.8509,
+   "argmax": [
+    "w4_a2_anderson_triangle_dual_floor",
+    "q1_qc_dual_scale_minimax_regret_r4"
+   ],
+   "max_within_shard_info": 0.7343
+  }
+ }
+}

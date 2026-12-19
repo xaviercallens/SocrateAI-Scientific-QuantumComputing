@@ -1,0 +1,9 @@
+{
+  "_note": "Named kappa1/kappa2 ratios found in the repo (QC-W20 audit). 'source' UNSOURCED means no equation/table reference was found; do not cite such a value as a physical constant.",
+  "anb_2023_default": {"k1_k2": 1e-5, "source": "solvers/cat_minimax/src/qubit.rs anb_2023_default (claimed to mirror anb-estimator; Tier L, arXiv:2302.06639 default)"},
+  "dislou_quantics": {"k1_k2": 2e-3, "source": "UNSOURCED: solvers/dislou_schur/quantics_krylov_high_photon.py:256-257"},
+  "dislou_julia": {"k1_k2": 1e-3, "source": "UNSOURCED: solvers/dislou_schur/src/DislouSchur.jl:732-733"},
+  "temporal8_bench": {"k1_k2": 1e-3, "source": "UNSOURCED: solvers/astrolabe_qec/bench_alice_bob/run_temporal8_cat_benchmark.py:152-153 (1 MHz / 1 kHz)"},
+  "felis_40cat": {"k1_k2": [1e-4, 5e-3, 4e-3], "source": "UNSOURCED: solvers/astrolabe_qec/felis_40cat_and_gudhi_a2_benchmark.py:88,128,178"},
+  "ldpccat_2d": {"k1_k2": 3.5e-3, "source": "UNSOURCED: solvers/astrolabe_qec/ldpccat_2d_bp_astrolabe_felis.py:97-98"}
+}

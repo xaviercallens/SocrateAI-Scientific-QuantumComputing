@@ -1,0 +1,6 @@
+{
+ "file": "wave21_hardneg_cpu.jsonl",
+ "sha256": "eec4c3cf0ced53e38467d88393f5c401c1f1e990fcf838e452bb3af3a6d3a14e",
+ "n_tasks": 32,
+ "cpu_only": true
+}
