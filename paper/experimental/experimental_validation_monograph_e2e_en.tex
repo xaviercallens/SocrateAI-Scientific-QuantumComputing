@@ -387,6 +387,15 @@ Three methodological outcomes stand out (Figure~\ref{fig:e4_jepa_loop_en}b):
 \end{enumerate}
 
 % =============================================================================
+% =============================================================================
+\section{Addendum: Five Per-Domain Use Cases and the Leech Decoder (\texttt{W19}--\texttt{W22})}
+% =============================================================================
+The four \texttt{W18} domains (decryption, physics, biology, cosmology) are complemented by a fifth, communications, from the Leech-lattice decoder (\texttt{Q5-02}/\texttt{Q5-03}; \texttt{docs/Q5-03\_LEECH\_BIASED\_INTEGER\_THETA\_RESULTS.md}). Every figure below is tier~N/B and \emph{proposed} (awaiting review); none is verified by an agent distinct from its producer. Full per-case grids with negative controls and stop criteria are in \texttt{paper/usecases/five\_use\_cases\_en.tex}.
+\begin{itemize}
+  \item \textbf{Leech decoder (Gaussian channel).} All $196{,}560$ minimal vectors decode without error; a permuted Golay code fails ($195{,}232$ errors). The gain at $10^{-3}$ is $3.31$~dB over $\mathbb{Z}^{24}$ and $1.36$~dB over $E_8^3$: the pre-registered $1.5$~dB target was \emph{refuted}. Under anisotropic noise the Leech lead over $E_8^3$ grows from $1.37$~dB to about $2.5$--$3.0$~dB; theta-series lower bounds are $3.107$~dB (Leech) and $1.843$~dB ($E_8^3$). A $512$-state integer trellis costs $57{,}264$ operations per block; a partial RTL reaches $57.2$~MHz at $32$ lanes, with no sub-microsecond latency demonstrated.
+  \item \textbf{Audit lessons \texttt{LL-35} to \texttt{LL-38}.} The Leech gain and $E_8^3$ vs $\mathbb{Z}^{24}$ predictions were refuted and kept published; a weak negative control and non-rare planted mutants were found in the \texttt{W21} candidate shard (\texttt{LL-36}, \texttt{LL-37}); the window-fold bug was length-detectable and a hardened \texttt{W22} v2 shard was added beside it (\texttt{LL-38}). The candidate shards live outside the ten sealed shards and are not part of the $136$ triples.
+\end{itemize}
+
 \section{Synthesis of Audit Lessons (\texttt{LL-01} to \texttt{LL-34}) and Hardware Outlook}
 % =============================================================================
 
