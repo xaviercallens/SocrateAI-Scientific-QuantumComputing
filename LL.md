@@ -245,3 +245,8 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
 - **Correction (ajoutée à côté, v1 inchangé)** : `build_w22_hardneg_v2_shard.py` → `shards_candidate/wave22_hardneg_v2_cpu.jsonl` ; le bug ne retire la dernière fenêtre que si `len(bits) % k == 0`. Différences sur 5000 entrées : 371 à 1890 selon k (7 % à 38 %), minimum global 371 ; aucune tâche équivalente ; oracle : chosen passe, rejected échoue (32/32).
 - **Régression associée** : le reçu du shard W21 placé dans `shards/` faisait échouer `paper/test_foundational_and_experimental_papers.py` (11 reçus au lieu de 10) ; shards candidats déplacés dans `shards_candidate/`.
 - **Statut** : auto-audit du producteur ; proposed tier N (awaiting review) ; pré-enregistrement `prereg/QC-W22-HARDNEG-V2.json` écrit après l'observation (déclaré).
+
+## LL-39 — Valeurs de latence CPU des papiers A&B sans reçu archivé (corrigé)
+- **Constat** : `paper/{en,fr}/astrolabe_frustration_quantum_*.tex` (et `ARTICLE_*.md`) citaient une latence Rust médiane `99,43 ns` (moyenne `108,88`, p99 `224,11`, marge `10,06×`). Aucun reçu archivé ne les porte ; `solvers/astrolabe_qec/rust_nostd/latency_receipt.json` donne médiane `95,807`, moyenne `102,277`, p99 `205,045` ns (200 000 itérations). Violation de la Règle 4 (aucun nombre sans source).
+- **Correction** : textes alignés sur le reçu (marge `10,44×`), paragraphe de correction ajouté (EN/FR), nouveau contrôle `scripts/repro_ab_claims.py` (17 nombres relus depuis les reçus, valeurs périmées interdites). La latence logicielle dépend de la machine : à re-mesurer sur l'hôte cible.
+- **Statut** : auto-audit du producteur ; non vérifié par un modèle distinct ; proposed tier N (awaiting review).
