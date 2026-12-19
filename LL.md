@@ -232,3 +232,10 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
   2. *Faux positif d'audit :* le « bug de signe » signalé à la ligne 316 du harnais est l'exemple rejeté volontaire d'une paire ; il manque seulement un commentaire.
   3. *Formulation :* « guarantees » dans `docs/QC_STREAM1_BRAINSTORM.md` dépassait le palier A-cond (reformulé) ; en-têtes Lean avec « 0 axiome » / « garanti » restent à corriger (fichiers Lean non touchés).
   4. *Limites de ce lot :* les trois sous-audits sont statiques ; le test E8 (2 307 entrées) ne prouve pas l'optimalité en général ; aucun vérificateur distinct.
+
+### `LL-37` (2026-12-19 · Vague 21 `QC-W21-NOISE-MODELS-LEAKAGE-RTLPARITY` · `verification/QC_W21_NOISE_LEAKAGE_RTLPARITY.md`)
+  1. *Règle 5 :* le prereg W21 a été écrit après une première exécution exploratoire des scripts (déclaré dans le fichier).
+  2. *Piège de banc :* le testbench RTL tronque les valeurs attendues à 16 bits ; les débordements purs Rust i32 / RTL 16 bits sont masqués, seules les divergences non linéaires apparaissent (299/307 écarts sur les vecteurs EDGE).
+  3. *Oracle :* deux mutants de retenue étaient équivalents au code correct (bit 0 et bit du haut) ; détectés par l'exécution et remplacés.
+  4. *Métrique de fuite :* le vérificateur AST normalisé signale 0,977 (q1_cpu_bootstrap vs held-out) et 0,851 (wave4) ; la paire inspectée (constructeurs de circuits courts) est un artefact probable de la métrique, non une fuite sémantique démontrée. Les shards existants ne sont pas modifiés ; la métrique doit être enrichie avant d'être une porte.
+  5. *Limites :* évaluation multi-graines ETH25/kickmix, étiquettes de palier de la démo et test de fumée CI non faits ; aucun vérificateur distinct.
