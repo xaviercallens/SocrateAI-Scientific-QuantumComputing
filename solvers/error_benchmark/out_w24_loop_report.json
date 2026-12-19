@@ -1,0 +1,537 @@
+{
+ "all_passed": true,
+ "experiment_id": "QC-W24-BIASED-NOISE-OPT-LOOP",
+ "loop1_biased_shor_allocation": {
+  "NC1_ok": true,
+  "eta_sweep": [
+   {
+    "best_dx_dz": [
+     5,
+     3
+    ],
+    "best_exact_ler": 0.0551059071,
+    "best_mc_ler": 0.05458,
+    "best_n_qubits": 15,
+    "best_z": -0.515,
+    "eta": 1,
+    "px": 0.05,
+    "pz": 0.05,
+    "reduction_factor_vs_5x5": 1.2169,
+    "sym_5x5_exact_ler": 0.0670581323,
+    "sym_5x5_mc_ler": 0.06822,
+    "sym_5x5_z": 1.039
+   },
+   {
+    "best_dx_dz": [
+     3,
+     7
+    ],
+    "best_exact_ler": 0.0039616139,
+    "best_mc_ler": 0.0036,
+    "best_n_qubits": 21,
+    "best_z": -1.287,
+    "eta": 10,
+    "px": 0.005,
+    "pz": 0.05,
+    "reduction_factor_vs_5x5": 1.4939,
+    "sym_5x5_exact_ler": 0.0059182038,
+    "sym_5x5_mc_ler": 0.00574,
+    "sym_5x5_z": -0.52
+   },
+   {
+    "best_dx_dz": [
+     3,
+     7
+    ],
+    "best_exact_ler": 0.000617046,
+    "best_mc_ler": 0.00068,
+    "best_n_qubits": 21,
+    "best_z": 0.567,
+    "eta": 100,
+    "px": 0.0005,
+    "pz": 0.05,
+    "reduction_factor_vs_5x5": 9.363,
+    "sym_5x5_exact_ler": 0.0057773818,
+    "sym_5x5_mc_ler": 0.00506,
+    "sym_5x5_z": -2.117
+   },
+   {
+    "best_dx_dz": [
+     1,
+     9
+    ],
+    "best_exact_ler": 0.0004830273,
+    "best_mc_ler": 0.00056,
+    "best_n_qubits": 9,
+    "best_z": 0.783,
+    "eta": 1000,
+    "px": 5e-05,
+    "pz": 0.05,
+    "reduction_factor_vs_5x5": 11.9605,
+    "sym_5x5_exact_ler": 0.0057772281,
+    "sym_5x5_mc_ler": 0.00554,
+    "sym_5x5_z": -0.7
+   }
+  ],
+  "max_abs_z": 2.117,
+  "note_eta1_shor_asymmetry": {
+   "explanation": "At eta=1, inner parity check increases effective row X error above px, so (7,3) slightly beats (5,5).",
+   "ler_5x5": 0.06705813,
+   "ler_7x3": 0.05762145
+  },
+  "pairs_evaluated": 31,
+  "passed": true,
+  "seed": 20261224,
+  "shots": 50000
+ },
+ "loop2_minimax_cat_sizing": {
+  "k_uncertainty_box": [
+   1e-05,
+   0.0001
+  ],
+  "passed": true,
+  "reference_model": "arXiv:2302.06639 via solvers/cat_noise_models (Tier L constants)",
+  "saturation_floor_check_px_sat_1e8_target_1e12": {
+   "feasible": false,
+   "reason": "Linear bit-flip floor d*2*(d-1)*px_sat exceeds 1e-12 when px_sat=1e-8 (no finite d can overcome a flat saturation floor in this model)."
+  },
+  "targets_px_sat_0": [
+   {
+    "NC2_nominal_fails_worst_case": true,
+    "eps_target": 1e-06,
+    "minimax_alpha_sq": 10.4026,
+    "minimax_d": 9,
+    "minimax_worst_ler": 3.8727601746057783e-07,
+    "monotone_non_increasing_d": true,
+    "nominal_only_alpha_sq": 10.8768,
+    "nominal_only_d": 5,
+    "nominal_only_ler_at_worst_corner": 6.019346270991423e-05,
+    "passed": true,
+    "trajectory": [
+     {
+      "alpha_sq": 12.0,
+      "best_d": 9,
+      "stage": "coarse_grid",
+      "worst_ler": 5.959071569306142e-07
+     },
+     {
+      "alpha_sq": 10.5,
+      "best_d": 9,
+      "stage": "local_refinement",
+      "worst_ler": 3.8865696125186427e-07
+     },
+     {
+      "alpha_sq": 10.4026,
+      "best_d": 9,
+      "stage": "golden_tightening",
+      "worst_ler": 3.8727601746057783e-07
+     }
+    ]
+   },
+   {
+    "NC2_nominal_fails_worst_case": true,
+    "eps_target": 1e-09,
+    "minimax_alpha_sq": 13.8797,
+    "minimax_d": 15,
+    "minimax_worst_ler": 9.299585313448143e-10,
+    "monotone_non_increasing_d": true,
+    "nominal_only_alpha_sq": 15.501,
+    "nominal_only_d": 9,
+    "nominal_only_ler_at_worst_corner": 1.7834486074201376e-06,
+    "passed": true,
+    "trajectory": [
+     {
+      "alpha_sq": 16.0,
+      "best_d": 17,
+      "stage": "coarse_grid",
+      "worst_ler": 1.909594065528253e-10
+     },
+     {
+      "alpha_sq": 14.0,
+      "best_d": 15,
+      "stage": "local_refinement",
+      "worst_ler": 9.360510075692332e-10
+     },
+     {
+      "alpha_sq": 13.8797,
+      "best_d": 15,
+      "stage": "golden_tightening",
+      "worst_ler": 9.299585313448143e-10
+     }
+    ]
+   },
+   {
+    "NC2_nominal_fails_worst_case": true,
+    "eps_target": 1e-12,
+    "minimax_alpha_sq": 17.9224,
+    "minimax_d": 23,
+    "minimax_worst_ler": 6.131136017786611e-13,
+    "monotone_non_increasing_d": true,
+    "nominal_only_alpha_sq": 17.657,
+    "nominal_only_d": 11,
+    "nominal_only_ler_at_worst_corner": 3.467466652267588e-07,
+    "passed": true,
+    "trajectory": [
+     {
+      "alpha_sq": 20.0,
+      "best_d": 25,
+      "stage": "coarse_grid",
+      "worst_ler": 1.6487191785158384e-13
+     },
+     {
+      "alpha_sq": 18.0,
+      "best_d": 23,
+      "stage": "local_refinement",
+      "worst_ler": 6.151139805751342e-13
+     },
+     {
+      "alpha_sq": 17.9224,
+      "best_d": 23,
+      "stage": "golden_tightening",
+      "worst_ler": 6.131136017786611e-13
+     }
+    ]
+   }
+  ]
+ },
+ "loop3_burst_interleaving": {
+  "NC3_stride1_b4_fail_prob": 1.0,
+  "burst_sweep": [
+   {
+    "burst_len": 2,
+    "min_zero_fail_stride": 1,
+    "scan": [
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/6",
+      "frame_slots": 7,
+      "mc_fail_prob": 0.0,
+      "stride": 1,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/12",
+      "frame_slots": 13,
+      "mc_fail_prob": 0.0,
+      "stride": 2,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/18",
+      "frame_slots": 19,
+      "mc_fail_prob": 0.0,
+      "stride": 3,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/24",
+      "frame_slots": 25,
+      "mc_fail_prob": 0.0,
+      "stride": 4,
+      "z": 0.0
+     }
+    ]
+   },
+   {
+    "burst_len": 3,
+    "min_zero_fail_stride": 1,
+    "scan": [
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/5",
+      "frame_slots": 7,
+      "mc_fail_prob": 0.0,
+      "stride": 1,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/11",
+      "frame_slots": 13,
+      "mc_fail_prob": 0.0,
+      "stride": 2,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/17",
+      "frame_slots": 19,
+      "mc_fail_prob": 0.0,
+      "stride": 3,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/23",
+      "frame_slots": 25,
+      "mc_fail_prob": 0.0,
+      "stride": 4,
+      "z": 0.0
+     }
+    ]
+   },
+   {
+    "burst_len": 4,
+    "min_zero_fail_stride": 2,
+    "scan": [
+     {
+      "exact_fail_prob": 1.0,
+      "fails_of_starts": "4/4",
+      "frame_slots": 7,
+      "mc_fail_prob": 1.0,
+      "stride": 1,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/10",
+      "frame_slots": 13,
+      "mc_fail_prob": 0.0,
+      "stride": 2,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/16",
+      "frame_slots": 19,
+      "mc_fail_prob": 0.0,
+      "stride": 3,
+      "z": 0.0
+     },
+     {
+      "exact_fail_prob": 0.0,
+      "fails_of_starts": "0/22",
+      "frame_slots": 25,
+      "mc_fail_prob": 0.0,
+      "stride": 4,
+      "z": 0.0
+     }
+    ]
+   }
+  ],
+  "d": 7,
+  "max_abs_z": 0.0,
+  "passed": true,
+  "seed": 20261225,
+  "shots": 30000
+ },
+ "loop4_h8_dyadic_shift_opt": {
+  "cases": [
+   {
+    "cal_shots": 8000,
+    "gain_vs_hard_x": 3.534,
+    "gain_vs_uniform_x": 1.8,
+    "gap_to_map_abs": 0.0122,
+    "noise_ratio_r": 2.0,
+    "ok": true,
+    "opt_trajectory": [
+     {
+      "cal_ler": 0.0845,
+      "iter": 0,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cal_ler": 0.04575,
+      "iter": 1,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "cal_ler": 0.04575,
+      "iter": 2,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    "optimized_shifts": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sigma_clean": 0.55,
+    "sigma_noisy": 1.1,
+    "test_ler_NC4_inverted_shifts": 0.16495,
+    "test_ler_dyadic_opt": 0.0501,
+    "test_ler_float_map_bound": 0.0379,
+    "test_ler_hard_1bit": 0.17705,
+    "test_ler_uniform_soft": 0.0902,
+    "test_shots": 20000
+   },
+   {
+    "cal_shots": 8000,
+    "gain_vs_hard_x": 4.431,
+    "gain_vs_uniform_x": 3.759,
+    "gap_to_map_abs": 0.00055,
+    "noise_ratio_r": 3.0,
+    "ok": true,
+    "opt_trajectory": [
+     {
+      "cal_ler": 0.26713,
+      "iter": 0,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cal_ler": 0.12212,
+      "iter": 1,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       2,
+       2,
+       3
+      ]
+     },
+     {
+      "cal_ler": 0.06875,
+      "iter": 2,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "cal_ler": 0.06875,
+      "iter": 3,
+      "shifts": [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       3
+      ]
+     }
+    ],
+    "optimized_shifts": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    "sigma_clean": 0.55,
+    "sigma_noisy": 1.65,
+    "test_ler_NC4_inverted_shifts": 0.6136,
+    "test_ler_dyadic_opt": 0.0719,
+    "test_ler_float_map_bound": 0.07135,
+    "test_ler_hard_1bit": 0.3186,
+    "test_ler_uniform_soft": 0.2703,
+    "test_shots": 20000
+   }
+  ],
+  "h8_weight_distribution": {
+   "0": 1,
+   "4": 14,
+   "8": 1
+  },
+  "passed": true
+ },
+ "loop5_caspar_klug_a2_exact": {
+  "NC5_all_rejected": true,
+  "NC5_excluded_non_A2": [
+   2,
+   5,
+   6,
+   8,
+   10,
+   11,
+   14,
+   15
+  ],
+  "a2_shell_counts_first_10": {
+   "1": 6,
+   "12": 6,
+   "13": 12,
+   "16": 6,
+   "19": 12,
+   "21": 12,
+   "3": 6,
+   "4": 6,
+   "7": 12,
+   "9": 6
+  },
+  "epistemic_note": "Exact integer identity (proposed tier B). Biological claim about protein frustration/non-CK viruses remains Tier C (untested).",
+  "first_15_T": [
+   1,
+   3,
+   4,
+   7,
+   9,
+   12,
+   13,
+   16,
+   19,
+   21,
+   25,
+   27,
+   28,
+   31,
+   36
+  ],
+  "n_admissible_T": 36,
+  "passed": true,
+  "range": [
+   1,
+   100
+  ],
+  "three_way_equivalence": true
+ },
+ "prereg": "prereg/QC-W24-BIASED-NOISE-OPT-LOOP.json",
+ "tier": "N / B (proposed, awaiting H-TIER review)"
+}

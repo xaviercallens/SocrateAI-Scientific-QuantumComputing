@@ -1,0 +1,126 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,booktabs,geometry,array,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\geometry{margin=2.0cm}
+\emergencystretch=3em\sloppy
+
+\title{\textbf{Dix-huit cas d'usage quantiques : 6 domaines $\times$ 3 cas}\\[0.3em]
+\large Cryptographie, physique, biologie, cosmologie, mat\'eriaux, communications / QEC}
+\author{SocrateAI Lab --- brouillon d'agent producteur\\
+non v\'erifi\'e par un tiers ind\'ependant ; aucun palier promu (\emph{awaiting H-TIER})}
+\date{19 d\'ecembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ce document \'etend la note ant\'erieure \`a cinq cas (\texttt{cinq\_cas\_usage\_fr.tex}, conserv\'ee intacte) \`a \textbf{six domaines comportant chacun trois cas d'usage} (18~cas au total) : cryptographie, physique, biologie/chimie quantique, cosmologie, mat\'eriaux et communications/correction d'erreurs (QEC). Chaque cas suit la m\^eme grille : probl\`eme, apport g\'eom\'etrique ou de r\'eseau, r\'esultat chiffr\'e avec sa source exacte dans le d\'ep\^ot, contr\^ole n\'egatif, limite honn\^ete et crit\`ere d'arr\^et. Les paliers suivent \texttt{AGENTS.md} (A, A-cond, B, L, N/X, C) et restent tous \emph{propos\'es} (\emph{awaiting review}). Les r\'esultats de la boucle d'optimisation \texttt{QC-W24} (bruit biais\'e, dimensionnement minimax, entrelacement anti-burst, optimisation dyadique sur $H_8$ et identit\'e exacte Caspar--Klug / $A_2$) sont int\'egr\'es.
+\end{abstract}
+
+\section*{Vue d'ensemble (6 domaines $\times$ 3 cas = 18)}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+\textbf{Domaine} & \textbf{Code / Cas} & \textbf{R\'esultat cl\'e sourc\'e} & \textbf{Palier prop.} \\
+\midrule
+Crypto & C1 Regev (Zeckendorf) & $-43{,}7904\,\%$ \'etages ; RSA-2048 $100\,352\to 14\,400$ LQ & A / B \\
+Crypto & C2 \texttt{secp256k1} (\texttt{schar-code}) & \texttt{DelayedMBU} Lean 4 ; $126\,260$ phys.\ q., $7{,}57$~h & A / B / N \\
+Crypto & C3 Shor $N=15$ (\texttt{Qrisp}) & 13~q., 4~pics QPE (err.\ $8{,}83\cdot 10^{-15}$), \texttt{EARLY} $400{,}14\times$ ERUB & N (X) / B \\
+\midrule
+Physique & P1 Tore $A_2$ (Strang) & err.\ $/12{,}1108$ ; $756$ vs $864$ portes ; borne Anderson & A / B \\
+Physique & P2 Rydberg \texttt{QMBS} $A_2$ & fid\'elit\'e $0{,}7615$ vs $0{,}7485$ ($\mathbb{Z}^2$) ; $\beta_1(C_6=0)=0$ & N (X) \\
+Physique & P3 Fusion Coulomb $1/\sqrt{x}$ & $720\to 360$ Toffolis ($-50{,}0\,\%$), $4\,096$ tirs Fiat--Shamir & B / N \\
+\midrule
+Biologie & B1 P450 (\texttt{BLISS-THC}) & $L_1$ $36{,}33\to 5{,}48\,E_h$ ($6{,}6296\times$), $3\,526$ chats LDPC-Cat & B / L \\
+Biologie & B2 \texttt{FeMoco-54} (\texttt{SelectSwap}) & $252\to 66$ Toffolis ($-73{,}81\,\%$) ; $873{,}06\times$ vs surface $15\text{-to-}1$ & A / B / L \\
+Biologie & B3 Capsides Caspar--Klug & $36/36$ entiers $T\in[1,100]$ $\iff r_{A_2}(T)>0$ (NC-5 ok) & B (bio: C) \\
+\midrule
+Cosmologie & O1 SYK $N=8$ trou de ver & asym\'etrie causale $0{,}129603$~bit (porte KSY) & N (X) \\
+Cosmologie & O2 Modes de de Sitter & $75$ niveaux, err.\ occ.\ $9{,}99\cdot 10^{-16}$, $7{,}68\cdot 10^{-14}$~nats & N (X) \\
+Cosmologie & O3 24 r\'eseaux de Niemeier & $24/24$ disques Bohr--Rouch\'e ; $23/23$ non multiplicatifs & B (cordes: C) \\
+\midrule
+Mat\'eriaux & M1 Coulomb sous grille & 5/5 Coulomb + 5/5 dipolaire $E_{A_2}<E_{\mathbb{Z}^2}<E_{\mathrm{hex}}$ (Arb 256) & A / B \\
+Mat\'eriaux & M2 D\'efauts $A_2$ Riesz-6 & monolacune \& 5-7 ($L=6,8,10$) ; gain \'elast.\ $\ge 1{,}5575$ & B / N \\
+Mat\'eriaux & M3 Siegel $\mathbb{H}_3$ \& crosstalk 2D & regret $6{,}57\to 2{,}64$ ; crosstalk $-52{,}56\,\%$ ($\xi/a=0{,}1$) & B / N \\
+\midrule
+Comm./QEC & Q1 Leech $\Lambda_{24}$ & $+3{,}31$~dB vs $\mathbb{Z}^{24}$ ($1{,}36$ vs $E_8^3$, r\'efute $1{,}5$) ; $\ge 3{,}107$ th\^eta & N / B \\
+Comm./QEC & Q2 \texttt{Astrolabe} $E_8$ \& $H_8$ & $45{,}788$~ns, 0~DSP, $652\times$ glitch ; $H_8$ dyadique optimis\'e & A / B / N \\
+Comm./QEC & Q3 \texttt{CA-Elevator}, \texttt{Magic}, \texttt{DQI} & $19{,}67$~ns, 0~DSP ; burst $0/48$ ; DQI $-74{,}44\,\%$ ; W24 & A / B / N \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Cryptographie et d\'ecryptage (\texttt{C1}--\texttt{C3})}
+\begin{enumerate}
+  \item \textbf{\texttt{C1} Factorisation de Regev (Zeckendorf--Fibonacci \& consensus LLL)} --- \emph{Source} : \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}, \texttt{FourDomainQuantumAlgorithms.lean}. L'encodage de Zeckendorf interdit deux bits actifs adjacents (511 exposants v\'erifi\'es, 0 violation) et r\'eduit les \'etages actifs de $3\,245$ \`a $1\,824$ ($-43{,}7904\,\%$), abaissant RSA-2048 de $100\,352$ \`a $14\,400$~qubits logiques ($6{,}9689\times$). Le consensus LLL par sous-ensembles retrouve $3/3$ factorisations sous $25\,\%$ de corruption. \emph{Contr\^ole n\'egatif} : \texttt{NC-W18-P1} (LLL lot complet : $0/3$). \emph{Limite / arr\^et} : estimation de ressources, pas de QPU ; abandonner si une seconde impl\'ementation ne confirme pas le facteur.
+
+  \item \textbf{\texttt{C2} Logarithme discret \texttt{secp256k1} (\texttt{schar-code} / \texttt{DelayedMBU} \& minimax)} --- \emph{Sources} : \texttt{out\_schar\_audit\_report.json} (commit \texttt{a1098359}), \texttt{out\_wave1\_minimax\_report.json} (\texttt{anb-estimator} / \texttt{arXiv:2302.06639}). L'audit du graphe de \texttt{ComputeExponent} valide la commutation de phase formalis\'ee en Lean~4 (\texttt{delayed\_mbu\_phase\_equiv}) et rel\`eve une divergence mineure de docstring (\texttt{FINDING-SCHAR-01}). La r\'egression \texttt{anb-estimator} reproduit ECDLP-256 \`a $126\,260$~qubits physiques ($7{,}5737$~h, erreur totale $0{,}1590$). \emph{Contr\^ole n\'egatif} : \texttt{NC-W24-2} (dimensionnement nominal seul \`a $\kappa_1/\kappa_2=10^{-5}$ viole la cible \`a $10^{-4}$ : $6{,}02\cdot 10^{-5} > 10^{-6}$). \emph{Limite / arr\^et} : constantes de chat de palier~L non relues sur dispositif ; d\'ecision propri\'etaire attendue sur \texttt{LL-36}.
+
+  \item \textbf{\texttt{C3} Shor $N=15$ sur qubits de chat logiques (\texttt{Qrisp 0.9.10}, \texttt{T10})} --- \emph{Source} : \texttt{out\_felis\_samples\_9of9\_completion.json}. Circuit compil\'e en QASM2 (largeur~13, profondeur~393, empreinte \texttt{0949c941...}). En vecteur d'\'etat, les 4~pics QPE valent $0{,}25$ \`a $8{,}83\cdot 10^{-15}$ pr\`es (p\'eriode $r=4$, facteurs $(3,5)$). Sous le profil \texttt{EMU:40Q:LOGICAL\_TARGET} ($d=15$, $|\alpha|^2=19$, $\kappa_1/\kappa_2=10^{-5}$), le LER estim\'e vaut $6{,}66\cdot 10^{-15}$ pour une borne \texttt{ERUB} de $3{,}87\cdot 10^{-6}$. \emph{Contr\^ole n\'egatif} : \texttt{NC-AB-TUT-08} ($a=4, N=21$ et $a=14, N=15$ rejet\'es ; le profil \texttt{EARLY} d\'epasse \texttt{ERUB} de $400{,}14\times$). \emph{Limite / arr\^et} : $N=15$ est un cas jouet sur \'emulateur local, pas une d\'emonstration sur \texttt{Boson~4} (\texttt{H-GCP} ferm\'ee).
+\end{enumerate}
+
+\section{Physique des syst\`emes frustr\'es et plasmas (\texttt{P1}--\texttt{P3})}
+\begin{enumerate}
+  \item \textbf{\texttt{P1} Tore triangulaire frustr\'e $A_2$ (Strang color\'e \& dualit\'e d'Anderson)} --- \emph{Source} : \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. Sur $9$~sites ($27$~liens, $18$~triangles), la coloration en $8$~couplages commutants annule les commutateurs intra-couche et l'ordonnancement de Strang palindromique r\'eduit l'erreur spectrale de $0{,}2061$ \`a $0{,}017018$ ($12{,}1108\times$) avec $756$~portes contre $864$. La dualit\'e d'Anderson encadre $-27{,}0\,J \le E_0 = -21{,}0\,J \le -20{,}5264\,J$. \emph{Contr\^oles} : \texttt{NC-W18-P2a} (non color\'e), \texttt{NC-W18-P2b} (sur-mitigation ZNE $-28{,}45\,J$ rejet\'ee). \emph{Limite / arr\^et} : petite taille ; abandonner si le gain de Strang dispara\^it sur un tore plus grand.
+
+  \item \textbf{\texttt{P2} Cicatrices quantiques \texttt{QMBS} sur anneau Rydberg $A_2$ vs $\mathbb{Z}^2$ (\texttt{Q4-07})} --- \emph{Source} : \texttt{axes12\_frustration\_results.json}. Le rapport de seconde couche Riesz-6 vaut $0{,}037037$ ($1/27$) sur $A_2$ contre $0{,}125$ ($1/8$) sur $\mathbb{Z}^2$. La fid\'elit\'e du premier retour \texttt{QMBS} atteint $0{,}7615$ ($A_2$) contre $0{,}7485$ ($\mathbb{Z}^2$ anisotrope), avec homologie persistante maximale $\beta_1=1$ en interaction. \emph{Contr\^ole n\'egatif} : \texttt{NC-QC4-08} ($C_6=0$) donne $\beta_1=0$ et une information mutuelle maximale de $5{,}69\cdot 10^{-15}$~bits. \emph{Limite / arr\^et} : \'ecart modeste ($+0{,}013$) sur anneau simul\'e ; abandonner toute revendication d'avantage g\'eom\'etrique si l'\'ecart s'inverse sur banc \texttt{Pulser} ou QPU \texttt{Aquila}.
+
+  \item \textbf{\texttt{P3} Fusion par plasma : approximation de Coulomb $1/\sqrt{x}$ (\texttt{kickmix} HMR)} --- \emph{Source} : \texttt{out\_kickmix\_kaggle\_e2e\_report.json}. La compilation r\'eversible par mesure/r\'einitialisation (HMR) sur un domaine de taille~$4\,080$ r\'eduit le co\^ut de $720$ \`a $360$~Toffolis ($-50{,}0\,\%$) avec une erreur de phase maximale exhaustive de $0{,}006136$~rad. La v\'erification Fiat--Shamir sur $4\,096$~tirs rel\`eve $0$~\'echec binaire, $0$~\'echec de phase et $0$~ancilla sale. \emph{Contr\^oles n\'egatifs} : \texttt{NC-W13-01a} (fixup CZ manquant : $2\,057/4\,096$ \'echecs de phase) et \texttt{NC-W13-01b} (bug de bord $4095$ : \'evasion $97{,}0\,\%$ \`a $128$~tirs, captur\'e par balayage exhaustif). \emph{Limite / arr\^et} : sous-routine isol\'ee ; tester l'int\'egration dans une boucle compl\`ete de dynamique plasma.
+\end{enumerate}
+
+\section{Biologie et chimie quantique (\texttt{B1}--\texttt{B3})}
+\begin{enumerate}
+  \item \textbf{\texttt{B1} Cytochrome P450 / Fe-H\`eme (\texttt{BLISS-THC})} --- \emph{Source} : \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. Sur $8$~spin-orbitales ($4$~\'electrons, $70$~d\'eterminants), le d\'ecalage invariant par blocs r\'eduit la norme $L_1$ LCU de $36{,}33$ \`a $5{,}48\,E_h$ ($6{,}6296\times$) sans d\'erive spectrale, abaissant les requ\^etes QPE \`a $1{,}6$~mHa de $35\,667$ \`a $5\,380$. La compilation P450 $(63e,58o)$ (\texttt{caesura2025bliss}) demande $3\,526$~chats LDPC-Cat contre $28\,971$~\texttt{Rep-Cat}. \emph{Contr\^ole n\'egatif} : \texttt{NC-W18-P3} (sans projection : d\'erive $0{,}6\,E_h$). \emph{Limite / arr\^et} : secteur exact minuscule ; abandonner si la d\'erive devient non nulle au-del\`a de $8$~spin-orbitales.
+
+  \item \textbf{\texttt{B2} \texttt{FeMoco-54} : QROM \texttt{SelectSwap} + \texttt{delayed\_mbu} \& \emph{Unfolded}} --- \emph{Sources} : \texttt{out\_kickmix\_kaggle\_e2e\_report.json}, \texttt{out\_femoco\_portability.json} (\texttt{arXiv:2610.37840v2}). Sur une table $64\times 6$, \texttt{SelectSwap} abaisse la QROM de $252$ \`a $66$~Toffolis ($-73{,}81\,\%$). Sur $6$~sous-routines de \texttt{FeMoco-54}, $4$ sont couvertes par \texttt{delayed\_mbu\_phase\_equiv} (Lean~4) et $2$ restent aux fronti\`eres de pr\'econdition. En combinant avec la distillation \emph{Unfolded} $53$q, le volume espace-temps de la sous-routine chute de $67\,186\,944$ (surface $15\text{-to-}1$ $d=11$) \`a $76\,956$ ($873{,}06\times$). \emph{Contr\^ole} : $0$ violation non compens\'ee. \emph{Limite / arr\^et} : les chiffres \emph{Unfolded} combinent une estimation de litt\'erature et une sous-routine isol\'ee ; pas de circuit complet ex\'ecut\'e.
+
+  \item \textbf{\texttt{B3} Capsides virales icosa\'edriques : identit\'e Caspar--Klug / normes de $A_2$} --- \emph{Source} : \texttt{out\_w24\_loop\_report.json} (\texttt{Loop~5}, palier~B propos\'e). Pour tout entier $T\in[1,100]$, la v\'erification par trois chemins ind\'ependants montre que $T=h^2+hk+k^2$ ($h,k\ge 0$) \'equivaut \`a $r_{A_2}(T)>0$ et \`a la parit\'e des exposants de tout facteur premier $p\equiv 2\pmod 3$ ($36$~entiers admissibles : $1,3,4,7,9,12,13,16\dots$). \emph{Contr\^ole n\'egatif} : \texttt{NC-5} rejette $\{2,5,6,8,10,11,14,15\}$ sur les trois chemins. \emph{Limite / arr\^et} : identit\'e math\'ematique connue (palier~B) ; toute hypoth\`ese sur les virus hors r\`egle Caspar--Klug ou le repliement des prot\'eines (principe de frustration minimale) reste de \textbf{palier~C non test\'e} (aucun chiffre prot\'eique invent\'e).
+\end{enumerate}
+
+\section{Cosmologie et gravit\'e quantique (\texttt{O1}--\texttt{O3})}
+\begin{enumerate}
+  \item \textbf{\texttt{O1} Trou de ver traversable SYK binaire parcimonieux $N=8$} --- \emph{Source} : \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. Sur $10$~qubits ($1\,024$~\'etats), les couplages binaires parcimonieux non commutants franchissent la porte de brouillage Kobrin--Schuster--Yao et donnent une asym\'etrie causale $I(R:L\mid g<0)-I(R:L\mid g>0)=0{,}204985-0{,}075382=0{,}129603$~bit \`a $t_*=1{,}8$, $|g|=4{,}5$. \emph{Contr\^oles n\'egatifs} : \texttt{NC-W18-P4a} (pi\`ege commutant $H_8$ : OTOC~$0{,}9993$) et \texttt{NC-W18-P4b} ($g=0$ : $0$~bit). \emph{Limite / arr\^et} : mod\`ele jouet ; tester sur d'autres tirages de couplages et abandonner si l'asym\'etrie s'annule hors du r\'eglage choisi.
+
+  \item \textbf{\texttt{O2} Compression de modes de de Sitter ($75$ niveaux)} --- \emph{Source} : \texttt{out\_w18\_four\_domain\_quantum\_algorithms.json}. Sur $75$~niveaux de compression ($r_k\in\{0{,}35, 0{,}70, 1{,}00\}$), l'occupation $\sinh^2(r_k)$ est reproduite \`a $9{,}99\cdot 10^{-16}$ pr\`es et l'entropie de Bogoliubov \`a $7{,}68\cdot 10^{-14}$~nats. \emph{Contr\^ole} : v\'erification analytique exacte des moments gaussiens. \emph{Limite / arr\^et} : banc num\'erique gaussien libre sans couplage gravitationnel ; aucun lien revendiqu\'e avec des observations cosmologiques.
+
+  \item \textbf{\texttt{O3} Spectre de frustration des 24 r\'eseaux de Niemeier (Bohr--Rouch\'e)} --- \emph{Source} : \texttt{out\_qc\_bridge\_1\_report.json}. Les $24/24$ r\'eseaux pairs unimodulaires de dimension~$24$ sont certifi\'es par disques Bohr--Rouch\'e. Les $3$ formes propres ($A_2, D_4, E_8$) ont un d\'efaut d'Euler et de M\"obius exactement nul ($0{,}0$), tandis que les $23/23$ r\'eseaux de Niemeier \`a racines sont strictement non multiplicatifs (d\'efaut d'Euler minimal $3{,}60\cdot 10^{24}$). \emph{Contr\^oles} : \texttt{nc\_qb\_01..03} pass\'es. \emph{Limite / arr\^et} : r\'esultat math\'ematique de palier~B propos\'e ; le pont vers la S-dualit\'e en th\'eorie des cordes (et la quarantaine \texttt{QU-1} / roton--K3) reste strictement en \textbf{palier~C / quarantaine}.
+\end{enumerate}
+
+\section{Mat\'eriaux (\texttt{M1}--\texttt{M3})}
+\begin{enumerate}
+  \item \textbf{\texttt{M1} Enveloppe de Coulomb et dipolaire 2D sous grille m\'etallique (\texttt{QC1-P3})} --- \emph{Source} : \texttt{out\_qc1\_p3\_gated\_envelope.json} (Arb 256~bits, pont Lean \texttt{GatedImageCM}). Pour toutes les $5/5$ distances de grille Coulomb ($d\in\{0{,}2, 0{,}5, 1{,}0, 2{,}0, 5{,}0\}$) et les $5/5$ dipolaires, les boules Arb sont strictement disjointes avec $E_{A_2} < E_{\mathbb{Z}^2} < E_{\mathrm{hex}}$ (ex.\ \`a $d=0{,}2$ : bornes inf\'erieures $0{,}3352 < 0{,}3394 < 0{,}3607$). \emph{Contr\^ole} : disjonction stricte des intervalles certifi\'es \`a 256~bits. \emph{Limite / arr\^et} : mod\`ele id\'ealis\'e à une seule plaque m\'etallique plane, sans rugosit\'e ni d\'esordre.
+
+  \item \textbf{\texttt{M2} Relaxation de d\'efauts sur cristal $A_2$ Riesz-6 (\texttt{QC1-P6})} --- \emph{Source} : \texttt{out\_qc1\_p6\_arb\_defect\_relaxation.json} (Arb 256~bits). Monolacune ($L=6,8,10$) et quadrup\^ole Stone--Wales 5-7 ($L=8, N=64$) relax\'es sous potentiel $(r^{-2}-R_c^{-2})^3$ : \`a $L=8$, l'\'energie par particule v\'erifie $\mathbb{Z}^2$ ($1{,}3463$) $>$ $A_2$ 5-7 ($1{,}1816$) $>$ $A_2$ parfait ($1{,}1381$), avec gain \'elastique de relaxation Stone--Wales $\ge 1{,}5575$. \emph{Contr\^ole n\'egatif} : \texttt{NC\_QC1\_P6\_01} (force r\'esiduelle $2{,}5189$ sans relaxation) et \texttt{NC\_QC1\_P6\_02} ($\mathbb{Z}^2$ instable en cisaillement). \emph{Limite / arr\^et} : conform\'ement \`a la R\`egle~7, une monolacune ou disclination \textbf{n'est pas un anyon}.
+
+  \item \textbf{\texttt{M3} Obstruction symplectique 3 modes (Siegel $\mathbb{H}_3$) \& crosstalk 2D de puce (\texttt{QC2-W2})} --- \emph{Sources} : \texttt{out\_w2\_bosonic\_report.json}, \texttt{out\_qc1\_p2\_riesz6\_report.json}. Sur la fen\^etre d'\'echelle $[1/4, 4]$, le regret minimax descend de $6{,}5695$ ($\mathbb{Z}^6$) et $5{,}2755$ ($A_2^3$) \`a $2{,}6395$ ($\mathbb{H}_3^*$). Sur une puce 2D de $758$~qubits (\'evanescent \`a $\xi/a=0{,}1$), la disposition $A_2$ r\'eduit le pic de crosstalk voisin de $52{,}56\,\%$ (somme totale $-29{,}93\,\%$). C\^ot\'e Riesz-6 ($k=16$), l'interaction minimale sur $A_2$ est inf\'erieure de $3{,}54\,\%$ \`a celle sur $\mathbb{Z}^2$. \emph{Contr\^ole} : anisotropie CPW planaire test\'ee. \emph{Limite / arr\^et} : g\'eom\'etrie id\'ealis\'ee sans routage cryog\'enique complet ; ne pas confondre un cat qubit 1D avec un code GKP 2D.
+\end{enumerate}
+
+\section{Communications et correction d'erreurs (\texttt{Q1}--\texttt{Q3})}
+\begin{enumerate}
+  \item \textbf{\texttt{Q1} D\'ecodeur du r\'eseau de Leech $\Lambda_{24}$ (\texttt{Q5-02}/\texttt{Q5-03})} --- \emph{Source} : \texttt{docs/Q5-03\_LEECH\_BIASED\_INTEGER\_THETA\_RESULTS.md}. Les $196\,560$~vecteurs minimaux sont d\'ecod\'es sans erreur ; un code de Golay permut\'e \'echoue ($195\,232$~erreurs). \`A $10^{-3}$ sur canal gaussien, le gain vaut $3{,}31$~dB vs $\mathbb{Z}^{24}$ et $1{,}36$~dB vs $E_8^3$ (l'objectif pr\'e-enregistr\'e de $1{,}5$~dB est \emph{r\'efut\'e}). Les bornes th\^eta valent $\ge 3{,}107$~dB (Leech) et $\ge 1{,}843$~dB ($E_8^3$). Un treillis entier de $512$~\'etats co\^ute $57\,264$~ops/bloc ; un RTL partiel atteint $57{,}2$~MHz \`a $32$~voies. \emph{Limite / arr\^et} : aucune latence inf\'erieure \`a la microseconde d\'emontr\'ee ; abandonner l'argument d'avance s'il dispara\^it sous un mod\`ele de bruit de chat sourc\'e.
+
+  \item \textbf{\texttt{Q2} D\'ecodeur temporel \texttt{Astrolabe-QEC} $E_8$ \texttt{0-DSP} \& $H_8$ dyadique} --- \emph{Sources} : \texttt{fpga\_synthesis\_report.json}, \texttt{temporal8\_cat\_benchmark\_results.json}, \texttt{axes12\_frustration\_results.json}, \texttt{out\_w24\_opt\_iter2.json}. Synth\`ese Lattice ECP5 : $0$~DSP, $4\,775$~\texttt{LUT4}, $43{,}68$~MHz, latence pipeline $45{,}788$~ns ($21{,}84\times < 1\,\mu$s), $2\,247/2\,247$ vecteurs \texttt{iverilog} (parit\'e Rust$\leftrightarrow$RTL v\'erifi\'ee jusqu'\`a $|y|\le 4096$, \texttt{LL-37}). Sur lecture Lindblad 8~tranches, r\'eduction des glitches $652\times$ ($0{,}05\,\%$ vs $32{,}60\,\%$), sauts $F_1=0{,}9977$ (vs \texttt{NC-QC4-02} permut\'e : $0{,}0531$). En multi-qubits $H_8=[8,4,4]$, \texttt{Cat-LLR} r\'eduit le LER de $12{,}11\times$. Sur \texttt{W24 Loop~4} ($r=2{,}0$), l'it\'eration~2 \`a d\'ecalage group\'e corrige l'optimum local~v1 ($0{,}0501\to 0{,}0379$, \'ecart MAP~$0{,}00000$, $4{,}67\times$ vs dur). \emph{Limite / arr\^et} : aucune ex\'ecution sur \texttt{Boson~4} ; latence CPU Rust d\'ependante de l'h\^ote ($95{,}807$~ns dans \texttt{latency\_receipt.json}, \texttt{LL-39}).
+
+  \item \textbf{\texttt{Q3} \texttt{CA-Elevator}, bursts cosmiques $2\times 2$, \texttt{Space-Time Magic} \& \texttt{DQI}} --- \emph{Sources} : \texttt{ca\_elevator\_fpga\_report.json}, \texttt{spacetime\_magic\_fpga\_report.json}, \texttt{out\_w15\_elevator\_cosmic\_burst\_e2e.json}, \texttt{out\_kickmix\_kaggle\_e2e\_report.json}. Synth\`ese ECP5 \texttt{0-DSP} : \texttt{CA-Elevator} $[60,10,(3,5)]$ \`a $20{,}094$~ns ($99{,}53$~MHz, $5\,560$~\texttt{LUT4}) et \texttt{Space-Time Magic} \`a $19{,}67$~ns ($101{,}68$~MHz, $5\,346$~\texttt{LUT4}, $50{,}84\times < 1\,\mu$s). La tuile $4\times 17$ garde $0/48$ \'echecs de burst cosmique $2\times 2$ contre $38/42$ ($90{,}48\,\%$) sur la disposition na\"ive $4\times 15$ (\texttt{NC-W15-01a}). Le d\'ecodeur \texttt{DQI} $[15,11,3]$ sur $\mathbb{F}_{2^4}$ compresse les Toffolis de $90$ \`a $23$ ($-74{,}44\,\%$). \emph{Limite / arr\^et} : synth\`ese hors contexte sans mesure oscilloscopique sur puce physique.
+\end{enumerate}
+
+\section*{Boucle d'optimisation \texttt{QC-W24} (r\'esum\'e chiffr\'e)}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Boucle} & \textbf{R\'esultat principal (\texttt{out\_w24\_loop\_report.json})} & \textbf{Contr\^ole n\'egatif} \\
+\midrule
+L1 Shor biais\'e & \`A $\eta=1000$ ($p_Z=0{,}05$), $(1,9)$ ($9$~q.) bat $(5,5)$ ($25$~q.) d'un facteur $11{,}96\times$ (max $|z|=2{,}117$) & \texttt{NC-1} ok ($\eta=1$ : $(5,5)\le(1,25),(3,7)$) \\
+L2 Minimax chat & Trajectoire $d$ monotone : $d=9$ ($10^{-6}$), $15$ ($10^{-9}$), $23$ ($10^{-12}$) ; plancher $p_X^{\mathrm{sat}}=10^{-8}$ d\'etect\'e & \texttt{NC-2} nominal \'echoue sur coin $\kappa_1/\kappa_2=10^{-4}$ \\
+L3 Entrelacement & $d=7$, burst $b=4$ : foul\'ee optimale $s^*=2$ ($0/10$ \'echecs, max $|z|=0{,}0$) & \texttt{NC-3} $s=1$ : $100\,\%$ d'\'echec ($4/4$) \\
+L4 $H_8$ dyadique & $r=2{,}0$ it.\,2 : $0{,}0501\to 0{,}0379$ (\'ecart MAP $0{,}00000$, $4{,}67\times$ vs dur) ; $r=3{,}0$ : $0{,}0719$ ($4{,}43\times$) & \texttt{NC-4} d\'ecalages invers\'es : $0{,}6136$ ($r=3$) \\
+L5 Caspar--Klug & $36$ entiers $T\in[1,100]$, \'equivalence 3~voies exacte & \texttt{NC-5} rejette $\{2,5,6,8,10,11,14,15\}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Statut \'epist\'emique.} Tous les chiffres proviennent des fichiers JSON du d\'ep\^ot ; rien n'est encore v\'erifi\'e par un agent distinct de son producteur (\texttt{T1-Verifier} bloqu\'e par quota, voir \texttt{verification/REPRO\_PROTOCOL\_INDEPENDENT\_MODEL.md}). Aucun palier n'est promu (\texttt{H-TIER} ferm\'ee) et aucune action externe (\texttt{H-EXT}, \texttt{H-PUB}, \texttt{H-GCP}) n'a \'et\'e effectu\'ee.
+\end{document}
