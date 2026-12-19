@@ -1,0 +1,14 @@
+{
+  "id": "QC-W20-AUDIT-E8-USECASES-KAGGLE",
+  "date": "2026-12-19",
+  "producer": "Antigravity (main agent) with 3 read-only research sub-audits",
+  "hypotheses": {
+    "H1": "decode_e8_temporal8 returns a lattice point at exact minimum squared distance for y in [-64,64]^8 and for tie-class inputs (y_i in {0,2} mod 4), against an exhaustive per-coordinate-window oracle; dist_sq_s4 equals the exact distance on all of them.",
+    "H2": "A forbidden-wording lint over docs/ and lean/ headers finds at least one hit outside quoted rule text (audit finding E8-8).",
+    "H3": "The cat bit-flip / phase-flip constants differ between at least two files (use-case audit findings 1-4); this is logged in LL.md, not silently reconciled."
+  },
+  "metrics": ["number of inputs with decoded distance > oracle distance", "number of dist_sq_s4 != exact", "lint hit count"],
+  "negative_control": "Oracle fed a deliberately corrupted decoder output (one coordinate shifted by 4) must be flagged as non-optimal.",
+  "stop_criterion": "Any optimality violation => stop, LL.md entry, no further claims on the E8 path.",
+  "scope": "New test files and docs only. No edits to solvers/astrolabe_qec/rust_nostd/src, lean/, RTL. No cloud, no external writes beyond the PR."
+}
