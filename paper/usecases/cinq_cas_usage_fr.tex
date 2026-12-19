@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
-\usepackage{amsmath,booktabs,geometry,array,tabularx}
+\usepackage{amsmath,amssymb,booktabs,geometry,array,tabularx}
 \geometry{margin=2.2cm}
 \title{Cinq cas d'usage, un par domaine\\\large D\'ecryptage, physique, biologie, cosmologie, communications}
 \author{SocrateAI Lab --- brouillon produit par un agent producteur\\non v\'erifi\'e par un tiers ; aucun palier promu}
@@ -31,17 +31,27 @@ Communications & D\'ecodeur de Leech $\Lambda_{24}$ & gain certifi\'e $\ge 3{,}1
 \section{D\'ecryptage : factorisation de Regev}
 \textbf{Probl\`eme.} R\'eduire le co\^ut de la factorisation quantique de Regev. \textbf{Apport.} Le codage de Zeckendorf interdit deux bits actifs adjacents, ce qui r\'eduit les \'etages de multiplication actifs de $3\,245$ \`a $1\,824$. \textbf{R\'esultat.} V\'erification exhaustive sur $511$ exposants (0 violation) ; RSA-2048 passe de $100\,352$ \`a $14\,400$ qubits ($6{,}9689\times$). Le consensus LLL par sous-ensembles retrouve $3/3$ factorisations sous $25\,\%$ de corruption. \textbf{Contr\^ole n\'egatif} \texttt{NC-W18-P1} : le LLL sur lot complet \'echoue ($0/3$). \textbf{Limite.} Estimation de ressources, pas d'ex\'ecution sur QPU ; la piste FPGA ($508{,}39\times$ \`a $19{,}67$~ns) est un banc d'\'emulation.
 
+\textbf{Prochaine \'etape / crit\`ere d'arr\^et.} Essai sur QPU r\'eel avant toute conclusion pratique ; abandonner si l'estimation de ressources n'est pas confirm\'ee par une seconde impl\'ementation.
+
 \section{Physique des mat\'eriaux frustr\'es : r\'eseau $A_2$}
 \textbf{Probl\`eme.} Simuler un tore triangulaire frustr\'e ($9$ sites, $27$ liens, $18$ triangles). \textbf{Apport.} Une coloration en $8$ couplages commutants annule les commutateurs intra-couche ; l'ordonnancement de Strang palindromique r\'eduit l'erreur spectrale de $0{,}2061$ \`a $0{,}017018$ ($12{,}1108\times$). \textbf{R\'esultat.} La dualit\'e d'Anderson encadre l'\'energie : $-27{,}0\,J\le E_0=-21{,}0\,J\le-20{,}5264\,J$. \textbf{Contr\^oles} : \texttt{NC-W18-P2a} (sans coloration) et \texttt{NC-W18-P2b} (sur-mitigation ZNE \`a $-28{,}45\,J$, rejet\'ee). \textbf{Limite.} Taille minuscule ; aucune extrapolation \`a un mat\'eriau r\'eel n'est affirm\'ee.
+
+\textbf{Prochaine \'etape / crit\`ere d'arr\^et.} Refaire la mesure sur un tore plus grand ; abandonner si le gain de Strang color\'e ne subsiste pas quand la taille croît.
 
 \section{Biologie quantique : Cytochrome P450}
 \textbf{Probl\`eme.} Abaisser le co\^ut de qubitisation d'un site Fe-H\`eme. \textbf{Apport.} Un d\'ecalage \texttt{BLISS-THC} invariant par blocs r\'eduit la norme $L_1$ de $36{,}33$ \`a $5{,}48\,E_h$ ($6{,}6296\times$) avec d\'erive spectrale nulle, contre $0{,}6\,E_h$ sans projection (\texttt{NC-W18-P3}). Les requ\^etes QPE \`a $1{,}6$~mHa passent de $35\,667$ \`a $5\,380$. Pour P450 $(63e,58o)$, la piste LDPC-Cat requiert $3\,526$ chats m\'emoire contre $28\,971$ pour \texttt{Rep-Cat}. \textbf{Limite.} Le test exact porte sur $8$ spin-orbitales ; les chiffres P450 viennent de la litt\'erature (\texttt{caesura2025bliss}) et d'une compilation de ressources.
 
+\textbf{Prochaine \'etape / crit\`ere d'arr\^et.} Valider le d\'ecalage sur un secteur plus grand que $8$ spin-orbitales ; abandonner si la d\'erive spectrale cesse d'\^etre nulle.
+
 \section{Cosmologie quantique : trou de ver SYK}
 \textbf{Probl\`eme.} Reproduire sur un banc exact $N=8$ l'asym\'etrie causale d'un trou de ver travers\'e. \textbf{R\'esultat.} Sur $10$ qubits, les couplages binaires parcimonieux non commutants franchissent la porte de brouillage de Kobrin--Schuster--Yao ; l'asym\'etrie vaut $0{,}204985-0{,}075382=0{,}129603$ bit \`a $t_*=1{,}8$, $|g|=4{,}5$, et $0$ bit \`a $g=0$ (\texttt{NC-W18-P4b}). Le pi\`ege commutant $H_8$ \'echoue (OTOC $0{,}9993$, \texttt{NC-W18-P4a}). \textbf{Limite.} Mod\`ele jouet ; aucun lien n'est affirm\'e avec la g\'eom\'etrie de l'Univers r\'eel. Les conjectures en quarantaine (\texttt{QU-1}, lien roton--K3) ne sont pas utilis\'ees.
 
+\textbf{Prochaine \'etape / crit\`ere d'arr\^et.} Tester l'asym\'etrie sur d'autres tirages de couplages binaires ; abandonner si elle s'annule hors du r\'eglage $t_*$, $|g|$ retenu.
+
 \section{Communications et correction d'erreurs : d\'ecodeur du r\'eseau de Leech}
 \textbf{Probl\`eme.} D\'ecoder au plus proche voisin dans $\Lambda_{24}$ (code de Golay $[24,12,8]$) pour des blocs de $24$ dimensions. \textbf{R\'esultat Q5-02.} Les $196\,560$ vecteurs minimaux sont d\'ecod\'es sans erreur ; le code de Golay permut\'e fait \'echouer le test ($195\,232$ erreurs, contr\^ole n\'egatif). Le gain mesur\'e \`a $10^{-3}$ est de $3{,}31$~dB sur $\mathbb{Z}^{24}$ et $1{,}36$~dB sur $E_8^3$ : l'objectif pr\'e-enregistr\'e de $1{,}5$~dB \'etait \emph{r\'efut\'e}. \textbf{R\'esultat Q5-03.} Sous bruit anisotrope, l'avance de Leech sur $E_8^3$ passe de $1{,}37$~dB (isotrope) \`a environ $2{,}5$--$3{,}0$~dB. Des bornes inf\'erieures certifi\'ees par la s\'erie th\^eta donnent $3{,}107$~dB (Leech) et $1{,}843$~dB ($E_8^3$) sur $\mathbb{Z}^{24}$. Un treillis entier de $512$ \'etats co\^ute $57\,264$ op\'erations par bloc ; un RTL partiel atteint $57{,}2$~MHz \`a $32$ voies. \textbf{Limite.} Canal gaussien, pas de code GKP avec mod\`ele de bruit de qubits r\'eel ; aucune latence inf\'erieure \`a la microseconde n'est d\'emontr\'ee ; le mod\`ele de canal de chat n'a pas de source arXiv exacte.
+
+\textbf{Prochaine \'etape / crit\`ere d'arr\^et.} D\'ecodeur ind\'ependant de type Vardy--Be'ery, puis RTL complet ; abandonner l'argument d'avance de Leech s'il dispara\^it sous un mod\`ele de bruit de chat sourc\'e.
 
 \section*{Le\c cons transverses}
 \begin{itemize}
