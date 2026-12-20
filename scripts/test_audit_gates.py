@@ -37,7 +37,12 @@ GOOD_PREREG = {
     "negative_controls": {"NC-1": "sigma=0 gives 0 errors"},
     "kill_criterion": "If NC-1 fails the study is stopped; inversions and negative results are published.",
     "limits": "emulation only",
-    "setup": {"trials": 10000, "seed": 1, "tier": "N (proposed, awaiting review)"},
+    "setup": {
+        "trials": 10000,
+        "seed": 1,
+        "input_distribution": "uniform over [-2, 2]^8 (exact rejection)",
+        "tier": "N (proposed, awaiting review)",
+    },
     "declared": "tagged before code",
 }
 

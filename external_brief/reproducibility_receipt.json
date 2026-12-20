@@ -81,6 +81,22 @@
     "receipt_sha256": "a9194e309e52ae0e3627169f7a407e0d44c4f143f1e1d176ed9d5feee9a1a11f",
     "trials_per_cell": 10000
   },
+  "quant_scale_crosscheck": {
+    "hypotheses_supported": {
+      "H-Q1": true,
+      "H-Q2": true,
+      "H-Q3": true,
+      "H-Q4": true
+    },
+    "live_slice_match_archive": {
+      "convention": "coset_50_50",
+      "e8_S16_errors": 620,
+      "sigma": 0.2,
+      "z8_errors": 1886
+    },
+    "receipt_sha256": "be1b58a87ac54f4c3b8d31e916b165a37664a391fe286bbb141ba64c1af8f37d",
+    "trials_per_cell": 20000
+  },
   "schema": "external_qec_reproducibility_receipt/1.0",
   "status": "pass"
 }

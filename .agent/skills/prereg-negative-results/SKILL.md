@@ -34,7 +34,8 @@ A design error found before any code: amend in a new commit, record it under `am
 - `python3 scripts/prereg_lint.py <file> --strict` now FAILS a numeric study (trials/shots) with no power / sample-size justification. New prereg files are auto-checked by `scripts/run_audit_gates.sh` (grandfathered files: `scripts/prereg_strict_exempt.txt`, each with a reason).
 - Template to copy: `prereg/EXT-QUANT-SCALE-01.json`.
 
-## Executable input distribution and causal claims (LL-44)
+## Executable input distribution and causal claims (LL-44 / P15)
 - A numeric prereg must state the input/sampling distribution in an executable form (function name or formula, with proportions), not only in words: "uniform over lattice points" was coded as a 50/50 coset mix and changed the integer decoder's SER by up to 5.9 sigma. The verifier compares prereg text to code.
+- `python3 scripts/prereg_lint.py <file> --strict` now FAILS a numeric study with no input/sampling distribution field in `setup` (`input_distribution`, `sampling_distribution`, `transmitted_points`, `sampling`, `distribution`), and warns if it lacks quantitative/executable cues. Use `--legacy-summary` to inspect canonical vs legacy-alias semantic coverage without weakening `--strict`.
 - Never write "because of <mechanism>" in external material unless a second, independent path confirmed it; otherwise write "observed with <implementation>; cause not isolated". Example: drift inversion came from the S=4 core, not from E8 geometry.
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import math
 import random
 import re
 import subprocess
@@ -363,6 +364,64 @@ class EndToEndTests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(before, (BRIEF_DIR / "noise_robustness_receipt.json").read_bytes())
+
+
+# ---------------------------------------------------------------------------
+# Quantisation-scale study (EXT-QUANT-SCALE-01)
+# ---------------------------------------------------------------------------
+qstudy = _load("t_qstudy", "quant_scale_study.py")
+
+
+class QuantScaleTests(unittest.TestCase):
+    def test_uniform_box_sampler_exact_e8_and_coset_ratio(self) -> None:
+        rng = random.Random(19)
+        n = 4000
+        d8 = 0
+        for _ in range(n):
+            pt, coset = qstudy.sample_e8_uniform_box(rng)
+            self.assertTrue(all(-2.0 <= v <= 2.0 for v in pt))
+            if coset == "D8":
+                d8 += 1
+                self.assertTrue(all(v == int(v) for v in pt))
+                self.assertEqual(int(sum(pt)) % 2, 0)
+            else:
+                self.assertEqual(coset, "D8_half")
+                self.assertTrue(all(v - math.floor(v) == 0.5 for v in pt))
+                self.assertEqual(int(round(sum(v - 0.5 for v in pt))) % 2, 0)
+        # Expected fraction = 195313 / 228081 = 0.85633 (3-sigma window ~0.017)
+        self.assertAlmostEqual(d8 / n, 195313 / 228081, delta=0.025)
+
+    def test_s4_quantised_ref_matches_integer_core(self) -> None:
+        rng = random.Random(23)
+        for _ in range(400):
+            x, _ = qstudy.sample_e8_coset_50_50(rng)
+            y = [v + rng.gauss(0.0, 0.20) for v in x]
+            self.assertEqual(qstudy.decode_e8_int_from_float(y), qstudy.decode_e8_quantised(y, 4))
+
+    def test_quant_scale_receipt_seal_and_prereg_match(self) -> None:
+        raw = (BRIEF_DIR / "quant_scale_receipt.json").read_bytes()
+        sealed = (BRIEF_DIR / "quant_scale_receipt.sha256").read_text().split()[0]
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), sealed)
+        rec = json.loads(raw)
+        pre = json.loads((ROOT / "prereg" / "EXT-QUANT-SCALE-01.json").read_text())
+        self.assertTrue(rec["negative_controls_all_passed"])
+        self.assertIn("proposed", rec["tier"])
+        self.assertEqual(set(pre["hypotheses"]), set(rec["hypotheses"]))
+        self.assertEqual(set(pre["negative_controls"]), set(rec["negative_controls"]))
+        self.assertEqual(rec["box_counts_exact"], {"D8": 195313, "D8_half": 32768, "total": 228081})
+        self.assertIn("quant_scale_crosscheck", json.loads((BRIEF_DIR / "reproducibility_receipt.json").read_text()))
+
+    def test_quant_scale_quick_cli_leaves_receipt_untouched(self) -> None:
+        before = (BRIEF_DIR / "quant_scale_receipt.json").read_bytes()
+        proc = subprocess.run(
+            [sys.executable, str(BRIEF_DIR / "quant_scale_study.py"), "--quick"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(before, (BRIEF_DIR / "quant_scale_receipt.json").read_bytes())
 
 
 if __name__ == "__main__":

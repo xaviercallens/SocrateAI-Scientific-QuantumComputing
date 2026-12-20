@@ -7,6 +7,8 @@ on:
       - "prereg/**"
       - "scripts/**"
       - "lean/**"
+      - "paper/**"
+      - "paper/dist/zenodo_staging_manifest.json"
       - "LL.md"
       - ".github/workflows/audit_gates.yml"
   workflow_dispatch:

@@ -17,10 +17,10 @@ Born from LL-42 (a double-quoted `bash -c` with a heredoc executed backticks, po
 ## Git / gh
 - Never chain `git` and `gh` in one command line; one command per call.
 - Read remote state before acting: `git fetch origin`, then `gh pr view <n> -R <owner/repo> --json state,mergedAt,comments,labels`. A PR can be merged between turns.
-  Run `python3 scripts/pr_state_check.py <n>` FIRST (read-only; exit 1 if the PR is MERGED/CLOSED or the local branch is behind). LL-43: this was ignored once and a follow-up commit was pushed to an already-merged branch. If the PR is merged, branch from the updated base (`git fetch`, `git switch -c <new> origin/<base>`) and cherry-pick; never push to the merged branch.
+  Run `python3 scripts/pr_state_check.py --current` (or `<n>`) FIRST — or `bash scripts/run_audit_gates.sh --check-pr` (read-only; exit 1 if the PR is MERGED/CLOSED or the local branch is behind). LL-43 / PR #32: this was ignored twice and follow-up commits were pushed to already-merged branches. If the PR is merged, branch from the updated base (`git fetch`, `git switch -c <new> origin/<base>`) and cherry-pick; never push to the merged branch.
 - PR bodies: `gh pr create ... --body "short"` then `gh pr edit <n> --body-file - <<'EOF' ... EOF`. Always a single-quoted delimiter.
 - Push tags explicitly (`git push origin prereg/<ID>`); commit messages end with `proposed tier X (awaiting review)` for experimental results.
 - No outreach to third parties (PRs/issues/comments on `Alice-Bob-SW/*`, e-mails, Zenodo/arXiv/HF) without the human gate `H-EXT`/`H-PUB`.
 
 ## Before every PR
-`bash scripts/run_audit_gates.sh` must be green; paste honest limits (self-audit only, no independent verifier yet) in the PR body.
+`bash scripts/run_audit_gates.sh --check-pr` must be green; paste honest limits (self-audit only, no independent verifier yet) in the PR body.
