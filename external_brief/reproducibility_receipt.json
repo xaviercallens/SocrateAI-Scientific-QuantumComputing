@@ -40,7 +40,7 @@
     }
   },
   "external_document_hygiene": {
-    "documents_scanned": 4,
+    "documents_scanned": 5,
     "jargon_or_forbidden_hits": 0
   },
   "live_recomputations": {
@@ -62,6 +62,24 @@
       "shor_1x9_exact_ler": 0.0004830273,
       "shor_5x5_exact_ler": 0.0057772281
     }
+  },
+  "noise_robustness_crosscheck": {
+    "inversion_cases_published": {
+      "ar1_min_ratio": 0.2882045322486926,
+      "common_mode_min_ratio": 0.622730860299921
+    },
+    "live_cells_match_archive": {
+      "H1_iid_sigma_0.20": {
+        "e8_errors": 769,
+        "z8_errors": 1006
+      },
+      "H2_common_mode_delta_0.10": {
+        "e8_errors": 345,
+        "z8_errors": 316
+      }
+    },
+    "receipt_sha256": "a9194e309e52ae0e3627169f7a407e0d44c4f143f1e1d176ed9d5feee9a1a11f",
+    "trials_per_cell": 10000
   },
   "schema": "external_qec_reproducibility_receipt/1.0",
   "status": "pass"

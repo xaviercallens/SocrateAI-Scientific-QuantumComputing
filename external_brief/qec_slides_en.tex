@@ -79,7 +79,7 @@
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
   \textbf{\small\color{Navy} Result 1 --- Multiplier-Free $E_8$ Soft Decoder}\\[2pt]
-  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} error reductions vs.\ standard baselines.}
+  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} decoder-core latency on ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} error reductions vs.\ standard baselines (in silico).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
@@ -159,8 +159,8 @@
     \toprule
     \textbf{Implementation / Target} & \textbf{Measured Result} \\
     \midrule
-    Lattice ECP5 (\texttt{nextpnr-ecp5}) & \textbf{45.79\,ns} (43.68\,MHz, 2 cyc.) \\
-    Headroom vs.\ $1\,\mu\mathrm{s}$ QEC clock & \textbf{21.84$\times$ faster} \\
+    Lattice ECP5 (\texttt{nextpnr-ecp5}) & \textbf{45.79\,ns} core (2 cyc.) \\
+    Core only vs.\ $1\,\mu\mathrm{s}$ cycle (43.68\,MHz) & \textbf{21.84$\times$ faster} \\
     ECP5 / Artix-7 / UltraScale+ DSPs & \textbf{0} / \textbf{0} / \textbf{0} \\
     Artix-7 (\texttt{xc7}) BRAM / LUTs & \textbf{0 BRAM} / 3,248 LUTs \\
     \texttt{iverilog} RTL / gate vectors & \textbf{2,247/2,247} \& \textbf{747/747} \\
@@ -252,29 +252,26 @@
 \startslide{One-Command Reproducibility, Honest Scope \& Next Steps}
 \fcolorbox{Teal}{LightBg}{%
   \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
-    {\footnotesize\bfseries\color{Navy}Verify Both Results Locally in $< 5$ Seconds (Python 3 Stdlib Only, Zero Extra Packages):}\\[2pt]
+    {\footnotesize\bfseries\color{Navy}Verify locally in $<5$ s (Python 3 stdlib only):}\\[1pt]
     {\scriptsize\texttt{git clone https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}\\
-    {\scriptsize\texttt{python3 external\_brief/reproduce\_2\_results.py}}\\[2pt]
-    {\scriptsize Recomputes live: zero-multiplier AST audit, 128-vector brute-force $E_8$ optimality ($\le 16$), exact Shor $(1,9)$ vs.\ $(5,5)$ ($11.9605\times$), 512-case deferred-XOR equivalence, all archived FPGA/benchmark JSON receipts, and SHA-256 sealing.}
+    {\scriptsize\texttt{python3 external\_brief/reproduce\_2\_results.py}}
   \end{minipage}%
-}\par\vspace{3.5mm}
+}\par\vspace{2.5mm}
 \begin{minipage}[t]{0.485\textwidth}
-  \textbf{\small\color{Navy}Honest Scope \& Limitations}
+  \textbf{\small\color{Navy}Honest Scope}
   \scriptsize
   \begin{slidelist}
-    \item Lean 4 proofs check internal soundness (\texttt{0 sorry}, standard axioms); external human peer review is welcomed.
-    \item FPGA figures use open-source static timing (\texttt{Yosys}/\texttt{nextpnr}) and gate-level simulation, not yet on-board silicon.
-    \item Cat-qubit benchmarks run on official \texttt{EMU:40Q} noise models, not yet live QPU readout shots.
+    \item \textbf{In silico:} all error rates come from emulation (\texttt{EMU:40Q}, synthetic noise); not yet tested on real drift, leakage or temporal correlations. Our stress test: gain survives outliers and crosstalk, \emph{lost} under strong common-mode drift or correlated noise.
+    \item \textbf{Core latency:} 45.79\,ns = RTL decoder core only. Excludes ADC/demodulation, scaling, feedback ($\sim$954\,ns of $1\,\mu$s left). End-to-end: to be measured.
   \end{slidelist}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
-  \textbf{\small\color{Teal}Concrete Joint Evaluation Opportunities}
-  \scriptsize
-  \begin{slidelist}
-    \item Replay the 0-DSP Verilog $E_8$ core on vendor Vivado / RFSoC hardware boards.
-    \item Benchmark soft integer Min-Sum BP and AUROC failure-flagging on real cat-qubit readout trajectories.
-    \item Integrate ordered-Schur exceptional-point guards into open-source dissipative cat-trajectory solvers.
-  \end{slidelist}
+  \fcolorbox{RuleGray}{LightBg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      {\small\bfseries\color{Teal}Proposed Pilot (4--6 weeks)}\par\vspace{2pt}
+      {\scriptsize Run our 0-DSP soft decoder (integer $E_8$ and/or integer Min-Sum BP) on \textbf{your} simulated (e.g.\ Dynamiqs) or experimental I/Q traces. Measure \textbf{logical error rate}, \textbf{latency and LUT/DSP/BRAM} on your FPGA target (e.g.\ Xilinx UltraScale+/RFSoC) vs.\ your internal baseline. Protocol written beforehand, negative controls, all raw numbers published, including cases where we are worse.}
+    \end{minipage}%
+  }
 \end{minipage}
 \slidefooter
 

@@ -103,21 +103,26 @@ Erreur propagateur point except. & \textbf{7,15e-16} & 0,973 (diag.\ naïve) & $
 \end{tabular}
 }
 
-\briefsec{Vérification en une commande \& portée honnête}
+\briefsec{Reproduire, portée \& pilote proposé}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduire en $< 5\,$s (Python 3 stdlib seul, aucune dépendance) :}\\[2pt]
-    \texttt{python3 external\_brief/reproduce\_2\_results.py}\\[2pt]
-    Contrôle en direct : audit AST ($0$ mult., $0$ flottant), optimalité $E_8$ par force brute sur 128 vecteurs ($\le 16$), ratio exact Shor $(1,9)$ vs $(5,5)$ ($11,9605\times$), équivalence XOR différée sur 512 cas, recoupement de tous les reçus FPGA/bancs archivés et émission d'un reçu scellé SHA-256.
+    \scriptsize\textbf{Reproduire en $<5\,$s (Python 3 stdlib seul) :} \texttt{python3 external\_brief/reproduce\_2\_results.py}. En direct : audit AST ($0$ mult., $0$ flottant), optimalité $E_8$ sur 128 vecteurs, ratio exact Shor ($11,9605\times$), équivalence XOR différée sur 512 cas, reçus archivés ; émet un reçu scellé SHA-256.
   \end{minipage}%
 }
 
 \vspace{2pt}
-\textbf{Portée honnête \& prochaines étapes.}
+\textbf{Portée honnête.}
 \begin{tightlist}
-  \item \emph{Preuves formelles :} Le noyau Lean 4 vérifie la cohérence interne (\texttt{0 sorry}, axiomes standard) ; une relecture humaine externe indépendante est bienvenue.
-  \item \emph{Matériel \& QPU :} Les latences FPGA proviennent d'analyses temporelles statiques ouvertes (\texttt{Yosys}/\texttt{nextpnr}) et de simulations au niveau portes ; des mesures sur carte FPGA physique et sur traces QPU réelles (puces de type Boson) constituent l'étape suivante naturelle.
+  \item \emph{In silico uniquement :} tous les taux d'erreur ci-dessus proviennent d'émulations (\texttt{EMU:40Q:PHYSICAL\_CATS}, bruit biaisé synthétique, modèles de défauts synthétiques). Ils sont reproductibles mais pas encore confrontés à des traces réelles (dérive, fuite, corrélations temporelles). Notre test de robustesse pré-enregistré (\texttt{noise\_robustness\_study.py}) montre que le gain $E_8$ résiste aux valeurs aberrantes de type fuite et à la diaphonie, mais est \emph{perdu} sous une forte dérive de mode commun ou un bruit fortement corrélé.
+  \item \emph{Latence du cœur :} 45,79\,ns est la latence RTL déterministe du \emph{cœur} du décodeur (analyse statique ECP5). Elle exclut ADC/démodulation, mise à l'échelle et boucle de rétroaction, et laisse environ 954\,ns d'un budget de $1\,\mu\mathrm{s}$ pour l'intégration ; la latence de bout en bout reste à mesurer. Pas encore de mesure sur carte.
+  \item \emph{Formel :} Lean 4 vérifie la cohérence interne (\texttt{0 sorry}, axiomes standard) ; une relecture humaine externe est bienvenue.
 \end{tightlist}
+
+\colorbox{LightBg}{%
+  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
+    \scriptsize\textbf{Pilote proposé (4 à 6 semaines).} Évaluer notre décodeur souple 0-DSP ($E_8$ entier et/ou BP Min-Sum entier) sur \emph{vos} traces I/Q simulées (p.\ ex.\ Dynamiqs) ou expérimentales. Mesurer taux d'erreur logique, latence et usage LUT/DSP/BRAM sur votre cible FPGA (p.\ ex.\ Xilinx UltraScale+/RFSoC) face à votre référence interne, avec un protocole écrit à l'avance, des contrôles négatifs et la publication de tous les chiffres bruts, y compris les cas où nous sommes moins bons.
+  \end{minipage}%
+}
 
 {\scriptsize\textbf{Dépôt :} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}, \texttt{lean/CatCircuits/}, \texttt{solvers/astrolabe\_qec/}, \texttt{solvers/dislou\_schur/}).}
 

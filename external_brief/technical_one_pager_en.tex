@@ -102,21 +102,26 @@ Exceptional-Point Propagator Rel.\ Err. & \textbf{7.15e-16} & 0.973 (naive diag)
 \end{tabular}
 }
 
-\briefsec{One-Command Verification \& Honest Scope}
+\briefsec{Reproduce, Scope \& Proposed Pilot}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduce in $< 5\,$s (Python 3 stdlib only, zero extra packages):}\\[2pt]
-    \texttt{python3 external\_brief/reproduce\_2\_results.py}\\[2pt]
-    Verifies live: AST check ($0$ mults, $0$ floats), 128-vector brute-force $E_8$ optimality ($\le 16$), exact Shor $(1,9)$ vs.\ $(5,5)$ ratio ($11.9605\times$), 512-case deferred-XOR equivalence, all archived FPGA/benchmark JSON receipts, and emits a SHA-256-sealed receipt.
+    \scriptsize\textbf{Reproduce in $<5\,$s (Python 3 stdlib only):} \texttt{python3 external\_brief/reproduce\_2\_results.py}. Live: AST check ($0$ mults, $0$ floats), 128-vector $E_8$ optimality, exact Shor ratio ($11.9605\times$), 512-case deferred-XOR check, archived receipts; emits a SHA-256-sealed receipt.
   \end{minipage}%
 }
 
 \vspace{2pt}
-\textbf{Honest Scope \& Next Steps.}
+\textbf{Honest scope.}
 \begin{tightlist}
-  \item \emph{Formal Proofs:} Lean 4 kernels verify internal soundness (\texttt{0 sorry}, standard axioms); independent external human peer review is welcomed.
-  \item \emph{Hardware \& QPU:} FPGA latencies come from open-source static timing (\texttt{Yosys}/\texttt{nextpnr}) and gate-level simulation; on-board silicon benchmarking and live QPU readout traces (e.g., Boson-class cat chips) are natural joint validation steps.
+  \item \emph{In silico only:} every error rate above comes from emulation (\texttt{EMU:40Q:PHYSICAL\_CATS}, synthetic biased noise, synthetic glitch models). It is reproducible but not yet confronted with real traces (drift, leakage, temporal correlations). Our pre-registered stress test (\texttt{noise\_robustness\_study.py}) shows the $E_8$ gain survives leakage-like outliers and crosstalk, but is \emph{lost} under strong common-mode drift or strongly correlated noise.
+  \item \emph{Core latency:} 45.79\,ns is the deterministic RTL decoder-\emph{core} latency (ECP5 static timing). It excludes ADC/demodulation, scaling and the feedback path, leaving about 954\,ns of a $1\,\mu\mathrm{s}$ budget for integration; end-to-end latency is still to be measured. No on-board silicon timing yet.
+  \item \emph{Formal:} Lean 4 checks internal soundness (\texttt{0 sorry}, standard axioms); external human review is welcome.
 \end{tightlist}
+
+\colorbox{LightBg}{%
+  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
+    \scriptsize\textbf{Proposed pilot (4--6 weeks).} Evaluate our 0-DSP soft decoder (integer $E_8$ and/or integer Min-Sum BP) on \emph{your} simulated (e.g.\ Dynamiqs) or experimental I/Q traces. Measure logical error rate, latency and LUT/DSP/BRAM use on your FPGA target (e.g.\ Xilinx UltraScale+/RFSoC) against your internal baseline, with a protocol written beforehand, negative controls, and all raw numbers published, including cases where we are worse.
+  \end{minipage}%
+}
 
 {\scriptsize\textbf{Repository:} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}, \texttt{lean/CatCircuits/}, \texttt{solvers/astrolabe\_qec/}, \texttt{solvers/dislou\_schur/}).}
 
