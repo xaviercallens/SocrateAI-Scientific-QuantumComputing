@@ -1,0 +1,68 @@
+{
+  "archived_receipts_crosscheck": {
+    "result1_e8_decoder": {
+      "bosonic_e8_vs_z8_ser_reduction_x": 2.452,
+      "cat_llr_ler_reduction_vs_hard_x": 12.11,
+      "ecp5_dsp_blocks": 0,
+      "ecp5_fmax_mhz": 43.68,
+      "ecp5_latency_ns": 45.788,
+      "ecp5_lut4": 4775,
+      "ecp5_vectors": 2247,
+      "glitch_ler_reduction_vs_hard_x": 652.0,
+      "jump_detection_f1": 0.9977,
+      "jump_permuted_control_f1": 0.0531,
+      "rust_nostd_median_ns": 95.807,
+      "rust_nostd_p99_ns": 205.04,
+      "xilinx_xc7_bram": 0,
+      "xilinx_xc7_dsp48e1": 0,
+      "xilinx_xc7_gate_vectors": 747,
+      "xilinx_xc7_luts": 3248,
+      "xilinx_xcup_dsp48e2": 0
+    },
+    "result2_biased_cat_qec": {
+      "dislou_arb_first_passage_brackets": 15,
+      "dislou_ep_naive_rel_error": 0.973,
+      "dislou_ep_schur_rel_error": 7.147670910799655e-16,
+      "dislou_krylov_fock256_speedup_x": 157.55,
+      "ldpc_cat_40q_hard_bp_ler": 0.082333,
+      "ldpc_cat_40q_rowcol_ler": 0.145333,
+      "ldpc_cat_40q_shuffled_control_ler": 0.840333,
+      "ldpc_cat_40q_soft_bp_ler": 0.022333,
+      "ldpc_cat_failure_auroc_hard": 0.8231,
+      "ldpc_cat_failure_auroc_soft": 0.9713,
+      "ldpc_cat_soft_vs_hard_bp_x": 3.6866,
+      "ldpc_cat_soft_vs_rowcol_x": 6.5075,
+      "shor_eta1000_1x9_vs_5x5_x": 11.9605,
+      "wafer_2x2_burst_naive_failure_rate": 0.936842,
+      "wafer_2x2_burst_strided_failures": 0,
+      "wafer_2x2_burst_strided_tested": 200,
+      "wafer_2x2_two_tier_latency_us": 0.2014
+    }
+  },
+  "external_document_hygiene": {
+    "documents_scanned": 4,
+    "jargon_or_forbidden_hits": 0
+  },
+  "live_recomputations": {
+    "result1_e8_zero_mult_bruteforce": {
+      "ast_float_constants": 0,
+      "ast_mult_nodes": 0,
+      "bruteforce_mismatches": 0,
+      "max_scaled_dist_sq": 14,
+      "vectors_checked": 128,
+      "voronoi_bound_le_16": true
+    },
+    "result2_biased_shor_and_deferred_xor": {
+      "deferred_xor_cases_verified": 512,
+      "deferred_xor_mismatches": 0,
+      "eta": 1000,
+      "px": 5e-05,
+      "pz": 0.05,
+      "reduction_factor_vs_symmetric_5x5": 11.9605,
+      "shor_1x9_exact_ler": 0.0004830273,
+      "shor_5x5_exact_ler": 0.0057772281
+    }
+  },
+  "schema": "external_qec_reproducibility_receipt/1.0",
+  "status": "pass"
+}

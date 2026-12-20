@@ -1,0 +1,281 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[paperwidth=160mm,paperheight=90mm,left=7mm,right=7mm,top=13mm,bottom=7mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{Navy}{HTML}{0F2A4A}
+\definecolor{Teal}{HTML}{0D6E6E}
+\definecolor{LightBg}{HTML}{F2F6FA}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{Muted}{HTML}{5A6A7E}
+
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Navy}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcounter{slidenum}
+\newcommand{\totalslides}{7}
+
+\newenvironment{slidelist}{%
+  \begin{list}{\color{Teal}$\bullet$}{\leftmargin=1.15em\itemsep=2.2pt\topsep=2pt\parsep=0pt\partopsep=0pt}%
+}{\end{list}}
+
+\newcommand{\slidecard}[2]{%
+  \fcolorbox{RuleGray}{LightBg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \raggedright
+      {\small\bfseries\color{Teal}#1}\par\vspace{2pt}
+      {\footnotesize #2}
+    \end{minipage}%
+  }%
+}
+
+\newcommand{\startslide}[1]{%
+  \clearpage
+  \stepcounter{slidenum}%
+  \vspace*{-13mm}%
+  \noindent\makebox[\textwidth][c]{%
+    \colorbox{Navy}{%
+      \begin{minipage}[c][9.5mm][c]{\dimexpr160mm-2\fboxsep\relax}
+        \hspace{5mm}{\normalsize\bfseries\color{white}#1}
+      \end{minipage}%
+    }%
+  }\par\vspace{3.2mm}%
+}
+
+\newcommand{\slidefooter}{%
+  \vfill
+  {\color{RuleGray}\hrule height 0.4pt}\vspace{1.2mm}
+  {\tiny\color{Muted}Formally Verified Sub-Microsecond QEC Decoding \& Biased-Noise Cat-Qubit Benchmarks%
+  \hfill \theslidenum\,/\,\totalslides}%
+}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1: TITLE
+% ============================================================================
+\stepcounter{slidenum}
+\vspace*{-13mm}%
+\noindent\makebox[\textwidth][c]{%
+  \colorbox{Navy}{%
+    \begin{minipage}[c][41mm][c]{\dimexpr160mm-2\fboxsep\relax}
+      \hspace{6mm}\begin{minipage}{142mm}
+        {\Large\bfseries\color{white} Formally Verified Sub-Microsecond QEC Decoding\\[4pt]\& Biased-Noise Cat-Qubit Architectures}\\[8pt]
+        {\small\color{LightBg} Two Self-Contained Results: Lean 4 Formal Proofs $\cdot$ Open FPGA RTL (0 DSPs) $\cdot$ One-Command Reproducibility}\\[9pt]
+        {\footnotesize\color{LightBg} Xavier Callens \quad|\quad \texttt{github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} \quad|\quad December 2026}
+      \end{minipage}
+    \end{minipage}%
+  }%
+}\par\vspace{3.8mm}
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedright
+  \textbf{\small\color{Navy} Result 1 --- Multiplier-Free $E_8$ Soft Decoder}\\[2pt]
+  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} error reductions vs.\ standard baselines.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedright
+  \textbf{\small\color{Teal} Result 2 --- Biased-Noise Cat QEC \& Stability}\\[2pt]
+  {\footnotesize \textbf{3.69$\times$} lower LER on 40Q LDPC-Cat (\texttt{EMU:40Q}), \textbf{11.96$\times$} exact Shor gain ($\eta=1000$), \textbf{0/200} $2\times 2$ burst immunity, \textbf{$7.15\times 10^{-16}$} EP propagator error.}
+\end{minipage}
+\slidefooter
+
+% ============================================================================
+% SLIDE 2: MOTIVATION
+% ============================================================================
+\startslide{Motivation: Two Bottlenecks in Practical Fault-Tolerant QEC}
+\begin{minipage}[t]{0.485\textwidth}
+  \slidecard{1. The Sub-Microsecond Classical Decoder Wall}{%
+    \begin{slidelist}
+      \item Superconducting \& cat-qubit syndrome cycles run at $\sim 1\,\mu\mathrm{s}$.
+      \item Hard 1-bit thresholding throws away analog IQ readout reliability.
+      \item Floating-point soft decoders saturate FPGA DSP slices or miss cycle timing.
+      \item Unchecked logic bugs in RTL decoders create silent logical error floors.
+    \end{slidelist}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \slidecard{2. Exploiting Noise Bias \& Dissipative Stability}{%
+    \begin{slidelist}
+      \item Stabilized cat qubits exhibit strong phase/bit-flip bias ($\eta = p_Z/p_X \gg 10^2$).
+      \item Symmetric codes waste physical qubits on exponentially suppressed bit-flips.
+      \item Correlated $2\times 2$ wafer bursts defeat naive adjacent qubit layouts.
+      \item Open-system solvers lose accuracy near exceptional points ($\kappa(V) \gg 10^9$).
+    \end{slidelist}
+  }
+\end{minipage}
+\par\vspace{5mm}
+\fcolorbox{Navy}{LightBg}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+    \centering\footnotesize\textbf{\color{Navy}Design Principle:} Combine \textbf{Lean 4 formal verification} (kernel-checked invariants) with \textbf{multiplier-free integer hardware} and \textbf{standard public baselines}, verifiable locally in $< 5\,$s.
+  \end{minipage}%
+}
+\slidefooter
+
+% ============================================================================
+% SLIDE 3: RESULT 1 (THEORY & PROOFS)
+% ============================================================================
+\startslide{Result 1 (Theory \& Proofs): Multiplier-Free $E_8$ Soft-Decision Decoder}
+\begin{minipage}[t]{0.50\textwidth}
+  \textbf{\small\color{Navy}Exact Coset Arithmetic (Scale $S=4$)}
+  \footnotesize
+  \begin{slidelist}
+    \item Lattice decomposition: $E_8 = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$.
+    \item Nearest-point search per coset uses only bit-shifts, additions, parity flip of worst coordinate, and a 5-entry LUT:
+      \[\mathrm{sq\_lut}[r] \in \{0, 1, 4, 9, 16\} \quad (0 \le r \le 4).\]
+    \item \textbf{Zero multiplications, zero floating-point ops.}
+    \item Targets both \texttt{\#![no\_std]} Rust and a 2-stage pipelined Verilog RTL core.
+  \end{slidelist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \slidecard{Lean 4 Formal Certificates (\texttt{lean/CatCircuits/})}{%
+    \begin{slidelist}
+      \item \texttt{decodeE8Int\_optimal}: global Euclidean optimality over $4E_8$.
+      \item \texttt{decodeE8Int\_restores\_single\_slice\_glitch}: deterministic glitch rejection.
+      \item \texttt{AstrolabeFpgaPipelineEquiv.lean}: global Voronoi bound $\|y-c\|_2^2 \le 16$ and bit-exact equivalence with 2-stage RTL.
+      \item \textbf{0 \texttt{sorry}}; depends only on standard Lean axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+    \end{slidelist}
+  }
+\end{minipage}
+\slidefooter
+
+% ============================================================================
+% SLIDE 4: RESULT 1 (HARDWARE & BASELINES)
+% ============================================================================
+\startslide{Result 1 (Hardware \& Baselines): 45.79\,ns FPGA (0 DSPs) \& Error Gains}
+\begin{minipage}[t]{0.50\textwidth}
+  \textbf{\small\color{Navy}Open-Source Synthesis \& CPU Latency}\\[3pt]
+  {\scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Implementation / Target} & \textbf{Measured Result} \\
+    \midrule
+    Lattice ECP5 (\texttt{nextpnr-ecp5}) & \textbf{45.79\,ns} (43.68\,MHz, 2 cyc.) \\
+    Headroom vs.\ $1\,\mu\mathrm{s}$ QEC clock & \textbf{21.84$\times$ faster} \\
+    ECP5 / Artix-7 / UltraScale+ DSPs & \textbf{0} / \textbf{0} / \textbf{0} \\
+    Artix-7 (\texttt{xc7}) BRAM / LUTs & \textbf{0 BRAM} / 3,248 LUTs \\
+    \texttt{iverilog} RTL / gate vectors & \textbf{2,247/2,247} \& \textbf{747/747} \\
+    \texttt{\#![no\_std]} Rust CPU (med / p99) & \textbf{95.81\,ns} / 205.05\,ns \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \textbf{\small\color{Teal}Comparison vs.\ Standard Baselines}\\[3pt]
+  {\scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Benchmark Regime} & \textbf{Ours} & \textbf{Baseline} \\
+    \midrule
+    1-slice readout glitch & \textbf{652$\times$ lower} & 1-bit hard \\
+    Mid-meas.\ jump (F1) & \textbf{0.9977} & 0.0531 (perm.) \\
+    $H_8[8,4,4]$ cat LLR & \textbf{0.91\%} & 11.05\% (\textbf{12.11$\times$}) \\
+    4-mode bosonic SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ cubic \\
+    \bottomrule
+  \end{tabular}
+  }\par\vspace{3.5mm}
+  \slidecard{Key Takeaway}{%
+    Preserving 4-level integer soft margins removes DSP usage entirely while beating 1-bit hard baselines by $12\times$--$652\times$ in $< 50\,$ns.
+  }
+\end{minipage}
+\slidefooter
+
+% ============================================================================
+% SLIDE 5: RESULT 2 (BIASED-NOISE CAT QEC)
+% ============================================================================
+\startslide{Result 2 (Biased-Noise Cat QEC): 2D LDPC-Cat, Shor Allocation \& Bursts}
+\begin{minipage}[t]{0.52\textwidth}
+  \textbf{\small\color{Navy}40-Cat 2D LDPC-Cat (\texttt{EMU:40Q:PHYSICAL\_CATS})}\\[2pt]
+  {\scriptsize Product code $H_8 \otimes \mathrm{Rep}_5$: $[[40, 4, d_Z{=}20]]$, 3,000 held-out blocks.}\\[3pt]
+  {\scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Decoder (3,000 blocks)} & \textbf{LER} & \textbf{vs.\ Ours} \\
+    \midrule
+    \textbf{Soft Min-Sum BP (0 mult)} & \textbf{2.23\%} & 1.00$\times$ \\
+    Standard 1-bit Hard BP & 8.23\% & \textbf{3.69$\times$ worse} \\
+    Standard 1-bit Row-Column & 14.53\% & \textbf{6.51$\times$ worse} \\
+    Shuffled-parity neg.\ control & 84.03\% & Killed (validates) \\
+    \bottomrule
+  \end{tabular}
+  }\par\vspace{3pt}
+  {\scriptsize $\bullet$ Post-decoding logical failure detection: \textbf{AUROC = 0.9713} (vs.\ 0.8231 hard baseline; 0.5002 shuffled control).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \slidecard{Asymmetric Shor ($\eta=1000$, $p_Z=0.05$)}{%
+    Exact binomial LER: $(1,9)$ (9 qubits) = \textbf{$4.83\times 10^{-4}$} vs.\ symmetric $(5,5)$ (25 qubits) = $5.78\times 10^{-3}$ --- \textbf{11.96$\times$} lower LER with \textbf{2.78$\times$} fewer qubits (50k-shot MC $|z|\le 0.78$).
+  }\par\vspace{3mm}
+  \slidecard{Correlated $2\times 2$ Wafer Bursts ($n=234$)}{%
+    $[[234, 26, (3,12)]]$ strided layout (22 Lean 4 theorems): \textbf{0/200} burst failures vs.\ \textbf{178/190} (93.68\%) naive adjacent layout. Total latency: \textbf{0.171--0.201\,$\mu$s}.
+  }
+\end{minipage}
+\slidefooter
+
+% ============================================================================
+% SLIDE 6: RESULT 2 (CIRCUIT VERIFICATION & DISSIPATIVE STABILITY)
+% ============================================================================
+\startslide{Result 2 (Verification \& Solvers): Deferred Measurement \& Ordered Schur}
+\begin{minipage}[t]{0.48\textwidth}
+  \slidecard{Deferred-Measurement Equivalence (Lean 4)}{%
+    \begin{slidelist}
+      \item \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}): proves sequential mid-circuit measurement phase kickbacks fold identically into one deferred classical XOR register.
+      \item \texttt{SymplecticPauliCatFrame.lean}: 47 constructive theorems (no \texttt{Classical.choice}) for Clifford Pauli-frame tracking in cat circuits.
+      \item Exhaustively checked on 512 live cases in our standalone verifier (0 mismatches).
+    \end{slidelist}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \slidecard{Dissipative Cat Solver Stability (\texttt{DiSLOU})}{%
+    \begin{slidelist}
+      \item Near chiral exceptional points ($\varepsilon=10^{-18}$, $\kappa_1(V) \approx 1.72\times 10^{16}$): naive eigendecomposition fails (\textbf{97.3\%} error), while ordered-Schur dispatch holds \textbf{$7.15\times 10^{-16}$} error (unitarity defect $0.0$).
+      \item Certified outward-rounded 256-bit Arb first-passage brackets: \textbf{15/15} enclosures (widths down to $2.37\times 10^{-30}$).
+      \item High-photon scaling ($N=256$, $|\alpha|^2=30$): Krylov-Schur runs \textbf{157.5$\times$} faster than dense Schur; Quantics MPO uses \textbf{4.17\%} memory.
+    \end{slidelist}
+  }
+\end{minipage}
+\slidefooter
+
+% ============================================================================
+% SLIDE 7: REPRODUCIBILITY, HONEST SCOPE & COLLABORATION
+% ============================================================================
+\startslide{One-Command Reproducibility, Honest Scope \& Next Steps}
+\fcolorbox{Teal}{LightBg}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+    {\footnotesize\bfseries\color{Navy}Verify Both Results Locally in $< 5$ Seconds (Python 3 Stdlib Only, Zero Extra Packages):}\\[2pt]
+    {\scriptsize\texttt{git clone https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}\\
+    {\scriptsize\texttt{python3 external\_brief/reproduce\_2\_results.py}}\\[2pt]
+    {\scriptsize Recomputes live: zero-multiplier AST audit, 128-vector brute-force $E_8$ optimality ($\le 16$), exact Shor $(1,9)$ vs.\ $(5,5)$ ($11.9605\times$), 512-case deferred-XOR equivalence, all archived FPGA/benchmark JSON receipts, and SHA-256 sealing.}
+  \end{minipage}%
+}\par\vspace{3.5mm}
+\begin{minipage}[t]{0.485\textwidth}
+  \textbf{\small\color{Navy}Honest Scope \& Limitations}
+  \scriptsize
+  \begin{slidelist}
+    \item Lean 4 proofs check internal soundness (\texttt{0 sorry}, standard axioms); external human peer review is welcomed.
+    \item FPGA figures use open-source static timing (\texttt{Yosys}/\texttt{nextpnr}) and gate-level simulation, not yet on-board silicon.
+    \item Cat-qubit benchmarks run on official \texttt{EMU:40Q} noise models, not yet live QPU readout shots.
+  \end{slidelist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \textbf{\small\color{Teal}Concrete Joint Evaluation Opportunities}
+  \scriptsize
+  \begin{slidelist}
+    \item Replay the 0-DSP Verilog $E_8$ core on vendor Vivado / RFSoC hardware boards.
+    \item Benchmark soft integer Min-Sum BP and AUROC failure-flagging on real cat-qubit readout trajectories.
+    \item Integrate ordered-Schur exceptional-point guards into open-source dissipative cat-trajectory solvers.
+  \end{slidelist}
+\end{minipage}
+\slidefooter
+
+\end{document}
