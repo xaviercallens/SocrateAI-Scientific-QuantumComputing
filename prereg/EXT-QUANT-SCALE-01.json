@@ -27,6 +27,12 @@
  },
  "kill_criterion": "If any negative control fails, stop the study and log the failure in LL.md before any other run. If H-Q1 fails (no measurable gain from widening the input), the plan to build a wider-input core is stopped and the S=4 cost is published as a limitation. If H-Q2 or H-Q4 fail, the corresponding ratio is reported as observed and no external material may quote the exploratory figure. Failed hypotheses are published as stated, without editing any criterion (negative results are reported).",
  "limits": "Software emulation of an iid Gaussian channel only. Does not show the hardware cost (bits, LUTs, latency) of a wider input, nor any behaviour on real I/Q traces, drift, leakage or correlated noise (see EXT-NOISE-ROBUSTNESS-01 for those stressed channels). Per-lattice-point SER at equal density, not a logical error rate of a code. Building an RTL core with a wider input requires gate H-GO-3 and a separate prereg.",
- "amendments": [],
+ "amendments": [
+  {
+   "tag": "prereg/EXT-QUANT-SCALE-01-a1",
+   "made_before_any_code": true,
+   "change": "Transmitted-point convention made explicit (LL-44 / D1 of the independent replay of EXT-NOISE-ROBUSTNESS-01): every cell is run under BOTH conventions, (i) the two E8 cosets D8 and D8+1/2 sampled 50/50 (as in EXT-NOISE-ROBUSTNESS-01) and (ii) uniform over lattice points with every coordinate in [-2, 2] (about 85.7 % / 14.3 %); the decoder error rate depends on the coset. Hypotheses H-Q1..H-Q4 must hold under BOTH conventions, otherwise they are reported as not supported. Seeds: 20261227 for (i), 20261228 for (ii). Original text kept in tag prereg/EXT-QUANT-SCALE-01."
+  }
+ ],
  "declared": "to be committed and tagged prereg/EXT-QUANT-SCALE-01 BEFORE any study script is written; no code exists for this study at the time of writing"
 }

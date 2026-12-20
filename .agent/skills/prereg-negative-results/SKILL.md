@@ -33,3 +33,8 @@ A design error found before any code: amend in a new commit, record it under `am
 - Before writing a two-arm hypothesis, run `python3 scripts/power_calc.py --p1 <expected> --p2 <expected> [--n N]` and write the result in `setup.sample_size_justification`. Choose cells where the expected error rate is >= ~2 % and >= 20 errors are expected per arm; otherwise drop the hypothesis or report it descriptively only.
 - `python3 scripts/prereg_lint.py <file> --strict` now FAILS a numeric study (trials/shots) with no power / sample-size justification. New prereg files are auto-checked by `scripts/run_audit_gates.sh` (grandfathered files: `scripts/prereg_strict_exempt.txt`, each with a reason).
 - Template to copy: `prereg/EXT-QUANT-SCALE-01.json`.
+
+## Executable input distribution and causal claims (LL-44)
+- A numeric prereg must state the input/sampling distribution in an executable form (function name or formula, with proportions), not only in words: "uniform over lattice points" was coded as a 50/50 coset mix and changed the integer decoder's SER by up to 5.9 sigma. The verifier compares prereg text to code.
+- Never write "because of <mechanism>" in external material unless a second, independent path confirmed it; otherwise write "observed with <implementation>; cause not isolated". Example: drift inversion came from the S=4 core, not from E8 geometry.
+
