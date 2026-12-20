@@ -1,0 +1,360 @@
+{
+ "coverage": {
+  "combined_line_branch_pct": 98.77,
+  "covered_branches": 436,
+  "covered_lines": 1248,
+  "num_branches": 448,
+  "num_statements": 1257,
+  "per_file": {
+   "scripts/audit_and_coverage_workflow.py": {
+    "combined_pct": 98.67,
+    "covered_lines": 120,
+    "statement_pct": 100.0,
+    "statements": 120
+   },
+   "scripts/lint_forbidden_wording.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 34,
+    "statement_pct": 100.0,
+    "statements": 34
+   },
+   "scripts/repro_ab_claims.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 53,
+    "statement_pct": 100.0,
+    "statements": 53
+   },
+   "solvers/astrolabe_qec/tools/sorry_grep.py": {
+    "combined_pct": 97.44,
+    "covered_lines": 53,
+    "statement_pct": 98.15,
+    "statements": 54
+   },
+   "solvers/astrolabe_qec/tools/statement_lock.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 89,
+    "statement_pct": 100.0,
+    "statements": 89
+   },
+   "solvers/cat_noise_models/cat_noise_models.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 40,
+    "statement_pct": 100.0,
+    "statements": 40
+   },
+   "solvers/error_benchmark/bench_error_sims.py": {
+    "combined_pct": 98.91,
+    "covered_lines": 132,
+    "statement_pct": 99.25,
+    "statements": 133
+   },
+   "solvers/error_benchmark/bench_w24_loop.py": {
+    "combined_pct": 98.31,
+    "covered_lines": 331,
+    "statement_pct": 99.1,
+    "statements": 334
+   },
+   "solvers/error_benchmark/bench_w24_opt_iter2.py": {
+    "combined_pct": 97.73,
+    "covered_lines": 61,
+    "statement_pct": 98.39,
+    "statements": 62
+   },
+   "solvers/quantumlm_loop/build_w21_hardneg_shard.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 72,
+    "statement_pct": 100.0,
+    "statements": 72
+   },
+   "solvers/quantumlm_loop/build_w22_hardneg_v2_shard.py": {
+    "combined_pct": 93.48,
+    "covered_lines": 36,
+    "statement_pct": 94.74,
+    "statements": 38
+   },
+   "solvers/quantumlm_loop/check_equivalent_mutants_w21.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 44,
+    "statement_pct": 100.0,
+    "statements": 44
+   },
+   "solvers/quantumlm_loop/independent_leakage_w21.py": {
+    "combined_pct": 98.54,
+    "covered_lines": 102,
+    "statement_pct": 99.03,
+    "statements": 103
+   },
+   "solvers/quantumlm_loop/leakage_hygiene.py": {
+    "combined_pct": 100.0,
+    "covered_lines": 81,
+    "statement_pct": 100.0,
+    "statements": 81
+   }
+  },
+  "statement_coverage_pct": 99.28
+ },
+ "experiment_id": "QC-W25-CODE-AUDIT-COVERAGE95",
+ "gates": [
+  {
+   "cmd": [
+    "/opt/pipx/bin/ruff",
+    "check",
+    "scripts/audit_and_coverage_workflow.py",
+    "scripts/lint_forbidden_wording.py",
+    "scripts/repro_ab_claims.py",
+    "solvers/astrolabe_qec/tools/sorry_grep.py",
+    "solvers/astrolabe_qec/tools/statement_lock.py",
+    "solvers/cat_noise_models/cat_noise_models.py",
+    "solvers/error_benchmark/bench_error_sims.py",
+    "solvers/error_benchmark/bench_w24_loop.py",
+    "solvers/error_benchmark/bench_w24_opt_iter2.py",
+    "solvers/quantumlm_loop/build_w21_hardneg_shard.py",
+    "solvers/quantumlm_loop/build_w22_hardneg_v2_shard.py",
+    "solvers/quantumlm_loop/check_equivalent_mutants_w21.py",
+    "solvers/quantumlm_loop/independent_leakage_w21.py",
+    "solvers/quantumlm_loop/leakage_hygiene.py"
+   ],
+   "gate": "ruff_core",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "All checks passed!"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pipx/bin/mypy",
+    "scripts/audit_and_coverage_workflow.py",
+    "scripts/lint_forbidden_wording.py",
+    "scripts/repro_ab_claims.py",
+    "solvers/astrolabe_qec/tools/sorry_grep.py",
+    "solvers/astrolabe_qec/tools/statement_lock.py",
+    "solvers/cat_noise_models/cat_noise_models.py",
+    "solvers/error_benchmark/bench_error_sims.py",
+    "solvers/error_benchmark/bench_w24_loop.py",
+    "solvers/error_benchmark/bench_w24_opt_iter2.py",
+    "solvers/quantumlm_loop/build_w21_hardneg_shard.py",
+    "solvers/quantumlm_loop/build_w22_hardneg_v2_shard.py",
+    "solvers/quantumlm_loop/check_equivalent_mutants_w21.py",
+    "solvers/quantumlm_loop/independent_leakage_w21.py",
+    "solvers/quantumlm_loop/leakage_hygiene.py"
+   ],
+   "gate": "mypy_core",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "Success: no issues found in 14 source files"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "scripts/lint_forbidden_wording.py"
+   ],
+   "gate": "lint_forbidden_wording",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "LEAN(report-only) lean/CatCircuits/FrustrationBridgePruning.lean 8 3. Regroupement garanti de trajectoires par cellule `s \u00b7 E\u2088` sous dynamique `L`-lipschitzienne",
+    "LEAN(report-only) lean/CatCircuits/FrustrationBridgePruning.lean 181 /-- Garantie fondamentale sans faux rejet (\u00a74 quinquies) : si l'erreur du surrogate est certifi\u00e9e",
+    "LEAN(report-only) lean/CatCircuits/FrustrationBridgePruning.lean 207 /-- Garantie analogue pour le plancher \u00e9nerg\u00e9tique `QC1-P4` (`E_floor \u2264 H`) :",
+    "LEAN(report-only) lean/CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean 3 SocrateAI Lab \u2014 Module Lean 4 autonome (Tier A : 0 sorry, 0 axiome non standard)"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "solvers/astrolabe_qec/tools/sorry_grep.py",
+    "--self-test"
+   ],
+   "gate": "sorry_grep_self_test",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "SELF-TEST ok -- comments and strings hidden, real occurrences visible"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "solvers/astrolabe_qec/tools/sorry_grep.py",
+    "lean"
+   ],
+   "gate": "sorry_grep_lean",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "G2 clean: no sorry/admit/native_decide in 1 libraries"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "scripts/repro_ab_claims.py"
+   ],
+   "gate": "repro_ab_claims",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "OK   Cat-LLR reduction 12.11 | en fr",
+    "OK   E8 vs Z8 SER factor 2.452 | en fr",
+    "OK   A2 E_low -7.0 | en fr",
+    "OK   A2 E_high -5.3164 | en fr"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "/home/antigravity/xaviercallens/SocrateAI-Scientific-QuantumComputing/solvers/astrolabe_qec/tools/statement_lock.py",
+    "--check",
+    "CatCircuits/A2TriangleBracket.lean",
+    "CatCircuits/AstrolabeFpgaPipelineEquiv.lean",
+    "CatCircuits/AstrolabeQEC_Temporal8_E8.lean",
+    "CatCircuits/BiasedCatMagicDistillation.lean",
+    "CatCircuits/CaElevatorFastPathAndDirtySelectSwap.lean",
+    "CatCircuits/CellularAutomatonWaferAndSlidingWindow.lean",
+    "CatCircuits/DelayedMBU.lean",
+    "CatCircuits/ElevatorConcatAndCorrelatedBurstQEC.lean",
+    "CatCircuits/FourDomainQuantumAlgorithms.lean",
+    "CatCircuits/FrustrationBridgePruning.lean",
+    "CatCircuits/GatedImageCM.lean",
+    "CatCircuits/KickmixAndUnfoldedDistillation.lean",
+    "CatCircuits/ProductCodeLDPCCat.lean",
+    "CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean",
+    "CatCircuits/QuantumHoareResourceCalculus.lean",
+    "CatCircuits/SpaceTimeFaultTolerantRtlAndMagicFactory.lean",
+    "CatCircuits/SteaneSoftCapacity.lean",
+    "CatCircuits/SymplecticPauliCatFrame.lean",
+    "CatCircuits/TwoPhotonCatHalfAngleAndShor.lean"
+   ],
+   "gate": "statement_lock_check",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "UNLOCKED  CatCircuits/DelayedMBU.lean (no lock entry \u2014 run --update after statement review)",
+    "UNLOCKED  CatCircuits/GatedImageCM.lean (no lock entry \u2014 run --update after statement review)",
+    "statement lock: OK"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "-m",
+    "coverage",
+    "run",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit",
+    "tests/integration",
+    "solvers/cat_noise_models",
+    "solvers/error_benchmark",
+    "solvers/quantumlm_loop/test_wave21_hardneg_shard.py",
+    "solvers/quantumlm_loop/test_wave22_hardneg_v2_shard.py",
+    "paper/test_foundational_and_experimental_papers.py"
+   ],
+   "gate": "pytest_with_coverage",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "....................................................................     [100%]"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/pyenv/versions/3.12.16/bin/python3",
+    "-m",
+    "coverage",
+    "json",
+    "-o",
+    "/tmp/tmpemoac279/cov.json"
+   ],
+   "gate": "coverage_json_export",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "Wrote JSON report to /tmp/tmpemoac279/cov.json"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/cargo/bin/cargo",
+    "test",
+    "--release"
+   ],
+   "gate": "cargo_test_cat_minimax",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "     Running unittests src/lib.rs (target/release/build/cat_minimax/d5c39355dd54a79a/out/cat_minimax-d5c39355dd54a79a)",
+    "     Running unittests src/main.rs (target/release/build/cat_minimax/0105e6a924d0c139/out/cat_minimax-0105e6a924d0c139)",
+    "     Running tests/calibration_and_minimax.rs (target/release/build/cat_minimax/b00d8673fd3ee055/out/calibration_and_minimax-b00d8673fd3ee055)",
+    "   Doc-tests cat_minimax"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/cargo/bin/cargo",
+    "test",
+    "--release"
+   ],
+   "gate": "cargo_test_riesz6",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "",
+    "    Finished `release` profile [optimized] target(s) in 0.13s",
+    "     Running unittests src/lib.rs (target/release/build/riesz6/03752c00e89263a1/out/riesz6-03752c00e89263a1)",
+    "   Doc-tests riesz6"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/cargo/bin/cargo",
+    "test",
+    "--release"
+   ],
+   "gate": "cargo_test_rust_nostd",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "     Running tests/lean_parity_and_latency.rs (target/release/build/astrolabe_qec_nostd/dda33496e04f2ca2/out/lean_parity_and_latency-dda33496e04f2ca2)",
+    "     Running tests/spacetime_magic_controller_parity.rs (target/release/build/astrolabe_qec_nostd/82f9fb8bebb83562/out/spacetime_magic_controller_parity-82f9fb8bebb83562)",
+    "     Running tests/wide_range_optimality_w20.rs (target/release/build/astrolabe_qec_nostd/34623f1890d198bd/out/wide_range_optimality_w20-34623f1890d198bd)",
+    "   Doc-tests astrolabe_qec_nostd"
+   ]
+  },
+  {
+   "cmd": [
+    "/opt/cargo/bin/cargo",
+    "test",
+    "--release"
+   ],
+   "gate": "cargo_test_leech_decoder",
+   "passed": true,
+   "returncode": 0,
+   "tail": [
+    "     Running unittests src/lib.rs (target/release/build/leech_decoder/aff64d8896ea5489/out/leech_decoder-aff64d8896ea5489)",
+    "     Running unittests src/main.rs (target/release/build/leech_decoder/1cda61a28824d89e/out/leech_decoder-1cda61a28824d89e)",
+    "     Running tests/core.rs (target/release/build/leech_decoder/7064d63ff9e590d8/out/core-7064d63ff9e590d8)",
+    "   Doc-tests leech_decoder"
+   ]
+  }
+ ],
+ "prereg": "prereg/QC-W25-CODE-AUDIT-COVERAGE95.json",
+ "repo_inventory": {
+  "other_stdlib_scripts_and_tests": 47,
+  "tier1_active_core_modules": 14,
+  "tier2_optional_dep_gated_files": 56,
+  "total_py_files": 117
+ },
+ "tier": "N / B (proposed, awaiting independent verifier & H-TIER)",
+ "verdict": {
+  "all_passed": true,
+  "combined_ratchet_passed": true,
+  "failed_gates": [],
+  "min_combined_pct": 90.0,
+  "min_statement_pct": 95.0,
+  "statement_ratchet_passed": true
+ }
+}

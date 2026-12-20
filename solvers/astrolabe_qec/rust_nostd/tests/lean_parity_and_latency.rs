@@ -248,6 +248,10 @@ fn test_submicrosecond_latency_benchmark_and_write_receipt() {
         n_iters, mean_ns, median_ns, p99_ns, acc_guard
     );
 
-    let out_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("latency_receipt.json");
-    fs::write(out_path, json).expect("write latency_receipt.json");
+    let out_path = if std::env::var("ASTROLABE_UPDATE_RECEIPT").as_deref() == Ok("1") {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("latency_receipt.json")
+    } else {
+        std::env::temp_dir().join("astrolabe_e8_latency_receipt_last_run.json")
+    };
+    fs::write(&out_path, json).expect("write latency receipt");
 }

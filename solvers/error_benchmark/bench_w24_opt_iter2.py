@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """QC-W24 Iteration 2: escapes the greedy local optimum found in Loop 4 (v1 kept untouched).
-Compares v1 single-coordinate descent vs v2 (group-shift + 2-restart coordinate descent) on the SAME
-calibration and disjoint test seeds. Tier N (proposed, awaiting review)."""
+
+Compares v1 single-coordinate descent vs v2 (group-shift + coordinate polish) on the SAME
+calibration and disjoint test seeds. Tier N (proposed, awaiting review).
+"""
+
+from __future__ import annotations
+
 import hashlib
 import json
 import random
@@ -13,7 +18,11 @@ sys.path.insert(0, str(HERE))
 import bench_w24_loop as W  # noqa: E402
 
 
-def run_iter2() -> dict:
+def run_iter2(
+    cal_shots: int = 8000,
+    test_shots: int = 20000,
+    out_path: Path | None = None,
+) -> int:
     cws_pm = W._bpsk(W.build_h8_codewords())
     sigma_clean = 0.55
     cases = []
@@ -21,8 +30,8 @@ def run_iter2() -> dict:
         sigmas = [sigma_clean] * 4 + [sigma_clean * r] * 4
         cal_rng = random.Random(20261226 + int(r))
         tst_rng = random.Random(20261227 + int(r))
-        cal_data = [W._sample_block(sigmas, cws_pm, cal_rng) for _ in range(8000)]
-        tst_data = [W._sample_block(sigmas, cws_pm, tst_rng) for _ in range(20000)]
+        cal_data = [W._sample_block(sigmas, cws_pm, cal_rng) for _ in range(cal_shots)]
+        tst_data = [W._sample_block(sigmas, cws_pm, tst_rng) for _ in range(test_shots)]
 
         # Stage A: v1 single-coordinate baseline (reproduced verbatim)
         v1_shifts = [0] * 8
@@ -42,14 +51,13 @@ def run_iter2() -> dict:
             if not chg:
                 break
 
-        # Stage B: v2 grouped-shift sweep + coordinate polish (no knowledge of r used, only known SNR-partition)
+        # Stage B: v2 grouped-shift sweep + coordinate polish (uses only known SNR-partition)
         best_v2_cal, best_v2_shifts = best_v1, v1_shifts[:]
         for g_s in (0, 1, 2, 3, 4):
             cand_s = [0] * 4 + [g_s] * 4
             v = W._eval_ler(cal_data, W._shifts_to_weights(cand_s), cws_pm)
             if v < best_v2_cal - 1e-9:
                 best_v2_cal, best_v2_shifts = v, cand_s[:]
-        # Polish individually
         for j in range(8):
             orig = best_v2_shifts[j]
             for cand in (0, 1, 2, 3, 4):
@@ -84,9 +92,9 @@ def run_iter2() -> dict:
         "cases": cases,
         "all_improved_or_matched": all(c["v2_not_worse_than_v1"] for c in cases),
     }
-    p = HERE / "out_w24_opt_iter2.json"
+    p = out_path if out_path is not None else (HERE / "out_w24_opt_iter2.json")
     p.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    (HERE / "out_w24_opt_iter2.sha256").write_text(hashlib.sha256(p.read_bytes()).hexdigest() + "\n", encoding="utf-8")
+    p.with_suffix(".sha256").write_text(hashlib.sha256(p.read_bytes()).hexdigest() + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0 if out["all_improved_or_matched"] else 1
 

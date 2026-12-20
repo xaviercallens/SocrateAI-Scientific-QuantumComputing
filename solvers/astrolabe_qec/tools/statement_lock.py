@@ -86,7 +86,7 @@ def statement_text(text: str, start: int, kind: str) -> str:
     return " ".join(chunk.split())
 
 
-def scan(files: list[str]) -> dict[str, dict[str, str]]:
+def scan(files: list[str], root: Path = ROOT) -> dict[str, dict[str, str]]:
     out: dict[str, dict[str, str]] = {}
     for f in files:
         p = Path(f)
@@ -95,25 +95,26 @@ def scan(files: list[str]) -> dict[str, dict[str, str]]:
         for m in HEAD.finditer(text):
             body = statement_text(text, m.start(), m.group("kind"))
             decls[m.group("name")] = hashlib.sha256(body.encode()).hexdigest()[:16]
-        out[str(p.resolve().relative_to(ROOT))] = decls
+        out[str(p.resolve().relative_to(root.resolve()))] = decls
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None, root: Path = ROOT, lock_path: Path | None = None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--update", action="store_true")
     g.add_argument("--check", action="store_true")
     ap.add_argument("files", nargs="+")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
-    current = scan(args.files)
-    lock = json.loads(LOCK.read_text()) if LOCK.exists() else {}
+    target_lock = lock_path if lock_path is not None else (root / "docs" / "statement_lock.json")
+    current = scan(args.files, root=root)
+    lock = json.loads(target_lock.read_text(encoding="utf-8")) if target_lock.exists() else {}
 
     if args.update:
         lock.update(current)
-        LOCK.parent.mkdir(parents=True, exist_ok=True)
-        LOCK.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
+        target_lock.parent.mkdir(parents=True, exist_ok=True)
+        target_lock.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(f"locked {sum(len(v) for v in current.values())} declarations in {len(current)} files")
         return 0
 

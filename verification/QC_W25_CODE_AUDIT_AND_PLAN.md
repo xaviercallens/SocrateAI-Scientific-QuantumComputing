@@ -64,3 +64,24 @@ Why **≥ 95% on the Tier-1 Active CPU Core (14 pure-stdlib modules)** instead o
   - Implement `scripts/audit_and_coverage_workflow.py` (one-command reproducible audit + coverage ratchet + sealed JSON receipt `verification/out_w25_audit_coverage_receipt.json`).
   - Add `.github/workflows/code_audit_and_coverage.yml` triggered on `push` / `pull_request` / `workflow_dispatch`.
   - Update `program/GOAL.md` (`Q4-29`, `Q4-30`), `LL.md` (`LL-41`), and append measured Iter 1–3 progression below.
+
+---
+
+## 4. Measured Loop Progression (Iter 0 → Iter 1 → Iter 2 → Iter 3)
+
+| Metric (Tier-1 Active CPU Core) | Iter 0 (Baseline) | Iter 1 (Hardening) | Iter 2 (Unit + Integration Tests) | Iter 3 (Workflow + CI Gate) |
+|---|---|---|---|---|
+| **Active core modules** | 13 (`954` stmts, `376` br.) | 14 (`1,257` stmts, `448` br.) | 14 (`1,257` stmts, `448` br.) | 14 (`1,257` stmts, `448` br.) |
+| **Statement (line) coverage** | **18.6%** (`177/954`) | — | **99.28%** (`1,248/1,257`) | **≥ 95.0%** ratchet enforced |
+| **Combined line+branch coverage** | **16.0%** | — | **98.77%** (`436/448` br.) | **≥ 90.0%** ratchet enforced |
+| **Passing Python tests** | 24 | 24 | **68** (unit + integration + existing) | **68** in automated workflow |
+| **`ruff check` (core)** | 44 errors | **0 errors** | **0 errors** (incl. `tests/`) | **0 errors** |
+| **`mypy` (core)** | 8 errors | **0 errors** | **0 errors** (incl. `tests/`) | **0 errors** |
+| **`lint_forbidden_wording`** | `docs/` only (`0`) | `docs/` + `paper/usecases/` + `prereg/` (`0`) | `0` hits (+ `NC-3` unit verified) | `0` hits |
+| **`sorry_grep` nested comments** | Broken regex | Depth-aware scanner + `--self-test` | `NC-2` unit + live `lean/` verified | Gate green |
+| **Rust `cargo test --release`** | Pass, mutated `latency_receipt.json` | Pass, **0 diff** on `latency_receipt.json` (`NC-5`) | Cross-checked in integration | All 4 crates green (`0` diff) |
+| **CI workflow** | Cron only (no PR audit/cov) | `pyproject.toml` added | — | `.github/workflows/code_audit_and_coverage.yml` |
+
+**Honest Repo-Wide Disclosure:** Out of all Python files in the repository, 14 pure-stdlib production modules are covered at **99.28% line / 98.77% combined** without physics/math mocking; the **56 optional-dependency files** (`qutip`, `qiskit`, `dynamiqs`, `flint`, `jax`, `gudhi`, `chromadb`, `torch`) are explicitly excluded from the pure-CPU stdlib coverage denominator and require dedicated full-stack / `H-GCP` runners. Missing `LICENSE` and `CITATION.cff` remain flagged for human gate `H-PUB`.
+
+**Epistemic Status:** Producer self-audit (`proposed tier N / B — awaiting independent verifier & H-TIER`). Sealed execution receipt: `verification/out_w25_audit_coverage_receipt.json` (+ `.sha256`).
