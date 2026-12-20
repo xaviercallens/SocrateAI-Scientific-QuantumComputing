@@ -261,7 +261,10 @@ _INTERNAL_JARGON_AND_FORBIDDEN_RE = re.compile(
     r"\b(?:hermes|elenchus|ratchet|gwaya|jepa|hivemind|agora|wave\s*\d+|qc-w\d+|qc4-|t1-verifier|"
     r"h-tier|h-gcp|h-ext|h-pub|ll-\d+|microscope\s+v2|zero\s+axioms|z[eé]ro\s+axiome|"
     r"fully\s+verified|enti[eè]rement\s+v[eé]rifi[eé]|proves\s+quantum\s+advantage|"
-    r"prouve\s+l['’]avantage\s+quantique|guarante\w*|garant\w*)\b",
+    r"prouve\s+l['’]avantage\s+quantique|guarante\w*|garant\w*|"
+    # scope discipline: nothing about internal PRs, unrelated projects, cryptography or cloud-GPU receipts
+    r"pr\s*#?\s*\d+|pull\s+request|quantumlm|cpu_exact\w*|cryptoshield|post-quantum|pqc|"
+    r"egm|t4\s+(?:gpu|vm|receipt)|audit\s+ind[eé]pendant\w*|independent\s+audit\w*)\b",
     re.IGNORECASE,
 )
 
@@ -270,6 +273,7 @@ def _audit_external_documents() -> dict[str, Any]:
     """Verify external Markdown/LaTeX briefs contain zero internal jargon and zero forbidden wording."""
     doc_names = (
         "README.md",
+        "TECHNICAL_QA.md",
         "technical_one_pager_en.tex",
         "fiche_technique_1page_fr.tex",
         "qec_slides_en.tex",
@@ -292,10 +296,54 @@ def _audit_external_documents() -> dict[str, Any]:
     return {"documents_scanned": scanned, "jargon_or_forbidden_hits": 0}
 
 
+def _crosscheck_noise_robustness() -> dict[str, Any]:
+    """Seal check of the in-silico stress-test receipt + two live deterministic cell recomputations."""
+    import importlib.util
+
+    receipt_path = BRIEF_DIR / "noise_robustness_receipt.json"
+    seal_path = BRIEF_DIR / "noise_robustness_receipt.sha256"
+    if not receipt_path.is_file() or not seal_path.is_file():
+        raise AssertionError("noise_robustness_receipt.json / .sha256 missing")
+    digest = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+    sealed = seal_path.read_text(encoding="utf-8").split()[0]
+    if digest != sealed:
+        raise AssertionError(f"noise robustness receipt hash mismatch: {digest} != {sealed}")
+    rec = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if not rec.get("negative_controls_all_passed"):
+        raise AssertionError("noise robustness negative controls did not pass")
+    spec = importlib.util.spec_from_file_location("_noise_study", BRIEF_DIR / "noise_robustness_study.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    trials = int(rec["trials_per_cell"])
+    live: dict[str, Any] = {}
+    for name, channel in (
+        ("H1_iid_sigma_0.20", mod.ch_iid(0.20)),
+        ("H2_common_mode_delta_0.10", mod.ch_common_mode(0.10, 0.15)),
+    ):
+        cell = mod.run_cell(name, channel, trials)
+        arch = rec["cells"][name]
+        if cell["e8"]["errors"] != arch["e8"]["errors"] or cell["z8"]["errors"] != arch["z8"]["errors"]:
+            raise AssertionError(f"live recomputation of {name} differs from archived receipt")
+        live[name] = {"e8_errors": cell["e8"]["errors"], "z8_errors": cell["z8"]["errors"]}
+    # Published limitations must stay visible in the archived result (not silently filtered).
+    common = rec["hypotheses"]["H-2"]["common_mode_ratios"]
+    rho = rec["hypotheses"]["H-3"]["ratios_rho_0_0.5_0.9"]
+    if not (min(common) < 1.0 and min(rho) < 1.0):
+        raise AssertionError("expected inversion cases (ratio < 1) missing from archived robustness receipt")
+    return {
+        "receipt_sha256": digest,
+        "trials_per_cell": trials,
+        "live_cells_match_archive": live,
+        "inversion_cases_published": {"common_mode_min_ratio": min(common), "ar1_min_ratio": min(rho)},
+    }
+
+
 def main() -> int:
     e8_live = _verify_e8_zero_mult_and_bruteforce_optimality(n_vectors=128)
     shor_live = _verify_biased_shor_and_deferred_xor()
     archived = _crosscheck_archived_receipts(shor_live)
+    noise = _crosscheck_noise_robustness()
     doc_audit = _audit_external_documents()
 
     receipt: dict[str, Any] = {
@@ -306,6 +354,7 @@ def main() -> int:
             "result2_biased_shor_and_deferred_xor": shor_live,
         },
         "archived_receipts_crosscheck": archived,
+        "noise_robustness_crosscheck": noise,
         "external_document_hygiene": doc_audit,
     }
     raw = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
