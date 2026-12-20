@@ -40,7 +40,7 @@
       \end{minipage}%
     }
     \vspace{4pt}
-    {\footnotesize\textbf{Executive Summary.} Fault-tolerant quantum processors face two immediate engineering bottlenecks: (i) classical real-time decoders must clear a strict $< 1\,\mu\mathrm{s}$ cycle budget without exhausting FPGA DSP/BRAM resources, and (ii) biased-noise bosonic architectures (e.g., dissipative cat qubits) require asymmetric codes, soft-information decoding, and numerically stable open-system solvers. We isolate \textbf{two formally verified, benchmarked QEC results} compared against standard public baselines and reproducible in under 5 seconds via a single command.}
+    {\footnotesize\textbf{Executive Summary.} Fault-tolerant quantum processors face two immediate engineering bottlenecks: (i) classical real-time decoders must clear a strict $< 1\,\mu\mathrm{s}$ cycle budget without exhausting FPGA DSP/BRAM resources, and (ii) biased-noise bosonic architectures (e.g., dissipative cat qubits) require asymmetric codes, soft-information decoding, and numerically stable open-system solvers. We isolate \textbf{two formally verified, benchmarked QEC results} compared against standard public baselines and reproducible in under 10 seconds via a single command.}
     \vspace{4pt}
   \end{minipage}
 }]
@@ -50,23 +50,23 @@
 
 \textbf{Formal Proofs (Lean 4).} In \texttt{lean/CatCircuits/}, we prove Euclidean optimality (\texttt{decodeE8Int\_optimal}), exact recovery of isolated readout glitches (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}), the global Voronoi covering bound ($\|y-c\|_2^2 \le 16$), and bit-exact equivalence with a 2-stage hardware RTL pipeline (\texttt{AstrolabeFpgaPipelineEquiv.lean}). All modules build with \texttt{0 sorry} and depend only on standard Lean kernel axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
 
-\textbf{Hardware Synthesis \& Standard Baselines.}
+\textbf{Hardware Synthesis ($S=4$ Core) \& Standard Baselines.}
 \vspace{1pt}
 {\scriptsize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Target / Metric} & \textbf{Our $E_8$ Decoder} & \textbf{Baseline / Budget} \\
 \midrule
-Lattice ECP5 FPGA (\texttt{nextpnr}) & \textbf{45.79\,ns} (2 cycles) & $< 1\,\mu\mathrm{s}$ (\textbf{21.84$\times$} margin) \\
-FPGA Multipliers (ECP5 / xc7 / xcup) & \textbf{0 DSP} / \textbf{0 BRAM} & 3,248 LUTs (Artix-7) \\
+ECP5 FPGA ($S{=}4$ core, \texttt{nextpnr}) & \textbf{45.79\,ns} (2 cycles) & $< 1\,\mu\mathrm{s}$ (\textbf{21.84$\times$} margin) \\
+FPGA Multipliers ($S{=}4$ core) & \textbf{0 DSP} / \textbf{0 BRAM} & 3,248 LUTs (Artix-7) \\
 RTL Verification (\texttt{iverilog}) & 2,247 / 2,247 & 747 / 747 gate-level (xc7) \\
-\texttt{\#![no\_std]} Rust CPU (median / p99) & \textbf{95.81\,ns} / 205.05\,ns & $< 1\,\mu\mathrm{s}$ (10.44$\times$ margin) \\
+\texttt{\#![no\_std]} Rust CPU ($S{=}4$ med/p99) & \textbf{95.81\,ns} / 205.05\,ns & $< 1\,\mu\mathrm{s}$ (10.44$\times$ margin) \\
 \midrule
 1-Slice Readout Glitch LER & \textbf{652$\times$ lower} & 1-bit hard thresholding \\
 Mid-Meas.\ Jump Detection (F1) & \textbf{0.9977} & 0.0531 (permuted control) \\
 $H_8[8,4,4]$ Cat-Qubit LLR LER & \textbf{0.91\%} (\textbf{12.11$\times$}) & 11.05\% (1-bit hard) \\
-4-Mode Bosonic Constellation SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ cubic quantization \\
+4-Mode Bosonic Constellation SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ hard slicing \\
 \bottomrule
 \end{tabular}
 }
@@ -105,24 +105,24 @@ Exceptional-Point Propagator Rel.\ Err. & \textbf{7.15e-16} & 0.973 (naive diag)
 \briefsec{Reproduce, Scope \& Proposed Pilot}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduce in $<5\,$s (Python 3 stdlib only):} \texttt{python3 external\_brief/reproduce\_2\_results.py}. Live: AST check ($0$ mults, $0$ floats), 128-vector $E_8$ optimality, exact Shor ratio ($11.9605\times$), 512-case deferred-XOR check, archived receipts; emits a SHA-256-sealed receipt.
+    \scriptsize\textbf{Reproduce in $<10\,$s (Python 3 stdlib only):} \texttt{python3 external\_brief/reproduce\_2\_results.py}. Live: AST check ($0$ mults, $0$ floats), 128-vector $E_8$ optimality, exact Shor ($11.9605\times$), 512-case XOR, stress/scale slices; emits a SHA-256 receipt.
   \end{minipage}%
 }
 
-\vspace{2pt}
+\vspace{1.5pt}
 \textbf{Honest scope.}
 \begin{tightlist}
-  \item \emph{In silico only:} every error rate above comes from emulation (\texttt{EMU:40Q:PHYSICAL\_CATS}, synthetic biased noise, synthetic glitch models). It is reproducible but not yet confronted with real traces (drift, leakage, temporal correlations). Our pre-registered stress test (\texttt{noise\_robustness\_study.py}) shows the $E_8$ gain survives leakage-like outliers and crosstalk, but the $S{=}4$ integer core \emph{loses} it under strong common-mode drift or strongly correlated noise.
-  \item \emph{Core latency:} 45.79\,ns is the deterministic RTL decoder-\emph{core} latency (ECP5 static timing). It excludes ADC/demodulation, scaling and the feedback path, leaving about 954\,ns of a $1\,\mu\mathrm{s}$ budget for integration; end-to-end latency is still to be measured. No on-board silicon timing yet.
-  \item \emph{Formal:} Lean 4 checks internal soundness (\texttt{0 sorry}, standard axioms); external human review is welcome.
+  \item \emph{In silico only:} all error rates come from emulation (\texttt{EMU:40Q}, synthetic biased/glitch noise), not real hardware traces. In our stress test (\texttt{noise\_robustness\_study.py}, equal-density $\mathbb{Z}^8$ rounding), $E_8$ keeps its gain under outliers and crosstalk, but the $S{=}4$ core \emph{loses} it under strong common-mode drift or correlated noise.
+  \item \emph{Core latency \& $S{=}4$ vs.\ $S{=}8/16$ RTL gap:} 45.79\,ns (ECP5) and LUT counts apply to the \textbf{$S{=}4$ decoder core only} (excludes ADC/demodulation, scaling, feedback; $\sim$954\,ns left of $1\,\mu\mathrm{s}$). In software (\texttt{quant\_scale\_study.py}, $\sigma{=}0.20$), recovering $\sim$3.0--3.15$\times$ equal-density SER gain requires $S{=}8$ or $S{=}16$ (vs.\ 1.30--1.51$\times$ at $S{=}4$); wider-input RTL is \textbf{not yet built}---planned next step if pilot traces confirm value.
+  \item \emph{Reproducible checks:} Lean 4 (\texttt{0 sorry}, standard axioms) and second-path replays use same-team tooling (partial independence, not a third-party audit; statuses proposed / offline staging only).
 \end{tightlist}
 
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Proposed pilot (4--6 weeks).} Evaluate our 0-DSP soft decoder (integer $E_8$ and/or integer Min-Sum BP) on \emph{your} simulated (e.g.\ Dynamiqs) or experimental I/Q traces. Measure logical error rate, latency and LUT/DSP/BRAM use on your FPGA target (e.g.\ Xilinx UltraScale+/RFSoC) against your internal baseline, with a protocol written beforehand, negative controls, and all raw numbers published, including cases where we are worse.
+    \scriptsize\textbf{Proposed pilot (4--6 weeks).} Evaluate our 0-DSP soft decoder ($E_8$ and/or Min-Sum BP) on \emph{your} simulated (e.g.\ Dynamiqs) or experimental I/Q traces: measure LER (incl.\ $S{=}4$ vs.\ $S{=}8/16$ in software), latency and LUT/DSP/BRAM on your FPGA (e.g.\ Xilinx UltraScale+/RFSoC) vs.\ your baseline; pre-agreed protocol, negative controls, all raw numbers published. Widening RTL ($S{=}8/16$) follows only if pilot traces justify it.
   \end{minipage}%
 }
 
-{\scriptsize\textbf{Repository:} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}, \texttt{lean/CatCircuits/}, \texttt{solvers/astrolabe\_qec/}, \texttt{solvers/dislou\_schur/}).}
+{\scriptsize\textbf{External package:} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}; see \texttt{TECHNICAL\_QA.md}).}
 
 \end{document}

@@ -79,7 +79,7 @@
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
   \textbf{\small\color{Navy} Result 1 --- Multiplier-Free $E_8$ Soft Decoder}\\[2pt]
-  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} decoder-core latency on ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} error reductions vs.\ standard baselines (in silico).}
+  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} $S{=}4$ core latency on ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} (vs.\ $\mathbb{Z}^8$ hard slicing) error reductions (in silico).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
@@ -115,7 +115,7 @@
 \par\vspace{5mm}
 \fcolorbox{Navy}{LightBg}{%
   \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
-    \centering\footnotesize\textbf{\color{Navy}Design Principle:} Combine \textbf{Lean 4 formal verification} (kernel-checked invariants) with \textbf{multiplier-free integer hardware} and \textbf{standard public baselines}, verifiable locally in $< 5\,$s.
+    \centering\footnotesize\textbf{\color{Navy}Design Principle:} Combine \textbf{Lean 4 formal verification} (kernel-checked invariants) with \textbf{multiplier-free integer hardware} and \textbf{standard public baselines}, verifiable locally in $< 10\,$s.
   \end{minipage}%
 }
 \slidefooter
@@ -136,7 +136,7 @@
   \end{slidelist}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\textwidth}
-  \slidecard{Lean 4 Formal Certificates (\texttt{lean/CatCircuits/})}{%
+  \slidecard{Lean 4 Formal Proofs (\texttt{lean/CatCircuits/})}{%
     \begin{slidelist}
       \item \texttt{decodeE8Int\_optimal}: global Euclidean optimality over $4E_8$.
       \item \texttt{decodeE8Int\_restores\_single\_slice\_glitch}: deterministic glitch rejection.
@@ -150,21 +150,21 @@
 % ============================================================================
 % SLIDE 4: RESULT 1 (HARDWARE & BASELINES)
 % ============================================================================
-\startslide{Result 1 (Hardware \& Baselines): 45.79\,ns FPGA (0 DSPs) \& Error Gains}
+\startslide{Result 1 (Hardware \& Baselines): 45.79\,ns $S{=}4$ Core (0 DSPs) \& Gains}
 \begin{minipage}[t]{0.50\textwidth}
-  \textbf{\small\color{Navy}Open-Source Synthesis \& CPU Latency}\\[3pt]
+  \textbf{\small\color{Navy}Open-Source Synthesis ($S=4$ Core) \& CPU}\\[3pt]
   {\scriptsize
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{3.2pt}
   \begin{tabular}{@{}lc@{}}
     \toprule
     \textbf{Implementation / Target} & \textbf{Measured Result} \\
     \midrule
-    Lattice ECP5 (\texttt{nextpnr-ecp5}) & \textbf{45.79\,ns} core (2 cyc.) \\
+    ECP5 ($S{=}4$ core, \texttt{nextpnr}) & \textbf{45.79\,ns} core (2 cyc.) \\
     Core only vs.\ $1\,\mu\mathrm{s}$ cycle (43.68\,MHz) & \textbf{21.84$\times$ faster} \\
     ECP5 / Artix-7 / UltraScale+ DSPs & \textbf{0} / \textbf{0} / \textbf{0} \\
-    Artix-7 (\texttt{xc7}) BRAM / LUTs & \textbf{0 BRAM} / 3,248 LUTs \\
+    Artix-7 ($S{=}4$) BRAM / LUTs & \textbf{0 BRAM} / 3,248 LUTs \\
     \texttt{iverilog} RTL / gate vectors & \textbf{2,247/2,247} \& \textbf{747/747} \\
-    \texttt{\#![no\_std]} Rust CPU (med / p99) & \textbf{95.81\,ns} / 205.05\,ns \\
+    \texttt{\#![no\_std]} Rust CPU ($S{=}4$ med/p99) & \textbf{95.81\,ns} / 205.05\,ns \\
     \bottomrule
   \end{tabular}
   }
@@ -172,7 +172,7 @@
 \begin{minipage}[t]{0.47\textwidth}
   \textbf{\small\color{Teal}Comparison vs.\ Standard Baselines}\\[3pt]
   {\scriptsize
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{3.0pt}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     \textbf{Benchmark Regime} & \textbf{Ours} & \textbf{Baseline} \\
@@ -180,12 +180,12 @@
     1-slice readout glitch & \textbf{652$\times$ lower} & 1-bit hard \\
     Mid-meas.\ jump (F1) & \textbf{0.9977} & 0.0531 (perm.) \\
     $H_8[8,4,4]$ cat LLR & \textbf{0.91\%} & 11.05\% (\textbf{12.11$\times$}) \\
-    4-mode bosonic SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ cubic \\
+    4-mode bosonic SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ hard slicing \\
     \bottomrule
   \end{tabular}
-  }\par\vspace{3.5mm}
-  \slidecard{Key Takeaway}{%
-    Preserving 4-level integer soft margins removes DSP usage entirely while beating 1-bit hard baselines by $12\times$--$652\times$ in $< 50\,$ns.
+  }\par\vspace{2.5mm}
+  \slidecard{$S=4$ Core vs.\ $S=8/16$ Software Gain}{%
+    Equal-density $\mathbb{Z}^8$ rounding ($\sigma{=}0.20$): $S{=}4$ gives $1.30$--$1.51\times$; software $S{=}8/16$ recovers $2.35$--$3.15\times$. Wider-input RTL is not built yet---next step after pilot.
   }
 \end{minipage}
 \slidefooter
@@ -239,7 +239,7 @@
   \slidecard{Dissipative Cat Solver Stability (\texttt{DiSLOU})}{%
     \begin{slidelist}
       \item Near chiral exceptional points ($\varepsilon=10^{-18}$, $\kappa_1(V) \approx 1.72\times 10^{16}$): naive eigendecomposition fails (\textbf{97.3\%} error), while ordered-Schur dispatch holds \textbf{$7.15\times 10^{-16}$} error (unitarity defect $0.0$).
-      \item Certified outward-rounded 256-bit Arb first-passage brackets: \textbf{15/15} enclosures (widths down to $2.37\times 10^{-30}$).
+      \item Outward-rounded 256-bit Arb first-passage brackets: \textbf{15/15} enclosures (widths down to $2.37\times 10^{-30}$).
       \item High-photon scaling ($N=256$, $|\alpha|^2=30$): Krylov-Schur runs \textbf{157.5$\times$} faster than dense Schur; Quantics MPO uses \textbf{4.17\%} memory.
     \end{slidelist}
   }
@@ -252,24 +252,24 @@
 \startslide{One-Command Reproducibility, Honest Scope \& Next Steps}
 \fcolorbox{Teal}{LightBg}{%
   \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
-    {\footnotesize\bfseries\color{Navy}Verify locally in $<5$ s (Python 3 stdlib only):}\\[1pt]
-    {\scriptsize\texttt{git clone https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing}}\\
+    {\footnotesize\bfseries\color{Navy}Verify in $<10$\,s (Python 3 stdlib; reproducible checks, not a third-party audit):}
     {\scriptsize\texttt{python3 external\_brief/reproduce\_2\_results.py}}
   \end{minipage}%
-}\par\vspace{2.5mm}
-\begin{minipage}[t]{0.485\textwidth}
+}\par\vspace{2.0mm}
+\begin{minipage}[t]{0.50\textwidth}
   \textbf{\small\color{Navy}Honest Scope}
   \scriptsize
   \begin{slidelist}
-    \item \textbf{In silico:} all error rates come from emulation (\texttt{EMU:40Q}, synthetic noise); not yet tested on real drift, leakage or temporal correlations. Our stress test: gain survives outliers and crosstalk, \emph{lost} by the $S{=}4$ integer core under strong common-mode drift or correlated noise.
-    \item \textbf{Core latency:} 45.79\,ns = RTL decoder core only. Excludes ADC/demodulation, scaling, feedback ($\sim$954\,ns of $1\,\mu$s left). End-to-end: to be measured.
+    \item \textbf{In silico:} emulation only (\texttt{EMU:40Q}, synthetic noise). Stress test: gain survives outliers/crosstalk, \emph{lost} by $S{=}4$ core under strong common-mode drift or correlated noise.
+    \item \textbf{$S{=}4$ core \& RTL gap:} 45.79\,ns = $S{=}4$ core only (excludes ADC/scaling/feedback; $\sim$954\,ns left). $S{=}8/16$ recovers $\sim$3$\times$ in software ($\sigma{=}0.20$), wider RTL \textbf{not built yet} (next step after pilot).
+    \item \textbf{Statuses:} proposed / awaiting review (offline staging; same-team replays).
   \end{slidelist}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.485\textwidth}
+\begin{minipage}[t]{0.47\textwidth}
   \fcolorbox{RuleGray}{LightBg}{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
       {\small\bfseries\color{Teal}Proposed Pilot (4--6 weeks)}\par\vspace{2pt}
-      {\scriptsize Run our 0-DSP soft decoder (integer $E_8$ and/or integer Min-Sum BP) on \textbf{your} simulated (e.g.\ Dynamiqs) or experimental I/Q traces. Measure \textbf{logical error rate}, \textbf{latency and LUT/DSP/BRAM} on your FPGA target (e.g.\ Xilinx UltraScale+/RFSoC) vs.\ your internal baseline. Protocol written beforehand, negative controls, all raw numbers published, including cases where we are worse.}
+      {\scriptsize Run our 0-DSP soft decoder ($E_8$ / Min-Sum BP) on \textbf{your} simulated (Dynamiqs) or experimental I/Q traces. Measure \textbf{LER} ($S{=}4$ vs.\ $S{=}8/16$ software), \textbf{latency and LUT/DSP/BRAM} on Xilinx UltraScale+/RFSoC vs.\ your baseline. Pre-agreed protocol, negative controls, raw numbers published; wider RTL ($S{=}8/16$) follows only if traces justify it.}
     \end{minipage}%
   }
 \end{minipage}
