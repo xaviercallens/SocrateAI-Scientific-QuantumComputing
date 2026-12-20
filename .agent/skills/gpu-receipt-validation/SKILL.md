@@ -20,3 +20,6 @@ Born from LL-42-e: a "T4" receipt showed `cpu_exact_p0_fallback` and 0 MiB VRAM 
 
 ## Tests
 `python3 scripts/test_audit_gates.py` covers fallback, zero VRAM, missing fields, nested receipts.
+
+## Fail-closed at the source (LL-43, P10)
+Validating a receipt afterwards is only a tripwire. The durable fix is that the orchestrator refuses to start without a GPU: see `docs/PROPOSAL_REQUIRE_GPU_FLAG.md` (proposal for the AgoraSwarmHermes owner, no external action taken). Until adopted, always run `python3 scripts/gpu_receipt_check.py <receipt.json>` before citing a receipt.

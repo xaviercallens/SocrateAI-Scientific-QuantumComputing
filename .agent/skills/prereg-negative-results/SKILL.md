@@ -28,3 +28,8 @@ A design error found before any code: amend in a new commit, record it under `am
 - Separate a **lattice/algorithm gain** from an **implementation cost** (e.g. fixed-point input grid) with a float reference on the same input; check implementation == reference on identical quantised input (0 mismatches) so the gap is not misreported as a bug.
 - Add the lesson to `LL.md` immediately (next free `LL-n`), including design errors of the prereg itself.
 - Never promote a tier; write "proposed tier N (awaiting review)". Producer is not the verifier: request an independent replay by a different path.
+
+## Power and sample size (LL-43, P2)
+- Before writing a two-arm hypothesis, run `python3 scripts/power_calc.py --p1 <expected> --p2 <expected> [--n N]` and write the result in `setup.sample_size_justification`. Choose cells where the expected error rate is >= ~2 % and >= 20 errors are expected per arm; otherwise drop the hypothesis or report it descriptively only.
+- `python3 scripts/prereg_lint.py <file> --strict` now FAILS a numeric study (trials/shots) with no power / sample-size justification. New prereg files are auto-checked by `scripts/run_audit_gates.sh` (grandfathered files: `scripts/prereg_strict_exempt.txt`, each with a reason).
+- Template to copy: `prereg/EXT-QUANT-SCALE-01.json`.

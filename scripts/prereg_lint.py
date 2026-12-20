@@ -9,7 +9,7 @@ Usage:
     python3 scripts/prereg_lint.py                      # lint every prereg/*.json, report only
     python3 scripts/prereg_lint.py prereg/NEW.json --strict   # exit 1 on any error (use for new files)
 
-Errors (exit 1 with --strict): missing id / hypotheses / negative_controls / kill-or-stop criterion /
+Errors (exit 1 with --strict): numeric study without power/sample-size justification (strict only); missing id / hypotheses / negative_controls / kill-or-stop criterion /
 limits / tier / declaration; amendments not flagged ``made_before_any_code``; numeric study without seed.
 Warnings (never fatal): threshold sitting on a chance level (``> 0.5`` / ``< 0.5`` / ``== 0.5``) without margin;
 no explicit statement of what would retract a claim; hypotheses without any number.
@@ -46,7 +46,7 @@ def _find(obj: Any, key: str) -> Any:
     return None
 
 
-def lint(path: Path) -> tuple[list[str], list[str]]:
+def lint(path: Path, strict: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     try:
@@ -84,6 +84,12 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
     if isinstance(setup, dict) and any(k in setup for k in ("trials_per_cell", "trials", "shots")) and "seed" not in setup:
         errors.append("numeric study without 'setup.seed'")
 
+    # LL-42 c / P2: a numeric two-arm comparison must justify its sample size (power) up front.
+    if isinstance(setup, dict) and any(k in setup for k in ("trials_per_cell", "trials", "shots")):
+        if not re.search(r"(?i)power|sample[_ -]?size|power_calc", json.dumps(data)):
+            msg = "numeric study without a power / sample-size justification (run scripts/power_calc.py)"
+            (errors if strict else warnings).append(msg)
+
     def _items(x: Any) -> list[tuple[str, str]]:
         if isinstance(x, dict):
             return [(str(k), str(v)) for k, v in x.items()]
@@ -115,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     files = args.files or sorted((ROOT / "prereg").glob("*.json"))
     bad = 0
     for f in files:
-        errs, warns = lint(f)
+        errs, warns = lint(f, strict=args.strict)
         status = "FAIL" if errs else ("WARN" if warns else "OK")
         print(f"[{status}] {f.name}")
         for e in errs:

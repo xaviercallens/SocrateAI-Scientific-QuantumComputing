@@ -1,0 +1,4 @@
+# Prereg files exempt from the automatic --strict gate (one file name per line).
+# Each entry needs a reason. Exemption never applies to files created after this list was written.
+EXT-NOISE-ROBUSTNESS-01.json   # published before the power-justification rule (LL-43); kept untouched (AGENTS.md rule 5)
+QC-W24-BIASED-NOISE-OPT-LOOP.corrected.json   # sibling of a legacy-schema file, only fixes invalid JSON

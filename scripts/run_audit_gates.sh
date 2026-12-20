@@ -16,8 +16,28 @@ run python3 scripts/pdf_page_count.py external_brief/qec_slides_en.pdf --expect 
 run python3 external_brief/reproduce_2_results.py
 run python3 -m unittest external_brief.test_external_brief
 run python3 scripts/test_audit_gates.py
+run python3 scripts/test_audit_gates_v2.py
+run python3 scripts/lean_axioms_gate.py --static lean
 
 # New pre-registrations must pass strictly (legacy files are reported only).
+# Auto-detected: prereg/*.json added (committed or not) relative to the merge-base with the default branch,
+# minus scripts/prereg_strict_exempt.txt. Explicit files can still be given with --strict-prereg.
+run python3 scripts/prereg_lint.py
+BASE_BRANCH="${BASE_BRANCH:-origin/worktree-qc-stream1-prep}"
+auto_files=""
+if base=$(git merge-base HEAD "$BASE_BRANCH" 2>/dev/null); then
+  auto_files=$( { git diff --name-only --diff-filter=A "$base" -- 'prereg/*.json'; git ls-files --others --exclude-standard -- 'prereg/*.json'; } | sort -u )
+else
+  echo "note: no merge-base with $BASE_BRANCH, automatic strict prereg detection skipped"
+fi
+for f in $auto_files; do
+  name=$(basename "$f")
+  if grep -q "^${name}[[:space:]#]" scripts/prereg_strict_exempt.txt 2>/dev/null; then
+    echo "-- exempt from strict prereg gate: $name"
+  else
+    run python3 scripts/prereg_lint.py "$f" --strict
+  fi
+done
 if [ "${1:-}" = "--strict-prereg" ]; then
   shift
   for f in "$@"; do run python3 scripts/prereg_lint.py "$f" --strict; done

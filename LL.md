@@ -280,3 +280,14 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
   - **g. Dérive de schéma des prereg** : 35 fichiers sur 37 hors du schéma courant ; **`QC-W24-BIASED-NOISE-OPT-LOOP.json` est du JSON invalide** (`}` au lieu de `]`, ligne 25). Fichier publié laissé intact (règle 5) ; jumeau corrigé `QC-W24-BIASED-NOISE-OPT-LOOP.corrected.json` ajouté à côté. Les nouveaux prereg doivent passer `prereg_lint.py --strict`.
 - **Tout est rejouable en une commande** : `bash scripts/run_audit_gates.sh`.
 - **Statut** : auto-audit du producteur ; non vérifié par un modèle distinct ; `proposed tier N (awaiting review)`. Les garde-fous détectent des pièges **connus** ; ils ne prouvent pas l'absence d'autres erreurs.
+
+## LL-43 — Mise en œuvre des garde-fous : la règle « lire l'état distant » a été violée pendant l'audit lui-même
+- **Constats** :
+  1. **Récidive P9** : le commit de suivi d'audit `d61094b` a été poussé sur `feat/external-brief-pilot-qa-robustness` **7 minutes après** la fusion de la PR #31 (`mergedAt` 15:39:16Z, push 15:46Z). Le correctif n'était donc pas dans la branche par défaut. Détecté en exécutant le nouvel outil `scripts/pr_state_check.py 31` (exit 1, état MERGED). Cause : le contrôle était une consigne de skill, pas un outil appelé systématiquement. **Correctif** : outil exécutable + règle de skill « l'exécuter en premier » ; le travail a été repris sur une nouvelle branche depuis la base à jour.
+  2. **Règle « puissance » ajoutée après coup** : `scripts/power_calc.py` + erreur `--strict` de `prereg_lint.py` pour toute étude numérique sans justification de taille d'échantillon. Le prereg publié `EXT-NOISE-ROBUSTNESS-01` ne la satisfait pas ; il est conservé tel quel (règle 5) et listé avec raison dans `scripts/prereg_strict_exempt.txt`.
+  3. **Prochain jalon quantification** : `prereg/EXT-QUANT-SCALE-01.json` (balayage d'échelle d'entrée S ∈ {4, 8, 16}, seuils calculés avec `power_calc.py`, graine `20261227`) rédigé **avant** tout code ; aucune étude n'est lancée.
+  4. **P12** : `scripts/lean_axioms_gate.py` (balayage statique `sorry`/`admit`/`native_decide`/`axiom` + lecture de `#print axioms`) ; skill `lean-axiom-discipline`. Le balayage statique de `lean/` est propre.
+  5. **P10** : proposition `docs/PROPOSAL_REQUIRE_GPU_FLAG.md` pour le propriétaire d'AgoraSwarmHermes (aucune action externe).
+  6. **CI** : `.github/workflows/audit_gates.yml` exécute `scripts/run_audit_gates.sh` sur les PR concernées.
+- **Statut** : outils = détecteurs de pièges **connus**, pas des preuves ; vérificateur indépendant du banc de bruit en cours (rapport dans `verification/` s'il aboutit) ; `proposed tier N (awaiting review)`.
+

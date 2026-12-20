@@ -92,12 +92,36 @@ class PreregLintTests(unittest.TestCase):
             errs, _ = prereg_lint.lint(p)
             self.assertTrue(errs)
 
-    def test_current_noise_prereg_passes_strict(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(SCRIPTS / "prereg_lint.py"), str(ROOT / "prereg/EXT-NOISE-ROBUSTNESS-01.json"), "--strict"],
-            capture_output=True, text=True,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stdout)
+    def test_published_noise_prereg_is_valid_but_lacks_power_note(self) -> None:
+        f = ROOT / "prereg/EXT-NOISE-ROBUSTNESS-01.json"
+        errs, _ = prereg_lint.lint(f)
+        self.assertEqual(errs, [])
+        errs_strict, _ = prereg_lint.lint(f, strict=True)
+        self.assertTrue(any("power" in e for e in errs_strict))  # grandfathered in prereg_strict_exempt.txt
+
+    def test_quant_scale_prereg_passes_strict(self) -> None:
+        errs, _ = prereg_lint.lint(ROOT / "prereg/EXT-QUANT-SCALE-01.json", strict=True)
+        self.assertEqual(errs, [])
+
+    def test_power_rule_only_fatal_in_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            f = _write(Path(t), "a.json", GOOD_PREREG)
+            errs, warns = prereg_lint.lint(f)
+            self.assertEqual(errs, [])
+            self.assertTrue(any("power" in w for w in warns))
+            errs_strict, _ = prereg_lint.lint(f, strict=True)
+            self.assertTrue(any("power" in e for e in errs_strict))
+
+    def test_power_statement_satisfies_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            ok = dict(GOOD_PREREG, setup=dict(GOOD_PREREG["setup"], sample_size_justification="power 80% via power_calc"))
+            errs, _ = prereg_lint.lint(_write(Path(t), "a.json", ok), strict=True)
+            self.assertEqual(errs, [])
+
+    def test_exempt_list_has_reasons(self) -> None:
+        for line in (SCRIPTS / "prereg_strict_exempt.txt").read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                self.assertIn("#", line, f"exemption without reason: {line}")
 
 
 class ScopeLintTests(unittest.TestCase):
