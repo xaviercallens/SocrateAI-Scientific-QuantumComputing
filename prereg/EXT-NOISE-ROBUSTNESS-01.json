@@ -27,5 +27,12 @@
  },
  "kill_criterion": "If any negative control fails, the study is stopped and the failure is logged in LL.md before any other run. If E8 SER exceeds Z8 SER (non-overlapping Wilson intervals) in H-1, the E8 soft-decoder robustness claim is retracted in external material. Inversions in H-2 / H-3 / H-5 do not retract earlier numbers; they are published as stated limitations motivating hardware-trace calibration in the proposed pilot.",
  "limits": "Pure stdlib emulation. Does not model real hardware: no measured drift spectrum, no measured leakage-state IQ blobs, no measured temporal correlations. Per-lattice-point error rate at equal density, not a logical error rate of a full cat-qubit code. Real-trace validation is the object of the proposed pilot.",
+ "amendments": [
+  {
+   "tag": "prereg/EXT-NOISE-ROBUSTNESS-01-a1",
+   "made_before_any_code": true,
+   "change": "NC-3 threshold 'E8 decoder SER > 0.5' replaced by 'SER >= 0.45'. Reason: odd-coordinate-sum Z^8 points are never E8 points (about half of all transmitted points), so the expected SER is about 0.5 plus a small noise term; a strict '> 0.5' test would be decided by sampling noise of the parity fraction (std about 0.005). Original text kept in tag prereg/EXT-NOISE-ROBUSTNESS-01."
+  }
+ ],
  "declared": "committed and tagged prereg/EXT-NOISE-ROBUSTNESS-01 BEFORE writing external_brief/noise_robustness_study.py"
 }
