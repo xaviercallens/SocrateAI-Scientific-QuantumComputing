@@ -339,11 +339,74 @@ def _crosscheck_noise_robustness() -> dict[str, Any]:
     }
 
 
+def _crosscheck_quant_scale() -> dict[str, Any]:
+    """Seal check of the pre-registered quantisation-scale receipt + one live cell slice."""
+    import importlib.util
+
+    receipt_path = BRIEF_DIR / "quant_scale_receipt.json"
+    seal_path = BRIEF_DIR / "quant_scale_receipt.sha256"
+    if not receipt_path.is_file() or not seal_path.is_file():
+        raise AssertionError("quant_scale_receipt.json / .sha256 missing")
+    digest = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+    sealed = seal_path.read_text(encoding="utf-8").split()[0]
+    if digest != sealed:
+        raise AssertionError(f"quant scale receipt hash mismatch: {digest} != {sealed}")
+    rec = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if not rec.get("negative_controls_all_passed"):
+        raise AssertionError("quant scale negative controls did not pass")
+
+    spec = importlib.util.spec_from_file_location("_quant_study", BRIEF_DIR / "quant_scale_study.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("_quant_study", mod)
+    spec.loader.exec_module(mod)
+
+    conv = "coset_50_50"
+    seed = int(rec["conventions"][conv]["seed"])
+    trials = int(rec["trials_per_cell"])
+    cell_name = f"{conv}_sigma_0.20"
+    # Live replay of S=16 and Z^8 on the exact paired stream (keeps total verifier runtime < 10 s).
+    rng_pts_e = random.Random(f"{seed}:{cell_name}:pts-e8")
+    rng_pts_z = random.Random(f"{seed}:{cell_name}:pts-z8")
+    rng_noise = random.Random(f"{seed}:{cell_name}:noise")
+    err_s16 = 0
+    err_z8 = 0
+    for _ in range(trials):
+        xe, _ = mod.sample_e8_coset_50_50(rng_pts_e)
+        xz = mod.sample_z8_uniform_box(rng_pts_z)
+        noise = [rng_noise.gauss(0.0, 0.20) for _ in range(mod.DIM)]
+        ye = [xe[i] + noise[i] for i in range(mod.DIM)]
+        yz = [xz[i] + noise[i] for i in range(mod.DIM)]
+        if mod.decode_z8(yz) != xz:
+            err_z8 += 1
+        if mod.decode_e8_quantised(ye, 16) != xe:
+            err_s16 += 1
+
+    arch = rec["conventions"][conv]["cells"]["sigma_0.20"]["decoders"]
+    if err_s16 != arch["e8_S16"]["errors"] or err_z8 != arch["z8"]["errors"]:
+        raise AssertionError(
+            f"live quant-scale replay mismatch: got S16={err_s16}, Z8={err_z8}; "
+            f"archived S16={arch['e8_S16']['errors']}, Z8={arch['z8']['errors']}"
+        )
+    return {
+        "receipt_sha256": digest,
+        "trials_per_cell": trials,
+        "live_slice_match_archive": {
+            "convention": conv,
+            "sigma": 0.20,
+            "e8_S16_errors": err_s16,
+            "z8_errors": err_z8,
+        },
+        "hypotheses_supported": {h: v["supported"] for h, v in rec["hypotheses"].items()},
+    }
+
+
 def main() -> int:
     e8_live = _verify_e8_zero_mult_and_bruteforce_optimality(n_vectors=128)
     shor_live = _verify_biased_shor_and_deferred_xor()
     archived = _crosscheck_archived_receipts(shor_live)
     noise = _crosscheck_noise_robustness()
+    quant = _crosscheck_quant_scale()
     doc_audit = _audit_external_documents()
 
     receipt: dict[str, Any] = {
@@ -355,6 +418,7 @@ def main() -> int:
         },
         "archived_receipts_crosscheck": archived,
         "noise_robustness_crosscheck": noise,
+        "quant_scale_crosscheck": quant,
         "external_document_hygiene": doc_audit,
     }
     raw = json.dumps(receipt, indent=2, sort_keys=True) + "\n"

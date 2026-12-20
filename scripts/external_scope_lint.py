@@ -39,6 +39,12 @@ def _base_regex() -> re.Pattern[str]:
     return mod._INTERNAL_JARGON_AND_FORBIDDEN_RE
 
 
+CAUSAL_RE = re.compile(
+    r"\b(?:because\s+of|due\s+to|caused\s+by|à\s+cause\s+de|dû\s+à|due\s+à)\b",
+    re.IGNORECASE,
+)
+
+
 def scan(paths: list[Path], extra: list[str]) -> list[tuple[str, int, str]]:
     patterns = [_base_regex()] + [re.compile(x, re.IGNORECASE) for x in extra]
     hits: list[tuple[str, int, str]] = []
@@ -50,10 +56,21 @@ def scan(paths: list[Path], extra: list[str]) -> list[tuple[str, int, str]]:
     return hits
 
 
+def scan_causal(paths: list[Path]) -> list[tuple[str, int, str]]:
+    hits: list[tuple[str, int, str]] = []
+    for p in paths:
+        text = p.read_text(encoding="utf-8")
+        for m in CAUSAL_RE.finditer(text):
+            hits.append((str(p), text.count("\n", 0, m.start()) + 1, m.group(0)))
+    return hits
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--also-forbid", action="append", default=[], metavar="REGEX")
+    ap.add_argument("--warn-causal", action="store_true", help="print advisory notices for causal claims (LL-44 / P14)")
+    ap.add_argument("--strict-causal", action="store_true", help="exit 1 if causal attribution phrases are found")
     args = ap.parse_args(argv)
     files = args.files or [BRIEF / n for n in DEFAULT_DOCS if (BRIEF / n).is_file()]
     missing = [f for f in files if not f.is_file()]
@@ -63,8 +80,15 @@ def main(argv: list[str] | None = None) -> int:
     hits = scan(list(files), args.also_forbid)
     for f, line, m in hits:
         print(f"{f}:{line}: out-of-scope or forbidden term: {m!r}")
+    causal_hits: list[tuple[str, int, str]] = []
+    if args.warn_causal or args.strict_causal:
+        causal_hits = scan_causal(list(files))
+        for f, line, m in causal_hits:
+            print(f"[CAUSAL-CHECK] {f}:{line}: causal phrase {m!r} — confirm by second path or hedge as hypothesis (LL-44)")
     print(f"{len(files)} file(s) scanned, {len(hits)} hit(s)")
-    return 1 if hits else 0
+    if hits or (args.strict_causal and causal_hits):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

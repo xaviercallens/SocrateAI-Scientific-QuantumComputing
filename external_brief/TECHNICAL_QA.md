@@ -37,6 +37,8 @@ Results (10,000 trials per cell; $\mathrm{SER}$ = lattice-point error rate; rati
 
 Negative controls all passed (σ = 0 gives 0 errors; σ = 0.60 gives ratio 1.00; $\mathbb{Z}^8$ points fed to the $E_8$ decoder give about 50% errors).
 
+**Note on the two $\mathbb{Z}^8$ comparators.** The **2.45×** figure quoted in the 1-page summaries and slides compares $E_8$ decoding on 240-root bosonic constellations against *coordinatewise hard slicing* of $\mathbb{Z}^8$ at high noise. The equal-density $\mathbb{Z}^8$ rounding baseline in the table above is a different, stricter comparator and yields **1.77 / 1.31 / 1.13** with the $S=4$ integer core (and about **3.1–3.2×** at σ = 0.20 in full precision).
+
 **What this tells an engineer**
 
 1. The gain is **regime dependent**. It survives leakage-like outliers, crosstalk and random-direction offsets.
@@ -47,15 +49,18 @@ Negative controls all passed (σ = 0 gives 0 errors; σ = 0.60 gives ratio 1.00;
    above comes from the $S=4$ grid / decoder implementation, not from the lattice alone.
    On a real device this must be handled by calibration / offset tracking before the decoder, or by choosing the slice grouping so that
    slow drift is not aligned across the 8 slices. Whether this is a real issue depends on measured drift spectra — a pilot item.
-3. **Front-end quantisation matters.** The verified decoder core works on a fixed grid of 1/4 lattice unit ($S=4$).
-   At σ = 0.20 the same lattice with infinite input resolution reaches ratio **3.04×**, the $S=4$ integer core 1.3–1.4×
-   (exploratory, *not* pre-registered; sweep with a floating-point reference on quantised input: $S=8$ → 2.3×, $S=16$ → 2.8×).
-   The integer core matches the floating-point reference exactly on the same quantised input (0 mismatches in 3,000 trials).
-   Choosing the ADC / scaling stage in front of the core is therefore part of the design. A wider-input verified core is **not** built yet.
+3. **Front-end quantisation matters (pre-registered confirmation).** The verified decoder core works on a fixed grid of 1/4 lattice unit ($S=4$).
+   We ran a pre-registered input-scale study ([`prereg/EXT-QUANT-SCALE-01.json`](../prereg/EXT-QUANT-SCALE-01.json),
+   [`quant_scale_study.py`](quant_scale_study.py), 20,000 paired trials/cell, SHA-256 in [`quant_scale_receipt.sha256`](quant_scale_receipt.sha256))
+   under **both** sampling conventions (50/50 coset mix and exact uniform over all 228,081 $E_8$ points in $[-2, 2]^8$):
+   - **50/50 coset mix (σ = 0.20):** $\mathbb{Z}^8$ 9.43%, $S=4$ 7.24% (1.30×), $S=8$ 4.02% (2.35×), $S=16$ 3.10% (3.04×), float 2.92% (3.24×). At σ = 0.25: $S=16$ reaches 1.51× (vs. 1.54× float).
+   - **Uniform over box points (σ = 0.20):** $\mathbb{Z}^8$ 9.62%, $S=4$ 6.38% (1.51×), $S=8$ 3.55% (2.71×), $S=16$ 3.06% (3.15×), float 3.06% (3.15×). At σ = 0.25: $S=16$ reaches 1.59× (vs. 1.58× float).
+   - All four pre-registered hypotheses (**H-Q1** to **H-Q4**) and all three negative controls passed under **both** conventions. The verified $S=4$ integer core matches the $S=4$ quantised reference with 0 mismatches in every cell (5,000 checks/cell).
+   - The coset asymmetry shrinks sharply with input resolution (at σ = 0.20, 50/50 mix: $D_8$ vs. $D_8+\tfrac{1}{2}$ gap drops from 2.46 pp at $S=4$ to 1.25 pp at $S=8$ and 0.72 pp at $S=16$). Choosing the ADC / scaling stage in front of the core is therefore part of the design. A wider-input verified RTL core is **not** built yet (hardware area/latency impact not measured here).
 
-Archive: [`noise_robustness_receipt.json`](noise_robustness_receipt.json) (SHA-256 in [`noise_robustness_receipt.sha256`](noise_robustness_receipt.sha256)).
-Status: **Tier N, proposed (awaiting independent review)**. It is a per-lattice-point error rate at equal density in a synthetic channel —
-not a logical error rate of a full cat-qubit code and not a hardware measurement.
+Archive: [`noise_robustness_receipt.json`](noise_robustness_receipt.json) (SHA-256 in [`noise_robustness_receipt.sha256`](noise_robustness_receipt.sha256)) and [`quant_scale_receipt.json`](quant_scale_receipt.json) (SHA-256 in [`quant_scale_receipt.sha256`](quant_scale_receipt.sha256)).
+Status: **Tier N, proposed (awaiting review)**. These are per-lattice-point error rates at equal density in synthetic channels —
+not logical error rates of a full cat-qubit code and not hardware measurements.
 
 **What we do *not* claim.** No live-QPU traces. No measured drift or leakage statistics. No claim that the logical-error-rate gains quoted
 elsewhere in this folder carry over unchanged to a real device.
@@ -94,9 +99,9 @@ on **your** I/Q traces — simulated (for example with Dynamiqs) or experimental
 Deliverables: a shared protocol written before the run, negative controls, raw numbers for every condition (including those where our decoder is worse), and a joint write-up.
 Stop criterion agreed in advance: if the decoder does not beat the baseline on logical error rate at equal or lower latency on your traces, we stop and publish the negative result.
 
-## Independent replay of the stress test (partial independence)
+## Second-path replays (partial independence)
 
-A second implementation written from the pre-registration alone (different RNG and seeds, 40,000 trials per cell, Conway–Sloane floating-point
+For the **noise-robustness stress test**, a second implementation written from the pre-registration alone (different RNG and seeds, 40,000 trials per cell, Conway–Sloane floating-point
 $E_8$ decoder plus the $S=4$ integer decoder used as a black box) reproduces the numbers above (31 of 32 integer-decoder SER comparisons within
 2σ when the transmitted points are sampled 50/50 from the two $E_8$ cosets, as in the producer study; all negative controls pass; H-6 fails in both
 paths). The verifier is the same model family as the producer, so independence is **partial**; verdict: pass with the limits below, still awaiting review (nothing here is promoted to a verified result).
@@ -108,4 +113,7 @@ Three findings from that replay, stated as limits:
    The integer decoder's error rate depends on the coset, so integer figures above hold for the 50/50 mix (for uniform-over-points the replay finds lower integer SERs, e.g. 6.1 % vs 7.7 % at σ = 0.20).
 2. **Drift inversion is a property of the $S=4$ implementation**, not of the lattice alone (see correction in item 2 above).
 3. **H-6 fails in both paths:** the $S=4$ input grid costs about 2.4× in SER at σ = 0.20.
+
+For the **quantisation-scale study (`EXT-QUANT-SCALE-01`)**, a separate clean-room implementation (different seeds, 30,000 trials per cell, independent Conway–Sloane decoder and exact rejection samplers) agrees on all 30 overall cells (`max |z| = 1.86`), finds 0 mismatches on 240,000 black-box `S=4` integer-core checks, passes all controls and H-Q1 to H-Q4 under both conventions, and confirms that exact $D_8$–$(D_8+\tfrac{1}{2})$ ties broken into $D_8$ by `d0 <= d1` drive the higher $D_8+\tfrac{1}{2}$ error rate at finite $S$ (same model family → partial independence, awaiting review).
+Report: [`verification/EXT-QUANT-SCALE-01_verifier_report.md`](../verification/EXT-QUANT-SCALE-01_verifier_report.md).
 

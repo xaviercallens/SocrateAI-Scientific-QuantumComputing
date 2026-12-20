@@ -1,0 +1,89 @@
+{
+  "schema": "tier_and_receipt_audit_registry/1.0",
+  "date": "2026-12-20",
+  "policy": "Non-rewriting sibling registry (AGENTS.md Rules 3 & 5). Original archived receipts are left untouched; tier downgrades below are PROPOSED for owner/H-TIER confirmation.",
+  "source_replay_reports": [
+    "verification/CERTIFICATE_REPLAY_2026-12-20.md",
+    "verification/LEAN_CERTIFICATE_REPLAY_2026-12-20.md"
+  ],
+  "proposed_tier_b_to_n_downgrades": [
+    {
+      "id": "ASTROLABE-W13-W15-QC4P4-RTL-AXES12-FELIS-T8",
+      "receipt_family": "astrolabe_qec W13 NVQLink stream, W15 Elevator/burst, QC4-P4 LDPC-cat BP, rtl/*_fpga_report.json, axes12, felis_40cat_gudhi, temporal8_cat_benchmark",
+      "stated_tier": "proposed B / N [Tier X]",
+      "proposed_effective_tier": "N [Tier X] (awaiting H-TIER)",
+      "reason": "Static grep of producer code found no python-flint / Fraction / mpmath / interval enclosure code; Monte-Carlo, f64, or EDA flow only. Exact-integer exhaustive RTL vector checks may qualify separately if replayed."
+    },
+    {
+      "id": "KICKMIX-ETH25-DEMO60S",
+      "receipt_family": "kickmix Kaggle E2E, ETH25 Wigner tomography (Dynamiqs/QuTiP/FISTA), examples/alice_bob_60s_demo/out_alice_bob_60s_demo_receipt.json",
+      "stated_tier": "proposed B / N",
+      "proposed_effective_tier": "N (awaiting H-TIER)",
+      "reason": "f64 simulation / demo pipelines; self-seal hashes verify integrity only, not interval or exact arithmetic."
+    },
+    {
+      "id": "QC3-AUROC-REPORTS",
+      "receipt_family": "QC3 AUROC reports (w7, w16, w17, honest_auroc_loop)",
+      "stated_tier": "proposed B / N",
+      "proposed_effective_tier": "N (awaiting H-TIER)",
+      "reason": "Pure-f64 statistics (Mann-Whitney vs trapezoid dual path); no exact/interval bound."
+    },
+    {
+      "id": "W18-FOUR-DOMAIN-NON-LLL",
+      "receipt_family": "W18 four-domain algorithms (excluding LLL sub-claim)",
+      "stated_tier": "proposed B / N",
+      "proposed_effective_tier": "N (LLL sub-claim only may stay proposed B once replayed — awaiting H-TIER)",
+      "reason": "Exact Fraction arithmetic is used only in the LLL sub-claim; remaining sub-claims are f64."
+    },
+    {
+      "id": "QC2-P5-SCALING-NON-ENCLOSURE",
+      "receipt_family": "QC2-P5 Quantics/Krylov scaling (excluding Arb no-jump survival enclosure)",
+      "stated_tier": "proposed B / N",
+      "proposed_effective_tier": "N (no-jump Arb enclosure sub-claim unreplayed — awaiting H-TIER)",
+      "reason": "acb_mat Arb applies only to the no-jump survival enclosure; scaling benchmarks are f64."
+    }
+  ],
+  "rejected_non_gpu_receipts": [
+    {
+      "path": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json",
+      "issue": "device_executed=cpu_smoke, cuda_active=false, all VRAM telemetry 0; sha256_payload also excludes elapsed* keys (unsealed wall-clock).",
+      "gate": "scripts/gpu_receipt_check.py (exit 1) & scripts/receipt_hygiene_check.py --self-seal (WARN_ELAPSED_UNSEALED)",
+      "action": "Do NOT cite as GPU evidence."
+    },
+    {
+      "path": "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json",
+      "issue": "mode=dry_run_cpu_smoke_verified, vram_ceiling_gb is a plan limit (not usage); sha256_payload also excludes elapsed* keys (unsealed wall-clock).",
+      "gate": "scripts/gpu_receipt_check.py (exit 1) & scripts/receipt_hygiene_check.py --self-seal (WARN_ELAPSED_UNSEALED)",
+      "action": "Do NOT cite as GPU evidence."
+    }
+  ],
+  "unarmed_vm_autostop_receipts": [
+    {
+      "path": "verification/loop_2h/latest_vm_autostop_cpu_receipt.json",
+      "autostop_armed": false,
+      "note": "Local devbox dry-run window; does NOT prove cloud VM poweroff (AGENTS.md Rule 10)."
+    },
+    {
+      "path": "solvers/astrolabe_qec/bench_alice_bob/vm_autostop_cpu_receipt.json",
+      "autostop_armed": false,
+      "note": "Local devbox dry-run window; does NOT prove cloud VM poweroff (AGENTS.md Rule 10)."
+    },
+    {
+      "path": "verification/daily/2026-12-15_vm_autostop_cpu_receipt.json",
+      "autostop_armed": false,
+      "note": "Local devbox dry-run window; does NOT prove cloud VM poweroff (AGENTS.md Rule 10)."
+    }
+  ],
+  "stale_or_unlocked_metadata": [
+    {
+      "item": "verification/daily/latest_daily_loop_receipt.json",
+      "issue": "Records older 10-file Zenodo staging digest c7e3cdda297c... whereas current paper/dist/zenodo_staging_manifest.json has 40 files (f373e67ea9d7...).",
+      "status": "Detected as warning by scripts/receipt_hygiene_check.py --zenodo-consistency; regenerate on next full daily loop run."
+    },
+    {
+      "item": "lean/docs/statement_lock.json",
+      "issue": "2 modules (CatCircuits/DelayedMBU.lean, CatCircuits/GatedImageCM.lean) and root CatCircuits.lean are reported UNLOCKED by statement_lock.py --check; 17 modules / 865 declarations remain locked and match.",
+      "status": "Awaiting human statement review before running statement_lock.py --update."
+    }
+  ]
+}

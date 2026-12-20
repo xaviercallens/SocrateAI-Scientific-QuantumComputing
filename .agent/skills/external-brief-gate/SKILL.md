@@ -23,10 +23,12 @@ One bounded paragraph: 4–6 weeks, partner's own traces (simulated or experimen
 
 ## 4. Gates (all must pass)
 ```
-bash scripts/run_audit_gates.sh
-python3 scripts/external_scope_lint.py <files> --also-forbid '<audience-specific regex>'
+bash scripts/run_audit_gates.sh --check-pr
+python3 scripts/external_scope_lint.py <files> --warn-causal --also-forbid '<audience-specific regex>'
 python3 scripts/pdf_page_count.py file.pdf --expect N --show-text --log-overfull
+python3 scripts/receipt_hygiene_check.py --zenodo-consistency
 ```
+- Use `scripts/receipt_hygiene_check.py --tier-b <receipt> --source <producer.py>` before citing any Tier B claim (LL-46 / P16) and `--self-seal <receipt>` to verify wall-clock fields are not silently excluded.
 - Forbidden vocabulary: never write "guarantee*", "garant*", "zero axioms", "fully verified", "proves quantum advantage". Write "depends only on propext, Classical.choice, Quot.sound".
 - Tiers: use "proposed tier X (awaiting review)"; no self-promotion.
 

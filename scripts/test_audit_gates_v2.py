@@ -227,5 +227,132 @@ class GpuReceiptV2Tests(unittest.TestCase):
                 self.assertTrue(gpu.check(json.loads(f.read_text(encoding="utf-8"))), name)
 
 
+prereg = _load("prereg_lint")
+scope = _load("external_scope_lint")
+hyg = _load("receipt_hygiene_check")
+
+
+class PrStateCurrentBranchTests(unittest.TestCase):
+    def test_open_pr_for_branch_ok(self) -> None:
+        rc, lines = prstate.evaluate_branch_prs("feat/x", [_pr("OPEN")], 0, 0)
+        self.assertEqual(rc, 0)
+        self.assertTrue(any("OK" in line for line in lines))
+
+    def test_merged_pr_for_branch_stops(self) -> None:
+        rc, lines = prstate.evaluate_branch_prs("feat/x", [_pr("MERGED", mergedAt="2026-12-20T16:08:54Z")], 0, 0)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("MERGED" in line and "new branch" in line for line in lines))
+
+    def test_no_pr_yet_is_ok_with_stale_base_warning(self) -> None:
+        rc, lines = prstate.evaluate_branch_prs("feat/new", [], None, 2)
+        self.assertEqual(rc, 0)
+        self.assertTrue(any("no PR yet" in line for line in lines))
+        self.assertTrue(any("behind origin/" in line for line in lines))
+
+
+class PreregInputDistributionTests(unittest.TestCase):
+    def _base(self, setup_extra: dict | None = None) -> dict:
+        setup = {"trials_per_cell": 1000, "seed": 42, "sample_size_justification": "power 80% via power_calc"}
+        if setup_extra:
+            setup.update(setup_extra)
+        return {
+            "id": "T-DIST-1",
+            "hypotheses": {"H-1": "rate <= 0.1"},
+            "negative_controls": {"NC-1": "sigma=0 gives 0 errors"},
+            "kill_criterion": "Stop immediately and publish negative results.",
+            "limits": "emulation only",
+            "tier": "N (proposed, awaiting review)",
+            "declared": "committed before code",
+            "setup": setup,
+        }
+
+    def test_missing_distribution_strict_error_nonstrict_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "p.json"
+            p.write_text(json.dumps(self._base()), encoding="utf-8")
+            errs, warns = prereg.lint(p, strict=False)
+            self.assertEqual(errs, [])
+            self.assertTrue(any("input/sampling distribution" in w for w in warns))
+            errs_s, _ = prereg.lint(p, strict=True)
+            self.assertTrue(any("input/sampling distribution" in e for e in errs_s))
+
+    def test_vague_prose_distribution_warns(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "p.json"
+            p.write_text(json.dumps(self._base({"input_distribution": "standard points"})), encoding="utf-8")
+            errs, warns = prereg.lint(p, strict=True)
+            self.assertEqual(errs, [])
+            self.assertTrue(any("quantitative/executable" in w for w in warns))
+
+    def test_ext_quant_scale_passes_strict_cleanly(self) -> None:
+        errs, warns = prereg.lint(ROOT / "prereg" / "EXT-QUANT-SCALE-01.json", strict=True)
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+
+    def test_legacy_summary_reports_counts(self) -> None:
+        files = sorted((ROOT / "prereg").glob("*.json"))
+        sem = prereg.legacy_semantic_summary(files)
+        self.assertGreaterEqual(sem["canonical_ok"], 4)
+        self.assertGreater(sem["legacy_alias_core_ok"], sem["canonical_ok"])
+        self.assertEqual(sem["invalid_json"], 1)
+
+
+class CausalLintTests(unittest.TestCase):
+    def test_warn_causal_exits_zero_and_strict_exits_one(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "doc.md"
+            p.write_text("The loss occurred because of quantisation.\n", encoding="utf-8")
+            warn_cp = subprocess.run(
+                [sys.executable, str(SCRIPTS / "external_scope_lint.py"), str(p), "--warn-causal"],
+                capture_output=True, text=True,
+            )
+            strict_cp = subprocess.run(
+                [sys.executable, str(SCRIPTS / "external_scope_lint.py"), str(p), "--strict-causal"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(warn_cp.returncode, 0)
+            self.assertIn("[CAUSAL-CHECK]", warn_cp.stdout)
+            self.assertEqual(strict_cp.returncode, 1)
+
+
+class ReceiptHygieneTests(unittest.TestCase):
+    def test_autostop_rejects_unarmed_and_accepts_armed(self) -> None:
+        armed = {"vm_role": "cpu", "autostop_armed": True, "start_utc": "2026-12-20T00:00:00Z", "end_utc": "2026-12-20T00:05:00Z", "job_exit_code": 0}
+        self.assertEqual(hyg.check_autostop(armed), [])
+        for rel in (
+            "verification/loop_2h/latest_vm_autostop_cpu_receipt.json",
+            "solvers/astrolabe_qec/bench_alice_bob/vm_autostop_cpu_receipt.json",
+            "verification/daily/2026-12-15_vm_autostop_cpu_receipt.json",
+        ):
+            p = ROOT / rel
+            if p.exists():
+                probs = hyg.check_autostop(json.loads(p.read_text(encoding="utf-8")))
+                self.assertTrue(any("autostop_armed" in x for x in probs), rel)
+
+    def test_tier_b_requires_exact_or_interval_source(self) -> None:
+        rec_b = {"tier": "proposed tier B / N (awaiting review)"}
+        rec_n = {"tier": "proposed tier N (awaiting review)"}
+        self.assertTrue(hyg.check_tier_b(rec_b, ["import random\nx = 1.5\n"]))
+        self.assertEqual(hyg.check_tier_b(rec_b, ["from flint import arb\n"]), [])
+        self.assertEqual(hyg.check_tier_b(rec_n, ["import random\n"]), [])
+
+    def test_self_seal_variants(self) -> None:
+        import hashlib
+        base = {"a": 1, "b": 2}
+        digest = hashlib.sha256(json.dumps(base, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        status, _ = hyg.check_self_seal({**base, "receipt_sha256": digest})
+        self.assertEqual(status, "OK")
+        status_bad, _ = hyg.check_self_seal({**base, "receipt_sha256": "0" * 64})
+        self.assertEqual(status_bad, "FAIL")
+        t4 = ROOT / "solvers" / "quantumlm_loop" / "out_agora_t4_quantum_gpu_receipt.json"
+        if t4.exists():
+            status_t4, _ = hyg.check_self_seal(json.loads(t4.read_text(encoding="utf-8")))
+            self.assertEqual(status_t4, "WARN_ELAPSED_UNSEALED")
+
+    def test_zenodo_consistency_passes_on_repo(self) -> None:
+        errs, _ = hyg.check_zenodo_consistency(ROOT, strict_daily=False)
+        self.assertEqual(errs, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

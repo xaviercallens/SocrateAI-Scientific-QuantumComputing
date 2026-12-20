@@ -90,6 +90,20 @@ def lint(path: Path, strict: bool = False) -> tuple[list[str], list[str]]:
             msg = "numeric study without a power / sample-size justification (run scripts/power_calc.py)"
             (errors if strict else warnings).append(msg)
 
+        # LL-44 / P15: numeric study must specify input/sampling distribution quantitatively.
+        dist_keys = ("input_distribution", "sampling_distribution", "transmitted_points", "sampling", "distribution")
+        dist_vals = [setup[k] for k in dist_keys if setup.get(k)]
+        if not dist_vals:
+            msg = "numeric study without an input/sampling distribution in 'setup' (LL-44 / P15)"
+            (errors if strict else warnings).append(msg)
+        else:
+            combined = json.dumps(dist_vals) + " " + json.dumps(amendments)
+            if not re.search(
+                r"(?i)\d|\[\s*-?\d|/\s*\d|sample_|uniform|gaussian|bernoulli|poisson|coset|binomial|normal",
+                combined,
+            ):
+                warnings.append("input distribution should be quantitative/executable (function, formula, or proportions) — LL-44")
+
     def _items(x: Any) -> list[tuple[str, str]]:
         if isinstance(x, dict):
             return [(str(k), str(v)) for k, v in x.items()]
@@ -113,10 +127,62 @@ def lint(path: Path, strict: bool = False) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def legacy_semantic_summary(files: list[Path]) -> dict[str, Any]:
+    """Summarize canonical schema vs legacy-alias semantic coverage (never weakens lint)."""
+    canonical_ok = 0
+    invalid_json = 0
+    alias_core_ok = 0  # id + hypotheses + negative controls + stop/kill criterion + tier/scope under legacy keys
+    alias_missing: list[tuple[str, list[str]]] = []
+    for f in files:
+        errs, _ = lint(f, strict=False)
+        if not errs:
+            canonical_ok += 1
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            invalid_json += 1
+            alias_missing.append((f.name, ["invalid_json"]))
+            continue
+        if not isinstance(d, dict):
+            invalid_json += 1
+            alias_missing.append((f.name, ["not_object"]))
+            continue
+        has_id = bool(d.get("id") or d.get("experiment_id") or d.get("prereg_id"))
+        has_hyp = bool(d.get("hypotheses") or d.get("hypothesis") or d.get("predictions"))
+        has_nc = bool(
+            d.get("negative_controls")
+            or d.get("negative_control")
+            or d.get("mandatory_negative_controls")
+            or (isinstance(d.get("controls"), dict) and d["controls"].get("negative_controls"))
+        )
+        has_kill = bool(d.get("kill_criterion") or d.get("stop_criterion") or d.get("kill_criteria") or d.get("stop_criteria"))
+        has_tier = bool(
+            _find(d, "tier")
+            or d.get("tiers")
+            or d.get("target_tier")
+            or d.get("target_tiers")
+            or d.get("epistemic_scope")
+            or d.get("evidence_kind")
+        )
+        missing = [k for k, ok in (("id", has_id), ("hyp", has_hyp), ("nc", has_nc), ("kill", has_kill), ("tier", has_tier)) if not ok]
+        if not missing:
+            alias_core_ok += 1
+        else:
+            alias_missing.append((f.name, missing))
+    return {
+        "total": len(files),
+        "canonical_ok": canonical_ok,
+        "legacy_alias_core_ok": alias_core_ok,
+        "invalid_json": invalid_json,
+        "legacy_alias_missing": alias_missing,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--strict", action="store_true", help="exit 1 if any file has errors")
+    ap.add_argument("--legacy-summary", action="store_true", help="print canonical vs legacy-alias semantic breakdown")
     args = ap.parse_args(argv)
     files = args.files or sorted((ROOT / "prereg").glob("*.json"))
     bad = 0
@@ -129,6 +195,16 @@ def main(argv: list[str] | None = None) -> int:
         for w in warns:
             print(f"    warning: {w}")
         bad += bool(errs)
+    if args.legacy_summary or (not args.files and len(files) > 1):
+        sem = legacy_semantic_summary(files)
+        print(
+            f"summary: canonical_ok={sem['canonical_ok']}/{sem['total']} "
+            f"legacy_alias_core_ok={sem['legacy_alias_core_ok']}/{sem['total']} "
+            f"invalid_json={sem['invalid_json']}"
+        )
+        if args.legacy_summary:
+            for name, missing in sem["legacy_alias_missing"]:
+                print(f"    legacy-incomplete: {name}: {missing}")
     print(f"{len(files)} file(s), {bad} with errors")
     return 1 if (args.strict and bad) else 0
 
