@@ -112,7 +112,7 @@ Exceptional-Point Propagator Rel.\ Err. & \textbf{7.15e-16} & 0.973 (naive diag)
 \vspace{2pt}
 \textbf{Honest scope.}
 \begin{tightlist}
-  \item \emph{In silico only:} every error rate above comes from emulation (\texttt{EMU:40Q:PHYSICAL\_CATS}, synthetic biased noise, synthetic glitch models). It is reproducible but not yet confronted with real traces (drift, leakage, temporal correlations). Our pre-registered stress test (\texttt{noise\_robustness\_study.py}) shows the $E_8$ gain survives leakage-like outliers and crosstalk, but is \emph{lost} under strong common-mode drift or strongly correlated noise.
+  \item \emph{In silico only:} every error rate above comes from emulation (\texttt{EMU:40Q:PHYSICAL\_CATS}, synthetic biased noise, synthetic glitch models). It is reproducible but not yet confronted with real traces (drift, leakage, temporal correlations). Our pre-registered stress test (\texttt{noise\_robustness\_study.py}) shows the $E_8$ gain survives leakage-like outliers and crosstalk, but the $S{=}4$ integer core \emph{loses} it under strong common-mode drift or strongly correlated noise.
   \item \emph{Core latency:} 45.79\,ns is the deterministic RTL decoder-\emph{core} latency (ECP5 static timing). It excludes ADC/demodulation, scaling and the feedback path, leaving about 954\,ns of a $1\,\mu\mathrm{s}$ budget for integration; end-to-end latency is still to be measured. No on-board silicon timing yet.
   \item \emph{Formal:} Lean 4 checks internal soundness (\texttt{0 sorry}, standard axioms); external human review is welcome.
 \end{tightlist}

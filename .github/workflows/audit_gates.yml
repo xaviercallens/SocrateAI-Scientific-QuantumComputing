@@ -1,0 +1,37 @@
+name: Audit gates (external material & experiments)
+
+on:
+  pull_request:
+    paths:
+      - "external_brief/**"
+      - "prereg/**"
+      - "scripts/**"
+      - "lean/**"
+      - "LL.md"
+      - ".github/workflows/audit_gates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-gates:
+    name: Audit gates (stdlib only, no cloud spend)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      BASE_BRANCH: origin/${{ github.base_ref || 'worktree-qc-stream1-prep' }}
+    steps:
+      - name: Checkout (full history for merge-base)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run audit gates
+        run: bash scripts/run_audit_gates.sh

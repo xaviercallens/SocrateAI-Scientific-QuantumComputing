@@ -29,7 +29,7 @@ Results (10,000 trials per cell; $\mathrm{SER}$ = lattice-point error rate; rati
 | Channel (8 consecutive slices) | $E_8$ int. SER | $\mathbb{Z}^8$ SER | Ratio | Reading |
 |---|---|---|---|---|
 | i.i.d. Gaussian, σ = 0.15 / 0.20 / 0.25 | 0.35% / 7.69% / 27.51% | 0.62% / 10.06% / 31.03% | 1.77 / 1.31 / 1.13 | Better, but the σ = 0.15 intervals overlap (the pre-registered "separated intervals" test is **not** met there) |
-| Common-mode drift δ = 0.05 / 0.10 / 0.15 (same offset on all slices) | 0.93% / 3.45% / 12.67% | 1.16% / 3.16% / 7.89% | 1.25 / **0.92** / **0.62** | **Advantage lost, then inverted** |
+| Common-mode drift δ = 0.05 / 0.10 / 0.15 (same offset on all slices) | 0.93% / 3.45% / 12.67% | 1.16% / 3.16% / 7.89% | 1.25 / **0.92** / **0.62** | **Advantage lost, then inverted** for the $S=4$ integer core (not inverted in full precision, see correction below) |
 | Same-norm offset in a random direction | 0.69% / 2.49% / 9.59% | 1.19% / 4.04% / 13.25% | 1.72 / 1.62 / 1.38 | Advantage kept |
 | Correlated noise (AR(1) over slices), ρ = 0 / 0.5 / 0.9 | 7.34% / 9.47% / 17.21% | 9.49% / 8.96% / 4.96% | 1.29 / 0.95 / **0.29** | **Strongly correlated noise is much worse for $E_8$** |
 | Leakage-like outliers, p = 0.01 / 0.03 per slice | 4.48% / 12.83% | 5.98% / 15.21% | 1.33 / 1.19 | Advantage kept |
@@ -40,8 +40,11 @@ Negative controls all passed (σ = 0 gives 0 errors; σ = 0.60 gives ratio 1.00;
 **What this tells an engineer**
 
 1. The gain is **regime dependent**. It survives leakage-like outliers, crosstalk and random-direction offsets.
-2. A slowly varying **common-mode offset** or strongly **temporally correlated noise** along the all-ones direction
-   *removes or reverses* the advantage ($E_8$ has a smaller margin than $\mathbb{Z}^8$ along that direction: 0.25 vs 0.5 per slice).
+2. A slowly varying **common-mode offset** or strongly **temporally correlated noise** *removes or reverses* the advantage of the
+   **$S=4$ integer core** (the $E_8$ lattice has a smaller margin than $\mathbb{Z}^8$ along the all-ones direction: 0.25 vs 0.5 per slice).
+   **Correction after independent replay (see below):** with full-precision input, common-mode drift up to δ = 0.15 does *not* invert the
+   advantage (ratio about 1.8); only strongly correlated noise (ρ = 0.9, ratio about 0.30) is intrinsic to the $E_8$ geometry. The drift inversion
+   above comes from the $S=4$ grid / decoder implementation, not from the lattice alone.
    On a real device this must be handled by calibration / offset tracking before the decoder, or by choosing the slice grouping so that
    slow drift is not aligned across the 8 slices. Whether this is a real issue depends on measured drift spectra — a pilot item.
 3. **Front-end quantisation matters.** The verified decoder core works on a fixed grid of 1/4 lattice unit ($S=4$).
@@ -90,3 +93,19 @@ on **your** I/Q traces — simulated (for example with Dynamiqs) or experimental
 (iii) sensitivity to drift, leakage and temporal correlations, using the stress test above as the starting protocol.
 Deliverables: a shared protocol written before the run, negative controls, raw numbers for every condition (including those where our decoder is worse), and a joint write-up.
 Stop criterion agreed in advance: if the decoder does not beat the baseline on logical error rate at equal or lower latency on your traces, we stop and publish the negative result.
+
+## Independent replay of the stress test (partial independence)
+
+A second implementation written from the pre-registration alone (different RNG and seeds, 40,000 trials per cell, Conway–Sloane floating-point
+$E_8$ decoder plus the $S=4$ integer decoder used as a black box) reproduces the numbers above (31 of 32 integer-decoder SER comparisons within
+2σ when the transmitted points are sampled 50/50 from the two $E_8$ cosets, as in the producer study; all negative controls pass; H-6 fails in both
+paths). The verifier is the same model family as the producer, so independence is **partial**; verdict: pass with the limits below, still awaiting review (nothing here is promoted to a verified result).
+Report: [`verification/EXT-NOISE-ROBUSTNESS-01_verifier_report.md`](../verification/EXT-NOISE-ROBUSTNESS-01_verifier_report.md).
+
+Three findings from that replay, stated as limits:
+
+1. **Sampling convention.** The pre-registration says "uniform over lattice points"; the study samples the two cosets 50/50 (uniform over points would be 85.7 % / 14.3 %).
+   The integer decoder's error rate depends on the coset, so integer figures above hold for the 50/50 mix (for uniform-over-points the replay finds lower integer SERs, e.g. 6.1 % vs 7.7 % at σ = 0.20).
+2. **Drift inversion is a property of the $S=4$ implementation**, not of the lattice alone (see correction in item 2 above).
+3. **H-6 fails in both paths:** the $S=4$ input grid costs about 2.4× in SER at σ = 0.20.
+

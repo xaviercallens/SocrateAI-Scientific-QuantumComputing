@@ -44,7 +44,7 @@ What this command verifies live:
 ## Read this first (scope)
 
 - **In silico only.** All error rates here come from emulation (`EMU:40Q:PHYSICAL_CATS`, synthetic biased noise, synthetic readout-glitch models). They are reproducible, but have **not** been confronted with measured drift, leakage or temporal correlations of a real device. Doing so is the purpose of the proposed pilot.
-- **Stress-test outcome (Tier N, proposed, awaiting independent review).** Against a $\mathbb{Z}^8$ rounding baseline of equal density, the $E_8$ decoder keeps its advantage under leakage-like outliers, crosstalk and random-direction offsets, but **loses it under strong common-mode drift or strongly correlated noise**, and the fixed $S=4$ input grid costs a large part of the ideal gain. See [`TECHNICAL_QA.md`](TECHNICAL_QA.md).
+- **Stress-test outcome (Tier N, proposed, awaiting independent review).** Against a $\mathbb{Z}^8$ rounding baseline of equal density, the $E_8$ decoder keeps its advantage under leakage-like outliers, crosstalk and random-direction offsets, but the **$S=4$ integer core loses it under strong common-mode drift or strongly correlated noise** (an independent replay shows the drift inversion is an $S=4$ implementation effect; only the $\rho=0.9$ correlated-noise loss is intrinsic to $E_8$), and the fixed $S=4$ input grid costs a large part of the ideal gain. See [`TECHNICAL_QA.md`](TECHNICAL_QA.md).
 - **45.79 ns is the decoder-core latency only** (deterministic RTL, ECP5 static timing). It excludes ADC / demodulation, scaling and the feedback path (about 954 ns of a 1 µs budget remain for them); end-to-end latency is not measured yet.
 
 ## Proposed pilot (4–6 weeks)
