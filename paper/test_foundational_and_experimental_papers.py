@@ -64,7 +64,7 @@ def test_compiled_bilingual_pdfs_and_19_figures_integrity() -> None:
         (FOUNDATIONAL_PDF_FR, 500_000, 20),
         (FOUNDATIONAL_PDF_EN, 250_000, 20),
         (EXPERIMENTAL_PDF_FR, 500_000, 17),
-        (EXPERIMENTAL_PDF_EN, 400_000, 16),
+        (EXPERIMENTAL_PDF_EN, 400_000, 17),  # 16 -> 17 after the post-audit scope paragraph (LL-44), deliberate
     ):
         assert pdf_path.is_file() and pdf_path.stat().st_size > min_bytes, f"Invalid PDF {pdf_path}"
         assert _pdf_page_count(pdf_path) == expected_pages, f"Unexpected page count in {pdf_path.name}"

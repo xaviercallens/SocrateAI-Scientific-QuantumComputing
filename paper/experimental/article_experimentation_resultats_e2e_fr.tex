@@ -419,6 +419,8 @@ Les quatre domaines de \texttt{W18} (d\'ecryptage, physique, biologie, cosmologi
 \end{itemize}
 
 % =============================================================================
+\paragraph{Notes de p\'erim\`etre post-audit sur le d\'ecodeur $E_8$ (\texttt{LL-41}, \texttt{LL-44}).} Le chiffre de $45{,}79\,\mathrm{ns}$ sur ECP5 est la latence du seul c\oe{}ur RTL du d\'ecodeur (hors num\'erisation/d\'emodulation, mise \`a l'\'echelle et r\'etroaction ; latence de bout en bout non mesur\'ee). Tous les taux sont \emph{in silico}. Un test de robustesse pr\'e-enregistr\'e (\texttt{EXT-NOISE-ROBUSTNESS-01}, tier~N propos\'e, rejeu partiellement ind\'ependant dans \texttt{verification/}) montre que le c\oe{}ur entier $S{=}4$ conserve son avantage sur un arrondi $\mathbb{Z}^8$ sous valeurs aberrantes de type fuite et diaphonie mais le perd sous forte d\'erive de mode commun et bruit corr\'el\'e ; en pr\'ecision flottante seul un bruit fortement corr\'el\'e ($\rho=0{,}9$) l'inverse : l'inversion sous d\'erive est donc imputable \`a la grille d'entr\'ee $S{=}4$ (co\^ut environ $2{,}4\times$ en taux d'erreur symbole \`a $\sigma=0{,}20$), et non au seul r\'eseau. Aucune trace mat\'erielle n'a \'et\'e utilis\'ee.
+
 \section{Synth\`ese des Le\c{c}ons d'Audit (\texttt{LL-01} \`a \texttt{LL-34}) et Perspectives Mat\'erielles}
 % =============================================================================
 

@@ -1,0 +1,2326 @@
+{
+ "arb_and_numeric_replays": [
+  {
+   "certificate": "solvers/gated_envelope/out_qc1_p3_gated_envelope.json (QC1-P3, Arb 256-bit)",
+   "claimed_tier": "proposed B/N",
+   "id": "R1",
+   "method": "python-flint 0.9.0 in /tmp venv; producer script re-run in /tmp copy; byte comparison with archived JSON",
+   "result": "byte-identical",
+   "supported_tier": "B (Arb)",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/gated_envelope/out_qc1_p3 vs verification/verify_gated_p3_independent.py (existing mp80 second path)",
+   "claimed_tier": "proposed B",
+   "id": "R2",
+   "method": "ran existing independent script (not authored by this verifier) on a HEAD copy",
+   "result": "all_checks_passed=true; max |mp80-Arb mid| = 7.5e-07 (dipolar d=5, finite r_cut=200 vs Arb tail)",
+   "supported_tier": "B/N",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/bosonic_lattices Q2-11 t6 >= 0.4846165308977309 (Arb)",
+   "claimed_tier": "proposed B (Q2-11), N/L (Q2-12/13)",
+   "id": "R3",
+   "method": "re-ran certify_6d_symplectic_obstruction + Siegel H3 search (seeded) in /tmp copy; compared to out_w2_bosonic_report.json; ran existing verify_bosonic_w2_independent.py",
+   "result": "t6, Siegel regrets (6.5695/5.2755/2.6395) and mu* 1.26039 identical to archived; independent script PASS",
+   "supported_tier": "B for Q2-11; Q2-12 is seeded scipy optimisation => N",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/leech_decoder/theta_bound_report.json (Q5-05 theta union bounds)",
+   "claimed_tier": "B (Arb) + L (Deligne)",
+   "id": "R4",
+   "method": "(a) producer re-run -> byte-identical JSON; (b) own independent mpmath-80 digit re-derivation with E4/E6/Delta modular route (verification/certificate_replay_theta_independent_2026-12-20.py)",
+   "result": "producer replay identical; independent partial sums (k<=400) equal archived upper bounds to full double precision at all 9 sigma; Z24 exact matches; tail bound relies on cited Deligne bound (not re-derived)",
+   "supported_tier": "B (finite part) + L (tail)",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/frustration_bridge/out_qc_bridge_1_report.json A2 Euler/Moebius defect (exact Fraction)",
+   "claimed_tier": "proposed B (exact Fraction)",
+   "id": "R5",
+   "method": "own code: brute-force x^2+xy+y^2 lattice counts, exact Fraction Dirichlet inverse, n<=256 (verification/certificate_replay_a2_fraction_independent_2026-12-20.py)",
+   "result": "mu_first_6=[1,0,-1,-1,0,0]; Euler defect 0; Moebius defect 0 -> match=True",
+   "supported_tier": "B (A2 part only; D4/E8/Niemeier/Leech/Arb parts not re-derived)",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/dislou_schur/ QC2-P3 W3 (Arb acb_mat first-passage enclosures)",
+   "claimed_tier": "proposed B + N/L",
+   "id": "R6",
+   "method": "ran existing verification/verify_dislou_w3_independent.py (flint.acb_mat + SciPy + QuTiP) on HEAD copy; Julia run not replayed (archived Julia numbers only compared)",
+   "result": "PASS, max_abs_diff_python_vs_julia_layer3 = 3.6e-15",
+   "supported_tier": "B (Arb part) ; Julia benchmarks N/L",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "external_brief/reproducibility_receipt.json (+ .sha256)",
+   "claimed_tier": "N",
+   "id": "R7",
+   "method": "ran external_brief/reproduce_2_results.py on a git-archive HEAD copy in /tmp (script overwrites its receipt in place, so not run in repo)",
+   "result": "regenerated receipt byte-identical to HEAD; sha256 213c6a357a7781d3e7cb2640bbf548d3394676634ede1b8c514690f4324ec54f equals sidecar",
+   "supported_tier": "N (confirmed; includes cross-checks of archived receipts => consistency, not independence)",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "external_brief/noise_robustness_receipt.json (+ .sha256)",
+   "claimed_tier": "N",
+   "id": "R8",
+   "method": "re-ran external_brief/noise_robustness_study.py in /tmp copy (21 s, stdlib)",
+   "result": "regenerated receipt sha256 a9194e309e52ae0e3627169f7a407e0d44c4f143f1e1d176ed9d5feee9a1a11f == archived sidecar (byte-identical)",
+   "supported_tier": "N",
+   "verdict": "OK"
+  },
+  {
+   "certificate": "solvers/gated_envelope/out_qc1_p6_arb_defect_relaxation.json (QC1-P6, Arb+mpmath100)",
+   "claimed_tier": "proposed B/N",
+   "id": "R9",
+   "method": "re-run of arb_a2_defect_relaxation.py in /tmp copy (>= 15 min wall clock)",
+   "result": "re-run completed in ~8 min (rc=0); regenerated JSON byte-identical to archived (sha256_payload e405e6d8ada2900f952967929d1f6cfec1a68b18200d458ea31a6d9a7a2fd267); max |Arb-mp100| 3.99e-73",
+   "supported_tier": "see result",
+   "verdict": "OK"
+  }
+ ],
+ "date_utc": "2026-12-20",
+ "environment": {
+  "gpu": "none",
+  "julia": "not used",
+  "mpmath": "installed",
+  "python": "3.12",
+  "python-flint": "0.9.0 (/tmp/cr/venv)",
+  "qutip": "installed for W3 verifier",
+  "yosys_nextpnr": "not attempted"
+ },
+ "hash_seals": {
+  "counts": {
+   "OK": 266
+  },
+  "final_run_utc": "2026-12-20T16:28:56Z",
+  "kinds": {
+   "SHA256SUMS": 40,
+   "cross-ref": 3,
+   "figures-manifest": 84,
+   "manifest": 15,
+   "report-field": 8,
+   "self-seal": 24,
+   "sidecar": 8,
+   "sidecar(bare)": 3,
+   "zenodo-manifest": 1,
+   "zenodo-manifest(source)": 40,
+   "zenodo-manifest(staged)": 40
+  },
+  "records": [
+   {
+    "certificate": "external_brief/noise_robustness_receipt.sha256",
+    "claimed": "a9194e309e52ae0e3627169f7a407e0d44c4f143f1e1d176ed9d5feee9a1a11f",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "external_brief/noise_robustness_receipt.json"
+   },
+   {
+    "certificate": "external_brief/reproducibility_receipt.sha256",
+    "claimed": "213c6a357a7781d3e7cb2640bbf548d3394676634ede1b8c514690f4324ec54f",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "external_brief/reproducibility_receipt.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/axes12_frustration_results.sha256",
+    "claimed": "56675b7f42aa5421899f8acc187138476757e83a8d87f80930b9ea5c065dc485",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/axes12_frustration_results.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/bench_alice_bob/temporal8_cat_benchmark_results.sha256",
+    "claimed": "f0d55b5f33afda72f8f35139784460891ff5cf7d5a59c401dcfc6d1ea1bcba20",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/bench_alice_bob/temporal8_cat_benchmark_results.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/felis_40cat_gudhi_results.sha256",
+    "claimed": "ad7d40db4641eb48dc8e237bbf5b2f17447a175c07d06e31c73172ec432b3d26",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/felis_40cat_gudhi_results.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/xilinx_xc7_synthesis_report.sha256",
+    "claimed": "3d84cbac668cdd7c4937eb7b0218d2ce767d110874fdbb6339a4cec2e1a7cc17",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/xilinx_xc7_synthesis_report.json"
+   },
+   {
+    "certificate": "solvers/error_benchmark/out_error_sim_bench.sha256",
+    "claimed": "a86646c903ee68c876910d28977b9eca962dae0ef3e63ce27dcce521922128ea",
+    "kind": "sidecar(bare)",
+    "note": "target inferred=solvers/error_benchmark/out_error_sim_bench.json ",
+    "status": "OK",
+    "target": "solvers/error_benchmark/out_error_sim_bench.json"
+   },
+   {
+    "certificate": "solvers/error_benchmark/out_w24_loop_report.sha256",
+    "claimed": "59b8d037b92d02c2091389020fbcadbc01b5b18a9f31be01b729f8d84e345ae1",
+    "kind": "sidecar(bare)",
+    "note": "target inferred=solvers/error_benchmark/out_w24_loop_report.json ",
+    "status": "OK",
+    "target": "solvers/error_benchmark/out_w24_loop_report.json"
+   },
+   {
+    "certificate": "solvers/error_benchmark/out_w24_opt_iter2.sha256",
+    "claimed": "f4f33a89c9ea77d72f7e795edfa8fb4201328a546bd722c2539f484451a042d5",
+    "kind": "sidecar(bare)",
+    "note": "target inferred=solvers/error_benchmark/out_w24_opt_iter2.json ",
+    "status": "OK",
+    "target": "solvers/error_benchmark/out_w24_opt_iter2.json"
+   },
+   {
+    "certificate": "verification/ext_noise_verifier_receipt.json.sha256",
+    "claimed": "fe3d94bf66115681be14327289f72700b1df9f73ec36716a112dc3cc9f5aee71",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "verification/ext_noise_verifier_receipt.json"
+   },
+   {
+    "certificate": "verification/ext_noise_verifier_receipt_coset50.json.sha256",
+    "claimed": "30d356f83d225d8b28d3aed6af0e8fef94edad11a0a71fdea54761aaa312a2b4",
+    "kind": "sidecar",
+    "note": "",
+    "status": "OK",
+    "target": "verification/ext_noise_verifier_receipt_coset50.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::astrolabe_frustration_quantum_fr.pdf",
+    "claimed": "c81da8058cd0e8e1571055969b27943c521b75004cac930fedbdfc3fc48a020b",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::astrolabe_frustration_quantum_fr.tex",
+    "claimed": "16933c99bb6ad060f0222ce29a7a4e5802ddafaa49c5cc485333e7585e843c23",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::ARTICLE_FR.md",
+    "claimed": "09fa917e588f74ac453789a3c002f0099b3514fa61350acc666f245700b68d37",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/ARTICLE_FR.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::astrolabe_frustration_quantum_en.pdf",
+    "claimed": "8966dca9b5439bdb64bea2db6fd7ecbe8738952b79005c13f8671b4e769faae2",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::astrolabe_frustration_quantum_en.tex",
+    "claimed": "59f080abbf42dd7f48bfc5645328b3e87ce317104feaa091ac30e6bdf87550fb",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::ARTICLE_EN.md",
+    "claimed": "128d82861f3d43dde806db6d5391093677b62fb277070f123a75490e1725025e",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/ARTICLE_EN.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::article_fondateur_quantum_frustration_lean4_fr.pdf",
+    "claimed": "575fb2efc4e17b0bb9fccb338a2be59608f260e9e6d7674161e4a122178beccc",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_fondateur_quantum_frustration_lean4_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::article_fondateur_quantum_frustration_lean4_fr.tex",
+    "claimed": "ac477d3f8a1e198aa3bb825312d2b8e77f398b1802dd77ac557b1e6182629278",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_fondateur_quantum_frustration_lean4_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::article_experimentation_resultats_e2e_fr.pdf",
+    "claimed": "24169e2a20d3eb29112d1670a8a185e32f0bf61a0013a0f276fde46b8f5a44d4",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_experimentation_resultats_e2e_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::article_experimentation_resultats_e2e_fr.tex",
+    "claimed": "6acf9d5cfbdfc514b2a7e1ea9e0ca9c3381c938170155b9d36195f1e9ca9e4f3",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_experimentation_resultats_e2e_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::foundational_monograph_frustration_quantum_lean4_en.pdf",
+    "claimed": "bdb2be2a8b364e9f088d8dd7e64698f7366f546fce60001a49e20846740665c7",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/foundational_monograph_frustration_quantum_lean4_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::foundational_monograph_frustration_quantum_lean4_en.tex",
+    "claimed": "d520cc29cbfe20f55c664e9839c3ce3da5f6ad0f437db75958831b2e577a0e13",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/foundational_monograph_frustration_quantum_lean4_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::experimental_validation_monograph_e2e_en.pdf",
+    "claimed": "101ed31a9bff7ae9de3c5375ad5992fbc6cc59febd766e1f30a3b98983ec2eb6",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/experimental_validation_monograph_e2e_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::experimental_validation_monograph_e2e_en.tex",
+    "claimed": "2b3b24bfd14d1fe69458e4dd559dcbaf2e4a04e501496d14fdca3b62115b28b3",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/experimental_validation_monograph_e2e_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::figures_manifest.sha256.json",
+    "claimed": "ce7290448763863d167e6880d326e9e790d5eb3983fa333ce6da17c6f002ae0e",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::.zenodo.json",
+    "claimed": "907a3594db756d51c0679613103a97c2e73c2d28c96db76d0069516a06be2bf0",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/.zenodo.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::01_niveau1_8_tranches_temporelles.png",
+    "claimed": "ada494a3dfa80a5a6d8632f1e8fd961f57e3faac3b8a31942b725264daf8b757",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/01_niveau1_8_tranches_temporelles.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::02_pipeline_fpga_tapis_roulant_e8.png",
+    "claimed": "6b97bdc2edadb8e31d7cc5076dc4f431d7ee5420abc59d06c65ed80f26327d94",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/02_pipeline_fpga_tapis_roulant_e8.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::03_triade_H8_Steane_E8_et_dualite_He4.png",
+    "claimed": "7fe471ab4650b310542e5761ad03e008211b291331bc834741f49429a56e9209",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/03_triade_H8_Steane_E8_et_dualite_He4.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F1_epistemic_architecture_and_lean4_15modules.png",
+    "claimed": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F1_epistemic_architecture_and_lean4_15modules.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F2_dual_scale_lattices_and_symplectic_obstruction.png",
+    "claimed": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F3_frustration_bridge_niemeier24_and_pruning.png",
+    "claimed": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F3_frustration_bridge_niemeier24_and_pruning.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F4_quantum_circuits_formal_triad_diagram.png",
+    "claimed": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F4_quantum_circuits_formal_triad_diagram.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png",
+    "claimed": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E2_anb_minimax_dislou_schur_and_quantics.png",
+    "claimed": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E2_anb_minimax_dislou_schur_and_quantics.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png",
+    "claimed": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png",
+    "claimed": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E5_four_domain_quantum_algorithms.png",
+    "claimed": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E5_four_domain_quantum_algorithms.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F1_epistemic_architecture_and_lean4_16modules_en.png",
+    "claimed": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F1_epistemic_architecture_and_lean4_16modules_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png",
+    "claimed": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F3_frustration_bridge_niemeier24_and_pruning_en.png",
+    "claimed": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_F4_quantum_circuits_formal_triad_diagram_en.png",
+    "claimed": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F4_quantum_circuits_formal_triad_diagram_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png",
+    "claimed": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E2_anb_minimax_dislou_schur_and_quantics_en.png",
+    "claimed": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png",
+    "claimed": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png",
+    "claimed": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_E5_four_domain_quantum_algorithms_en.png",
+    "claimed": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E5_four_domain_quantum_algorithms_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_S1_triad_he4_steane_h8_e8_en.png",
+    "claimed": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S1_triad_he4_steane_h8_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_S2_rtl_2stage_pipeline_e8_en.png",
+    "claimed": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S2_rtl_2stage_pipeline_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt::fig_S3_temporal8_glitch_and_jump_en.png",
+    "claimed": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8",
+    "kind": "SHA256SUMS",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S3_temporal8_glitch_and_jump_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[0].pdf",
+    "claimed": "844aadf5840a5023c1b3655dbe19f935a381dcc700c8306066eb0792858ae235",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[0].png",
+    "claimed": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[1].pdf",
+    "claimed": "104a1e52be4583273ed6749bf4253e87a7a9a666cacb3f469d744d6c1b7e666c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[1].png",
+    "claimed": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[2].pdf",
+    "claimed": "ff8808da84357e1238abb7b890ed7628147195a53167f006197da20cfb585759",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[2].png",
+    "claimed": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[3].pdf",
+    "claimed": "b2de1db627726aa670aa7fcaeb63246726767b9e5dcac545995c929abff4820d",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[3].png",
+    "claimed": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[4].pdf",
+    "claimed": "f0afd75554f94ced1904afcdd856c60c4e0f9d0d7500a39838d19bd59eba1a4c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[4].png",
+    "claimed": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[5].pdf",
+    "claimed": "616482ca9066c705f4ef06a732405da1271bf0e4c92da47aeb278f857094671e",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[5].png",
+    "claimed": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[6].pdf",
+    "claimed": "aa9dbd75b29987d0401bb77b32aac5e94475800f443f40a2b1c74dfba9b27c8a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[6].png",
+    "claimed": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[7].pdf",
+    "claimed": "73fd4ca45a02756a979b8fe26497a3dec309f0be27a78e23b0ae456f1dac0160",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[7].png",
+    "claimed": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[8].pdf",
+    "claimed": "0945ba020cbc5cf50d72cb6e15e462d808efd8fb58bc4f98d8ef80f90ed80490",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E5_four_domain_quantum_algorithms.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[8].png",
+    "claimed": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E5_four_domain_quantum_algorithms.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[9].pdf",
+    "claimed": "197b497e43e7e4fbdf96c210ed89fe0374df5c03782d011df0e4895727cdb95c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[9].png",
+    "claimed": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[10].pdf",
+    "claimed": "1b27ee408dbe16fc6e4322165e6d5645ea41fe011ab1ade3d9ce4e8da7235ac1",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[10].png",
+    "claimed": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[11].pdf",
+    "claimed": "319d896d19d809e997ec76ba7ed32a85457f4adedb3381f01839fa015617d9c7",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[11].png",
+    "claimed": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[12].pdf",
+    "claimed": "9af4cd7490f196c9b897c0a0038d87379706fb94381f8e035fc7ce2422eb87cb",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[12].png",
+    "claimed": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[13].pdf",
+    "claimed": "e3c0c7c21e6fa0c3c137ad994846adeabcc778c21b98bd4d5b5e9a0e3f289782",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[13].png",
+    "claimed": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[14].pdf",
+    "claimed": "88b8365717e93be2d7f4d0a5a66352ade75d3a452db06f1707bcbe6459af33fe",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[14].png",
+    "claimed": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[15].pdf",
+    "claimed": "36033d545fb63974bd5df79ef55c5eac5697f9b9748335dbacd084dc59e31da3",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[15].png",
+    "claimed": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[16].pdf",
+    "claimed": "9e0d39cba210fa95ac74179fa82cf26985788be4b3e74093548d5bedd7dd3b89",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[16].png",
+    "claimed": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[17].pdf",
+    "claimed": "7eeebdbe2c21ef4766f1afaf39e03b30def6c949dffe57047dbc3b3711151bba",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[17].png",
+    "claimed": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[18].pdf",
+    "claimed": "5b6ff56bb39fba8d84e3b4ca6c9be2883ddc2edaca5274ec23ef4727ca3dfb8f",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[18].png",
+    "claimed": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[19].pdf",
+    "claimed": "738e358887c5a73555f3710b84e0befb71bc04a3810f35d0051f1a9d8ea67947",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[19].png",
+    "claimed": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[20].pdf",
+    "claimed": "ab20e282366d13317a18161a97ca5ed1df36030c766767f7672d0b2934e1447b",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json::figures[20].png",
+    "claimed": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[0].source",
+    "claimed": "c81da8058cd0e8e1571055969b27943c521b75004cac930fedbdfc3fc48a020b",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/fr/astrolabe_frustration_quantum_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[0].staged",
+    "claimed": "c81da8058cd0e8e1571055969b27943c521b75004cac930fedbdfc3fc48a020b",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[1].source",
+    "claimed": "16933c99bb6ad060f0222ce29a7a4e5802ddafaa49c5cc485333e7585e843c23",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/fr/astrolabe_frustration_quantum_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[1].staged",
+    "claimed": "16933c99bb6ad060f0222ce29a7a4e5802ddafaa49c5cc485333e7585e843c23",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[2].source",
+    "claimed": "09fa917e588f74ac453789a3c002f0099b3514fa61350acc666f245700b68d37",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/fr/ARTICLE_FR.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[2].staged",
+    "claimed": "09fa917e588f74ac453789a3c002f0099b3514fa61350acc666f245700b68d37",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/ARTICLE_FR.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[3].source",
+    "claimed": "8966dca9b5439bdb64bea2db6fd7ecbe8738952b79005c13f8671b4e769faae2",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/en/astrolabe_frustration_quantum_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[3].staged",
+    "claimed": "8966dca9b5439bdb64bea2db6fd7ecbe8738952b79005c13f8671b4e769faae2",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[4].source",
+    "claimed": "59f080abbf42dd7f48bfc5645328b3e87ce317104feaa091ac30e6bdf87550fb",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/en/astrolabe_frustration_quantum_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[4].staged",
+    "claimed": "59f080abbf42dd7f48bfc5645328b3e87ce317104feaa091ac30e6bdf87550fb",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/astrolabe_frustration_quantum_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[5].source",
+    "claimed": "128d82861f3d43dde806db6d5391093677b62fb277070f123a75490e1725025e",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/en/ARTICLE_EN.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[5].staged",
+    "claimed": "128d82861f3d43dde806db6d5391093677b62fb277070f123a75490e1725025e",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/ARTICLE_EN.md"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[6].source",
+    "claimed": "575fb2efc4e17b0bb9fccb338a2be59608f260e9e6d7674161e4a122178beccc",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[6].staged",
+    "claimed": "575fb2efc4e17b0bb9fccb338a2be59608f260e9e6d7674161e4a122178beccc",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_fondateur_quantum_frustration_lean4_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[7].source",
+    "claimed": "ac477d3f8a1e198aa3bb825312d2b8e77f398b1802dd77ac557b1e6182629278",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/foundational/article_fondateur_quantum_frustration_lean4_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[7].staged",
+    "claimed": "ac477d3f8a1e198aa3bb825312d2b8e77f398b1802dd77ac557b1e6182629278",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_fondateur_quantum_frustration_lean4_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[8].source",
+    "claimed": "24169e2a20d3eb29112d1670a8a185e32f0bf61a0013a0f276fde46b8f5a44d4",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/experimental/article_experimentation_resultats_e2e_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[8].staged",
+    "claimed": "24169e2a20d3eb29112d1670a8a185e32f0bf61a0013a0f276fde46b8f5a44d4",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_experimentation_resultats_e2e_fr.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[9].source",
+    "claimed": "6acf9d5cfbdfc514b2a7e1ea9e0ca9c3381c938170155b9d36195f1e9ca9e4f3",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/experimental/article_experimentation_resultats_e2e_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[9].staged",
+    "claimed": "6acf9d5cfbdfc514b2a7e1ea9e0ca9c3381c938170155b9d36195f1e9ca9e4f3",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/article_experimentation_resultats_e2e_fr.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[10].source",
+    "claimed": "bdb2be2a8b364e9f088d8dd7e64698f7366f546fce60001a49e20846740665c7",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/foundational/foundational_monograph_frustration_quantum_lean4_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[10].staged",
+    "claimed": "bdb2be2a8b364e9f088d8dd7e64698f7366f546fce60001a49e20846740665c7",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/foundational_monograph_frustration_quantum_lean4_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[11].source",
+    "claimed": "d520cc29cbfe20f55c664e9839c3ce3da5f6ad0f437db75958831b2e577a0e13",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/foundational/foundational_monograph_frustration_quantum_lean4_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[11].staged",
+    "claimed": "d520cc29cbfe20f55c664e9839c3ce3da5f6ad0f437db75958831b2e577a0e13",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/foundational_monograph_frustration_quantum_lean4_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[12].source",
+    "claimed": "101ed31a9bff7ae9de3c5375ad5992fbc6cc59febd766e1f30a3b98983ec2eb6",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/experimental/experimental_validation_monograph_e2e_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[12].staged",
+    "claimed": "101ed31a9bff7ae9de3c5375ad5992fbc6cc59febd766e1f30a3b98983ec2eb6",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/experimental_validation_monograph_e2e_en.pdf"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[13].source",
+    "claimed": "2b3b24bfd14d1fe69458e4dd559dcbaf2e4a04e501496d14fdca3b62115b28b3",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/experimental/experimental_validation_monograph_e2e_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[13].staged",
+    "claimed": "2b3b24bfd14d1fe69458e4dd559dcbaf2e4a04e501496d14fdca3b62115b28b3",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/experimental_validation_monograph_e2e_en.tex"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[14].source",
+    "claimed": "ce7290448763863d167e6880d326e9e790d5eb3983fa333ce6da17c6f002ae0e",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/figures_manifest.sha256.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[14].staged",
+    "claimed": "ce7290448763863d167e6880d326e9e790d5eb3983fa333ce6da17c6f002ae0e",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/figures_manifest.sha256.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[15].source",
+    "claimed": "907a3594db756d51c0679613103a97c2e73c2d28c96db76d0069516a06be2bf0",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/.zenodo.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[15].staged",
+    "claimed": "907a3594db756d51c0679613103a97c2e73c2d28c96db76d0069516a06be2bf0",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/.zenodo.json"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[16].source",
+    "claimed": "ada494a3dfa80a5a6d8632f1e8fd961f57e3faac3b8a31942b725264daf8b757",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/figures/01_niveau1_8_tranches_temporelles.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[16].staged",
+    "claimed": "ada494a3dfa80a5a6d8632f1e8fd961f57e3faac3b8a31942b725264daf8b757",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/01_niveau1_8_tranches_temporelles.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[17].source",
+    "claimed": "6b97bdc2edadb8e31d7cc5076dc4f431d7ee5420abc59d06c65ed80f26327d94",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/figures/02_pipeline_fpga_tapis_roulant_e8.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[17].staged",
+    "claimed": "6b97bdc2edadb8e31d7cc5076dc4f431d7ee5420abc59d06c65ed80f26327d94",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/02_pipeline_fpga_tapis_roulant_e8.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[18].source",
+    "claimed": "7fe471ab4650b310542e5761ad03e008211b291331bc834741f49429a56e9209",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/figures/03_triade_H8_Steane_E8_et_dualite_He4.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[18].staged",
+    "claimed": "7fe471ab4650b310542e5761ad03e008211b291331bc834741f49429a56e9209",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/03_triade_H8_Steane_E8_et_dualite_He4.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[19].source",
+    "claimed": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[19].staged",
+    "claimed": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F1_epistemic_architecture_and_lean4_15modules.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[20].source",
+    "claimed": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[20].staged",
+    "claimed": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[21].source",
+    "claimed": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[21].staged",
+    "claimed": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F3_frustration_bridge_niemeier24_and_pruning.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[22].source",
+    "claimed": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[22].staged",
+    "claimed": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F4_quantum_circuits_formal_triad_diagram.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[23].source",
+    "claimed": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[23].staged",
+    "claimed": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[24].source",
+    "claimed": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[24].staged",
+    "claimed": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E2_anb_minimax_dislou_schur_and_quantics.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[25].source",
+    "claimed": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[25].staged",
+    "claimed": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[26].source",
+    "claimed": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[26].staged",
+    "claimed": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[27].source",
+    "claimed": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E5_four_domain_quantum_algorithms.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[27].staged",
+    "claimed": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E5_four_domain_quantum_algorithms.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[28].source",
+    "claimed": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[28].staged",
+    "claimed": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F1_epistemic_architecture_and_lean4_16modules_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[29].source",
+    "claimed": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[29].staged",
+    "claimed": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[30].source",
+    "claimed": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[30].staged",
+    "claimed": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[31].source",
+    "claimed": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[31].staged",
+    "claimed": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_F4_quantum_circuits_formal_triad_diagram_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[32].source",
+    "claimed": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[32].staged",
+    "claimed": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[33].source",
+    "claimed": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[33].staged",
+    "claimed": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[34].source",
+    "claimed": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[34].staged",
+    "claimed": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[35].source",
+    "claimed": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[35].staged",
+    "claimed": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[36].source",
+    "claimed": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[36].staged",
+    "claimed": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_E5_four_domain_quantum_algorithms_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[37].source",
+    "claimed": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[37].staged",
+    "claimed": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S1_triad_he4_steane_h8_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[38].source",
+    "claimed": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[38].staged",
+    "claimed": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S2_rtl_2stage_pipeline_e8_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[39].source",
+    "claimed": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8",
+    "kind": "zenodo-manifest(source)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::files[39].staged",
+    "claimed": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8",
+    "kind": "zenodo-manifest(staged)",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/fig_S3_temporal8_glitch_and_jump_en.png"
+   },
+   {
+    "certificate": "paper/dist/zenodo_staging_manifest.json::sha256sums_digest",
+    "claimed": "f373e67ea9d7c53041e621924355a00de42693a97afc845e12f79c28b5c003a9",
+    "kind": "zenodo-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[0].pdf",
+    "claimed": "844aadf5840a5023c1b3655dbe19f935a381dcc700c8306066eb0792858ae235",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[0].png",
+    "claimed": "74556dc499a90f33b2db560c5db6d5afe8c56bd8a4346d256063a9aa3d0df2e5",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F1_epistemic_architecture_and_lean4_15modules.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[1].pdf",
+    "claimed": "104a1e52be4583273ed6749bf4253e87a7a9a666cacb3f469d744d6c1b7e666c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[1].png",
+    "claimed": "0a0434dba4fd6539ca0eb257c875cf8fab8e8d4689c802a86b0241ab01bc1861",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F2_dual_scale_lattices_and_symplectic_obstruction.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[2].pdf",
+    "claimed": "ff8808da84357e1238abb7b890ed7628147195a53167f006197da20cfb585759",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[2].png",
+    "claimed": "e688d560deb139b88beddf390a0240e7b02473f18b24233f35b21d1dfec379c2",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F3_frustration_bridge_niemeier24_and_pruning.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[3].pdf",
+    "claimed": "b2de1db627726aa670aa7fcaeb63246726767b9e5dcac545995c929abff4820d",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[3].png",
+    "claimed": "c8e310c0af7ff3e1a146efebf5c49d525ec6b023e04528d54f08ee2431e978bc",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_F4_quantum_circuits_formal_triad_diagram.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[4].pdf",
+    "claimed": "f0afd75554f94ced1904afcdd856c60c4e0f9d0d7500a39838d19bd59eba1a4c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[4].png",
+    "claimed": "17af389338dee7634655bd01334ebc047c419ec5032d51247856216b758fdbaf",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[5].pdf",
+    "claimed": "616482ca9066c705f4ef06a732405da1271bf0e4c92da47aeb278f857094671e",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[5].png",
+    "claimed": "186ef5afbd26739e63ca9977746ae6e0fed514bf1790309411aadfd3d03b892d",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E2_anb_minimax_dislou_schur_and_quantics.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[6].pdf",
+    "claimed": "aa9dbd75b29987d0401bb77b32aac5e94475800f443f40a2b1c74dfba9b27c8a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[6].png",
+    "claimed": "03c83dd5cdb5608a9b1a703d9160dc799355a6a0d9b6ad86b338b09187a85153",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[7].pdf",
+    "claimed": "73fd4ca45a02756a979b8fe26497a3dec309f0be27a78e23b0ae456f1dac0160",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[7].png",
+    "claimed": "6d54379f37f2fe3093cff8b892205a171ae97cab8035b638acf7dd270ffcac5c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E4_jepa_quantumlm_ker_v0_and_6shards_loop.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[8].pdf",
+    "claimed": "0945ba020cbc5cf50d72cb6e15e462d808efd8fb58bc4f98d8ef80f90ed80490",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E5_four_domain_quantum_algorithms.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[8].png",
+    "claimed": "62c1bbd3109eea019cc0d382b7ff519612db1746cb375cb0b86d313cacd230a3",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/fig_E5_four_domain_quantum_algorithms.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[9].pdf",
+    "claimed": "197b497e43e7e4fbdf96c210ed89fe0374df5c03782d011df0e4895727cdb95c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[9].png",
+    "claimed": "3abfdf4d3a63562b85d0209a39321005dbc597836f2a513518ab748d24edbdae",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F1_epistemic_architecture_and_lean4_16modules_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[10].pdf",
+    "claimed": "1b27ee408dbe16fc6e4322165e6d5645ea41fe011ab1ade3d9ce4e8da7235ac1",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[10].png",
+    "claimed": "c55b0689ff9eb1e05083c0f105226e99b4680653a65794e815ef89d64e12c6c6",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F2_dual_scale_lattices_and_symplectic_obstruction_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[11].pdf",
+    "claimed": "319d896d19d809e997ec76ba7ed32a85457f4adedb3381f01839fa015617d9c7",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[11].png",
+    "claimed": "dde94b20ff235ca7ad6ebb7942c208d1fda3c75635887df3212b3d9ebb87c66a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F3_frustration_bridge_niemeier24_and_pruning_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[12].pdf",
+    "claimed": "9af4cd7490f196c9b897c0a0038d87379706fb94381f8e035fc7ce2422eb87cb",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[12].png",
+    "claimed": "701b456ceebaca08ec76c41b62c2235dfc5865e8510f1a50b77528af181314e2",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_F4_quantum_circuits_formal_triad_diagram_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[13].pdf",
+    "claimed": "e3c0c7c21e6fa0c3c137ad994846adeabcc778c21b98bd4d5b5e9a0e3f289782",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[13].png",
+    "claimed": "14299728e16bc76d38e5f6fb41ea705a3b6186db366cd5ae193448705a1a2bf6",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E1_fpga_dual_vendor_and_nvqlink_ca_stream_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[14].pdf",
+    "claimed": "88b8365717e93be2d7f4d0a5a66352ade75d3a452db06f1707bcbe6459af33fe",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[14].png",
+    "claimed": "accceb139097fd6c8d6a32a97edff7cecbb5474773eab22b84e14ead3e242cbb",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E2_anb_minimax_dislou_schur_and_quantics_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[15].pdf",
+    "claimed": "36033d545fb63974bd5df79ef55c5eac5697f9b9748335dbacd084dc59e31da3",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[15].png",
+    "claimed": "29a57a33d54651678df228907d5b74f96d798c8a1164a94ac3d42b5537289e0c",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E3_kickmix_kaggle_and_eth25_wigner_tomography_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[16].pdf",
+    "claimed": "9e0d39cba210fa95ac74179fa82cf26985788be4b3e74093548d5bedd7dd3b89",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[16].png",
+    "claimed": "86e574b361aa65c07e3f950a7da2726d893d645372d70c8667428add06c564e1",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E4_jepa_quantumlm_ker_v0_and_7shards_loop_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[17].pdf",
+    "claimed": "7eeebdbe2c21ef4766f1afaf39e03b30def6c949dffe57047dbc3b3711151bba",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[17].png",
+    "claimed": "f4db672cf4416484c41d961e3d8527d705d2890792ea6e40cb5a0cec1fc0f4e7",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_E5_four_domain_quantum_algorithms_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[18].pdf",
+    "claimed": "5b6ff56bb39fba8d84e3b4ca6c9be2883ddc2edaca5274ec23ef4727ca3dfb8f",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[18].png",
+    "claimed": "ac59db511dc69e6f3eb59060e4261f5c6415b60e66d031132618da8ab23cc80a",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S1_triad_he4_steane_h8_e8_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[19].pdf",
+    "claimed": "738e358887c5a73555f3710b84e0befb71bc04a3810f35d0051f1a9d8ea67947",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[19].png",
+    "claimed": "357fba9432c516d4b580fdaf691bc2f7b7892cf8622bf4411db898bc6af584dc",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S2_rtl_2stage_pipeline_e8_en.png"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[20].pdf",
+    "claimed": "ab20e282366d13317a18161a97ca5ed1df36030c766767f7672d0b2934e1447b",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.pdf"
+   },
+   {
+    "certificate": "paper/figures/figures_manifest.sha256.json::figures[20].png",
+    "claimed": "17808a3dccc6ae5ac487d94f36f04b6f8d419d0be6a4afabd66911799e3a66d8",
+    "kind": "figures-manifest",
+    "note": "",
+    "status": "OK",
+    "target": "paper/figures/en/fig_S3_temporal8_glitch_and_jump_en.png"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/ca_elevator_fpga_report.json::rtl_sha256",
+    "claimed": "3f24f4288781a52aa59949c90852c22c95adb4c7d48d1b272d1ad23442b1c542",
+    "kind": "report-field",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/astrolabe_ca_elevator_fastpath.v"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/fpga_synthesis_report.json::rtl_sha256",
+    "claimed": "e9c588dbed09fd92631ca73cc86efdc72d65bcf260c89f4ce0b14d174ec1ad67",
+    "kind": "report-field",
+    "note": "matched among 3 candidates",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/astrolabe_e8_decoder.v"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/spacetime_magic_fpga_report.json::rtl_sha256",
+    "claimed": "fe84dd8ece21364fa5e7f9b6240ca250713f787700847ef4244f0b65360935ab",
+    "kind": "report-field",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/astrolabe_spacetime_magic_controller.v"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/xilinx_xc7_synthesis_report.json::rtl_sha256",
+    "claimed": "e9c588dbed09fd92631ca73cc86efdc72d65bcf260c89f4ce0b14d174ec1ad67",
+    "kind": "report-field",
+    "note": "matched among 3 candidates",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/astrolabe_e8_decoder.v"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json::verified_inputs.q1_sha256",
+    "claimed": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+    "kind": "report-field",
+    "note": "matched a task catalog",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/amendment_q1_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json::verified_inputs.ood_w5_sha256",
+    "claimed": "a4942dcbb4fd0e955c02314c1ef26ebf049cb92bfbbec4aea6e67f8ccdf63ceb",
+    "kind": "report-field",
+    "note": "matched a task catalog",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/ood_w5_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json::verified_inputs.q1_sha256",
+    "claimed": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+    "kind": "report-field",
+    "note": "matched a task catalog",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/amendment_q1_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json::verified_inputs.ood_w5_sha256",
+    "claimed": "a4942dcbb4fd0e955c02314c1ef26ebf049cb92bfbbec4aea6e67f8ccdf63ceb",
+    "kind": "report-field",
+    "note": "matched a task catalog",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/ood_w5_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/q1_cpu_bootstrap_shard.jsonl.sha256.json::shard_sha256",
+    "claimed": "1a9b28e71d3406b03959c5637a18ed688981869fc8143825632426e7ef4ed4ff",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/q1_cpu_bootstrap_shard.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/q1_cpu_bootstrap_shard.jsonl.sha256.json::source_catalog_sha256",
+    "claimed": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/amendment_q1_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave10_alice_bob_sdk_examples_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "b7fbc1be0f76e77739a47e562de3dc233579a83d302d3cc0399407e96566d0c4",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave10_alice_bob_sdk_examples_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave12_lean4_quantum_constructive_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "28aac121bd9599397ed34766896dee961a9a87989cabb75a8afd3168e444f69d",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave12_lean4_quantum_constructive_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "ada71dadbe66b6afac8540c19f1a2babe2a6e94a49179a4b65deb02532db2555",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave13_complex_kaggle_and_ab_e2e_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "820e79c9b3a53f9ad6e77be7bc496147b325acf944cb892e13c42de0091d8511",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave15_elevator_burst_and_cat_ft_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "d308803139319f20b6dbb4f8965a80a0c56762c856c6bbdaecd87393c2dd0aa0",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave16_ca_rtl_and_dirty_selectswap_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "a95eff4ac8a84cce116d9464aa4f1dd3aee4cd82103b280b7eb027b58d48b3f6",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave17_spacetime_magic_rtl_and_jepa_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave18_four_domain_quantum_algorithms_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "a321eb05b0bf266de41841c64029000cd80a9f37e9d832a2ea18633f92c36649",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave18_four_domain_quantum_algorithms_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave3_qc1_qc2_expansion_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "a2db409cc165271c9924d99fd555e214ae274314f8db473316c9ef517751e532",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave3_qc1_qc2_expansion_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards/wave4_qc4_frustration_2turn_cpu.jsonl.sha256.json::shard_sha256",
+    "claimed": "88890cc49e9108df587b49714922f9ab27b86fac354aeb87cb0f19214b6eef00",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards/wave4_qc4_frustration_2turn_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards_candidate/wave21_hardneg_cpu.jsonl.sha256.json::sha256",
+    "claimed": "eec4c3cf0ced53e38467d88393f5c401c1f1e990fcf838e452bb3af3a6d3a14e",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards_candidate/wave21_hardneg_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/shards_candidate/wave22_hardneg_v2_cpu.jsonl.sha256.json::sha256",
+    "claimed": "d4c8525876cb0ef5bcfa940ebaf9362be5164d4033db4d46323660fd52bb6375",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/shards_candidate/wave22_hardneg_v2_cpu.jsonl"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/tasks/amendment_q1_manifest.sha256.json::catalog_sha256",
+    "claimed": "5f18c3cf730bb3d240ed0c2f27594563db4fdaea14ef723f550f95b863ab64d0",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/amendment_q1_tasks.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/tasks/ood_w5_manifest.sha256.json::catalog_sha256",
+    "claimed": "a4942dcbb4fd0e955c02314c1ef26ebf049cb92bfbbec4aea6e67f8ccdf63ceb",
+    "kind": "manifest",
+    "note": "",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/tasks/ood_w5_tasks.json"
+   },
+   {
+    "certificate": "examples/alice_bob_60s_demo/out_alice_bob_60s_demo_receipt.json::artifact_sha256",
+    "claimed": "133ec28d72662cab8d674fc0a957ad1fbad765f066b39a4d7718e5cc23a47947",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "examples/alice_bob_60s_demo/out_alice_bob_60s_demo_receipt.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_alice_bob_sdk_tutorials_baselines.json::sha256_payload",
+    "claimed": "1fc67040a9b16d249918887a374f1b0aa8be312463b079cb4855cb645066e998",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_alice_bob_sdk_tutorials_baselines.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_eth25_wigner_tomography_e2e.json::artifact_sha256",
+    "claimed": "75722dbbede3ebc6d5d7b0a836ceff831e1393a5b15ff8fd3be897e50e49be28",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_eth25_wigner_tomography_e2e.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_felis_samples_9of9_completion.json::sha256_payload",
+    "claimed": "ae4be6f36c59938db619390e2852127aa7ee9d39cae38f0cb0c7c4f8da658a12",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_felis_samples_9of9_completion.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_hackathon_devoxx_anb_examples.json::sha256_payload",
+    "claimed": "d37317535398768d4e87de73bda80ecca2e03772cb9727cb8717ece86d76fde5",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_hackathon_devoxx_anb_examples.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/out_qc4_p4_ldpccat_2d_bp_results.json::sha256_payload",
+    "claimed": "b356e4c57932b3ac2e54840eb681c96a7438fe5bf12848992cd23301e7d4042b",
+    "kind": "self-seal",
+    "note": "canonicalisation=indent2_sorted",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/out_qc4_p4_ldpccat_2d_bp_results.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/out_w13_ca_ldpccat_nvqlink_stream.json::artifact_sha256",
+    "claimed": "e77aa96bfd91eadc347f168e883b6ccb079c7c7889415aa7f94b25c74cab6b98",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/out_w13_ca_ldpccat_nvqlink_stream.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/out_w15_elevator_cosmic_burst_e2e.json::artifact_sha256",
+    "claimed": "471298b844734f9036805db60d9ecbe444c7b7c706b53048a838b8e9ef7e58df",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/out_w15_elevator_cosmic_burst_e2e.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/ca_elevator_fpga_report.json::report_sha256",
+    "claimed": "61ce5f9f1db69153a35d9a973563d669f412bc4bc0c6b11c8b664f0fbc9f485b",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/ca_elevator_fpga_report.json"
+   },
+   {
+    "certificate": "solvers/astrolabe_qec/rtl/spacetime_magic_fpga_report.json::report_sha256",
+    "claimed": "abae5c4891006c53f77cc04b58a10134ef4e74067c04b87ce344516f1d3ddf91",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/astrolabe_qec/rtl/spacetime_magic_fpga_report.json"
+   },
+   {
+    "certificate": "solvers/dislou_schur/out_qc2_p5_quantics_krylov_report.json::sha256_payload",
+    "claimed": "2af020415a0b18b84819a766b22b9a34ff98b5b49095d7480a5c97d6000f47e7",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/dislou_schur/out_qc2_p5_quantics_krylov_report.json"
+   },
+   {
+    "certificate": "solvers/four_domain_algorithms/out_w18_four_domain_quantum_algorithms.json::report_sha256",
+    "claimed": "7edc12124600a394f2c66b075f241c12708a9fc7c0ad4951c4f723c7c6704d17",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/four_domain_algorithms/out_w18_four_domain_quantum_algorithms.json"
+   },
+   {
+    "certificate": "solvers/frustration_bridge/out_qc_bridge_1_report.json::sha256_payload",
+    "claimed": "bba35edf71673ed288ffbb17ad89dab0419b2800975e68fe2b19feaefaccea6e",
+    "kind": "self-seal",
+    "note": "canonicalisation=indent2_sorted",
+    "status": "OK",
+    "target": "solvers/frustration_bridge/out_qc_bridge_1_report.json"
+   },
+   {
+    "certificate": "solvers/gated_envelope/out_qc1_p6_arb_defect_relaxation.json::sha256_payload",
+    "claimed": "e405e6d8ada2900f952967929d1f6cfec1a68b18200d458ea31a6d9a7a2fd267",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/gated_envelope/out_qc1_p6_arb_defect_relaxation.json"
+   },
+   {
+    "certificate": "solvers/kickmix_kaggle_benchmarks/out_kickmix_kaggle_e2e_report.json::artifact_sha256",
+    "claimed": "4bf360a92f4e517a107d2ac974af60e55acb3131b1d420883f0944ec820118d2",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/kickmix_kaggle_benchmarks/out_kickmix_kaggle_e2e_report.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json::sha256_payload",
+    "claimed": "62d0ee7bb55d792c26d4f9252acf75ed57fde616e948ca46d8bcf630e99116c2",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted+exclude_elapsed*(unsealed wall-clock)",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_qc3_honest_auroc_loop_report.json::sha256_payload",
+    "claimed": "372d20e388f5239e260096ec27198a65b6f8ba2c193d41f775e09339ca6b50b8",
+    "kind": "self-seal",
+    "note": "canonicalisation=indent2_sorted",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_qc3_honest_auroc_loop_report.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_qc3_w16_unified_dag_ker_v0_auroc.json::sha256_payload",
+    "claimed": "d0bd925c6c7310f25a1ca6d5f1f24ea863f8ff7dd86dcc2386013434d072b4d8",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_qc3_w16_unified_dag_ker_v0_auroc.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_qc3_w17_prompt_conditioned_jepa_ker_v0_auroc.json::sha256_payload",
+    "claimed": "8fd8f2d0881f6333def5b0e932417e2ece6113cf5b5d655f9db9cf0b5acd2328",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_qc3_w17_prompt_conditioned_jepa_ker_v0_auroc.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_qc3_w7_cpu_wire_dag_auroc_report.json::sha256_payload",
+    "claimed": "4fa4427774e799abe9ddf07491e42f71287caaa3203757b5d7455c411bf3dcfe",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_qc3_w7_cpu_wire_dag_auroc_report.json"
+   },
+   {
+    "certificate": "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json::sha256_payload",
+    "claimed": "270859d305f52c69045bd7d2af9c19b6648669d6315aaadd4230c10676f27cb7",
+    "kind": "self-seal",
+    "note": "canonicalisation=indent2_sorted+exclude_elapsed*(unsealed wall-clock)",
+    "status": "OK",
+    "target": "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json"
+   },
+   {
+    "certificate": "verification/daily/2026-12-15_daily_loop_receipt.json::receipt_sha256",
+    "claimed": "7917d5dc80d5e41a20fee19e57b810c3aabd742abbca2f088cdfddcc4c2d23f5",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "verification/daily/2026-12-15_daily_loop_receipt.json"
+   },
+   {
+    "certificate": "verification/daily/latest_daily_loop_receipt.json::receipt_sha256",
+    "claimed": "7917d5dc80d5e41a20fee19e57b810c3aabd742abbca2f088cdfddcc4c2d23f5",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "verification/daily/latest_daily_loop_receipt.json"
+   },
+   {
+    "certificate": "verification/loop_2h/latest_2h_cycle_receipt.json::receipt_sha256",
+    "claimed": "094da21db111ff3965f7ab73e342d4f4537d73dec27f54db7973f6e7da9d2931",
+    "kind": "self-seal",
+    "note": "canonicalisation=compact_sorted",
+    "status": "OK",
+    "target": "verification/loop_2h/latest_2h_cycle_receipt.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_felis_samples_9of9_completion.json::wave8_sealed_report_sha256_preserved",
+    "claimed": "1fc67040a9b16d249918887a374f1b0aa8be312463b079cb4855cb645066e998",
+    "kind": "cross-ref",
+    "note": "equals the self-seal of another archived report",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_alice_bob_sdk_tutorials_baselines.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_hackathon_devoxx_anb_examples.json::wave8_sealed_report_sha256_preserved",
+    "claimed": "1fc67040a9b16d249918887a374f1b0aa8be312463b079cb4855cb645066e998",
+    "kind": "cross-ref",
+    "note": "equals the self-seal of another archived report",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_alice_bob_sdk_tutorials_baselines.json"
+   },
+   {
+    "certificate": "solvers/alice_bob_sdk_tutorials/out_hackathon_devoxx_anb_examples.json::wave9_sealed_report_sha256_preserved",
+    "claimed": "ae4be6f36c59938db619390e2852127aa7ee9d39cae38f0cb0c7c4f8da658a12",
+    "kind": "cross-ref",
+    "note": "equals the self-seal of another archived report",
+    "status": "OK",
+    "target": "solvers/alice_bob_sdk_tutorials/out_felis_samples_9of9_completion.json"
+   }
+  ],
+  "script": "verification/certificate_replay_hashes_2026-12-20.py (hashlib only)"
+ },
+ "hash_seals_transient_first_run_utc_16:22-16:23": {
+  "cause": "other agent(s) edited/rebuilt paper/{fr,en,experimental}/*.tex,*.md,*.pdf (git status: M) after the manifest was written; later the manifest itself was re-staged (git status: M paper/dist/zenodo_staging_manifest.json, new digests)",
+  "head_state_check": {
+   "files": 40,
+   "note": "paper/dist/zenodo_staged_bundle_v1/ is .gitignored so the staged copies cannot be checked against git",
+   "script": "verification/certificate_replay_head_zenodo_2026-12-20.py",
+   "source_at_HEAD_ok": 40,
+   "staged_bundle_in_git": false
+  },
+  "note": "first run hit a concurrently edited working tree and an earlier version of the script",
+  "self_seal_mismatch_resolved": [
+   "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json",
+   "solvers/quantumlm_loop/out_t4_overnight_smoke_receipt.json"
+  ],
+  "self_seal_resolution": "sealed view excludes wall-clock 'elapsed*' fields (LL-17 convention) -> hash reproduces; elapsed time is therefore UNSEALED",
+  "verifier_tool_bug": "q1 source_catalog_sha256 flagged MISSING-TARGET because my candidate filter was wrong; fixed -> OK",
+  "zenodo_manifest_source_mismatches": 8
+ },
+ "schema": "certificate_replay/1.0",
+ "tier_policy": "no promotion; all verdicts are 'proposed tier X (awaiting H-TIER)'",
+ "tier_support_audit": [
+  {
+   "finding": "Arb ball arithmetic confirmed by replay (P3, Q2-11, theta); tier B supported for the finite certified parts",
+   "receipt": "solvers/gated_envelope/out_qc1_p3 / out_qc1_p6, solvers/bosonic_lattices Q2-11, leech theta_bound_report.json",
+   "stated": "B"
+  },
+  {
+   "finding": "A2 exact-Fraction claim re-derived; other B sub-claims (D4,E8,Leech,Niemeier Krawczyk, branch pruning) not replayed. 'Hecke-phi' and 766/924 correctly labelled C.",
+   "receipt": "solvers/frustration_bridge/out_qc_bridge_1_report.json",
+   "stated": "A / B / L / C mix"
+  },
+  {
+   "finding": "producer scripts contain no flint/Fraction/mpmath/interval arithmetic (static grep; not replayed). Monte-Carlo / f64 / EDA-flow outputs support N (Tier X) only; the 'B' half is NOT supported by interval or exact-rational evidence. Recommend relabel 'N [Tier X]' unless an exact-integer exhaustive argument is documented (RTL gate-vector equivalence could qualify as exact-finite, but was not replayed here: Yosys/nextpnr/iverilog flows not attempted).",
+   "receipt": "solvers/astrolabe_qec/out_w13_ca_ldpccat_nvqlink_stream.json, out_w15_elevator_cosmic_burst_e2e.json, out_qc4_p4_ldpccat_2d_bp_results.json, rtl/*_fpga_report.json, axes12_frustration_results.json, felis_40cat_gudhi_results.json, bench_alice_bob/temporal8_*",
+   "stated": "proposed tier B / N [Tier X]"
+  },
+  {
+   "finding": "no flint/Fraction/mpmath in producers (static grep): f64 / Dynamiqs / QuTiP / FISTA. B not supported; N supported by deterministic self-seal only (seal OK).",
+   "receipt": "solvers/kickmix_kaggle_benchmarks/out_kickmix_kaggle_e2e_report.json, solvers/alice_bob_sdk_tutorials/out_eth25_wigner_tomography_e2e.json, examples/alice_bob_60s_demo/out_alice_bob_60s_demo_receipt.json",
+   "stated": "proposed tier B / N [Tier X]"
+  },
+  {
+   "finding": "AUROC/Brier statistics in pure f64 (dual-path Mann-Whitney vs trapezoid inside producer); no interval/exact arithmetic. B not supported; N only. Self-seals OK.",
+   "receipt": "solvers/quantumlm_loop/out_qc3_w7_*, out_qc3_w16_*, out_qc3_w17_*, out_qc3_honest_auroc_loop_report.json",
+   "stated": "proposed tier B / N"
+  },
+  {
+   "finding": "exact Fraction only for LLL lattice reduction (static grep); remainder f64. B supported at most for the LLL sub-claim; not replayed.",
+   "receipt": "solvers/four_domain_algorithms/out_w18_four_domain_quantum_algorithms.json",
+   "stated": "proposed tier B / N"
+  },
+  {
+   "finding": "Arb acb_mat used for no-jump survival enclosure only (static grep); Krylov/Quantics scaling is f64 => N. Not replayed (only the W3 verifier was).",
+   "receipt": "solvers/dislou_schur/out_qc2_p5_quantics_krylov_report.json",
+   "stated": "proposed tier B / N"
+  },
+  {
+   "finding": "device_executed=cpu_smoke, cuda_active=false, VRAM telemetry all 0 -> NOT GPU evidence; must not be cited as a T4 run (gpu-receipt-validation). out_t4_overnight_smoke_receipt.json mode=dry_run_cpu_smoke_verified (same caveat).",
+   "receipt": "solvers/quantumlm_loop/out_agora_t4_quantum_gpu_receipt.json",
+   "stated": "named 'GPU receipt'"
+  },
+  {
+   "finding": "autostop_armed=false in both (job_exit_code 0): they evidence a CPU run window, not an armed vm_autostop_guard.sh stop (AGENTS.md Rule 10).",
+   "receipt": "verification/loop_2h/latest_vm_autostop_cpu_receipt.json, solvers/astrolabe_qec/bench_alice_bob/vm_autostop_cpu_receipt.json",
+   "stated": "VM auto-stop receipts"
+  },
+  {
+   "finding": "stale: committed zenodo manifest (HEAD) lists 40 files with sha256sums_digest 180275bb...; neither equals the working-tree digest f373e67e... after concurrent re-staging. The 'latest' daily receipt does not describe the current bundle.",
+   "receipt": "verification/daily/latest_daily_loop_receipt.json (+2026-12-15)",
+   "stated": "zenodo bundle sha256sums_digest c7e3cdda..., file_count 10"
+  }
+ ],
+ "unreplayable": [
+  "Lean 4 kernel certificates (out of scope of this task)",
+  "T4/GPU receipts (no GPU; receipts in repo are CPU smoke)",
+  "Julia-native DiSLOU benchmark timings (Julia not run)",
+  "Yosys/nextpnr/iverilog RTL synthesis flows and latency numbers (not attempted)",
+  "Dynamiqs/QPU/Boson-4 experiments",
+  "QC1-P6 full re-run if still pending (see R9)"
+ ],
+ "verifier": "T1-Verifier (Antigravity/Gemini), independent second path"
+}

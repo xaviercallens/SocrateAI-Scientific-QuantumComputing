@@ -8,6 +8,8 @@ A receipt passes only if ALL hold (heuristic search through nested JSON):
   - no string value/key contains ``fallback`` or ``cpu_exact`` (case-insensitive);
   - at least one VRAM/GPU-memory field exists and the maximum observed value is > 0;
   - at least one device field mentions ``cuda`` or ``gpu`` or ``tesla``/``t4``/``l4``;
+  - no ``mode``/``status``/``device`` value says dry-run / smoke / mock / stub, and no ``cuda_active``-style flag is false;
+  - plan fields (``*ceiling*``, ``*limit*``, ``*budget*``, ``*total*``, ``*target*``) are not counted as VRAM usage;
   - (optional ``--min-vram-mib N``) the maximum VRAM value is >= N.
 
 Usage: python3 scripts/gpu_receipt_check.py receipt.json [--min-vram-mib 500]
@@ -25,6 +27,11 @@ from typing import Any, Iterator
 VRAM_KEY = re.compile(r"(vram|gpu_?mem|memory_?allocated|max_?memory|peak_?mem)", re.I)
 DEVICE_RE = re.compile(r"(cuda|gpu|tesla|\bt4\b|\bl4\b)", re.I)
 FALLBACK_RE = re.compile(r"(fallback|cpu_exact)", re.I)
+# LL-46: a plan limit ("vram_ceiling_gb") is not usage; a dry-run/smoke mode is not a GPU run.
+VRAM_PLAN_KEY = re.compile(r"(ceiling|limit|budget|capacity|total|target|required|quota|plan)", re.I)
+SMOKE_RE = re.compile(r"(dry[_ -]?run|smoke|mock|stub|simulat)", re.I)
+MODE_KEY = re.compile(r"(mode|status|device|executed|backend)", re.I)
+CUDA_FLAG_KEY = re.compile(r"(cuda_?active|gpu_?used|used_?gpu|cuda_?used)", re.I)
 
 
 def walk(obj: Any, key: str = "") -> Iterator[tuple[str, Any]]:
@@ -45,7 +52,11 @@ def check(data: Any, min_vram: float = 0.0) -> list[str]:
     for k, v in walk(data):
         if FALLBACK_RE.search(k) or (isinstance(v, str) and FALLBACK_RE.search(v)):
             problems.append(f"fallback marker at '{k}': {v!r}")
-        if VRAM_KEY.search(k) and isinstance(v, (int, float)) and not isinstance(v, bool):
+        if isinstance(v, str) and MODE_KEY.search(k) and SMOKE_RE.search(v):
+            problems.append(f"dry-run / smoke mode at '{k}': {v!r} (not a GPU result)")
+        if CUDA_FLAG_KEY.search(k) and v is False:
+            problems.append(f"'{k}' is false")
+        if VRAM_KEY.search(k) and not VRAM_PLAN_KEY.search(k) and isinstance(v, (int, float)) and not isinstance(v, bool):
             vram.append(float(v))
         if isinstance(v, str) and DEVICE_RE.search(v) and not FALLBACK_RE.search(v):
             device_hit = True
