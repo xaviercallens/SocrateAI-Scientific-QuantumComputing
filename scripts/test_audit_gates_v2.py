@@ -31,6 +31,7 @@ def _load(name: str):
 power = _load("power_calc")
 prstate = _load("pr_state_check")
 lean = _load("lean_axioms_gate")
+gpu = _load("gpu_receipt_check")
 
 
 class PowerCalcTests(unittest.TestCase):
@@ -202,6 +203,28 @@ class LeanGateTests(unittest.TestCase):
         lean_dir = ROOT / "lean"
         if lean_dir.exists():
             self.assertEqual(lean.static_scan([lean_dir]), [])
+
+
+class GpuReceiptV2Tests(unittest.TestCase):
+    """LL-46: false negatives found by the independent certificate replay."""
+
+    def test_dry_run_smoke_mode_rejected_even_with_plan_vram_and_t4_text(self) -> None:
+        rec = {"mode": "dry_run_cpu_smoke_verified", "t4_hardware_profile_checked": {"vram_ceiling_gb": 13.5, "device": "Tesla T4"}}
+        probs = gpu.check(rec)
+        self.assertTrue(any("dry-run" in p for p in probs))
+        self.assertTrue(any("no VRAM" in p for p in probs))  # the ceiling no longer counts as usage
+
+    def test_cuda_active_false_rejected(self) -> None:
+        self.assertTrue(any("cuda_active" in p for p in gpu.check({"device": "cuda", "peak_vram_mib": 100, "cuda_active": False})))
+
+    def test_real_receipt_still_accepted(self) -> None:
+        self.assertEqual(gpu.check({"device": "cuda:0 Tesla T4", "peak_vram_mib": 4096, "cuda_active": True, "mode": "train"}), [])
+
+    def test_repo_smoke_receipts_are_rejected(self) -> None:
+        for name in ("out_t4_overnight_smoke_receipt.json", "out_agora_t4_quantum_gpu_receipt.json"):
+            f = ROOT / "solvers" / "quantumlm_loop" / name
+            if f.exists():
+                self.assertTrue(gpu.check(json.loads(f.read_text(encoding="utf-8"))), name)
 
 
 if __name__ == "__main__":

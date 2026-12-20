@@ -40,6 +40,14 @@ Abaissé en Rust `#![no_std]` (`0` opération flottante, `0` multiplieur, latenc
 
 ---
 
+## Périmètre des chiffres du décodeur et test de robustesse au bruit (mise à jour post-audit)
+
+- **45,79 ns est la latence du seul cœur RTL du décodeur** (timing statique ECP5). Numérisation/démodulation, mise à l'échelle et rétroaction sont exclues ; la latence de bout en bout n'est pas mesurée.
+- **« In silico » uniquement.** Tous les taux d'erreur proviennent d'émulations ; aucun n'a été confronté à de la dérive, de la fuite ou des corrélations temporelles mesurées.
+- **Test de robustesse pré-enregistré** (`EXT-NOISE-ROBUSTNESS-01`, tier N proposé ; reçu `external_brief/noise_robustness_receipt.json`) : face à un arrondi $\mathbb{Z}^8$ de même densité, le gain est conservé sous valeurs aberrantes de type fuite, diaphonie et décalage de direction aléatoire ; il est perdu par le cœur entier $S=4$ sous forte dérive de mode commun et bruit corrélé. En précision flottante seul un bruit fortement corrélé ($\rho=0{,}9$, rapport environ 0,30) inverse l'avantage : l'inversion sous dérive est un effet de la grille d'entrée $S=4$, pas du seul réseau. La grille $S=4$ coûte environ 2,4× en taux d'erreur symbole à $\sigma=0{,}20$ (H-6 non soutenue).
+- **Rejeu partiellement indépendant** (même famille de modèle) : `verification/EXT-NOISE-ROBUSTNESS-01_verifier_report.md` — chiffres reproduits, trois écarts documentés (notamment cosets 50/50 contre uniforme sur les points). Non validé sur des traces matérielles.
+- **Deux comparateurs différents.** Le facteur 2,452× du tableau de résultats est mesuré contre un tranchage dur par coordonnée de $\mathbb{Z}^8$ sur des constellations à 240 racines à fort bruit ; contre la référence $\mathbb{Z}^8$ de même densité du test de robustesse, le cœur entier $S=4$ donne des rapports i.i.d. de 1,77 / 1,31 / 1,13 à σ = 0,15 / 0,20 / 0,25. Les nombres ne sont pas interchangeables.
+
 ## Ce que cet article ne revendique pas (Quarantaine épistémique)
 
 - Aucun avantage quantique expérimental ni aucune tolérance aux pannes universelle sur bruit physique non markovien réel ne sont revendiqués avant confrontation à de vraies traces QPU (`Boson 4`, soumises aux portes humaines `H-GCP` et `H-EXT`).

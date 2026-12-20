@@ -1,0 +1,41 @@
+import Lean
+import CatCircuits
+open Lean Elab Command
+
+/-- Print axioms of every theorem/axiom/opaque declared in a CatCircuits.* module. -/
+elab "#audit_all_catcircuits" : command => do
+  let env ← getEnv
+  let mut nThm := 0
+  let mut nAx := 0
+  let mut bad := 0
+  for (name, ci) in env.constants.map₁.toList do
+    match env.getModuleIdxFor? name with
+    | none => pure ()
+    | some idx =>
+      let modName := env.header.moduleNames[idx.toNat]!
+      if (`CatCircuits).isPrefixOf modName then
+        match ci with
+        | .axiomInfo _ =>
+            nAx := nAx + 1
+            IO.println s!"USER_AXIOM_DECL {name} in {modName}"
+        | .thmInfo _ =>
+            nThm := nThm + 1
+            let axs ← liftCoreM <| collectAxioms name
+            let l := axs.toList.map toString
+            if l.isEmpty then
+              IO.println s!"'{name}' does not depend on any axioms"
+            else
+              IO.println s!"'{name}' depends on axioms: [{", ".intercalate l}]"
+            if axs.any (fun a => !([`propext, `Classical.choice, `Quot.sound].contains a)) then
+              bad := bad + 1
+        | _ => pure ()
+  IO.println s!"AUDIT_SUMMARY theorems={nThm} user_axiom_decls={nAx} theorems_with_nonstandard_axioms={bad}"
+
+#audit_all_catcircuits
+
+#print axioms CatCircuits.DelayedMBU.delayed_mbu_phase_equiv
+#print axioms CatCircuits.DelayedMBU.delayed_mbu_phase_equiv_wave
+#print axioms SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_in_E8
+#print axioms SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_optimal
+#print axioms SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal
+#print axioms SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_restores_single_slice_glitch
