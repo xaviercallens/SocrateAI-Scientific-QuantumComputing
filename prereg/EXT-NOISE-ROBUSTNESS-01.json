@@ -1,0 +1,31 @@
+{
+ "id": "EXT-NOISE-ROBUSTNESS-01",
+ "date": "2026-12-20",
+ "goal_links": ["Q4-27", "Q4-28"],
+ "purpose": "Anticipate the first technical question of an external QEC engineering team: 'are your numbers realistic w.r.t. the noise of a real readout chain?'. Quantify, in silico only, how the integer multiplier-free E8 soft decoder behaves versus a Z^8 per-coordinate rounding baseline of IDENTICAL point density (both lattices have determinant 1) when the clean iid-Gaussian assumption is relaxed. Negative results are reported, never filtered.",
+ "setup": {
+  "dimension": 8,
+  "decoders": ["E8 integer multiplier-free (S=4, same function as external_brief/reproduce_2_results.py)", "Z^8 per-coordinate rounding (baseline)"],
+  "metric": "block symbol error rate (SER): decoded lattice point != transmitted lattice point; Wilson 95% interval; ratio = SER_Z8 / SER_E8",
+  "trials_per_cell": 10000,
+  "seed": 20261226,
+  "transmitted_points": "uniform over lattice points with every coordinate in [-2, 2] (E8: D8 coset or D8+1/2 coset; Z8: integers)",
+  "tier": "N (proposed, awaiting H-TIER review) - emulation only"
+ },
+ "hypotheses": {
+  "H-1": "iid Gaussian, sigma in {0.15, 0.20, 0.25}: E8 SER < Z8 SER with non-overlapping Wilson 95% intervals at every sigma.",
+  "H-2": "Common-mode drift (identical offset delta added to all 8 slices), delta in {0.05, 0.10, 0.15}, sigma = 0.15: the E8 advantage ratio decreases monotonically with delta (E8 min distance sqrt(2) leaves only 0.25 per coordinate of margin along the all-ones direction versus 0.5 for Z8), and may INVERT (ratio < 1) at delta >= 0.10. A random-direction offset of equal Euclidean norm is run as comparison and is expected to be milder.",
+  "H-3": "Temporally correlated noise (AR(1) across the 8 consecutive slices, coefficient rho in {0.0, 0.5, 0.9}, fixed marginal sigma = 0.20): the E8 advantage ratio decreases with rho because correlated noise concentrates along the all-ones direction.",
+  "H-4": "Leakage-like outliers (each slice independently receives an extra U[-1.5, 1.5] excursion with probability p_leak in {0.01, 0.03}, sigma = 0.15): E8 SER <= Z8 SER at both p_leak.",
+  "H-5": "Neighbour crosstalk (y_i = x_i + eps*(x_{i-1} + x_{i+1}) + noise, eps in {0.02, 0.05}, sigma = 0.15): E8 SER <= Z8 SER; mean transmitted energy of both constellations is reported because the distortion is signal-dependent.",
+  "H-6": "Fixed-point fidelity: at sigma = 0.20 the integer S=4 decoder SER differs from a floating-point nearest-E8-point reference by <= 0.5 percentage point."
+ },
+ "negative_controls": {
+  "NC-1": "sigma = 0.0: both decoders return 0 errors on 10000 trials (harness sanity).",
+  "NC-2": "sigma = 0.60 (far beyond operating range): both SER > 0.9 and ratio within [0.9, 1.1]; no spurious advantage in saturation.",
+  "NC-3": "Transmit Z^8 points (not E8 points) and decode with the E8 decoder at sigma = 0.15: E8 decoder SER must be > 0.5 (decoder cannot be trivially favourable)."
+ },
+ "kill_criterion": "If any negative control fails, the study is stopped and the failure is logged in LL.md before any other run. If E8 SER exceeds Z8 SER (non-overlapping Wilson intervals) in H-1, the E8 soft-decoder robustness claim is retracted in external material. Inversions in H-2 / H-3 / H-5 do not retract earlier numbers; they are published as stated limitations motivating hardware-trace calibration in the proposed pilot.",
+ "limits": "Pure stdlib emulation. Does not model real hardware: no measured drift spectrum, no measured leakage-state IQ blobs, no measured temporal correlations. Per-lattice-point error rate at equal density, not a logical error rate of a full cat-qubit code. Real-trace validation is the object of the proposed pilot.",
+ "declared": "committed and tagged prereg/EXT-NOISE-ROBUSTNESS-01 BEFORE writing external_brief/noise_robustness_study.py"
+}
