@@ -58,9 +58,8 @@ def mc_shor_ler(dx: int, dz: int, px: float, pz: float, shots: int, rng: random.
     return fails / shots
 
 
-def run_loop1() -> dict:
+def run_loop1(shots: int = 50000) -> dict:
     rng = random.Random(20261224)
-    shots = 50000
     pz = 0.05
     pairs = [(dx, dz) for dx in range(1, 26, 2) for dz in range(1, 26, 2) if dx * dz <= 25]
     # Include Pareto frontier candidates for clarity, plus evaluate all pairs analytically
@@ -75,8 +74,8 @@ def run_loop1() -> dict:
             plx, plz, plt = exact_shor_ler(dx, dz, px, pz)
             scored.append((plt, dx * dz, dx, dz, plx, plz))
         scored.sort()
-        best_tot, best_n, bdx, bdz, bplx, bplz = scored[0]
-        sym_plx, sym_plz, sym_tot = exact_shor_ler(5, 5, px, pz)
+        best_tot, best_n, bdx, bdz, _bplx, _bplz = scored[0]
+        _sym_plx, _sym_plz, sym_tot = exact_shor_ler(5, 5, px, pz)
         mc_best = mc_shor_ler(bdx, bdz, px, pz, shots, rng)
         mc_sym = mc_shor_ler(5, 5, px, pz, shots, rng)
         z_best = _zscore(mc_best, best_tot, shots)
@@ -134,8 +133,7 @@ def worst_case_ler(d: int, alpha_sq: float, k_box: tuple[float, float], px_sat_b
             v = M.rep_cat_ler_2302_06639(d, alpha_sq, k, px)
             if v is None:
                 return None
-            if v > worst:
-                worst = v
+            worst = max(worst, v)
     return worst
 
 
@@ -173,15 +171,14 @@ def golden_min_alpha(d: int, k_box, px_sat_box, lo: float = 2.0, hi: float = 28.
 
 
 def optimize_minimax_for_target(eps_target: float, k_box=(1e-5, 1e-4), px_sat_box=(0.0, 1e-8)):
-    trajectory = []
+    trajectory: list[dict[str, object]] = []
     # Stage 1: coarse grid
-    best = None
+    best: tuple[int, float, float] | None = None
     for d in range(3, 45, 2):
         for a2 in (4.0, 8.0, 12.0, 16.0, 20.0):
             w = worst_case_ler(d, a2, k_box, px_sat_box)
-            if w is not None and w <= eps_target:
-                if best is None or d < best[0] or (d == best[0] and w < best[2]):
-                    best = (d, a2, w)
+            if w is not None and w <= eps_target and (best is None or d < best[0] or (d == best[0] and w < best[2])):
+                best = (d, a2, w)
     trajectory.append({"stage": "coarse_grid", "best_d": best[0] if best else None, "alpha_sq": best[1] if best else None, "worst_ler": best[2] if best else None})
 
     # Stage 2: local refinement over alpha_sq (step 0.5) and smaller odd d
@@ -191,9 +188,8 @@ def optimize_minimax_for_target(eps_target: float, k_box=(1e-5, 1e-4), px_sat_bo
             for i in range(4, 49):
                 a2 = 0.5 * i
                 w = worst_case_ler(d, a2, k_box, px_sat_box)
-                if w is not None and w <= eps_target:
-                    if d < best[0] or (d == best[0] and w < best[2]):
-                        best = (d, a2, w)
+                if w is not None and w <= eps_target and (d < best[0] or (d == best[0] and w < best[2])):
+                    best = (d, a2, w)
     trajectory.append({"stage": "local_refinement", "best_d": best[0] if best else None, "alpha_sq": best[1] if best else None, "worst_ler": best[2] if best else None})
 
     # Stage 3: golden-section continuous tightening on alpha_sq trying d_best - 2, -4...
@@ -210,7 +206,7 @@ def optimize_minimax_for_target(eps_target: float, k_box=(1e-5, 1e-4), px_sat_bo
     trajectory.append({"stage": "golden_tightening", "best_d": best[0] if best else None, "alpha_sq": round(best[1], 4) if best else None, "worst_ler": best[2] if best else None})
 
     # Nominal-only sizing (negative control NC-2)
-    nom = None
+    nom: tuple[int, float, float] | None = None
     for d in range(3, 45, 2):
         a_nom, w_nom = golden_min_alpha(d, (1e-5, 1e-5), px_sat_box, lo=2.0, hi=28.0)
         if a_nom is not None and w_nom <= eps_target:
@@ -218,7 +214,7 @@ def optimize_minimax_for_target(eps_target: float, k_box=(1e-5, 1e-4), px_sat_bo
             break
     nom_at_worst = worst_case_ler(nom[0], nom[1], (1e-4, 1e-4), px_sat_box) if nom else None
     nc2_violates = (nom_at_worst is None) or (nom_at_worst > eps_target)
-    ds = [t["best_d"] for t in trajectory if t["best_d"] is not None]
+    ds = [int(bd) for t in trajectory if isinstance((bd := t["best_d"]), int)]
     monotone = len(ds) == 3 and ds[0] >= ds[1] >= ds[2]
     return {
         "eps_target": eps_target,
@@ -282,10 +278,9 @@ def mc_burst_fail_prob(d: int, b: int, stride: int, shots: int, rng: random.Rand
     return fails / shots
 
 
-def run_loop3() -> dict:
+def run_loop3(shots: int = 30000) -> dict:
     rng = random.Random(20261225)
     d = 7
-    shots = 30000
     max_z = 0.0
     out_b = []
     for b in (2, 3, 4):
@@ -387,9 +382,9 @@ def _shifts_to_weights(shifts: list[int]) -> list[float]:
     return [2.0 ** (-s) for s in shifts]
 
 
-def run_loop4() -> dict:
+def run_loop4(cal_shots: int = 8000, test_shots: int = 20000) -> dict:
     cws = build_h8_codewords()
-    wt_hist = {}
+    wt_hist: dict[int, int] = {}
     for cw in cws:
         w = sum(cw)
         wt_hist[w] = wt_hist.get(w, 0) + 1
@@ -402,8 +397,8 @@ def run_loop4() -> dict:
         sigmas = [sigma_clean] * 4 + [sigma_clean * r] * 4
         cal_rng = random.Random(20261226 + int(r))
         tst_rng = random.Random(20261227 + int(r))
-        cal_data = [_sample_block(sigmas, cws_pm, cal_rng) for _ in range(8000)]
-        tst_data = [_sample_block(sigmas, cws_pm, tst_rng) for _ in range(20000)]
+        cal_data = [_sample_block(sigmas, cws_pm, cal_rng) for _ in range(cal_shots)]
+        tst_data = [_sample_block(sigmas, cws_pm, tst_rng) for _ in range(test_shots)]
         # Coordinate descent over dyadic right-shifts s_j in {0,1,2,3,4} (pure bit-shifts, 0 multipliers)
         shifts = [0] * 8
         best_cal = _eval_ler(cal_data, _shifts_to_weights(shifts), cws_pm)
@@ -461,7 +456,7 @@ def run_loop4() -> dict:
 # Loop 5: Exact Caspar-Klug vs A_2 norm shell certificate (Biology B3)
 # ---------------------------------------------------------------------------
 def _prime_factors(n: int) -> dict[int, int]:
-    f = {}
+    f: dict[int, int] = {}
     d = 2
     while d * d <= n:
         while n % d == 0:
@@ -476,13 +471,13 @@ def _prime_factors(n: int) -> dict[int, int]:
 def run_loop5() -> dict:
     # Method 1: Caspar-Klug T = h^2 + h*k + k^2, h,k >= 0
     ck = set()
-    for h in range(0, 12):
-        for k in range(0, 12):
+    for h in range(12):
+        for k in range(12):
             t = h * h + h * k + k * k
             if 1 <= t <= 100:
                 ck.add(t)
     # Method 2: Direct A_2 lattice enumeration (signed coords x, y in Z)
-    a2_counts = {}
+    a2_counts: dict[int, int] = {}
     for x in range(-12, 13):
         for y in range(-12, 13):
             t = x * x + x * y + y * y
@@ -494,7 +489,7 @@ def run_loop5() -> dict:
         pf = _prime_factors(t)
         if all((p % 3 != 2) or (e % 2 == 0) for p, e in pf.items()):
             nt.add(t)
-    eq_all = (ck == set(a2_counts.keys()) == nt)
+    eq_all = ck == set(a2_counts.keys()) == nt
     nc5_bad = [2, 5, 6, 8, 10, 11, 14, 15]
     nc5_ok = all((t not in ck) and (t not in a2_counts) and (t not in nt) for t in nc5_bad)
     return {
@@ -510,11 +505,17 @@ def run_loop5() -> dict:
     }
 
 
-def main() -> int:
-    l1 = run_loop1()
+def main(
+    out_path: Path | None = None,
+    l1_shots: int = 50000,
+    l3_shots: int = 30000,
+    l4_cal_shots: int = 8000,
+    l4_test_shots: int = 20000,
+) -> int:
+    l1 = run_loop1(shots=l1_shots)
     l2 = run_loop2()
-    l3 = run_loop3()
-    l4 = run_loop4()
+    l3 = run_loop3(shots=l3_shots)
+    l4 = run_loop4(cal_shots=l4_cal_shots, test_shots=l4_test_shots)
     l5 = run_loop5()
     report = {
         "experiment_id": "QC-W24-BIASED-NOISE-OPT-LOOP",
@@ -527,9 +528,9 @@ def main() -> int:
         "loop5_caspar_klug_a2_exact": l5,
         "all_passed": l1["passed"] and l2["passed"] and l3["passed"] and l4["passed"] and l5["passed"],
     }
-    out = HERE / "out_w24_loop_report.json"
+    out = out_path if out_path is not None else (HERE / "out_w24_loop_report.json")
     out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    (HERE / "out_w24_loop_report.sha256").write_text(hashlib.sha256(out.read_bytes()).hexdigest() + "\n", encoding="utf-8")
+    out.with_suffix(".sha256").write_text(hashlib.sha256(out.read_bytes()).hexdigest() + "\n", encoding="utf-8")
     print(json.dumps({
         "all_passed": report["all_passed"],
         "L1": l1["passed"], "L1_max_z": l1["max_abs_z"],

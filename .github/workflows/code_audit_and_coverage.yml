@@ -1,0 +1,55 @@
+name: Code Audit, Best Practices & 95% Core Coverage Gate
+
+on:
+  push:
+    branches: ["worktree-qc-stream1-prep", "main", "wave*"]
+  pull_request:
+    branches: ["worktree-qc-stream1-prep", "main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-audit-and-coverage-gate:
+    name: Static Audit, Epistemic Hygiene, 95% Core Coverage & Rust Release Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dev audit dependencies (pure-CPU core)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest coverage ruff mypy
+
+      - name: Run QC-W25 automated audit & >=95% core coverage workflow
+        run: |
+          python3 scripts/audit_and_coverage_workflow.py \
+            --min-stmt 95.0 \
+            --min-combined 90.0 \
+            --out verification/ci_w25_audit_coverage_receipt.json
+
+      - name: Verify Rust tests did not mutate tracked archived receipts (NC-5)
+        run: |
+          git diff --exit-code solvers/astrolabe_qec/rust_nostd/latency_receipt.json
+
+      - name: Upload audit and coverage receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: w25-code-audit-and-coverage-receipt
+          path: |
+            verification/ci_w25_audit_coverage_receipt.json
+            verification/ci_w25_audit_coverage_receipt.sha256
+          retention-days: 30

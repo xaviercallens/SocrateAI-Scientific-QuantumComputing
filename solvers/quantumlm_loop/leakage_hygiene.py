@@ -15,12 +15,11 @@ Implements the lessons from `LL-06` (HiveMind Amendment B1 & QuantumLM 2026-12-1
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import difflib
 import hashlib
 import re
+from dataclasses import dataclass
 from typing import Any
-
 
 MAX_ALLOWED_SIMILARITY = 0.85
 
@@ -254,8 +253,7 @@ def audit_task_catalog_hygiene(
             sim_code = normalized_difflib_similarity(t["reference_code"], hist["reference_code"])
             sim_prompt = normalized_difflib_similarity(t["prompt"], hist["prompt"])
             sim = max(sim_code, sim_prompt)
-            if sim > max_hist:
-                max_hist = sim
+            max_hist = max(max_hist, sim)
             if sim >= threshold:
                 raise LeakageViolation(
                     f"Historical test leakage detected: {tid!r} vs {hist['task_id']!r} "

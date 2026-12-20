@@ -1,0 +1,61 @@
+[project]
+name = "socrateai-scientific-quantumcomputing"
+version = "2.5.0"
+description = "Formal verification, frustration-optimized error correction, and reproducible benchmarks for quantum computing (SocrateAI Lab)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "coverage>=7.0", "ruff>=0.8", "mypy>=1.10"]
+scientific = ["numpy", "scipy", "matplotlib", "mpmath"]
+quantum = ["qiskit", "qiskit-aer", "stim", "pymatching", "qutip", "python-flint"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "tests",
+  "solvers/cat_noise_models",
+  "solvers/error_benchmark",
+  "paper",
+]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "SIM", "PIE", "PLW", "PLR1730", "FURB167", "BLE", "S102", "RUF"]
+ignore = ["E501", "E701", "E702", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.coverage.run]
+branch = true
+include = [
+  "scripts/audit_and_coverage_workflow.py",
+  "scripts/lint_forbidden_wording.py",
+  "scripts/repro_ab_claims.py",
+  "solvers/astrolabe_qec/tools/sorry_grep.py",
+  "solvers/astrolabe_qec/tools/statement_lock.py",
+  "solvers/cat_noise_models/cat_noise_models.py",
+  "solvers/error_benchmark/bench_error_sims.py",
+  "solvers/error_benchmark/bench_w24_loop.py",
+  "solvers/error_benchmark/bench_w24_opt_iter2.py",
+  "solvers/quantumlm_loop/build_w21_hardneg_shard.py",
+  "solvers/quantumlm_loop/build_w22_hardneg_v2_shard.py",
+  "solvers/quantumlm_loop/check_equivalent_mutants_w21.py",
+  "solvers/quantumlm_loop/independent_leakage_w21.py",
+  "solvers/quantumlm_loop/leakage_hygiene.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+]

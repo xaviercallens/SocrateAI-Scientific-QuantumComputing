@@ -1,0 +1,47 @@
+{
+ "id": "QC-W25-CODE-AUDIT-COVERAGE95",
+ "date": "2026-12-20",
+ "goal_links": ["Q4-29", "Q4-30"],
+ "literature_basis": [
+  "Wilson et al. 2017, PLOS Comput Biol 13(6):e1005510, DOI:10.1371/journal.pcbi.1005510",
+  "RDA FAIR4RS WG 2022, DOI:10.15497/RDA00068 / Barker et al. 2022, Nature Scientific Data 9:622, DOI:10.1038/s41597-022-01710-x",
+  "Ramalho, de Souza & Chaim 2024, arXiv:2405.09178v2 [cs.SE]",
+  "Ye & Palsberg 2026 (ScaLER), arXiv:2602.04921v1 [quant-ph]"
+ ],
+ "baseline_iter0": {
+  "active_core_modules_count": 13,
+  "active_core_statements": 954,
+  "active_core_branches": 376,
+  "statement_coverage_pct": 18.6,
+  "combined_line_branch_coverage_pct": 16.0,
+  "ruff_errors_core": 44,
+  "mypy_errors_core": 8,
+  "rust_receipt_overwrite_bug_present": true
+ },
+ "target_metric_honest": {
+  "scope": "14 Tier-1 active pure-stdlib CPU core production modules (explicitly excluding test files and 56 optional-dependency files requiring qutip/qiskit/dynamiqs/flint/jax/gudhi/chromadb/torch)",
+  "statement_coverage_min_pct": 95.0,
+  "combined_line_branch_coverage_min_pct": 90.0,
+  "ruff_errors_max": 0,
+  "mypy_errors_max": 0,
+  "forbidden_wording_hits_max": 0,
+  "rust_release_tests_pass_pct": 100.0,
+  "rust_test_mutates_tracked_receipt": false
+ },
+ "hypotheses": {
+  "H-1": "Refactoring and hardening the 13 existing active core modules + adding scripts/audit_and_coverage_workflow.py eliminates all 44 ruff errors, all 8 mypy errors, NaN propagation in cat_noise_models, nested-comment stripping bug in sorry_grep, and latency_receipt overwrite in Rust tests, without breaking any existing test or sealed receipt.",
+  "H-2": "ScaLER-style stratified fault-weight estimation (arXiv:2602.04921v1) on repetition codes matches the exact binomial tail to machine precision analytically and within |z| < 4 via stratified MC even at low p=1e-3 where unstratified MC with 1000 shots falsely yields 0 logical errors.",
+  "H-3": "Real unit tests (tests/unit/) and integration tests (tests/integration/) achieve >= 95.0% statement coverage and >= 90.0% combined line+branch coverage across all 14 Tier-1 active CPU core production modules with zero physics/math mocking."
+ },
+ "negative_controls": {
+  "NC-1": "NaN, Inf, and negative k1_k2/px_sat/alpha_sq inputs to cat_noise_models raise ValueError instead of silently propagating NaN.",
+  "NC-2": "Nested Lean block comment hiding a real sorry (/- outer /- inner -/ -/ sorry) is detected by sorry_grep while nested comments containing sorry are ignored.",
+  "NC-3": "Injected stale latency strings in either EN or FR tex cause repro_ab_claims to fail (exit 1); injected forbidden wording in docs/paper/prereg causes lint_forbidden_wording to fail (exit 1).",
+  "NC-4": "Injected equivalent mutant in a shard causes check_equivalent_mutants_w21 to fail (exit 1); injected copy from held-out set causes leakage_hygiene / independent_leakage_w21 to fail.",
+  "NC-5": "Running cargo test --release in solvers/astrolabe_qec/rust_nostd leaves tracked latency_receipt.json byte-identical (0 git diff)."
+ },
+ "stop_criterion": "If core statement coverage < 95.0%, combined coverage < 90.0%, ruff > 0, mypy > 0, any negative control fails, or any existing sealed test/paper check regresses, halt and log in LL.md.",
+ "gates_respected": ["No modification of frozen lean/ statements", "No modification of paper/dist/zenodo_staged_bundle_v1/", "No LICENSE/CITATION.cff added without H-PUB", "No tier promotion (H-TIER)", "No external writes (H-EXT/H-GCP)"],
+ "tier": "N / B (proposed, awaiting independent verifier & H-TIER)",
+ "declared": "committed and tagged prereg/qc-w25 BEFORE any W25 code or test edits"
+}
