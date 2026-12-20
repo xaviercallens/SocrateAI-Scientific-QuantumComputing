@@ -41,7 +41,7 @@
       \end{minipage}%
     }
     \vspace{4pt}
-    {\footnotesize\textbf{Synthèse.} Le calcul quantique tolérant aux fautes se heurte à deux verrous concrets : (i) le décodage temps réel doit tenir dans un budget strict $< 1\,\mu\mathrm{s}$ sans saturer les blocs DSP/BRAM des FPGA, et (ii) les architectures bosoniques à bruit biaisé (qubits de chat dissipatifs) exigent des codes asymétriques, un décodage à information souple et des solveurs numériquement stables. Nous isolons \textbf{deux résultats QEC vérifiés formellement et évalués face à des références publiques standard}, reproductibles en moins de 5 secondes par une seule commande.}
+    {\footnotesize\textbf{Synthèse.} Le calcul quantique tolérant aux fautes se heurte à deux verrous concrets : (i) le décodage temps réel doit tenir dans un budget strict $< 1\,\mu\mathrm{s}$ sans saturer les blocs DSP/BRAM des FPGA, et (ii) les architectures bosoniques à bruit biaisé (qubits de chat dissipatifs) exigent des codes asymétriques, un décodage à information souple et des solveurs numériquement stables. Nous isolons \textbf{deux résultats QEC vérifiés formellement et évalués face à des références publiques standard}, reproductibles en moins de 10 secondes par une seule commande.}
     \vspace{4pt}
   \end{minipage}
 }]
@@ -51,23 +51,23 @@
 
 \textbf{Preuves formelles (Lean 4).} Dans \texttt{lean/CatCircuits/}, nous prouvons l'optimalité euclidienne (\texttt{decodeE8Int\_optimal}), la correction exacte d'un défaut de lecture isolé (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}), la borne globale de Voronoï ($\|y-c\|_2^2 \le 16$) et l'équivalence bit-à-bit avec un pipeline RTL à 2 étages (\texttt{AstrolabeFpgaPipelineEquiv.lean}). Tous les modules compilent avec \texttt{0 sorry} et dépendent uniquement des axiomes standard du noyau Lean (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
 
-\textbf{Synthèse matérielle \& comparaison aux références.}
+\textbf{Synthèse matérielle (cœur $S=4$) \& références.}
 \vspace{1pt}
 {\scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Cible / Métrique} & \textbf{Notre décodeur $E_8$} & \textbf{Référence / Budget} \\
 \midrule
-FPGA Lattice ECP5 (\texttt{nextpnr}) & \textbf{45,79\,ns} (2 cycles) & $< 1\,\mu\mathrm{s}$ (marge \textbf{21,84$\times$}) \\
-Multiplieurs FPGA (ECP5 / xc7 / xcup) & \textbf{0 DSP} / \textbf{0 BRAM} & 3\,248 LUT (Artix-7) \\
+ECP5 (cœur $S{=}4$, \texttt{nextpnr}) & \textbf{45,79\,ns} (2 cycles) & $< 1\,\mu\mathrm{s}$ (marge \textbf{21,84$\times$}) \\
+Multiplieurs FPGA (cœur $S{=}4$) & \textbf{0 DSP} / \textbf{0 BRAM} & 3\,248 LUT (Artix-7) \\
 Validation RTL (\texttt{iverilog}) & 2\,247 / 2\,247 & 747 / 747 niveau portes \\
-CPU Rust \texttt{\#![no\_std]} (méd.\ / p99) & \textbf{95,81\,ns} / 205,05\,ns & $< 1\,\mu\mathrm{s}$ (marge 10,44$\times$) \\
+Rust \texttt{\#![no\_std]} ($S{=}4$, méd/p99) & \textbf{95,81\,ns} / 205,05\,ns & $< 1\,\mu\mathrm{s}$ (marge 10,44$\times$) \\
 \midrule
 LER défaut lecture 1 tranche & \textbf{652$\times$ plus bas} & Seuillage dur 1 bit \\
 Détection saut mi-mesure (F1) & \textbf{0,9977} & 0,0531 (contrôle permuté) \\
-LER LLR qubits de chat $H_8[8,4,4]$ & \textbf{0,91\,\%} (\textbf{12,11$\times$}) & 11,05\,\% (dur 1 bit) \\
-SER constellation bosonique 4 modes & \textbf{2,45$\times$ plus bas} & Quantification cubique $\mathbb{Z}^8$ \\
+LER LLR chat $H_8[8,4,4]$ & \textbf{0,91\,\%} (\textbf{12,11$\times$}) & 11,05\,\% (dur 1 bit) \\
+SER constellation 4 modes & \textbf{2,45$\times$ plus bas} & Seuillage dur $\mathbb{Z}^8$ \\
 \bottomrule
 \end{tabular}
 }
@@ -84,7 +84,7 @@ SER constellation bosonique 4 modes & \textbf{2,45$\times$ plus bas} & Quantific
 \textbf{Mesures différées \& stabilité des solveurs dissipatifs.}
 \begin{tightlist}
   \item \textbf{Équivalence de circuits (Lean 4) :} \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}) prouve le repliement exact des rebonds de phase en un registre XOR différé, complété par 47 théorèmes constructifs de suivi de repère de Pauli (\texttt{SymplecticPauliCatFrame.lean}).
-  \item \textbf{Stabilité près des points exceptionnels :} Lorsque $\kappa_1(V) \approx 1,72\times 10^{16}$, la diagonalisation naïve échoue ($97,3\,\%$ d'erreur relative), alors que le dispatch par décomposition de Schur ordonnée maintient une erreur de \textbf{$7,15\times 10^{-16}$} (défaut d'unitarité $0,0$), recoupée par 15 encadrements certifiés Arb 256 bits ; Krylov-Schur accélère de \textbf{157,5$\times$} le Schur dense en dimension de Fock $N=256$ ($|\alpha|^2=30$).
+  \item \textbf{Stabilité près des points exceptionnels :} Lorsque $\kappa_1(V) \approx 1,72\times 10^{16}$, la diagonalisation naïve échoue ($97,3\,\%$ d'erreur relative), alors que le dispatch par décomposition de Schur ordonnée maintient une erreur de \textbf{$7,15\times 10^{-16}$} (défaut d'unitarité $0,0$), recoupée par 15 encadrements rigoureux Arb 256 bits (arrondi extérieur) ; Krylov-Schur accélère de \textbf{157,5$\times$} le Schur dense en dimension de Fock $N=256$ ($|\alpha|^2=30$).
 \end{tightlist}
 
 \vspace{1pt}
@@ -106,24 +106,24 @@ Erreur propagateur point except. & \textbf{7,15e-16} & 0,973 (diag.\ naïve) & $
 \briefsec{Reproduire, portée \& pilote proposé}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduire en $<5\,$s (Python 3 stdlib seul) :} \texttt{python3 external\_brief/reproduce\_2\_results.py}. En direct : audit AST ($0$ mult., $0$ flottant), optimalité $E_8$ sur 128 vecteurs, ratio exact Shor ($11,9605\times$), équivalence XOR différée sur 512 cas, reçus archivés ; émet un reçu scellé SHA-256.
+    \scriptsize\textbf{Reproduire en $<10\,$s (Python 3 stdlib seul) :} \texttt{python3 external\_brief/reproduce\_2\_results.py}. En direct : audit AST ($0$ mult., $0$ flottant), optimalité $E_8$ (128 vect.), Shor ($11,9605\times$), XOR (512 cas), robustesse/échelle ; reçu SHA-256.
   \end{minipage}%
 }
 
-\vspace{2pt}
+\vspace{1.5pt}
 \textbf{Portée honnête.}
 \begin{tightlist}
-  \item \emph{In silico uniquement :} tous les taux d'erreur ci-dessus proviennent d'émulations (\texttt{EMU:40Q:PHYSICAL\_CATS}, bruit biaisé synthétique, modèles de défauts synthétiques). Ils sont reproductibles mais pas encore confrontés à des traces réelles (dérive, fuite, corrélations temporelles). Notre test de robustesse pré-enregistré (\texttt{noise\_robustness\_study.py}) montre que le gain $E_8$ résiste aux valeurs aberrantes de type fuite et à la diaphonie, mais le cœur entier $S{=}4$ le \emph{perd} sous une forte dérive de mode commun ou un bruit fortement corrélé.
-  \item \emph{Latence du cœur :} 45,79\,ns est la latence RTL déterministe du \emph{cœur} du décodeur (analyse statique ECP5). Elle exclut ADC/démodulation, mise à l'échelle et boucle de rétroaction, et laisse environ 954\,ns d'un budget de $1\,\mu\mathrm{s}$ pour l'intégration ; la latence de bout en bout reste à mesurer. Pas encore de mesure sur carte.
-  \item \emph{Formel :} Lean 4 vérifie la cohérence interne (\texttt{0 sorry}, axiomes standard) ; une relecture humaine externe est bienvenue.
+  \item \emph{In silico uniquement :} taux issus d'émulations (\texttt{EMU:40Q}, bruit biaisé/défauts synthétiques), hors traces matérielles. Test \texttt{noise\_robustness\_study.py} (arrondi $\mathbb{Z}^8$ à densité égale) : gain conservé sous fuite/diaphonie, \emph{perdu} par le cœur $S{=}4$ sous forte dérive de mode commun ou bruit corrélé.
+  \item \emph{Latence cœur \& décalage RTL ($S{=}4$ vs.\ $S{=}8/16$) :} 45,79\,ns (ECP5) et les LUT concernent le \textbf{cœur $S{=}4$ seul} (hors ADC/démodulation, mise à l'échelle, rétroaction ; $\sim$954\,ns libres sur $1\,\mu\mathrm{s}$). En logiciel (\texttt{quant\_scale\_study.py}, $\sigma{=}0,20$), retrouver $\sim$3,0--3,15$\times$ à densité égale demande $S{=}8/16$ (vs.\ 1,30--1,51$\times$ à $S{=}4$) ; ce RTL élargi \textbf{n'est pas conçu ni synthétisé} (étape suivante si le pilote confirme l'intérêt).
+  \item \emph{Vérifications reproductibles :} Lean 4 (\texttt{0 sorry}, axiomes standard) et rejeux internes partagent le même outillage (indépendance partielle, pas un audit tiers ; statuts proposés, aucun dépôt externe publié).
 \end{tightlist}
 
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Pilote proposé (4 à 6 semaines).} Évaluer notre décodeur souple 0-DSP ($E_8$ entier et/ou BP Min-Sum entier) sur \emph{vos} traces I/Q simulées (p.\ ex.\ Dynamiqs) ou expérimentales. Mesurer taux d'erreur logique, latence et usage LUT/DSP/BRAM sur votre cible FPGA (p.\ ex.\ Xilinx UltraScale+/RFSoC) face à votre référence interne, avec un protocole écrit à l'avance, des contrôles négatifs et la publication de tous les chiffres bruts, y compris les cas où nous sommes moins bons.
+    \scriptsize\textbf{Pilote proposé (4 à 6 semaines).} Évaluer notre décodeur souple 0-DSP ($E_8$ et/ou BP Min-Sum) sur \emph{vos} traces I/Q simulées (p.\ ex.\ Dynamiqs) ou expérimentales : mesurer LER (dont $S{=}4$ vs.\ $S{=}8/16$ logiciel), latence et LUT/DSP/BRAM sur votre FPGA (p.\ ex.\ Xilinx UltraScale+/RFSoC) face à votre référence ; protocole pré-établi, contrôles négatifs, chiffres bruts publiés. L'élargissement RTL ($S{=}8/16$) suit uniquement si les traces réelles le justifient.
   \end{minipage}%
 }
 
-{\scriptsize\textbf{Dépôt :} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}, \texttt{lean/CatCircuits/}, \texttt{solvers/astrolabe\_qec/}, \texttt{solvers/dislou\_schur/}).}
+{\scriptsize\textbf{Dossier externe :} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/} ; voir \texttt{TECHNICAL\_QA.md}).}
 
 \end{document}

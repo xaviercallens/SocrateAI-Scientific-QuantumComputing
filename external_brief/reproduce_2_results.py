@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-command standalone verifier for the two isolated QEC results in external_brief/.
 
-Runs in < 5 seconds using the Python 3 standard library only (zero external packages, zero network).
+Runs in < 10 seconds using the Python 3 standard library only (zero external packages, zero network).
 Recomputes core mathematical invariants live, cross-checks all numbers cited in the external 1-page
 briefs and 7-slide deck against archived JSON receipts, enforces clean external terminology, and
 writes `external_brief/reproducibility_receipt.json` (+ `.sha256`).
@@ -259,9 +259,12 @@ def _crosscheck_archived_receipts(shor_live: dict[str, Any]) -> dict[str, Any]:
 
 _INTERNAL_JARGON_AND_FORBIDDEN_RE = re.compile(
     r"\b(?:hermes|elenchus|ratchet|gwaya|jepa|hivemind|agora|wave\s*\d+|qc-w\d+|qc4-|t1-verifier|"
-    r"h-tier|h-gcp|h-ext|h-pub|ll-\d+|microscope\s+v2|zero\s+axioms|z[eé]ro\s+axiome|"
+    r"h-tier|h-gcp|h-ext|h-pub|h-go-\d+|ll-\d+|microscope\s+v2|zero\s+axioms|z[eé]ro\s+axiome|"
     r"fully\s+verified|enti[eè]rement\s+v[eé]rifi[eé]|proves\s+quantum\s+advantage|"
     r"prouve\s+l['’]avantage\s+quantique|guarante\w*|garant\w*|"
+    # status over-qualification discipline: offline Zenodo staging only, no certified tiers until H-TIER
+    r"published\s+on\s+zenodo|zenodo\s+published|d[eé]p[oô]t\s+zenodo\s+publi[eé]|"
+    r"certified|certifi[eé]\w*|"
     # scope discipline: nothing about internal PRs, unrelated projects, cryptography or cloud-GPU receipts
     r"pr\s*#?\s*\d+|pull\s+request|quantumlm|cpu_exact\w*|cryptoshield|post-quantum|pqc|"
     r"egm|t4\s+(?:gpu|vm|receipt)|audit\s+ind[eé]pendant\w*|independent\s+audit\w*)\b",

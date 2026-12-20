@@ -263,16 +263,49 @@ class DocumentTests(unittest.TestCase):
             "guaranteed",
             "garantit",
             "Hermes",
+            "H-GO-3 gate",
+            "published on Zenodo",
+            "dépôt Zenodo publié",
+            "certified tier B",
+            "certifié Arb",
         ):
             self.assertIsNotNone(rx.search(bad), bad)
         for good in (
             "decoder core latency",
             "Xilinx UltraScale+ / RFSoC",
             "prereg/EXT-NOISE-ROBUSTNESS-01",
-            "independent review is welcome",
+            "external human review is welcome",
+            "reproducible checks, not a third-party audit",
             "Lean 4 proofs",
         ):
             self.assertIsNone(rx.search(good), good)
+
+    def test_s4_vs_wider_rtl_gap_stated_in_every_doc(self) -> None:
+        for name in DOCS:
+            text = _text(name)
+            self.assertRegex(text, r"S\s*=?\s*4|S\{=\}4", name)
+            self.assertRegex(text, r"S\s*=\s*8|S\{=\}8|S=8", name)
+            self.assertRegex(text, r"16", name)
+            self.assertRegex(
+                text,
+                r"(?i)(not yet built|not built yet|not yet designed|not been designed|n'est pas conçu)",
+                name,
+            )
+            self.assertRegex(text, r"(?i)(next step|follow-on|étape suivante)", name)
+
+    def test_partial_independence_and_status_discipline(self) -> None:
+        for name in DOCS:
+            text = _text(name)
+            self.assertRegex(text, r"(?i)(partial independence|indépendance partielle|same-team)", name)
+            self.assertRegex(text, r"(?i)(reproducible|reproductibles)", name)
+            for m in re.finditer(r"(?i)(third[- ]party\s+audit|audit\s+tiers)", text):
+                prefix = text[max(0, m.start() - 40) : m.start()]
+                self.assertRegex(prefix, r"(?i)\b(not|pas)\b", f"unnegated audit claim in {name}")
+
+    def test_comparator_qualifier_in_tex_files(self) -> None:
+        self.assertRegex(_text("technical_one_pager_en.tex"), r"(?i)hard slicing")
+        self.assertRegex(_text("qec_slides_en.tex"), r"(?i)hard slicing")
+        self.assertRegex(_text("fiche_technique_1page_fr.tex"), r"(?i)seuillage dur")
 
     def test_pilot_present_in_every_document(self) -> None:
         for name in DOCS:
