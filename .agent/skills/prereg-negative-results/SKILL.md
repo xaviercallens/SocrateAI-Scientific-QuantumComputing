@@ -1,0 +1,30 @@
+---
+name: prereg-negative-results
+description: Use when designing or running any experimental rung in the SocrateAI quantum-computing repo that needs a prereg/<id>.json (hypotheses, negative controls, kill criterion), a seeded stdlib study, or reporting of unfavourable outcomes. Prevents chance-level thresholds, underpowered hypotheses, post-hoc edits and hidden negative results.
+---
+
+# Pre-registration and honest negative results
+
+Born from LL-41 (NC-3 coin-flip threshold, H-1 underpowered, H-6 failure) and LL-42.
+
+## Before any code
+1. Write `prereg/<ID>.json` with: `id`, `hypotheses` (each with a **number**), `negative_controls`, `kill_criterion` (say what is retracted), `limits` (what the study does NOT show), `setup` (`seed`, `trials_*`), `tier` ("proposed ... awaiting review"), `declared`.
+2. **Compute the expectation of every negative control by hand or with a 200-trial dry run** and write it next to the threshold. A threshold sitting on a chance level (e.g. `> 0.5`) is a coin flip: use a margin (`>= 0.45`) or an exact test.
+3. **Power**: for two rates p1, p2 the needed n per arm is roughly `16 * pbar * (1 - pbar) / (p1 - p2)^2`. If both rates are near 0 the test cannot separate them: move the cell to an operating point where the expected rate is >= 2 % or raise n, in the prereg.
+4. Say in advance how unfavourable outcomes will be reported ("inversions and negative results are published as stated limitations").
+5. Lint: `python3 scripts/prereg_lint.py prereg/<ID>.json --strict` (must pass for new files).
+6. `git add`, commit, then `git tag prereg/<ID>` (separate commands), push the tag. **Only then** write the code.
+
+## Amendments
+A design error found before any code: amend in a new commit, record it under `amendments` with `made_before_any_code: true`, tag `prereg/<ID>-a1`, keep the original tag. After code has run: never edit — open a new prereg. Published files are never rewritten; fixes go in a sibling file (e.g. `.corrected.json`).
+
+## Running
+- Standard library only, deterministic seeds per cell (`random.Random(f"{SEED}:{cell}")`), paired noise streams when comparing decoders, Wilson 95 % intervals.
+- Two identical runs must give the same SHA-256 receipt; seal with `.sha256`; the one-command verifier recomputes at least two cells live.
+- Exploratory cells added after seeing a failure go under an `exploratory_not_preregistered` key and are labelled as such.
+
+## Reporting
+- Report every cell. Cases where our method is worse (ratio < 1) go in the headline table, not in an appendix.
+- Separate a **lattice/algorithm gain** from an **implementation cost** (e.g. fixed-point input grid) with a float reference on the same input; check implementation == reference on identical quantised input (0 mismatches) so the gap is not misreported as a bug.
+- Add the lesson to `LL.md` immediately (next free `LL-n`), including design errors of the prereg itself.
+- Never promote a tier; write "proposed tier N (awaiting review)". Producer is not the verifier: request an independent replay by a different path.
