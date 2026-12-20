@@ -1,0 +1,47 @@
+✔ [2/22] Built CatCircuits.DelayedMBU (8.9s)
+✔ [3/22] Built CatCircuits.QuantumFrustration_Piste3_E8_QEC (6.8s)
+✔ [4/22] Built CatCircuits.GatedImageCM (15s)
+✔ [5/22] Built CatCircuits.A2TriangleBracket (1.5s)
+ℹ [6/22] Built CatCircuits.FrustrationBridgePruning (1.6s)
+info: CatCircuits/FrustrationBridgePruning.lean:311:0: 'SocrateAI.QuantumFrustration.Bridge.niemeier_cusp_coeff_never_zero' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/FrustrationBridgePruning.lean:312:0: 'SocrateAI.QuantumFrustration.Bridge.leech_shells_exact' does not depend on any axioms
+info: CatCircuits/FrustrationBridgePruning.lean:313:0: 'SocrateAI.QuantumFrustration.Bridge.leech_non_unit_dirichlet_ring' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/FrustrationBridgePruning.lean:314:0: 'SocrateAI.QuantumFrustration.Bridge.e8_multiplicative_and_mobius_exact_2_3' does not depend on any axioms
+info: CatCircuits/FrustrationBridgePruning.lean:315:0: 'SocrateAI.QuantumFrustration.Bridge.niemeier_24a1_euler_defect_nonzero_2_3' does not depend on any axioms
+info: CatCircuits/FrustrationBridgePruning.lean:316:0: 'SocrateAI.QuantumFrustration.Bridge.leech_finite_N6_dominance_at_sigma14' does not depend on any axioms
+info: CatCircuits/FrustrationBridgePruning.lean:317:0: 'SocrateAI.QuantumFrustration.Bridge.certified_equality_prune_sound' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/FrustrationBridgePruning.lean:318:0: 'SocrateAI.QuantumFrustration.Bridge.two_stage_exact_then_surrogate_zero_false_rejections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CatCircuits/FrustrationBridgePruning.lean:319:0: 'SocrateAI.QuantumFrustration.Bridge.lipschitz_cell_trajectory_bound' depends on axioms: [propext]
+info: CatCircuits/FrustrationBridgePruning.lean:320:0: 'SocrateAI.QuantumFrustration.Bridge.cptp_contractive_cell_trajectory_bound' does not depend on any axioms
+✔ [7/22] Built CatCircuits.SymplecticPauliCatFrame (6.1s)
+✔ [8/22] Built CatCircuits.ProductCodeLDPCCat (16s)
+✔ [9/22] Built CatCircuits.QuantumHoareResourceCalculus (6.5s)
+✔ [10/22] Built CatCircuits.TwoPhotonCatHalfAngleAndShor (4.5s)
+✔ [11/22] Built CatCircuits.BiasedCatMagicDistillation (33s)
+✔ [12/22] Built CatCircuits.AstrolabeQEC_Temporal8_E8 (89s)
+✔ [13/22] Built CatCircuits.KickmixAndUnfoldedDistillation (21s)
+✔ [14/22] Built CatCircuits.CellularAutomatonWaferAndSlidingWindow (2.1s)
+✔ [15/22] Built CatCircuits.ElevatorConcatAndCorrelatedBurstQEC (7.0s)
+✔ [16/22] Built CatCircuits.FourDomainQuantumAlgorithms (6.6s)
+ℹ [17/22] Built CatCircuits.SteaneSoftCapacity (27s)
+info: CatCircuits/SteaneSoftCapacity.lean:127:0: 'SocrateAI.QuantumFrustration.SoftCapacity.steane_weight2_nonzero_syndrome' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:128:0: 'SocrateAI.QuantumFrustration.SoftCapacity.steane_weight2_syndrome_collision_all_pairs' depends on axioms: [propext,
+ Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:129:0: 'SocrateAI.QuantumFrustration.SoftCapacity.steane_two_erasure_unique_recovery' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:130:0: 'SocrateAI.QuantumFrustration.SoftCapacity.h8_weight2_detectable_all_pairs' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:131:0: 'SocrateAI.QuantumFrustration.SoftCapacity.h8_weight2_syndrome_collision_all_pairs' depends on axioms: [propext,
+ Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:132:0: 'SocrateAI.QuantumFrustration.SoftCapacity.h8_three_erasure_unique_recovery' depends on axioms: [propext, Quot.sound]
+info: CatCircuits/SteaneSoftCapacity.lean:133:0: 'SocrateAI.QuantumFrustration.SoftCapacity.soft_reliability_strictly_dominates_hard_t1_on_h8' depends on axioms: [propext,
+ Quot.sound]
+✔ [18/22] Built CatCircuits.CaElevatorFastPathAndDirtySelectSwap (65s)
+✔ [19/22] Built CatCircuits.AstrolabeFpgaPipelineEquiv (24s)
+✔ [20/22] Built CatCircuits.SpaceTimeFaultTolerantRtlAndMagicFactory (26s)
+✔ [21/22] Built CatCircuits (349ms)
+Build completed successfully (22 jobs).
+
+real	3m20.382s
+user	4m4.890s
+sys	0m34.237s

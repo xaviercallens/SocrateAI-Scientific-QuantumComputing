@@ -1,0 +1,2054 @@
+CatCircuits.DelayedMBU.DiagCtrlOp.left_inv: no axioms
+CatCircuits.DelayedMBU.DiagCtrlOp.mk.congr_simp: no axioms
+CatCircuits.DelayedMBU.DiagCtrlOp.mk.inj: no axioms
+CatCircuits.DelayedMBU.DiagCtrlOp.mk.injEq: ['propext']
+CatCircuits.DelayedMBU.DiagCtrlOp.mk.sizeOf_spec: no axioms
+CatCircuits.DelayedMBU.DiagCtrlOp.right_inv: no axioms
+CatCircuits.DelayedMBU.MBURound.mk.inj: no axioms
+CatCircuits.DelayedMBU.MBURound.mk.injEq: ['propext']
+CatCircuits.DelayedMBU.MBURound.mk.sizeOf_spec: no axioms
+CatCircuits.DelayedMBU.MBURound.phaseTable.eq_1: no axioms
+CatCircuits.DelayedMBU.MBURound.preserves_fwd: no axioms
+CatCircuits.DelayedMBU.MBURound.preserves_inv: no axioms
+CatCircuits.DelayedMBU.SignedKet.mk.inj: no axioms
+CatCircuits.DelayedMBU.SignedKet.mk.injEq: ['propext']
+CatCircuits.DelayedMBU.SignedKet.mk.sizeOf_spec: no axioms
+CatCircuits.DelayedMBU.WorkspaceOp.left_inv: no axioms
+CatCircuits.DelayedMBU.WorkspaceOp.mk.inj: no axioms
+CatCircuits.DelayedMBU.WorkspaceOp.mk.injEq: ['propext']
+CatCircuits.DelayedMBU.WorkspaceOp.mk.sizeOf_spec: no axioms
+CatCircuits.DelayedMBU.WorkspaceOp.right_inv: no axioms
+CatCircuits.DelayedMBU.WorkspaceOp.toDiagCtrlOp.eq_1: no axioms
+CatCircuits.DelayedMBU.allBitVecs.eq_1: ['propext']
+CatCircuits.DelayedMBU.allBitVecs.eq_2: ['propext']
+CatCircuits.DelayedMBU.allBitVecs.eq_def: ['propext']
+CatCircuits.DelayedMBU.allocCleanTarget.eq_1: no axioms
+CatCircuits.DelayedMBU.applyDiagCtrlKet.eq_1: no axioms
+CatCircuits.DelayedMBU.applyDiagCtrlWave.eq_1: no axioms
+CatCircuits.DelayedMBU.applyLookupKet.eq_1: no axioms
+CatCircuits.DelayedMBU.applyLookupWave.eq_1: no axioms
+CatCircuits.DelayedMBU.applyPhaseupKet.eq_1: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListKet.eq_1: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListKet.eq_2: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListKet.eq_def: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListWave.eq_1: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListWave.eq_2: no axioms
+CatCircuits.DelayedMBU.applyPhaseupListWave.eq_def: no axioms
+CatCircuits.DelayedMBU.applyPhaseupWave.eq_1: no axioms
+CatCircuits.DelayedMBU.applyWorkspaceKet.eq_1: no axioms
+CatCircuits.DelayedMBU.applyWorkspaceWave.eq_1: no axioms
+CatCircuits.DelayedMBU.bitVecEq._proof_1: no axioms
+CatCircuits.DelayedMBU.bitVecEq.eq_1: no axioms
+CatCircuits.DelayedMBU.bitVecEq.eq_2: no axioms
+CatCircuits.DelayedMBU.bitVecEq.eq_def: no axioms
+CatCircuits.DelayedMBU.bitVecEq_bxor_zero: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.bitVecEq_eq_true_iff: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.bitVecEq_eq_true_iff._simp_1_6: ['propext']
+CatCircuits.DelayedMBU.bxorVec.eq_1: no axioms
+CatCircuits.DelayedMBU.bxorVec_eq_zero_iff: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.bxorVec_zero_left: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.concreteRound._proof_1: ['propext']
+CatCircuits.DelayedMBU.concreteRound._proof_2: ['propext']
+CatCircuits.DelayedMBU.concreteRound._proof_3: ['propext']
+CatCircuits.DelayedMBU.concrete_three_round_nonvacuity: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.consBit._proof_1: ['propext']
+CatCircuits.DelayedMBU.consBit.eq_1: ['propext']
+CatCircuits.DelayedMBU.delayed_mbu_phase_equiv: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.delayed_mbu_phase_equiv_wave: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.hadamard_breaks_mx_commutation: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.innerF2.eq_1: no axioms
+CatCircuits.DelayedMBU.innerF2_bxor_right: no axioms
+CatCircuits.DelayedMBU.innerF2_zero_right: no axioms
+CatCircuits.DelayedMBU.instDecidableEqSignedKet.decEq._proof_1: no axioms
+CatCircuits.DelayedMBU.instDecidableEqSignedKet.decEq._proof_2: no axioms
+CatCircuits.DelayedMBU.instDecidableEqSignedKet.decEq._proof_3: no axioms
+CatCircuits.DelayedMBU.measureXKet.eq_1: no axioms
+CatCircuits.DelayedMBU.measureXWave.eq_1: ['propext']
+CatCircuits.DelayedMBU.mergedPhaseTable.eq_1: no axioms
+CatCircuits.DelayedMBU.mod_add_lt_iff_ge_sub: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.DelayedMBU.mod_add_lt_iff_ge_sub._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.DelayedMBU.mod_add_lt_iff_ge_sub._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.mod_add_lt_iff_ge_sub._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.mod_add_lt_iff_ge_sub._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.DelayedMBU.mx_commutes_diag_ctrl: ['propext']
+CatCircuits.DelayedMBU.mx_commutes_diag_ctrl_wave: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.phaseSign.eq_1: no axioms
+CatCircuits.DelayedMBU.phaseSign_false: no axioms
+CatCircuits.DelayedMBU.phaseSign_mul_self: no axioms
+CatCircuits.DelayedMBU.phaseSign_true: no axioms
+CatCircuits.DelayedMBU.phaseSign_xor: no axioms
+CatCircuits.DelayedMBU.phaseup_commutes_addr_preserving_ket: ['propext']
+CatCircuits.DelayedMBU.phaseup_commutes_addr_preserving_wave: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.phaseup_merge_xor: ['propext']
+CatCircuits.DelayedMBU.phaseup_merge_xor_wave: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.sqrt2HadamardTarget.eq_1: no axioms
+CatCircuits.DelayedMBU.stepImmediateKet.eq_1: no axioms
+CatCircuits.DelayedMBU.stepImmediateKet_cancels_kickback: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.stepRawKet.eq_1: no axioms
+CatCircuits.DelayedMBU.stepRawKet_addrProj: ['propext']
+CatCircuits.DelayedMBU.stepRawKet_commutes_phaseup: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.stepRawWave.eq_1: no axioms
+CatCircuits.DelayedMBU.stepRawWave_eq_full_projection: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.sumListInt.eq_1: no axioms
+CatCircuits.DelayedMBU.sumListInt_congr: ['propext']
+CatCircuits.DelayedMBU.sumListInt_mul_left: ['propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_equiv: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_equiv._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_equiv._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_equiv._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_equiv._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.DelayedMBU.underflow_xor_phasefix_sign: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.DelayedMBU.xorPrefix.congr_simp: no axioms
+CatCircuits.DelayedMBU.xorPrefix.eq_1: no axioms
+CatCircuits.DelayedMBU.xorPrefix.eq_2: no axioms
+CatCircuits.DelayedMBU.xorPrefix.eq_def: no axioms
+CatCircuits.DelayedMBU.xorPrefix_and_xor: no axioms
+CatCircuits.DelayedMBU.xor_assoc_bool: no axioms
+CatCircuits.DelayedMBU.xor_comm_bool: no axioms
+CatCircuits.DelayedMBU.xor_false_left_bool: no axioms
+CatCircuits.DelayedMBU.xor_false_right_bool: no axioms
+CatCircuits.DelayedMBU.xor_self_bool: no axioms
+CatCircuits.DelayedMBU.zeroVec.eq_1: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.Pauli4.mk.inj: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.Pauli4.mk.injEq: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.Pauli4.mk.sizeOf_spec: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.a2_3x3_27bonds_3commuting_directions: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.a2_torus_triangle_edge_double_cover: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.a2_torus_triangle_edge_double_cover._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.anderson_cluster_lower_bound_sound: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.anderson_gate_accepts_true_and_variational: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.anderson_gate_rejects_overmitigated_energy: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.anderson_gate_rejects_overmitigated_energy._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.binarySparseSYK8_passes_ksy_noncommuting_gate: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.blissFock8_annihilates_all_half_filled_states: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.blissShift_zero_at_target_electron_count: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.blissShiftedEnergy_invariant_on_target_sector: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.commutatorBound_zero_within_commuting_matching: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.commutingTrapSYK8_rejected_by_ksy_gate: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.fibStep_left_inverse: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.fibStep_right_inverse: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.fibonacci_regev_rsa2048_space_reduction: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.fpga_20ns_reaction_500x_faster_than_10us_baseline: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.fpga_20ns_reaction_500x_faster_than_10us_baseline._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.fullBatchRegev_fails_on_single_corrupt_shot: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.fullBatchRegev_fails_on_single_corrupt_shot._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.fusedGivensAdder_strictly_fewer_toffolis: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.fusedGivensAdder_strictly_fewer_toffolis._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_1: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_2: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_3: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_4: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_5: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_6: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_7: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_8: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.instDecidableEqPauli4.decEq._proof_9: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.jwMajorana8_pairwise_anticommutes: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.jwMajorana8_self_commutes: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.ldpcCat_p450_footprint_saving_witness: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.nonBlissUnprojectedShift_corrupts_sector: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.nonBlissUnprojectedShift_corrupts_sector._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.p450_bliss_thc_l1norm_and_memory_reduction: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.qpeWalkQueries_monotone_in_l1norm: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.qpeWalkQueries_monotone_in_l1norm._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.strangSchedule_double_length: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.strangSchedule_is_palindrome: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.subsetConsensusRegev_survives_25pct_corrupt_shots: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.subsetConsensusRegev_survives_25pct_corrupt_shots._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.subsetConsensusRegev_survives_25pct_corrupt_shots._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.sykCliqueA._proof_1: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.sykCliqueA_mutually_commuting: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.sykCliqueB_mutually_commuting: ['propext']
+CatCircuits.FourDomainQuantumAlgorithms.wormholeShockwave_sign_asymmetry_gate: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.wormholeShockwave_sign_asymmetry_gate._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.FourDomainQuantumAlgorithms.zeckEncode10_exact_reconstruction: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.zeckEncode10_max_active_5: no axioms
+CatCircuits.FourDomainQuantumAlgorithms.zeckEncode10_no_adjacent_ones: no axioms
+CatCircuits.GatedImageCM.HalfNegPowTerm.deriv.eq_1: no axioms
+CatCircuits.GatedImageCM.HalfNegPowTerm.eval.eq_1: no axioms
+CatCircuits.GatedImageCM.HalfNegPowTerm.mk.inj: no axioms
+CatCircuits.GatedImageCM.HalfNegPowTerm.mk.injEq: ['propext']
+CatCircuits.GatedImageCM.HalfNegPowTerm.mk.sizeOf_spec: no axioms
+CatCircuits.GatedImageCM.NegPowTerm.deriv.eq_1: no axioms
+CatCircuits.GatedImageCM.NegPowTerm.eval.eq_1: no axioms
+CatCircuits.GatedImageCM.NegPowTerm.mk.inj: no axioms
+CatCircuits.GatedImageCM.NegPowTerm.mk.injEq: ['propext']
+CatCircuits.GatedImageCM.NegPowTerm.mk.sizeOf_spec: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.mk.inj: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.mk.injEq: ['propext']
+CatCircuits.GatedImageCM.SqrtGateWitness.mk.sizeOf_spec: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.sd_pos: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.sd_sq: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.su_pos: no axioms
+CatCircuits.GatedImageCM.SqrtGateWitness.su_sq: no axioms
+CatCircuits.GatedImageCM.altSign.eq_1: no axioms
+CatCircuits.GatedImageCM.altSign.eq_2: no axioms
+CatCircuits.GatedImageCM.altSign.eq_def: no axioms
+CatCircuits.GatedImageCM.altSign_mul_self: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_self._proof_1_7: no axioms
+CatCircuits.GatedImageCM.altSign_mul_self._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_self._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_sub_pow: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_sub_pow._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_sub_pow._proof_1_7: no axioms
+CatCircuits.GatedImageCM.altSign_mul_sub_pow._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.altSign_mul_sub_pow._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ascPochhammer.eq_1: no axioms
+CatCircuits.GatedImageCM.ascPochhammer.eq_2: no axioms
+CatCircuits.GatedImageCM.ascPochhammer.eq_def: no axioms
+CatCircuits.GatedImageCM.ascPochhammer_pos: no axioms
+CatCircuits.GatedImageCM.bareRydbergRiesz6Kernel.eq_1: no axioms
+CatCircuits.GatedImageCM.bare_rydberg_riesz6_iterDeriv_alternating_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.bare_rydberg_riesz6_iterDeriv_alternating_pos._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.bare_rydberg_riesz6_iterDeriv_alternating_pos._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.bare_rydberg_riesz6_iterDeriv_alternating_pos._proof_1_8: no axioms
+CatCircuits.GatedImageCM.bare_rydberg_riesz6_iterDeriv_alternating_pos._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.evalHalfSum.eq_1: no axioms
+CatCircuits.GatedImageCM.evalHalfSum.eq_2: no axioms
+CatCircuits.GatedImageCM.evalHalfSum.eq_def: no axioms
+CatCircuits.GatedImageCM.evalSum.eq_1: no axioms
+CatCircuits.GatedImageCM.evalSum.eq_2: no axioms
+CatCircuits.GatedImageCM.evalSum.eq_def: no axioms
+CatCircuits.GatedImageCM.four_mul_sq_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.four_pos_field: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.four_pos_field._proof_1_2: no axioms
+CatCircuits.GatedImageCM.four_pos_field._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.fwdDiff.eq_1: no axioms
+CatCircuits.GatedImageCM.gated_bernstein_mode_alternating_fwdDiff_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.gated_bernstein_mode_alternating_fwdDiff_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.gated_bernstein_mode_alternating_fwdDiff_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.gated_bernstein_mode_alternating_fwdDiff_pos._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.gated_riesz6_iterDeriv_alternating_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.geomSumPow.eq_1: no axioms
+CatCircuits.GatedImageCM.geomSumPow.eq_2: no axioms
+CatCircuits.GatedImageCM.geomSumPow.eq_def: no axioms
+CatCircuits.GatedImageCM.geomSumPow_diag: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.geomSumPow_diag._proof_1_10: no axioms
+CatCircuits.GatedImageCM.geomSumPow_diag._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.geomSumPow_diag._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_lt_inv_of_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_lt_inv_of_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_lt_inv_of_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_lt_inv_of_pos._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_lt_inv_of_pos._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pos_of_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pos_of_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_pos_of_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pos_of_pos._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pos_of_pos._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pos_of_pos._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_at_zero._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_identity: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_identity._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_identity._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_diff_quotient_identity._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_image_diff_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_image_diff_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_pow_image_diff_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_pow_image_diff_pos._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_at_diag: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_at_diag._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_at_diag._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_at_diag._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_at_diag._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sqrt_diff_quotient_identity._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sub_inv_eq: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sub_inv_eq._proof_1_2: no axioms
+CatCircuits.GatedImageCM.inv_sub_inv_eq._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.inv_sub_inv_eq._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfSum.eq_1: no axioms
+CatCircuits.GatedImageCM.iterDerivHalfTerm.eq_1: no axioms
+CatCircuits.GatedImageCM.iterDerivHalfTerm.eq_2: no axioms
+CatCircuits.GatedImageCM.iterDerivHalfTerm.eq_def: no axioms
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_16: no axioms
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_17: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_18: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_19: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_20: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivHalfTerm_closed_form._proof_1_22: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivSum.eq_1: no axioms
+CatCircuits.GatedImageCM.iterDerivTerm.eq_1: no axioms
+CatCircuits.GatedImageCM.iterDerivTerm.eq_2: no axioms
+CatCircuits.GatedImageCM.iterDerivTerm.eq_def: no axioms
+CatCircuits.GatedImageCM.iterDerivTerm_closed_form: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivTerm_closed_form._proof_1_16: no axioms
+CatCircuits.GatedImageCM.iterDerivTerm_closed_form._proof_1_17: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterDerivTerm_closed_form._proof_1_19: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff.eq_1: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff.eq_2: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff.eq_def: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff_add: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_add._proof_1_8: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff_add._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_expMode_closed_form: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_expMode_closed_form._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_expMode_closed_form._proof_1_7: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff_expMode_closed_form._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_smul: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.iterFwdDiff_smul._proof_1_8: no axioms
+CatCircuits.GatedImageCM.iterFwdDiff_smul._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.lt_of_sq_lt_sq_pos._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.mul_cancel_left_inv_helper: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.mul_cancel_left_inv_helper._proof_1_2: no axioms
+CatCircuits.GatedImageCM.mul_cancel_left_inv_helper._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.oddDoubleFact.eq_1: no axioms
+CatCircuits.GatedImageCM.oddDoubleFact.eq_2: no axioms
+CatCircuits.GatedImageCM.oddDoubleFact.eq_def: no axioms
+CatCircuits.GatedImageCM.oddDoubleFact_pos: no axioms
+CatCircuits.GatedImageCM.ofNatF.eq_1: no axioms
+CatCircuits.GatedImageCM.ofNatF.eq_2: no axioms
+CatCircuits.GatedImageCM.ofNatF.eq_def: no axioms
+CatCircuits.GatedImageCM.ofNatF_add: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_add._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_add._proof_1_7: no axioms
+CatCircuits.GatedImageCM.ofNatF_add._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_add._proof_1_9: ['Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_mul: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_mul._proof_1_7: no axioms
+CatCircuits.GatedImageCM.ofNatF_mul._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_mul._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_pos_of_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_pos_of_pos._proof_1_7: no axioms
+CatCircuits.GatedImageCM.ofNatF_pos_of_pos._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ofNatF_pos_of_pos._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.one_pos_field: no axioms
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_4: no axioms
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_lt_pow_of_lt._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero._proof_1_4: no axioms
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_ne_zero_of_ne_zero._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_pos_of_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_pos_of_pos._proof_1_4: no axioms
+CatCircuits.GatedImageCM.pow_pos_of_pos._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_pos_of_pos._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_pos_of_pos._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_pos_of_pos._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_sub_pow_eq_sub_mul_geomSumPow: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_sub_pow_eq_sub_mul_geomSumPow._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_sub_pow_eq_sub_mul_geomSumPow._proof_1_7: no axioms
+CatCircuits.GatedImageCM.pow_sub_pow_eq_sub_mul_geomSumPow._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.pow_sub_pow_eq_sub_mul_geomSumPow._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ratPythagoreanGateWitness._proof_1: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ratPythagoreanGateWitness._proof_2: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ratPythagoreanGateWitness._proof_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.ratPythagoreanGateWitness._proof_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_gated_coulomb_k3_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_gated_coulomb_k3_pos._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_gated_riesz6_k4_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_gated_riesz6_k4_pos._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_gated_riesz6_k4_pos._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_rydberg_dressing_deriv2_half: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_rydberg_dressing_deriv2_half._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_rydberg_dressing_not_cm_half: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rat_rydberg_dressing_not_cm_half._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing.eq_1: no axioms
+CatCircuits.GatedImageCM.rydbergDressingDeriv1.eq_1: no axioms
+CatCircuits.GatedImageCM.rydbergDressingDeriv2.eq_1: no axioms
+CatCircuits.GatedImageCM.rydbergDressingTaylorRem.eq_1: no axioms
+CatCircuits.GatedImageCM.rydbergDressing_clear_denom_helper: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_clear_denom_helper._proof_1_2: no axioms
+CatCircuits.GatedImageCM.rydbergDressing_clear_denom_helper._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_poly_identity: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_poly_identity._proof_1_3: no axioms
+CatCircuits.GatedImageCM.rydbergDressing_taylor_poly_identity._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_second_coeff_exact: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_second_coeff_exact._proof_1_4: no axioms
+CatCircuits.GatedImageCM.rydbergDressing_taylor_second_coeff_exact._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_second_coeff_exact._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_second_coeff_exact._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_verification: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydbergDressing_taylor_verification._proof_1_4: no axioms
+CatCircuits.GatedImageCM.rydbergDressing_taylor_verification._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_3: no axioms
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_at_half_eq._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_3: no axioms
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_deriv2_neg_on_core._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_2: no axioms
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.rydberg_dressing_not_cm_at_half._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.singlePlaneCoulombKernel.eq_1: no axioms
+CatCircuits.GatedImageCM.singlePlaneRieszKernel.eq_1: no axioms
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_alternating_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_alternating_pos._proof_1_2: no axioms
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_alternating_pos._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_closed_form: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_closed_form._proof_1_8: no axioms
+CatCircuits.GatedImageCM.single_plane_coulomb_iterDeriv_closed_form._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_riesz_iterDeriv_alternating_pos: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_riesz_iterDeriv_closed_form: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_riesz_iterDeriv_closed_form._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.single_plane_riesz_iterDeriv_closed_form._proof_1_8: no axioms
+CatCircuits.GatedImageCM.single_plane_riesz_iterDeriv_closed_form._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.sqrtGateWitness_su_lt_sd: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.two_pos_field: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.two_pos_field._proof_1_2: no axioms
+CatCircuits.GatedImageCM.two_pos_field._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.u_lt_u_add_four_sq: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.u_lt_u_add_four_sq._proof_1_2: no axioms
+CatCircuits.GatedImageCM.u_lt_u_add_four_sq._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.wrong_order_image_diff_neg: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.GatedImageCM.wrong_order_image_diff_neg._proof_1_2: no axioms
+CatCircuits.GatedImageCM.wrong_order_image_diff_neg._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.allColParityConsistent_implies_rows_equal: ['propext']
+CatCircuits.ProductCodeLDPCCat.allRowSyndromesZero._proof_1: ['propext']
+CatCircuits.ProductCodeLDPCCat.and8_eq_true: no axioms
+CatCircuits.ProductCodeLDPCCat.colMajority5_const_xor_one: ['propext']
+CatCircuits.ProductCodeLDPCCat.colMajority5_const_xor_three: ['propext']
+CatCircuits.ProductCodeLDPCCat.colMajority5_const_xor_two: ['propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_le: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_le._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_monotone: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_monotone._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_pos_of_ge_two: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_pos_of_ge_two._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_zero: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dampedShift4_zero._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.dotMod2_8._proof_1: ['propext']
+CatCircuits.ProductCodeLDPCCat.encodeH8Row._proof_1: ['propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_col_parity_consistent: ['propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_injective: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_injective._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_min_distance_20: ['propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_min_distance_tight: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_row_syndromes_zero: ['propext']
+CatCircuits.ProductCodeLDPCCat.encodeProduct40_weight_divisible_by_20: ['propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_independent_of_self: ['propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_two_min_split: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_two_min_split._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_two_min_split._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_two_min_split._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMag4_two_min_split._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMsg4_independent_of_self: ['propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicMsg4_wave6_witness: ['propext']
+CatCircuits.ProductCodeLDPCCat.extrinsicSign4_independent_of_self: ['propext']
+CatCircuits.ProductCodeLDPCCat.h8_encoded_plus_opt_err_row: ['propext']
+CatCircuits.ProductCodeLDPCCat.h8_row_self_orthogonal: ['propext']
+CatCircuits.ProductCodeLDPCCat.naiveGlobalMin4_violates_extrinsic_independence: no axioms
+CatCircuits.ProductCodeLDPCCat.naiveGlobalMin4_vs_extrinsicMag4_contrast: ['propext']
+CatCircuits.ProductCodeLDPCCat.product40_unique_decoding_radius_9: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.product40_unique_decoding_radius_9._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.product40_weight20_count_14: ['propext']
+CatCircuits.ProductCodeLDPCCat.product40_weight_distribution_1_14_1: ['propext']
+CatCircuits.ProductCodeLDPCCat.single_qubit_error_on_any_codeword_recovered: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.single_qubit_error_unique_2d_coord: ['propext']
+CatCircuits.ProductCodeLDPCCat.three_errors_same_column_flips_colMajority5: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.ProductCodeLDPCCat.two_errors_same_column_recovered_by_colMajority5: ['propext']
+CatCircuits.ProductCodeLDPCCat.xor_rep5_consistent_iff: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQHoareTriple.isValid: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQHoareTriple.mk.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQHoareTriple.mk.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQHoareTriple.mk.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.brecOn.eq: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.ifMeas.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.ifMeas.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQProg.ifMeas.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.par.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.par.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQProg.par.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.prim.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.prim.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQProg.prim.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.repeatN.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.repeatN.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQProg.repeatN.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.seq.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.seq.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.CQProg.seq.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.CQProg.skip.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.ifMeasCost.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.mk.inj: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.mk.injEq: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.GateCost.mk.sizeOf_spec: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.parCost.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.repeatSeqCost.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.repeatSeqCost.eq_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.repeatSeqCost.eq_def: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.scaleCost.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.seqCost.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.GateCost.zero.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_bound: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_bound._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_succ: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_succ._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_succ._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.bernoulli_survival_succ._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_nbar4_z6_witness: no axioms
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt0_single_gate_exact: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_even_zn_overestimates_retention: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_even_zn_overestimates_retention._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_even_zn_overestimates_retention._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.boson4_opt2_odd_zn_overestimates_retention._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ceilDiv_mul_ge: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ceilDiv_mul_ge._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_3: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_4: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_5: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_6: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf.eq_def: no axioms
+CatCircuits.QuantumHoareResourceCalculus.costOf_repeatN_cx: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.costOf_repeatN_depth: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.costOf_repeatN_eq_scaleCost: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.erub_first_order_budget_sound: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_3: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_4: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_5: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_6: no axioms
+CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.eq_def: no axioms
+CatCircuits.QuantumHoareResourceCalculus.foldedRetentionPow.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.foldedRetentionPow_even: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.foldedRetentionPow_even._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.gateCost_le_refl: no axioms
+CatCircuits.QuantumHoareResourceCalculus.gateCost_le_trans: no axioms
+CatCircuits.QuantumHoareResourceCalculus.gouzien_cx_ge_ccx: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.gouzien_cx_ge_ccx._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.gouzien_cx_ge_ccx._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.gouzien_secp256k1_gates_exact: no axioms
+CatCircuits.QuantumHoareResourceCalculus.gouzien_table_iv_anchors: no axioms
+CatCircuits.QuantumHoareResourceCalculus.hoare_ifMeas_sound: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.hoare_par_sound: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.hoare_prim_sound: no axioms
+CatCircuits.QuantumHoareResourceCalculus.hoare_repeatN_invariant_sound: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.hoare_seq_sound: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.hoare_skip_sound: no axioms
+CatCircuits.QuantumHoareResourceCalculus.hoare_weaken_budget: no axioms
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_10: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_11: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_6: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_7: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_8: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeasCost_mono._proof_1_9: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_10: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_11: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_12: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_13: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_14: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_15: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.ifMeas_bounds_both_branches._proof_1_9: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_10: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_11: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_12: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_13: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_14: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_15: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_16: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_17: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_18: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_19: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_20: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_21: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_22: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_23: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_24: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_25: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_26: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_27: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_28: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_29: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_3: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_30: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_31: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_32: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_33: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_34: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_35: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_36: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_37: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_38: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_39: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_4: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_40: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_41: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_42: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_43: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_44: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_5: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_6: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_7: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_8: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqCQProg.decEq._proof_9: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_3: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_4: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_5: no axioms
+CatCircuits.QuantumHoareResourceCalculus.instDecidableEqGateCost.decEq._proof_6: no axioms
+CatCircuits.QuantumHoareResourceCalculus.iterateState.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.iterateState.eq_2: no axioms
+CatCircuits.QuantumHoareResourceCalculus.iterateState.eq_def: no axioms
+CatCircuits.QuantumHoareResourceCalculus.noiseless_z_even_is_id: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.noiseless_z_even_is_id._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.noiseless_z_odd_is_flip: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_assoc._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_comm: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_comm._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_comm._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_comm._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_comm._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_frame_no_penalty: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_frame_no_penalty._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_frame_no_penalty._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_strictly_beats_seq: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_strictly_beats_seq._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_depth_strictly_beats_seq._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_6: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_mono._proof_1_7: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.parCost_zero_right: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.pow_le_pow_left_of_le: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.pow_lt_pow_left_of_lt: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.pow_lt_pow_left_of_lt._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.pow_lt_pow_left_of_lt._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.pow_pos_of_pos: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.retentionPow.eq_1: no axioms
+CatCircuits.QuantumHoareResourceCalculus.seqCost_assoc: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_mono._proof_1_6: ['Quot.sound', 'propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_zero_left: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.seqCost_zero_right: ['propext']
+CatCircuits.QuantumHoareResourceCalculus.wpDet_canonical_triple: no axioms
+CatCircuits.QuantumHoareResourceCalculus.wpDet_seq: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cx.inj: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cx.injEq: ['propext']
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cx.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cz.inj: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cz.injEq: ['propext']
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.cz.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.s.inj: no axioms
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.s.injEq: ['propext']
+CatCircuits.SymplecticPauliCatFrame.BiasPreservingGate.s.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.Pauli1.mk.inj: no axioms
+CatCircuits.SymplecticPauliCatFrame.Pauli1.mk.injEq: ['propext']
+CatCircuits.SymplecticPauliCatFrame.Pauli1.mk.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.PauliAxis.I.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.PauliAxis.X.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.PauliAxis.Y.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.PauliAxis.Z.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.PauliAxis.ofNat_ctorIdx: no axioms
+CatCircuits.SymplecticPauliCatFrame.SympVec.mk.inj: no axioms
+CatCircuits.SymplecticPauliCatFrame.SympVec.mk.injEq: ['propext']
+CatCircuits.SymplecticPauliCatFrame.SympVec.mk.sizeOf_spec: no axioms
+CatCircuits.SymplecticPauliCatFrame.axisMul._proof_1: ['propext']
+CatCircuits.SymplecticPauliCatFrame.axisMul_cocycle_assoc: ['propext']
+CatCircuits.SymplecticPauliCatFrame.biasPreservingCircuit_preserves_pureZ: ['propext']
+CatCircuits.SymplecticPauliCatFrame.conjCX.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjCX_involution: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjCX_preserves_pureZ: ['propext']
+CatCircuits.SymplecticPauliCatFrame.conjCX_preserves_sympInner: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjCZ.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjCZ_involution: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjCZ_preserves_pureZ: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjCZ_preserves_sympInner: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjH.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjH_conjCX_conjH_eq_conjCZ: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjH_involution: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjH_preserves_sympInner: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.conjS.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjS_preserves_pureZ: no axioms
+CatCircuits.SymplecticPauliCatFrame.conjS_preserves_sympInner: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.finRange_foldl_two_point_cancel: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_congr: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_const_false: no axioms
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_delta_nodup: ['propext']
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_delta_not_mem: ['propext']
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_distribute: no axioms
+CatCircuits.SymplecticPauliCatFrame.foldl_xor_init: no axioms
+CatCircuits.SymplecticPauliCatFrame.hadamard_breaks_pureZ_bias: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.instDecidableEqPauli1.decEq._proof_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableEqPauli1.decEq._proof_2: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableEqPauli1.decEq._proof_3: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableEqPauliAxis._proof_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableEqPauliAxis._proof_2: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallBoolPair._proof_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallBoolPair._proof_2: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauli1._proof_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauli1._proof_2: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauliAxis._proof_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauliAxis._proof_2: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauliAxis._proof_3: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauliAxis._proof_4: no axioms
+CatCircuits.SymplecticPauliCatFrame.instDecidableForallPauliAxis._proof_5: no axioms
+CatCircuits.SymplecticPauliCatFrame.isotropic_mul_closed: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.ofSymp_toSymp: no axioms
+CatCircuits.SymplecticPauliCatFrame.pauli1_anticommutes_iff_sympInner_true: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_canonical_mul: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_commutes_iff_sympInner_false: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_mul_assoc: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_mul_left_inv: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_mul_one: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_mul_right_inv: ['propext']
+CatCircuits.SymplecticPauliCatFrame.pauli1_one_mul: ['propext']
+CatCircuits.SymplecticPauliCatFrame.phase4_add_assoc: no axioms
+CatCircuits.SymplecticPauliCatFrame.phase4_add_comm: no axioms
+CatCircuits.SymplecticPauliCatFrame.singleZ.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.swapped_teleport_feedforward_fails: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympId.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympInnerBit_self: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympInnerBit_symm: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympInnerBit_xor_left: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympInner_mul_left: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.sympInner_mul_right: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.sympInner_self_zero: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.sympInner_symm: ['Quot.sound']
+CatCircuits.SymplecticPauliCatFrame.sympMul.eq_1: no axioms
+CatCircuits.SymplecticPauliCatFrame.sympMul_self_cancel: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.sympVec_ext: ['Quot.sound', 'propext']
+CatCircuits.SymplecticPauliCatFrame.teleport_feedforward_cancels_all_branches: no axioms
+CatCircuits.SymplecticPauliCatFrame.teleport_feedforward_preserves_input_frame: no axioms
+CatCircuits.SymplecticPauliCatFrame.toSymp_mul1_hom: ['propext']
+CatCircuits.SymplecticPauliCatFrame.toSymp_ofSymp: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.GaussInt.mk.inj: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.GaussInt.mk.injEq: ['propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.GaussInt.mk.sizeOf_spec: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.add.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.conj.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.diff_of_squares_nat: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.diff_of_squares_nat._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.diff_of_squares_nat._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.four_knob_drift_compensation_exact: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.four_knob_drift_compensation_exact._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.four_knob_drift_compensation_iff: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.four_knob_drift_compensation_iff._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.four_knob_drift_compensation_iff._proof_1_8: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_conj_mul: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_conj_mul._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_iUnit_sq: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_add: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_add._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_assoc: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_assoc._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_comm: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_comm._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_conj_eq_normSq: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_mul_conj_eq_normSq._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_eq_zero_iff: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_eq_zero_iff._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_eq_zero_iff._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_mul: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_mul._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_nonneg: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_nonneg._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_nonneg._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_nonneg._proof_1_4: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.gauss_normSq_nonneg._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.instDecidableEqGaussInt.decEq._proof_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.instDecidableEqGaussInt.decEq._proof_2: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.instDecidableEqGaussInt.decEq._proof_3: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.isSteadyCatLobe.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.mul.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.neg.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.no_real_cat_lobe_under_inverted_pump: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.no_real_cat_lobe_under_inverted_pump._proof_1_5: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.normSq.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.precompG2Cmd.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.precompPumpCmd.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.quadratic_half_angle_pi_over_2_pump: ['propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.quadratic_half_angle_pi_pump_imaginary_lobes: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_even_order_divides_product: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_even_order_divides_product._proof_1_1: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_even_order_divides_product._proof_1_2: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_n15_a2_r4_factors_exact: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_n15_all_coprime_bases_classified: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_nontrivial_root_excludes_trivial_divisors: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_nontrivial_root_excludes_trivial_divisors._proof_1_3: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_nontrivial_root_excludes_trivial_divisors._proof_1_6: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_nontrivial_root_excludes_trivial_divisors._proof_1_7: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_nontrivial_root_excludes_trivial_divisors._proof_1_8: ['Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_qpe_9bit_continued_fraction_peaks_n15: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.shor_trivial_minus_one_root_gives_trivial_gcds: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.sq.eq_1: no axioms
+CatCircuits.TwoPhotonCatHalfAngleAndShor.steady_cat_opposite_lobe_symmetry: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.steady_cat_opposite_lobe_symmetry._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.steady_cat_photon_number_law: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.steady_cat_photon_number_law._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+CatCircuits.TwoPhotonCatHalfAngleAndShor.uncompensated_phase_drift_breaks_steady_lobe: no axioms
+Lean.Grind.OrderedRing.congr_simp: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.PipelineState.mk.inj: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.PipelineState.mk.injEq: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.PipelineState.mk.sizeOf_spec: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage1Regs.mk.inj: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage1Regs.mk.injEq: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage1Regs.mk.sizeOf_spec: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage2Out.mk.inj: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage2Out.mk.injEq: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.Stage2Out.mk.sizeOf_spec: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_decoded_e8_in_int16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_decoded_e8_in_int16._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_15: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_17: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_18: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_19: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_20: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_21: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_22: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_23: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_24: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_25: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_26: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_27: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage1_wires_in_int16._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.adc13_stage2_observables_in_int16._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.cmpPair_assoc: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.cmpPair_assoc._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.cmpPair_assoc._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.cmpPair_preserves_lowest_tie: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.cmpPair_preserves_lowest_tie._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8TreeHw_eq_decodeD8Int: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_deep_hole_eq_16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_deep_hole_eq_16._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_le_16._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_nonneg: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_distSq_nonneg._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_residual_abs_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8TreeHw_eq_decodeE8Int: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.distSqLutHw_eq_distSqE8_decoded: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_18: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_19: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_20: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_21: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_22: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_23: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_24: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_25: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_26: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_27: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_28: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_eq_pre_of_exists_abs_err_ge_2._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.dist_d8_le_16_of_all_abs_err_le_1._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.e8_voronoi_covering_radius_bound: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.even_coset_residual_abs_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.even_coset_residual_abs_le_4._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.even_coset_residual_abs_le_4._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.even_coset_residual_abs_le_4._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.even_coset_residual_abs_le_4._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqPipelineState.decEq._proof_1: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqPipelineState.decEq._proof_2: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqPipelineState.decEq._proof_3: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_1: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_2: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_3: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_4: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_5: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage1Regs.decEq._proof_6: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_1: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_2: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_3: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_4: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_5: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_6: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_7: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_8: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.instDecidableEqStage2Out.decEq._proof_9: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.lsbOdd_neg_eq_mod2_beq_zero: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01a_buggy_ge_breaks_tie_index: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01a_buggy_ge_breaks_tie_index._proof_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01a_buggy_ge_breaks_tie_index._proof_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01a_buggy_ge_breaks_tie_index._proof_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01a_buggy_ge_corrupts_decoded_point: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01b_lut4_deep_hole_corrupts_dist: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.nc_w12_01b_lut4_reverses_coset_ranking: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.odd_coset_residual_abs_le_4._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.roundErr4_eq_zero_of_mod4_zero: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.roundErr4_eq_zero_of_mod4_zero._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.roundErr4_eq_zero_of_mod4_zero._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtlReset_outputs_invalid: no axioms
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtl_one_cycle_latches_stage1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtl_pipeline_no_hazard: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtl_streaming_throughput_back_to_back: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtl_two_cycle_end_to_end_int16_and_voronoi: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.rtl_two_cycle_exact_equiv: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.sq_roundErr4_plus_sub2_le_4._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.treeArgmax8._proof_1: ['propext']
+SocrateAI.AstrolabeQEC.FpgaPipeline.treeArgmax8_eq_argmaxAbsErr: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.Vec8.mk.inj: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.Vec8.mk.injEq: ['propext']
+SocrateAI.AstrolabeQEC.Temporal8.Vec8.mk.sizeOf_spec: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr._proof_1: ['propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_100: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_101: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_102: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_103: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_104: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_105: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_106: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_107: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_108: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_109: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_110: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_111: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_112: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_113: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_114: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_115: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_116: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_117: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_118: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_119: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_120: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_121: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_122: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_123: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_124: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_125: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_126: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_127: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_128: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_15: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_17: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_18: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_19: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_20: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_21: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_22: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_23: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_24: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_25: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_26: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_27: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_28: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_29: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_30: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_31: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_32: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_33: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_34: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_35: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_36: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_37: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_38: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_39: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_40: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_41: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_42: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_43: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_44: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_45: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_46: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_47: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_48: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_49: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_50: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_51: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_52: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_53: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_54: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_55: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_56: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_57: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_58: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_59: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_60: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_61: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_62: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_63: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_64: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_65: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_66: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_67: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_68: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_69: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_70: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_71: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_72: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_73: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_74: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_75: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_76: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_77: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_78: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_79: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_80: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_81: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_82: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_83: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_84: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_85: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_86: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_87: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_88: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_89: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_90: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_91: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_92: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_93: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_94: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_95: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_96: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_97: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_98: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.argmaxAbsErr_ge_all._proof_1_99: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.catEigenstateMinus_in_E8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.catEigenstatePlus_in_E8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.catMidJumpMinusToPlus_in_E8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.catMidJumpPlusToMinus_in_E8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.catPermutedAlternating_in_E8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.coord_roundDiv4_optimal._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_even: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_even._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_even._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_18: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_19: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_20: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_21: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_22: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeD8Int_optimal._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_in_E8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_optimal: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_optimal._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_optimal._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_optimal._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_restores_single_slice_glitch: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.decodeE8Int_restores_single_slice_glitch._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSqLutHw_eq_even: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSqLutHw_eq_even._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSqLutHw_eq_even._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSqLutHw_eq_even._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSqLutHw_eq_odd: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSq_shift1_eq_sub2All: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSq_shift1_eq_sub2All._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.distSq_shift1_eq_sub2All._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_15: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.even_8tuple_glitch_ge_16._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.flipped_err_abs_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.flipped_err_abs_le_4._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.flipped_err_abs_le_4._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_18: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_19: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_20: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_21: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_22: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_23: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_24: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_25: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_26: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_27: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_28: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_29: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_30: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_31: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_32: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_33: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_34: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_37: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_38: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_39: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_40: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_41: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_42: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_43: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_44: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_45: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_46: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_47: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_48: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_49: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_50: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_51: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_52: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_53: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_54: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_55: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_56: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_57: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_58: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_59: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_60: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.glitch_strictly_closer_to_true_point._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_18: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_19: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_20: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_21: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_22: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_23: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_24: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_25: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_26: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_27: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_28: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_29: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_30: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_31: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_32: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_33: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_34: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_35: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_36: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.inE8Half_iff_cosets._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_1: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_2: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_3: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_4: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_5: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_6: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_7: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_8: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.instDecidableEqVec8.decEq._proof_9: no axioms
+SocrateAI.AstrolabeQEC.Temporal8.odd_8tuple_glitch_ge_28: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.odd_8tuple_glitch_ge_28._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.roundErr4_bounds: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.roundErr4_bounds._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.roundErr4_bounds._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.severe_spike_mean_fails_while_e8_majority_holds: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.severe_spike_mean_fails_while_e8_majority_holds._proof_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_div4_nonzero_glitch_ge_36: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_div4_nonzero_glitch_ge_36._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_even_nonzero_mul2_ge_16: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_even_nonzero_mul2_ge_16._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_16_of_abs_ge_4._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_36_of_ge_6._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_ge_4_of_abs_ge_2._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_nonneg: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_nonneg._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_nonneg._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_odd_mul2_ge_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqInt_odd_mul2_ge_4._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqLut5Hw_eq_sqInt_of_abs_le_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sqLut5Hw_eq_sqInt_of_abs_le_4._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sq_flipStep_cost: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sq_flipStep_cost._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sq_flipStep_cost._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sq_flipStep_cost._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.sum_flipCoord._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.temporal_glitch_vs_persistent_jump_separable: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.temporal_permutation_destroys_jump_signature: ['propext']
+SocrateAI.AstrolabeQEC.Temporal8.unflipped_err_abs_le_4: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.AstrolabeQEC.Temporal8.unflipped_err_abs_le_4._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.bool_xor_pointed_cancel: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.bool_xor_pointed_solve: ['propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.caFractal16Bit._proof_1: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.caFractal16Bit._proof_2: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.caFractal16_min_distance_and_fractal_growth: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_codeword_uniquely_determined_by_bottom_two_rows: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_codeword_uniquely_determined_by_bottom_two_rows._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_codeword_uniquely_determined_by_bottom_two_rows._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_encode_satisfies_all_pointed_checks: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_table_ii_family_dimensions: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.ca_weight1_bottom_x_canonical_duality: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.code3_single_tier_p15e3_accumulates_terhal_backlog: ['propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.code3_two_tier_fpga_nvqlink_breaks_1us_cliff: ['propext']
+SocrateAI.CatCircuits.CAWaferSlidingWindow.cycCol._proof_1: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.foldl_xor_merge_aux: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.nc_w13_02b_omitting_boundary_fold_leaves_ghost_syndrome: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_1: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_2: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_3: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_4: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_5: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_6: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.satisfiesSuperDetour7._proof_7: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.sliding_window_commit_fold_exact_syndrome_equiv: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.super_stabilizer_annihilates_dead_qubit: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.super_stabilizer_preserves_all_valid_codewords: no axioms
+SocrateAI.CatCircuits.CAWaferSlidingWindow.wafer_detour_super_stabilizer_blocks_weight1_vs_nc_w13_02a: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.AllAbove20.eq_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.AllAbove20.eq_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.AllAbove20.eq_def: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorPipelineState.mk.inj: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorPipelineState.mk.injEq: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorPipelineState.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage1Regs.mk.inj: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage1Regs.mk.injEq: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage1Regs.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage2Out.mk.inj: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage2Out.mk.injEq: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.CaElevatorStage2Out.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.eq_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.eq_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.eq_3: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.eq_def: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.beryllium_all_19_live_syndromes_nonzero_and_distinct: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.beryllium_cancels_dead_interior_resonator: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.beryllium_cancels_dead_interior_resonator._proof_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20DecodeSupportHw_true_of_decodeWtLe2Option: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20SyndromeMask_eq_listSyndromeMask: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20SyndromeMask_xor: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_fastpath_recovers_all_weight_le_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_has_weight5_codeword: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_logicalZ_commutes_and_uniform_weight5: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_no_nonzero_codeword_weight_le_4: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_strict_guard_zero_miscommit_weight_le_3: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_strict_guard_zero_miscommit_weight_le_3._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20_strict_guard_zero_miscommit_weight_le_3._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.caElevatorRtl_4x17_survives_all_48_cosmic_bursts: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.caElevatorRtl_bubble_suppresses_escalation: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.caElevatorRtl_two_cycle_exact: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.countCoord20.eq_def: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.countCoord20_fin20All_one: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.decodeWtLe2Option_pair_exact: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.decodeWtLe2Option_single_exact: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.decodeWtLe2Option_zero: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.dirtySelectSwap_restores_dirty_ancillas: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.dirtySelectSwap_target_exact: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_10: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_11: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_12: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_13: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_14: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_15: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_16: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_17: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_18: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_19: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_20: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_3: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_4: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_5: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_6: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_7: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_8: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All._proof_9: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.fin20All_strictlyIncreasing: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.hammingWeight20_xor_le: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.hammingWeight20_xor_le._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.hammingWeight20_xor_le._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.hammingWeight20_xor_le._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorPipelineState.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorPipelineState.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorPipelineState.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_10: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_11: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_12: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage1Regs.decEq._proof_9: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.instDecidableEqCaElevatorStage2Out.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.listSyndromeMask.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.listSyndromeMask.eq_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.listSyndromeMask.eq_def: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_caElevatorRtl_naive_4x15_fails_2x2_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_deferred_merged_phaseup_fails_after_address_shrink: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_naive_drop_orphans_live_top_resonator: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_naive_drop_orphans_live_top_resonator._proof_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_single_selectswap_leaks_and_corrupts_dirty_ancilla: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.nc_unguarded_threshold2_spurious_flip_on_pair_15_16: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.stepwise_shrinking_address_mbu_phase_equiv: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.strictlyIncreasing_allAbove: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.support20_strictlyIncreasing: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom.eq_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom.eq_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom.eq_def: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom_allAbove: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom_strictlyIncreasing: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.syndromeMaskFrom.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.syndromeMaskFrom.eq_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.syndromeMaskFrom.eq_def: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20.eq_1: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20.eq_2: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20.eq_def: no axioms
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20_support20_eq: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20_supportFrom_one: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.vecOfList20_supportFrom_zero: ['propext']
+SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.xorVec20.eq_1: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Color.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.eq_1: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.eq_2: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.eq_3: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.eq_4: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.color4_index_lt_four: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.color4_index_lt_four._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.dotF2_mask_false_right: ['Quot.sound']
+SocrateAI.CatCircuits.ElevatorBurstQEC.dotF2_mask_true_right: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.dotF2_zero_left: ['Quot.sound']
+SocrateAI.CatCircuits.ElevatorBurstQEC.elevator_666x_gain_at_realistic_helium_saturation: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.elevator_css_commutation_exact: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.elevator_outer_xor_zero_dsp_sub_microsecond_budget: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.elevator_per_tile_overlap_zero: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.elevator_table_dimensions_ca_concat: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.foldl_xor_false_const: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.inner_pauli_frame_feedforward_cancels_ghost_outer_syndrome: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.interleaved_2x2_burst_hits_at_most_one_per_color._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.mod2_succ_flip: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.mod2_succ_flip._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.nc_w15_01a_naive_adjacent_layout_fails_2x2_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.nc_w15_01a_naive_adjacent_layout_fails_2x2_burst._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.nc_w15_01a_naive_adjacent_layout_fails_2x2_burst._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.nc_w15_01b_omitted_frame_feedforward_corrupts_outer_elevator: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.nc_w15_02_above_threshold_elevator_inverts: no axioms
+SocrateAI.CatCircuits.ElevatorBurstQEC.quadratic_elevator_suppression_beats_linear_floor: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.quadratic_elevator_suppression_beats_linear_floor._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.rep3ElevatorSyndrome._proof_1: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.rep3_elevator_majority_corrects_all_single_tile_faults: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.rep3_elevator_single_tile_bitflip_unique_syndrome: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.strided_rep3_elevator_survives_every_2x2_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.strided_two_outer_tiles_disjoint: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.strided_two_outer_tiles_disjoint._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.strided_two_outer_tiles_disjoint._simp_1_1: ['propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_12: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_13: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_14: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_15: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_16: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_17: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_18: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_19: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_20: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_21: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.ElevatorBurstQEC.tileColor4_injective_on_every_2x2_burst._proof_1_22: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.H_X_Unfolded19._proof_1: ['propext']
+SocrateAI.CatCircuits.KickmixUnfolded.KMState4.mk.inj: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.KMState4.mk.injEq: ['propext']
+SocrateAI.CatCircuits.KickmixUnfolded.KMState4.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.Z_Logical_Unfolded19._proof_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.Z_Logical_Unfolded19._proof_3: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.buggyCarryBoundaryPhase16.eq_1: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.delayed_hmr_merged_phaseup4_restores_exact_phase: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.delayed_hmr_merged_phaseup4_universal: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.gidney_k_stage_toffoli_halving: ['propext']
+SocrateAI.CatCircuits.KickmixUnfolded.gidney_temp_and_ancilla_always_clean: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.gidney_temp_and_hmr_equiv_toffoli_uncompute: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.hubIndexOfAux._proof_1: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.hubIndexOfAux._proof_2: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.hubIndexOfAux._proof_3: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.hubIndexOfAux._proof_4: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.idealCarryPhase16._proof_1: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.instDecidableEqKMState4.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.nc_w13_01a_missing_cz_corrupts_high_control_trajectories: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.nc_w13_01a_missing_cz_passes_all_bitstring_and_ancilla_checks: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.nc_w13_01b_rare_carry_bug_passes_below_65535_yet_refuted: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.nc_w13_01b_rare_carry_bug_passes_below_65535_yet_refuted._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.phaseAdd8._proof_1: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.phaseAdd8_four_self_cancel: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.redSingleQubitLogicalSignature._proof_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.redSingleQubitLogicalSignature._proof_2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.selectSwap_L64_w4_optimal_compression: no axioms
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded19_all_stabilizers_low_weight_2_or_4: ['propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded19_detects_all_weight1_and_weight2_red_faults: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded19_exact_weight3_count_35_and_53q_footprint: ['propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded19_five_logical_z_commute_all_14_x_checks: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded19_red_rotations_implement_15_distinct_logical_signatures: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded_modest_bias_eta80_cubic_bitflip_suppression: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.KickmixUnfolded.unfolded_modest_bias_eta80_cubic_bitflip_suppression._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.MagicDistillation.H_Z._proof_1: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.biased_cat_cubic_effective_strictly_lower: no axioms
+SocrateAI.CatCircuits.MagicDistillation.biased_cat_phase_only_factory_strictly_lower: no axioms
+SocrateAI.CatCircuits.MagicDistillation.biased_cat_phase_only_net_suppression: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.biased_cat_spacetime_volume_strictly_smaller: no axioms
+SocrateAI.CatCircuits.MagicDistillation.distill15to1_anchor_1e3_gain_28571x: no axioms
+SocrateAI.CatCircuits.MagicDistillation.distill15to1_cubic_suppression: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.distill15to1_two_round_cascade_1e2: no axioms
+SocrateAI.CatCircuits.MagicDistillation.dotMod2_15._proof_1: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.encodeHZBits._proof_1: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.nc_w12_02a_above_threshold_at_p_one_fifth: no axioms
+SocrateAI.CatCircuits.MagicDistillation.nc_w12_02a_above_threshold_general: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.nc_w12_02b_symmetric_depolarizing_8x_cubic_inflation: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.nc_w12_02b_symmetric_noise_breaks_phase_only_factory: no axioms
+SocrateAI.CatCircuits.MagicDistillation.rm15_css_orthogonality: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_double_X_syndromes_nonzero: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_double_Z_syndromes_nonzero_and_dZ3_tight: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_hx_full_rank_4: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_hx_rows_weight_8: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_hx_simplex_nonzero_weight_8: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_hz_kernel_trivial_rank_10: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_hz_rows_weight_4: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_logical_allOnes_stabilizer_commutation: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_logical_anticommutation_and_mod8: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_logical_outside_stabilizer_spans: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_puncturedVec4_eq_binary_bit: no axioms
+SocrateAI.CatCircuits.MagicDistillation.rm15_punctured_coords_nonzero: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_single_X_syndromes_nonzero_and_unique: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_single_Z_syndromes_nonzero_and_unique: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_transversal_T_one_coset_mod8_and_dX7: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_transversal_T_zero_coset_mod8: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_triorthogonal_pair_weights_4: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_triorthogonal_triple_weights_2: ['propext']
+SocrateAI.CatCircuits.MagicDistillation.rm15_weight3_undetected_Z_count_eq_35: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeArchRegs.mk.inj: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeArchRegs.mk.injEq: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeArchRegs.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimePipelineState.mk.inj: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimePipelineState.mk.injEq: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimePipelineState.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeRtlInput.mk.inj: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeRtlInput.mk.injEq: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeRtlInput.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage1Regs.mk.inj: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage1Regs.mk.injEq: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage1Regs.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage2Out.mk.inj: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage2Out.mk.injEq: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.SpaceTimeStage2Out.mk.sizeOf_spec: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.computeSpaceTimeStage1.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.computeSpaceTimeStage2.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.evalSpaceTimeMagicComb.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.evalSpaceTimeWindow_absorbs_any_single_round_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_10: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_11: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_12: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_13: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_14: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_15: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.fin15All._proof_9: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeArchRegs.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimePipelineState.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimePipelineState.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimePipelineState.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimePipelineState.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_10: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_11: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_12: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_13: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_14: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_15: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_16: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_17: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeRtlInput.decEq._proof_9: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_10: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_11: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_12: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_13: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_14: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_15: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage1Regs.decEq._proof_9: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_10: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_11: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_12: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.instDecidableEqSpaceTimeStage2Out.decEq._proof_9: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.magicFifo_bounded_and_never_underflows: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.magicFifo_exact_conservation_below_cap: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.nc_omitted_reactive_s_corrupts_T_teleportation: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.nc_single_round_readout_flip_corrupts_clean_data: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.nc_ungated_bubble_erases_spacetime_history: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.nc_unguarded_fifo_consumes_when_empty: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.nc_unheralded_bypass_leaks_all_15_weight1_Z_faults: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.reactiveCliffordFixupZ8._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.reactiveCliffordFixupZ8._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.reactiveCliffordFixupZ8_always_even_clifford: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskX4_eq_H_X: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_1: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_10: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_2: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_3: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_4: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_5: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_6: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_7: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_8: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10._proof_9: no axioms
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15ColMaskZ10_eq_H_Z: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15HeraldAccept_triple_eq_colXor: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15Herald_accepts_clean_magic_state: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15Herald_rejects_all_105_weight2_Z_faults: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15Herald_rejects_all_120_weight_le_2_X_faults: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15Herald_rejects_all_15_weight1_Z_faults: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.rm15Herald_weight3_Z_split_35_and_420: ['propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMagicRtl_4x17_survives_all_48_bursts_with_readout_noise: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMagicRtl_bubble_suppresses_escalation_and_grant: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMagicRtl_two_cycle_exact: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_absorbs_burst_round0: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_absorbs_burst_round1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_absorbs_burst_round2: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_idempotent: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_symm_12: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeMaj3_symm_23: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetimeRtl_bubble_preserves_arch_state: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetime_ca20_recovers_all_weight_le_2_under_readout_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetime_ca20_strict_guard_zero_miscommit_under_readout_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.spacetime_clean_data_zero_spurious_flip_under_readout_burst: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.stepSpaceTimePipeline.eq_1: ['Quot.sound', 'propext']
+SocrateAI.CatCircuits.SpaceTimeMagicRtl.z8_magic_teleportation_exact_with_reactive_clifford: no axioms
+SocrateAI.QuantumFrustration.Axe2.AllValid.eq_def: no axioms
+SocrateAI.QuantumFrustration.Axe2.AllZero.eq_def: no axioms
+SocrateAI.QuantumFrustration.Axe2.PlaquetteTerm.mk.inj: no axioms
+SocrateAI.QuantumFrustration.Axe2.PlaquetteTerm.mk.injEq: ['propext']
+SocrateAI.QuantumFrustration.Axe2.PlaquetteTerm.mk.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Axe2.a2_triangle_dual_lower_bound: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.a2_triangle_dual_lower_bound._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.a2_triangle_dual_lower_bound._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.a2_two_sided_energy_bracket: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.a2_two_sided_energy_bracket._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.antiferro_ising_triangle_floor_attained: no axioms
+SocrateAI.QuantumFrustration.Axe2.antiferro_ising_triangle_frustration_floor: no axioms
+SocrateAI.QuantumFrustration.Axe2.dark_state_zero_escape_rate: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.dark_state_zero_escape_rate._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.dualLowerBound.eq_def: no axioms
+SocrateAI.QuantumFrustration.Axe2.instDecidableEqPlaquetteTerm.decEq._proof_1: no axioms
+SocrateAI.QuantumFrustration.Axe2.instDecidableEqPlaquetteTerm.decEq._proof_2: no axioms
+SocrateAI.QuantumFrustration.Axe2.instDecidableEqPlaquetteTerm.decEq._proof_3: no axioms
+SocrateAI.QuantumFrustration.Axe2.instDecidableEqPlaquetteTerm.decEq._proof_4: no axioms
+SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq._sparseCasesOn_1.else_eq: ['propext']
+SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq._sparseCasesOn_2.else_eq: ['propext']
+SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq.eq_def: ['propext']
+SocrateAI.QuantumFrustration.Axe2.mul_le_mul_of_nonneg_left_int: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.mul_le_mul_of_nonneg_left_int._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.mul_le_mul_of_nonneg_left_int._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.totalExpectation.eq_def: no axioms
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Axe2.wrong_jump_operator_positive_leakage._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.Poly5.mk.inj: no axioms
+SocrateAI.QuantumFrustration.Bridge.Poly5.mk.injEq: ['propext']
+SocrateAI.QuantumFrustration.Bridge.Poly5.mk.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Bridge.certified_equality_prune_sound: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.certified_equality_prune_sound._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.certified_floor_prune_sound: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.certified_floor_prune_sound._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.certified_floor_prune_sound._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.cptp_contractive_cell_trajectory_bound: no axioms
+SocrateAI.QuantumFrustration.Bridge.e8_multiplicative_and_mobius_exact_2_3: no axioms
+SocrateAI.QuantumFrustration.Bridge.false_unit_lipschitz_claim_violated: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_1: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_2: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_3: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_4: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_5: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_6: no axioms
+SocrateAI.QuantumFrustration.Bridge.instDecidableEqPoly5.decEq._proof_7: no axioms
+SocrateAI.QuantumFrustration.Bridge.leech_finite_N6_dominance_at_sigma14: no axioms
+SocrateAI.QuantumFrustration.Bridge.leech_non_unit_dirichlet_ring: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.leech_non_unit_dirichlet_ring._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.leech_shells_exact: no axioms
+SocrateAI.QuantumFrustration.Bridge.lipschitz_cell_trajectory_bound: ['propext']
+SocrateAI.QuantumFrustration.Bridge.mul_le_mul_nonneg_left: no axioms
+SocrateAI.QuantumFrustration.Bridge.niemeier_24a1_euler_defect_nonzero_2_3: no axioms
+SocrateAI.QuantumFrustration.Bridge.niemeier_cusp_coeff_never_zero: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.niemeier_cusp_coeff_never_zero._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.tauSmall_matches_jacobi_delta: no axioms
+SocrateAI.QuantumFrustration.Bridge.two_stage_exact_then_surrogate_zero_false_rejections: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Bridge.underestimated_eps_causes_false_rejection: no axioms
+SocrateAI.QuantumFrustration.Bridge.valid_branch_never_pruned_equality: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.PhaseCondensate.BosonCondensate.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Piste3.PhaseCondensate.ClassicalPlasma.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Piste3.PhaseCondensate.VortexCondensate.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Piste3.PhaseCondensate.ofNat_ctorIdx: no axioms
+SocrateAI.QuantumFrustration.Piste3.Vec8.mk.inj: no axioms
+SocrateAI.QuantumFrustration.Piste3.Vec8.mk.injEq: ['propext']
+SocrateAI.QuantumFrustration.Piste3.Vec8.mk.sizeOf_spec: no axioms
+SocrateAI.QuantumFrustration.Piste3.argmaxAbsErr._proof_1: ['propext']
+SocrateAI.QuantumFrustration.Piste3.decodeD8_always_even_parity: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.decodeD8_always_even_parity._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.decodeD8_always_even_parity._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.decodeD8_preserves_valid_point: ['Classical.choice', 'Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_rule_bras0_negative_control: no axioms
+SocrateAI.QuantumFrustration.Piste3.dual_rule_brasV_forced: no axioms
+SocrateAI.QuantumFrustration.Piste3.dual_rule_same_phase_trivial: no axioms
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.dual_scale_u_floor._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.e8_constructionA_kissing_240: ['propext']
+SocrateAI.QuantumFrustration.Piste3.h8_codeword_zero_syndrome: ['propext']
+SocrateAI.QuantumFrustration.Piste3.h8_doubly_even: ['propext']
+SocrateAI.QuantumFrustration.Piste3.h8_min_distance_4: ['propext']
+SocrateAI.QuantumFrustration.Piste3.h8_self_orthogonal: ['propext']
+SocrateAI.QuantumFrustration.Piste3.h8_single_error_syndromes_distinct: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.h8_weight4_count_14: ['propext']
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqPhaseCondensate._proof_1: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqPhaseCondensate._proof_2: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_1: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_2: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_3: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_4: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_5: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_6: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_7: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_8: no axioms
+SocrateAI.QuantumFrustration.Piste3.instDecidableEqVec8.decEq._proof_9: no axioms
+SocrateAI.QuantumFrustration.Piste3.roundDiv4_exact: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.roundDiv4_exact._proof_1_1: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.roundDiv4_exact._proof_1_2: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.steane_css_commutation: ['propext']
+SocrateAI.QuantumFrustration.Piste3.steane_single_qubit_error_identifiable: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.steane_stabilizer_weight_4: ['propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_10: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_11: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_3: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_4: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_5: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_6: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_7: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_8: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.Piste3.sum_flipCoord._proof_1_9: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.h8_three_erasure_unique_recovery: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.h8_weight2_detectable_all_pairs: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.h8_weight2_syndrome_collision_all_pairs: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.soft_reliability_strictly_dominates_hard_t1_on_h8: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.steane_two_erasure_unique_recovery: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.steane_weight2_nonzero_syndrome: ['Quot.sound', 'propext']
+SocrateAI.QuantumFrustration.SoftCapacity.steane_weight2_syndrome_collision_all_pairs: ['Quot.sound', 'propext']
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.AllZero.match_1.eq_1: no axioms
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.AllZero.match_1.eq_2: no axioms
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.dualLowerBound.match_1.eq_1: no axioms
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.dualLowerBound.match_1.eq_2: no axioms
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq.match_1.eq_1: ['propext']
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq.match_1.eq_2: ['propext']
+_private.CatCircuits.A2TriangleBracket.0.SocrateAI.QuantumFrustration.Axe2.jumpEscapeRateSq.match_1.eq_3: ['propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_14: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_6: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_7: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeD8Int_coord_bounds._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_10: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_11: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_12: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_13: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_14: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_15: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_16: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_17: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_18: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_19: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_20: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_21: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_22: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_23: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_24: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_25: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_26: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_3: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_4: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_5: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_8: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.decodeE8Int_coord_bounds._proof_1_9: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_1: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_10: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_11: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_12: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_13: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_2: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_5: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_6: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_7: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_8: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.distSqE8_decodeD8Int_upper._proof_1_9: ['Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.roundDiv4_adc13_bounds: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.roundDiv4_adc13_bounds._proof_1_1: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.AstrolabeFpgaPipelineEquiv.0.SocrateAI.AstrolabeQEC.FpgaPipeline.roundDiv4_adc13_bounds._proof_1_2: ['Classical.choice', 'Quot.sound', 'propext']
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.instDecidableForallBool._proof_1: no axioms
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.instDecidableForallBool._proof_2: no axioms
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.instDecidableForallBool._proof_3: no axioms
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.or_false_split: no axioms
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.rm15_hz_bits_not_allOnes: ['propext']
+_private.CatCircuits.BiasedCatMagicDistillation.0.SocrateAI.CatCircuits.MagicDistillation.rm15_hz_bits_rank_check: ['propext']
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.match_1.eq_1: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.match_1.eq_2: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.StrictlyIncreasing20.match_1.eq_3: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20DecodeSupportHw.match_1.eq_1: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.ca20DecodeSupportHw.match_1.eq_2: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom.match_1.eq_1: no axioms
+_private.CatCircuits.CaElevatorFastPathAndDirtySelectSwap.0.SocrateAI.CatCircuits.CaElevatorRtlSelectSwap.supportFrom.match_1.eq_2: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.allBitVecs.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.allBitVecs.match_1.eq_2: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.allBitVecs_nodup_count: ['Quot.sound', 'propext']
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.allocCleanTarget.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.applyPhaseupListKet.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.applyPhaseupListKet.match_1.eq_2: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.applyPhaseupListKet_eq_foldl: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.applyPhaseupListWave.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.applyPhaseupListWave.match_1.eq_2: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.bitVecEq.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.bitVecEq.match_1.eq_2: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.bitVecEq_consBit: ['Quot.sound', 'propext']
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.foldl_phaseup_acc: ['propext']
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.sqrt2HadamardTarget.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.sumListInt_zero: ['propext']
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.xorPrefix.match_1.eq_1: no axioms
+_private.CatCircuits.DelayedMBU.0.CatCircuits.DelayedMBU.xorPrefix.match_1.eq_2: no axioms
+_private.CatCircuits.ElevatorConcatAndCorrelatedBurstQEC.0.SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.match_1.eq_1: ['propext']
+_private.CatCircuits.ElevatorConcatAndCorrelatedBurstQEC.0.SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.match_1.eq_2: ['propext']
+_private.CatCircuits.ElevatorConcatAndCorrelatedBurstQEC.0.SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.match_1.eq_3: ['propext']
+_private.CatCircuits.ElevatorConcatAndCorrelatedBurstQEC.0.SocrateAI.CatCircuits.ElevatorBurstQEC.burst2x2Site.match_1.eq_4: ['propext']
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.evalHalfSum.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.evalHalfSum.match_1.eq_2: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.evalSum.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.evalSum.match_1.eq_2: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterDerivHalfTerm.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterDerivHalfTerm.match_1.eq_2: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterDerivTerm.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterDerivTerm.match_1.eq_2: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterFwdDiff.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.iterFwdDiff.match_1.eq_2: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.ofNatF.match_1.eq_1: no axioms
+_private.CatCircuits.GatedImageCM.0.CatCircuits.GatedImageCM.ofNatF.match_1.eq_2: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.GateCost.repeatSeqCost.match_1.eq_1: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.GateCost.repeatSeqCost.match_1.eq_2: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_1: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_2: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_3: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_4: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_5: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.evalDeterministic.match_1.eq_6: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_1: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_2: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_3: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_4: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_5: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.instReprCQProg.repr.match_1.eq_6: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.iterateState.match_1.eq_1: no axioms
+_private.CatCircuits.QuantumHoareResourceCalculus.0.CatCircuits.QuantumHoareResourceCalculus.iterateState.match_1.eq_2: no axioms
+lean axiom gate: OK

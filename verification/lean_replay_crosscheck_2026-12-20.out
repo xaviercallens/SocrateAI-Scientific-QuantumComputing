@@ -1,0 +1,25 @@
+| Module | public thms (source) | axiom footprints measured (count) |
+|---|---:|---|
+| A2TriangleBracket | 7 | {none}: 2; {Classical.choice, Quot.sound, propext}: 1; {Quot.sound, propext}: 4 |
+| AstrolabeFpgaPipelineEquiv | 31 | {none}: 2; {Classical.choice, Quot.sound, propext}: 20; {Quot.sound, propext}: 6; {propext}: 3 |
+| AstrolabeQEC_Temporal8_E8 | 35 | {none}: 5; {Classical.choice, Quot.sound, propext}: 14; {Quot.sound, propext}: 15; {propext}: 1 |
+| BiasedCatMagicDistillation | 31 | {none}: 8; {propext}: 23 |
+| CaElevatorFastPathAndDirtySelectSwap | 34 | {none}: 8; {Quot.sound, propext}: 20; {propext}: 6 |
+| CellularAutomatonWaferAndSlidingWindow | 15 | {none}: 11; {Quot.sound, propext}: 1; {propext}: 3 |
+| DelayedMBU | 35 | {none}: 12; {Classical.choice, Quot.sound, propext}: 3; {Quot.sound, propext}: 14; {propext}: 6 |
+| ElevatorConcatAndCorrelatedBurstQEC | 22 | {none}: 7; {Quot.sound}: 2; {Quot.sound, propext}: 11; {propext}: 2 |
+| FourDomainQuantumAlgorithms | 32 | {none}: 8; {Quot.sound, propext}: 9; {propext}: 15 |
+| FrustrationBridgePruning | 16 | {none}: 9; {Classical.choice, Quot.sound, propext}: 1; {Quot.sound, propext}: 5; {propext}: 1 |
+| GatedImageCM | 52 | {none}: 3; {Classical.choice, Quot.sound, propext}: 49 |
+| KickmixAndUnfoldedDistillation | 16 | {none}: 8; {Quot.sound, propext}: 5; {propext}: 3 |
+| ProductCodeLDPCCat | 32 | {none}: 3; {Classical.choice, Quot.sound, propext}: 2; {Quot.sound, propext}: 8; {propext}: 19 |
+| QuantumFrustration_Piste3_E8_QEC | 18 | {none}: 3; {Classical.choice, Quot.sound, propext}: 1; {Quot.sound, propext}: 6; {propext}: 8 |
+| QuantumHoareResourceCalculus | 43 | {none}: 10; {Classical.choice, Quot.sound, propext}: 1; {Quot.sound, propext}: 23; {propext}: 9 |
+| SpaceTimeFaultTolerantRtlAndMagicFactory | 31 | {none}: 6; {Quot.sound, propext}: 24; {propext}: 1 |
+| SteaneSoftCapacity | 7 | {Quot.sound, propext}: 7 |
+| SymplecticPauliCatFrame | 47 | {none}: 15; {Quot.sound}: 6; {Quot.sound, propext}: 12; {propext}: 14 |
+| TwoPhotonCatHalfAngleAndShor | 24 | {none}: 6; {Classical.choice, Quot.sound, propext}: 14; {Quot.sound, propext}: 3; {propext}: 1 |
+
+TOTAL footprints: {'none': 126, 'Quot.sound,propext': 173, 'Classical.choice,Quot.sound,propext': 106, 'propext': 115, 'Quot.sound': 8} sum= 528
+MISSING from replay log: []
+distinct axioms in whole log: {'Quot.sound', 'Classical.choice', 'propext'} entries: 2053

@@ -1,0 +1,38 @@
+import re,sys,collections
+from pathlib import Path
+sys.path.insert(0,"scripts")
+from lean_axioms_gate import strip_comments, AXIOMS_RE, NO_AXIOMS_RE
+log=Path("/tmp/lean_axioms_replay_2026-12-20.log").read_text()
+ax={}
+for m in AXIOMS_RE.finditer(log):
+    ax[m.group(1)]=tuple(sorted(a.strip() for a in m.group(2).replace("\n"," ").split(",")))
+for m in NO_AXIOMS_RE.finditer(log): ax[m.group(1)]=()
+R=re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(private\s+|protected\s+)?theorem\s+(\S+)",re.M)
+NS=re.compile(r"^(namespace|end)\s+(\S+)",re.M)
+tot=collections.Counter(); rows=[]; missing=[]
+for f in sorted(Path("lean/CatCircuits").glob("*.lean")):
+    code=strip_comments(f.read_text())
+    mod=f.stem
+    # candidates in log belonging to this module (by suffix match)
+    names=[(p.strip(),n) for p,n in R.findall(code)]
+    pub=[n for p,n in names if p!="private"]
+    dist=collections.Counter()
+    for n in pub:
+        short=n.split(".")[-1]
+        c=[k for k in ax if (k.endswith("."+n) or k==n) and not k.startswith("_private")]
+        if not c:
+            c=[k for k in ax if k.endswith("."+short) and not k.startswith("_private")]
+        if len(c)==0: missing.append((mod,n)); continue
+        # if ambiguous across modules, take union worst-case
+        s=set()
+        for k in c: s|=set(ax[k])
+        dist[tuple(sorted(s))]+=1
+    rows.append((mod,len(pub),dist))
+    tot.update(dist)
+print("| Module | public thms (source) | axiom footprints measured (count) |\n|---|---:|---|")
+for mod,n,d in rows:
+    print(f"| {mod} | {n} | "+"; ".join(f"{{{', '.join(k) or 'none'}}}: {v}" for k,v in sorted(d.items()))+" |")
+print("\nTOTAL footprints:",{(','.join(k) or 'none'):v for k,v in tot.items()}, "sum=",sum(tot.values()))
+print("MISSING from replay log:",missing)
+allax=set(a for v in ax.values() for a in v)
+print("distinct axioms in whole log:",allax, "entries:",len(ax))

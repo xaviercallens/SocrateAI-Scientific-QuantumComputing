@@ -1,6 +1,9 @@
-# `lean/` — Bibliothèque Lean 4.34.1 `CatCircuits` (`13` Modules, `378` Théorèmes Publics)
+# `lean/` — Bibliothèque Lean 4.34.1 `CatCircuits` (`19` Modules, `528` Théorèmes Publics)
 
-Bibliothèque de vérification formelle Lean `v4.34.1` autonome (sans dépendance Mathlib, compilation complète `lake build` en quelques secondes, `0 sorry`, `0 admit`, `0 native_decide`). Chaque théorème public est audité au niveau de l'environnement du noyau par [`scripts/axiom_audit.py`](scripts/axiom_audit.py) (`axiomes ⊆ {propext, Classical.choice, Quot.sound}`) et verrouillé par empreinte SHA-256 dans [`docs/statement_lock.json`](docs/statement_lock.json) (`548` déclarations sur `11` modules verrouillés).
+Bibliothèque de vérification formelle Lean `v4.34.1` autonome (sans dépendance Mathlib, compilation complète `lake build` : environ 3 min 20 s depuis zéro (secondes avec cache), `0 sorry`, `0 admit`, `0 native_decide`). Chaque théorème public est audité au niveau de l'environnement du noyau par [`scripts/axiom_audit.py`](scripts/axiom_audit.py) (`axiomes ⊆ {propext, Classical.choice, Quot.sound}`) et verrouillé par empreinte SHA-256 dans [`docs/statement_lock.json`](docs/statement_lock.json) (`548` déclarations sur `11` modules verrouillés).
+
+> **Correction du 2026-12-20 (LL-46).** Les comptes ci-dessus (`19` modules, `528` théorèmes publics) proviennent du rejeu indépendant [`../verification/LEAN_CERTIFICATE_REPLAY_2026-12-20.md`](../verification/LEAN_CERTIFICATE_REPLAY_2026-12-20.md) (compilation depuis zéro sans Mathlib, `collectAxioms` sur toutes les constantes, `leanchecker`). Six modules plus récents ne figurent pas encore dans le tableau ci-dessous, et les anciens chiffres `13` modules / `378` théorèmes / `548` déclarations verrouillées sont périmés ; `docs/statement_lock.json` contient `865` entrées sur `17` modules (hachages non recalculés par le rejeu). Le script `lean/scripts/axiom_audit.py` cité auparavant n'existe pas : utiliser [`../scripts/lean_axioms_gate.py`](../scripts/lean_axioms_gate.py). Tier proposé : A (en attente de `H-TIER`) ; aucune dépendance amont non relue n'est introduite par ces corrections de documentation.
+
 
 Revue complète de la littérature Lean 4 Quantum Computing (2025–2026) et architecture de la bibliothèque : [`../docs/LEAN4_QUANTUM_COMPUTING_LITERATURE_REVIEW.md`](../docs/LEAN4_QUANTUM_COMPUTING_LITERATURE_REVIEW.md).
 
@@ -8,8 +11,8 @@ Revue complète de la littérature Lean 4 Quantum Computing (2025–2026) et arc
 
 | Module | Vague / Jalon | Théorèmes publics | Empreinte d'axiomes | Objet formalisé |
 |---|---|---:|---|---|
-| [`CatCircuits/DelayedMBU.lean`](CatCircuits/DelayedMBU.lean) | Vague 1 (`Q2-02`) | `4` | `⊆ {propext, Classical.choice, Quot.sound}` | Commutation exacte `delayed_mbu ≡ immediate_mbu` (`Alice-Bob-SW/schar-code`, `arXiv:2610.37839`). |
-| [`CatCircuits/GatedImageCM.lean`](CatCircuits/GatedImageCM.lean) | Vague 3 (`Q1-P1`) | `83` | `⊆ {propext, Classical.choice, Quot.sound}` | Monotonie complète du noyau image sous grille métallique (Riesz & Coulomb) + contrôle négatif Rydberg-dressing. |
+| [`CatCircuits/DelayedMBU.lean`](CatCircuits/DelayedMBU.lean) | Vague 1 (`Q2-02`) | `35` | `⊆ {propext, Classical.choice, Quot.sound}` | Commutation exacte `delayed_mbu ≡ immediate_mbu` (`Alice-Bob-SW/schar-code`, `arXiv:2610.37839`). |
+| [`CatCircuits/GatedImageCM.lean`](CatCircuits/GatedImageCM.lean) | Vague 3 (`Q1-P1`) | `52` | `⊆ {propext, Classical.choice, Quot.sound}` | Monotonie complète du noyau image sous grille métallique (Riesz & Coulomb) + contrôle négatif Rydberg-dressing. |
 | [`CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean`](CatCircuits/QuantumFrustration_Piste3_E8_QEC.lean) | Vague 4 (`Q4-01`) | `18` | `⊆ {propext, Classical.choice, Quot.sound}` | Dualité $^4\mathrm{He}$ (`Bras V` / `Bras 0`), Hamming étendu $H_8 [8,4,4]$, `240` racines $E_8$, CSS Steane $[[7,1,3]]$, parité `decodeD8Int`. |
 | [`CatCircuits/AstrolabeQEC_Temporal8_E8.lean`](CatCircuits/AstrolabeQEC_Temporal8_E8.lean) | Vague 4 (`Q4-02`) | `35` | `⊆ {propext, Classical.choice, Quot.sound}` | Décodeur entier sans multiplieur `decodeE8Int` (LUT `{0,1,4,9,16}`), optimalité euclidienne globale & robustesse temporelle 8 tranches. |
 | [`CatCircuits/A2TriangleBracket.lean`](CatCircuits/A2TriangleBracket.lean) | Vague 4 (`Q4-06`) | `7` | `⊆ {propext, Classical.choice, Quot.sound}` | Décomposition en triangles élémentaires sur $A_2$ et borne énergétique duale d'Anderson $[E_{\mathrm{bas}}, E_{\mathrm{haut}}]$. |

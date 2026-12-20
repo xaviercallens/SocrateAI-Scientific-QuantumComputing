@@ -5,38 +5,38 @@
     {
       "filename": "astrolabe_frustration_quantum_fr.pdf",
       "relative_source": "paper/fr/astrolabe_frustration_quantum_fr.pdf",
-      "sha256": "8d01f90a520cdbf6b4917438c1017bc9225bef25246b58ae842ee4e8552d37a5",
-      "size_bytes": 1165815
+      "sha256": "c81da8058cd0e8e1571055969b27943c521b75004cac930fedbdfc3fc48a020b",
+      "size_bytes": 1168039
     },
     {
       "filename": "astrolabe_frustration_quantum_fr.tex",
       "relative_source": "paper/fr/astrolabe_frustration_quantum_fr.tex",
-      "sha256": "0531a67cca45b1fbac292c9c8b56a4c391ef3d493f7fd9af0ac3c089633f06ba",
-      "size_bytes": 37670
+      "sha256": "16933c99bb6ad060f0222ce29a7a4e5802ddafaa49c5cc485333e7585e843c23",
+      "size_bytes": 39967
     },
     {
       "filename": "ARTICLE_FR.md",
       "relative_source": "paper/fr/ARTICLE_FR.md",
-      "sha256": "ee5515cf9779a807c3cc66f21aca01a6122d2b48b29d3e2bc06d0e132390fa7d",
-      "size_bytes": 7275
+      "sha256": "09fa917e588f74ac453789a3c002f0099b3514fa61350acc666f245700b68d37",
+      "size_bytes": 9176
     },
     {
       "filename": "astrolabe_frustration_quantum_en.pdf",
       "relative_source": "paper/en/astrolabe_frustration_quantum_en.pdf",
-      "sha256": "44cf4ef8a05b96a47b3450a51e4eae4d62ce2c4e6cde1273471d7c7cf7335e8c",
-      "size_bytes": 1162356
+      "sha256": "8966dca9b5439bdb64bea2db6fd7ecbe8738952b79005c13f8671b4e769faae2",
+      "size_bytes": 1164471
     },
     {
       "filename": "astrolabe_frustration_quantum_en.tex",
       "relative_source": "paper/en/astrolabe_frustration_quantum_en.tex",
-      "sha256": "1eee5b35913a9e2209e9292e1fc65073d18b52f1b5538ca275c32f92cc1383d0",
-      "size_bytes": 34188
+      "sha256": "59f080abbf42dd7f48bfc5645328b3e87ce317104feaa091ac30e6bdf87550fb",
+      "size_bytes": 36213
     },
     {
       "filename": "ARTICLE_EN.md",
       "relative_source": "paper/en/ARTICLE_EN.md",
-      "sha256": "81b563c18743c48a7e0e940625d8e8e64aedb3703fe2ccebe626df95bdc9e4b7",
-      "size_bytes": 6894
+      "sha256": "128d82861f3d43dde806db6d5391093677b62fb277070f123a75490e1725025e",
+      "size_bytes": 8620
     },
     {
       "filename": "article_fondateur_quantum_frustration_lean4_fr.pdf",
@@ -53,14 +53,14 @@
     {
       "filename": "article_experimentation_resultats_e2e_fr.pdf",
       "relative_source": "paper/experimental/article_experimentation_resultats_e2e_fr.pdf",
-      "sha256": "f798352b60ab568d7c823aaf9567a9df94876c520bceaf4b37d5db8fcb646907",
-      "size_bytes": 1453484
+      "sha256": "24169e2a20d3eb29112d1670a8a185e32f0bf61a0013a0f276fde46b8f5a44d4",
+      "size_bytes": 1454497
     },
     {
       "filename": "article_experimentation_resultats_e2e_fr.tex",
       "relative_source": "paper/experimental/article_experimentation_resultats_e2e_fr.tex",
-      "sha256": "742a601b3b71c774ac1fe4de485a8415bd8a1101f07efe502a17293cc0d62de5",
-      "size_bytes": 81028
+      "sha256": "6acf9d5cfbdfc514b2a7e1ea9e0ca9c3381c938170155b9d36195f1e9ca9e4f3",
+      "size_bytes": 82070
     },
     {
       "filename": "foundational_monograph_frustration_quantum_lean4_en.pdf",
@@ -77,14 +77,14 @@
     {
       "filename": "experimental_validation_monograph_e2e_en.pdf",
       "relative_source": "paper/experimental/experimental_validation_monograph_e2e_en.pdf",
-      "sha256": "b6df3df40310592b20787bf3ee5f51933bd2796c4204c6bde6bcee8e505a2cd4",
-      "size_bytes": 1217323
+      "sha256": "101ed31a9bff7ae9de3c5375ad5992fbc6cc59febd766e1f30a3b98983ec2eb6",
+      "size_bytes": 1218149
     },
     {
       "filename": "experimental_validation_monograph_e2e_en.tex",
       "relative_source": "paper/experimental/experimental_validation_monograph_e2e_en.tex",
-      "sha256": "ab2bce85483f25f759544e8686b22e495c68abc498524676e0b5f2a4700435ac",
-      "size_bytes": 72590
+      "sha256": "2b3b24bfd14d1fe69458e4dd559dcbaf2e4a04e501496d14fdca3b62115b28b3",
+      "size_bytes": 73101
     },
     {
       "filename": "figures_manifest.sha256.json",
@@ -253,7 +253,7 @@
   "mode": "offline_staged_only",
   "network_requests_performed": 0,
   "published_to_zenodo": false,
-  "sha256sums_digest": "180275bb55a564dedf4cf39ba660e3cc52abb7a11454d33ffdf48f2710d08f8f",
+  "sha256sums_digest": "f373e67ea9d7c53041e621924355a00de42693a97afc845e12f79c28b5c003a9",
   "sha256sums_file": "paper/dist/zenodo_staged_bundle_v1/SHA256SUMS.txt",
   "title": "Frustration-Optimized Quantum Computing: Constructive Lean 4.34.1 Formalization (528 Theorems), Triple-Core 0-DSP Sub-50 ns FPGA Decoding (E8, 20.09 ns CA-Elevator & 19.67 ns Space-Time Magic), and 4-Domain Co-Design / Fondements et Validation du Calcul Quantique Optimise par Frustration",
   "zenodo_token_env_candidates": [
