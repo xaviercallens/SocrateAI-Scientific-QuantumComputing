@@ -93,6 +93,17 @@ elsewhere in this folder carry over unchanged to a real device.
 
 ---
 
+## Q3. "Why $E_8$ / integer BP rather than a 1-line median/clipping filter — and how was `EMU:40Q` actually used?"
+
+**Short answers.**
+
+1. **Single-qubit glitch stress (`652×`) vs. median/clipping filters.** The `652×` figure (`0.05%` vs. `32.60%` LER) comes from a synthetic **100 % single-slice glitch stress test** (`±8×` signal spike on 1 of 8 slices) against an **unclipped 8-slice mean** (in clean AWGN without glitches both arms give `0.0%`). A 1-line median or clipped filter would also reject isolated spikes on a single qubit; `652×` is a sanity check of the Lean-proved glitch-restoration property (`AstrolabeQEC_Temporal8_E8.lean`), **not** our main engineering pitch. The practical value for multi-qubit QEC lies in (i) the **multiplier-free integer Min-Sum BP core** (`0` multiplications, dyadic shifts, `3.69×` LER reduction vs. 1-bit hard BP) and (ii) **joint multi-mode / multi-slice soft decoding** where $E_8$ couples all 8 coordinates simultaneously (and where $S=8/S=16$ recovers ~3× at equal density in software).
+2. **Exact use of `EMU:40Q:PHYSICAL_CATS` (2D LDPC-Cat `3.69×` benchmark).** `EMU:40Q:PHYSICAL_CATS` returns bitstrings, not analog I/Q traces. Our benchmark script runs `EMU:40Q:PHYSICAL_CATS` (`1,024` shots, raw mean $p_Z = 10.94\%$) **solely to calibrate the heterogeneous 40-qubit spatial $p_Z$ profile**, scales that profile into a high-stress regime (mean $p_Z = 22.85\%$), and then generates `3,000` held-out test blocks with a matched synthetic BPSK+AWGN soft-readout channel (`6-bit` quantized LLR). Replacing that synthetic soft channel with **your** Dynamiqs or measured I/Q traces is the central goal of the pilot.
+3. **Heterogeneous $H_8$ (`12.11×`) and concatenated `n=234` latency (`0.171–0.201 µs`).** In the `H_8[8,4,4]` benchmark, 4 channels have $\sigma = 0.45$ and 4 have $\sigma = 0.95$; the `12.11×` gain reflects both soft amplitude information and known heterogeneous dyadic weights (confirmed by inverted-weight control collapsing to `18.91%`). In the `[[234, 26, (3,12)]]` burst study, `0.171–0.201 µs` is the **modelled mean** two-tier latency per committed round (not a routed FPGA synthesis of `n=234`), while the tail reaches **`p99 = 1.54 µs`** (`max_terhal_backlog = 3.77 µs` at $p_Z = 10^{-3}$).
+4. **Open-source anchors & MPFR balls.** In the open-system solver (`solvers/dislou_schur/`), the hybrid ordered-Schur propagator ($G = U^\dagger U = I$) and its 15 outward-rounded **256-bit MPFR ball** (`BigFloat`) first-passage enclosures target `Alice-Bob-SW/DiSLOUTrajectories.jl` (commit `01860e59`). The deferred-measurement Lean proof (`DelayedMBU.lean`) and DAG audit (`solvers/schar_audit/`) target `Alice-Bob-SW/schar-code` (commit `a1098359`).
+
+---
+
 ## Proposed bounded pilot (4–6 weeks)
 
 **Request.** Evaluate our 0-DSP soft decoder (the integer $E_8$ decoder and/or the integer Min-Sum belief-propagation decoder)
