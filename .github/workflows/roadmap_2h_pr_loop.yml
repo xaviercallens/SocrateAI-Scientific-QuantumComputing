@@ -36,9 +36,17 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest numpy scipy qiskit qiskit-aer stim qutip python-flint mpmath matplotlib gudhi pydantic requests typing-extensions tenacity
+          # The provider goes in with --no-deps on purpose: its pins (qiskit-aer<0.18) would
+          # downgrade the versions tested above. --no-deps also skips the leaves it genuinely needs
+          # at import time, so those go in by hand. Without pyqir, importing the provider raises
+          # ModuleNotFoundError and collection of test_qc4_p4_ldpccat_2d_bp.py fails, which took the
+          # whole loop down on every run; IPython and ipywidgets are imported by remote/display.py,
+          # which __init__.py reaches.
+          python -m pip install "pyqir>=0.12.6,<0.13" ipython ipywidgets
           git clone --depth 1 https://github.com/Alice-Bob-SW/qiskit-alice-bob-provider.git /tmp/ab_felis_src
           (cd /tmp/ab_felis_src && git apply "${GITHUB_WORKSPACE}/solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch")
           python -m pip install --no-deps /tmp/ab_felis_src
+          python -c "import qiskit_alice_bob_provider, pyqir; print('provider import OK')"
 
       - name: Execute 2-hour verification & roadmap queue dispatch
         run: |
