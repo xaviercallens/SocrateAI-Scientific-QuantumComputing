@@ -29,9 +29,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Python verification dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install pytest numpy scipy qiskit stim qutip python-flint mpmath matplotlib
+        # Shared with roadmap_2h_pr_loop.yml: both run solvers/quantumlm_loop/test_quantumlm_loop.py,
+        # whose oracle needs the Alice&Bob provider that this workflow never installed.
+        run: bash scripts/ci_install_deps.sh
 
       - name: Run Lean zero-sorry scan & epistemic lexical hygiene
         run: |
