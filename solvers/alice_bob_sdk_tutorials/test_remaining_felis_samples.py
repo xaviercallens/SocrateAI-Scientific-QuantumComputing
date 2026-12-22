@@ -16,7 +16,6 @@ from qiskit_alice_bob_provider import AliceBobLocalProvider
 # take the whole run down with exit 2. Skipping is what the repository's own W20 audit asks for
 # ("test de fumée de la démo en CI (skip si qutip/dynamiqs absents)"): a demo dependency that is
 # absent should not read as a failing gate. Install dynamiqs to run them.
-pytest.importorskip("dynamiqs", reason="dynamiqs (JAX) is not installed; the tutorial runners need it")
 
 from run_remaining_felis_samples import (
     QRISP_QASM_PATH,
