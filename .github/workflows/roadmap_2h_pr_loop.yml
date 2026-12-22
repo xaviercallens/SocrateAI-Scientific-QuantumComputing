@@ -38,6 +38,11 @@ jobs:
       - name: Install Lean and build CatCircuits (the kernel axiom audit needs it)
         run: bash scripts/ci_install_lean.sh
 
+      - name: Which interpreter installs, which one runs the tests, which one the oracle uses
+        # Same SOCRATE_PYTHON as the execute step below, so the report describes the interpreter the
+        # loop really uses rather than the python3 fallback.
+        run: SOCRATE_PYTHON="$(which python)" bash scripts/ci_diagnose_env.sh
+
       - name: Execute 2-hour verification & roadmap queue dispatch
         run: |
           chmod +x scripts/roadmap_2h_pr_loop.sh
