@@ -11,8 +11,8 @@
       "pair_minimum_bound": 8.153098826700685,
       "cm_continuum_floor_lower": 8.153098824479683,
       "lp_2rdm_discrete_lower": 8.153098826700731,
-      "cm_floor_ms": 26.773534016683698,
-      "lp_2rdm_ms": 13.953429064713418
+      "cm_floor_ms": 19.317244999911054,
+      "lp_2rdm_ms": 7.7913950008223765
     },
     {
       "N": 6,
@@ -21,7 +21,7 @@
       "exact_lattice_gas_ground_energy": 145.34422141604944,
       "pair_minimum_bound": 20.382747066751715,
       "lp_2rdm_discrete_lower": 23.047739006448598,
-      "lp_2rdm_ms": 11.292208917438984
+      "lp_2rdm_ms": 9.387198000695207
     },
     {
       "N": 9,
@@ -31,8 +31,8 @@
       "pair_minimum_bound": 2.6585844484528978,
       "cm_continuum_floor_lower": 18.610091142864142,
       "lp_2rdm_discrete_lower": 4.275001727692493,
-      "cm_floor_ms": 31.054574064910412,
-      "lp_2rdm_ms": 103.3221340039745,
+      "cm_floor_ms": 21.9873740006733,
+      "lp_2rdm_ms": 77.18151600056444,
       "cm_faster_than_2rdm_lp": true
     }
   ],
