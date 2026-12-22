@@ -31,6 +31,13 @@ for rel in (
         sys.path.insert(0, p)
 
 from kickmix_e2e_benchmarks import KickmixCircuit, wrap_phase_diff  # noqa: E402
+import pytest
+
+# run_eth25_wigner_tomography_challenge imports jax at module level, and the roadmap loop does not
+# install jax. Without this guard the module errors during collection and takes the whole loop down
+# with exit 2, which is how dynamiqs behaved one layer up. Same remedy, same reason.
+pytest.importorskip("jax", reason="jax is not installed; the ETH25 Wigner runner needs it")
+
 from run_eth25_wigner_tomography_challenge import (  # noqa: E402
     project_quantum_spectraplex,
     uhlmann_fidelity,
