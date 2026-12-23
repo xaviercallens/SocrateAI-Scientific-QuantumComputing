@@ -35,6 +35,9 @@ jobs:
       - name: Install Python verification & quantum/TDA dependencies (incl. locally patched Felis)
         run: bash scripts/ci_install_deps.sh
 
+      - name: Install Lean and build CatCircuits (the kernel axiom audit needs it)
+        run: bash scripts/ci_install_lean.sh
+
       - name: Execute 2-hour verification & roadmap queue dispatch
         run: |
           chmod +x scripts/roadmap_2h_pr_loop.sh
