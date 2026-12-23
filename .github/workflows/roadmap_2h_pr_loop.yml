@@ -33,12 +33,15 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Python verification & quantum/TDA dependencies (incl. locally patched Felis)
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install pytest numpy scipy qiskit qiskit-aer stim qutip python-flint mpmath matplotlib gudhi pydantic requests typing-extensions tenacity
-          git clone --depth 1 https://github.com/Alice-Bob-SW/qiskit-alice-bob-provider.git /tmp/ab_felis_src
-          (cd /tmp/ab_felis_src && git apply "${GITHUB_WORKSPACE}/solvers/qiskit_floor_callback/patches/qiskit_alice_bob_provider_issue81.patch")
-          python -m pip install --no-deps /tmp/ab_felis_src
+        run: bash scripts/ci_install_deps.sh
+
+      - name: Install Lean and build CatCircuits (the kernel axiom audit needs it)
+        run: bash scripts/ci_install_lean.sh
+
+      - name: Which interpreter installs, which one runs the tests, which one the oracle uses
+        # Same SOCRATE_PYTHON as the execute step below, so the report describes the interpreter the
+        # loop really uses rather than the python3 fallback.
+        run: SOCRATE_PYTHON="$(which python)" bash scripts/ci_diagnose_env.sh
 
       - name: Execute 2-hour verification & roadmap queue dispatch
         run: |

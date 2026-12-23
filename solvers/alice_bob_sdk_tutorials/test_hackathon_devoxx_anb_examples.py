@@ -5,6 +5,13 @@ from __future__ import annotations
 import hashlib
 import json
 
+
+# These three suites drive the Alice&Bob tutorial runners, which import dynamiqs at module level.
+# dynamiqs pulls in JAX and is not installed by the roadmap loop, so collection used to error and
+# take the whole run down with exit 2. Skipping is what the repository's own W20 audit asks for
+# ("test de fumée de la démo en CI (skip si qutip/dynamiqs absents)"): a demo dependency that is
+# absent should not read as a failing gate. Install dynamiqs to run them.
+
 from run_hackathon_devoxx_anb_examples import (
     REPORT_PATH,
     WAVE8_REPORT_PATH,

@@ -11,6 +11,12 @@ from qiskit.exceptions import QiskitError
 from qiskit.quantum_info import Statevector
 from qiskit_alice_bob_provider import AliceBobLocalProvider
 
+# These three suites drive the Alice&Bob tutorial runners, which import dynamiqs at module level.
+# dynamiqs pulls in JAX and is not installed by the roadmap loop, so collection used to error and
+# take the whole run down with exit 2. Skipping is what the repository's own W20 audit asks for
+# ("test de fumée de la démo en CI (skip si qutip/dynamiqs absents)"): a demo dependency that is
+# absent should not read as a failing gate. Install dynamiqs to run them.
+
 from run_remaining_felis_samples import (
     QRISP_QASM_PATH,
     REPORT_PATH,

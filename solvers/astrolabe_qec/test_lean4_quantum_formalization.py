@@ -18,6 +18,8 @@ import shutil
 import subprocess
 import sys
 
+import pytest
+
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LEAN_ROOT = REPO_ROOT / "lean"
@@ -102,31 +104,38 @@ def test_full_catcircuits_496_theorem_kernel_axiom_audit_and_litreview() -> None
 
     env = _env_with_elan()
     lake_bin = shutil.which("lake", path=env["PATH"])
-    if lake_bin is not None:
-        p_ax = subprocess.run(
-            [sys.executable, str(TOOLS_DIR / "axiom_audit.py"), "CatCircuits"],
-            capture_output=True,
-            text=True,
-            env=env,
-            check=False,
+    # Fail closed. This audit used to sit under `if lake_bin is not None:`, and neither CI workflow
+    # installed Lean, so on the runner the whole kernel audit was skipped and the test still passed.
+    # A missing toolchain means the audit did not run; it must never read as a clean audit.
+    if lake_bin is None:
+        pytest.fail(
+            "lake not found on PATH (~/.elan/bin included): the kernel axiom audit of CatCircuits "
+            "did NOT run. Install the toolchain (scripts/ci_install_lean.sh) instead of skipping it."
         )
-        assert p_ax.returncode == 0, p_ax.stdout + p_ax.stderr
-        m = re.search(r"(\d+)\s+theorems audited,\s+(\d+)\s+failing", p_ax.stdout)
-        assert m is not None, p_ax.stdout
-        assert int(m.group(1)) >= 528
-        assert int(m.group(2)) == 0
-        elev_lines = [ln for ln in p_ax.stdout.splitlines() if "ElevatorBurstQEC." in ln]
-        assert len(elev_lines) == 22
-        assert all("Classical.choice" not in ln for ln in elev_lines)
-        w16_lines = [ln for ln in p_ax.stdout.splitlines() if "CaElevatorRtlSelectSwap." in ln]
-        assert len(w16_lines) == 34
-        assert all("Classical.choice" not in ln for ln in w16_lines)
-        w17_lines = [ln for ln in p_ax.stdout.splitlines() if "SpaceTimeMagicRtl." in ln]
-        assert len(w17_lines) == 31
-        assert all("Classical.choice" not in ln for ln in w17_lines)
-        w18_lines = [ln for ln in p_ax.stdout.splitlines() if "FourDomainQuantumAlgorithms." in ln]
-        assert len(w18_lines) == 32
-        assert all("Classical.choice" not in ln for ln in w18_lines)
+    p_ax = subprocess.run(
+        [sys.executable, str(TOOLS_DIR / "axiom_audit.py"), "CatCircuits"],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+    assert p_ax.returncode == 0, p_ax.stdout + p_ax.stderr
+    m = re.search(r"(\d+)\s+theorems audited,\s+(\d+)\s+failing", p_ax.stdout)
+    assert m is not None, p_ax.stdout
+    assert int(m.group(1)) >= 528
+    assert int(m.group(2)) == 0
+    elev_lines = [ln for ln in p_ax.stdout.splitlines() if "ElevatorBurstQEC." in ln]
+    assert len(elev_lines) == 22
+    assert all("Classical.choice" not in ln for ln in elev_lines)
+    w16_lines = [ln for ln in p_ax.stdout.splitlines() if "CaElevatorRtlSelectSwap." in ln]
+    assert len(w16_lines) == 34
+    assert all("Classical.choice" not in ln for ln in w16_lines)
+    w17_lines = [ln for ln in p_ax.stdout.splitlines() if "SpaceTimeMagicRtl." in ln]
+    assert len(w17_lines) == 31
+    assert all("Classical.choice" not in ln for ln in w17_lines)
+    w18_lines = [ln for ln in p_ax.stdout.splitlines() if "FourDomainQuantumAlgorithms." in ln]
+    assert len(w18_lines) == 32
+    assert all("Classical.choice" not in ln for ln in w18_lines)
 
 
 
