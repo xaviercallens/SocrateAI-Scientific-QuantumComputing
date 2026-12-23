@@ -48,7 +48,7 @@
 \briefsec{Result 1: Multiplier-Free $E_8$ Soft QEC Decoder}
 \textbf{Core Idea.} Standard hard-decision syndrome thresholding discards analog readout confidence, while floating-point maximum-likelihood decoders exceed microsecond FPGA budgets. Exploiting the coset decomposition $E_8 = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$ in fixed-point arithmetic ($S=4$), we express nearest-lattice-point decoding using only shifts, additions, and a 5-entry squared-residual lookup table $\{0,1,4,9,16\}$---with \textbf{zero multipliers and zero floating-point operations}.
 
-\textbf{Formal Proofs (Lean 4).} In \texttt{lean/CatCircuits/}, we prove Euclidean optimality (\texttt{decodeE8Int\_optimal}), exact recovery of isolated readout glitches (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}), the global Voronoi covering bound ($\|y-c\|_2^2 \le 16$), and bit-exact equivalence with a 2-stage hardware RTL pipeline (\texttt{AstrolabeFpgaPipelineEquiv.lean}). All modules build with \texttt{0 sorry} and depend only on standard Lean kernel axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+\textbf{Formal Proofs (Lean 4).} In \texttt{lean/CatCircuits/}, we prove Euclidean optimality (\texttt{decodeE8Int\_optimal}) and isolated glitch recovery (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}) in \texttt{AstrolabeQEC\_Temporal8\_E8.lean}, plus the Voronoi bound ($\|y-c\|_2^2 \le 16$) and bit-exact 2-stage RTL equivalence in \texttt{AstrolabeFpgaPipelineEquiv.lean}. All modules build with \texttt{0 sorry} and depend only on standard Lean axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
 
 \textbf{Hardware Synthesis ($S=4$ Core) \& Standard Baselines.}
 \vspace{1pt}
@@ -63,27 +63,27 @@ FPGA Multipliers ($S{=}4$ core) & \textbf{0 DSP} / \textbf{0 BRAM} & 3,248 LUTs 
 RTL Verification (\texttt{iverilog}) & 2,247 / 2,247 & 747 / 747 gate-level (xc7) \\
 \texttt{\#![no\_std]} Rust CPU ($S{=}4$ med/p99) & \textbf{95.81\,ns} / 205.05\,ns & $< 1\,\mu\mathrm{s}$ (10.44$\times$ margin) \\
 \midrule
-1-Slice Readout Glitch LER & \textbf{652$\times$ lower} & 1-bit hard thresholding \\
-Mid-Meas.\ Jump Detection (F1) & \textbf{0.9977} & 0.0531 (permuted control) \\
-$H_8[8,4,4]$ Cat-Qubit LLR LER & \textbf{0.91\%} (\textbf{12.11$\times$}) & 11.05\% (1-bit hard) \\
+1-Slice $\pm 8\times$ Glitch Stress (100\%) & \textbf{652$\times$ lower} & Unclipped 8-slice mean \\
+Mid-Meas.\ Jump Detection (F1) & \textbf{0.9977} & 0.905 mean / 0.053 perm. \\
+$H_8[8,4,4]$ Heterog.\ Cat LLR & \textbf{0.91\%} (\textbf{12.11$\times$}) & 11.05\% (1-bit hard) \\
 4-Mode Bosonic Constellation SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ hard slicing \\
 \bottomrule
 \end{tabular}
 }
 
 \briefsec{Result 2: Biased-Noise Cat QEC \& Stability}
-\textbf{Soft 2D LDPC-Cat Decoding (\texttt{EMU:40Q}).} On a 40-physical-cat product code $H_8 \otimes \mathrm{Rep}_5$ ($[[40, 4, d_Z{=}20]]$, 3,000 held-out blocks emulated on Alice \& Bob \texttt{EMU:40Q:PHYSICAL\_CATS}), multiplier-free integer soft Min-Sum belief propagation (BP) cuts logical error rate (LER) by \textbf{3.69$\times$} over standard 1-bit hard BP and \textbf{6.51$\times$} over a row-column decoder. A shuffled-parity negative control collapses to $84.03\%$ LER, confirming genuine code-structure exploitation. Post-decoding soft syndrome margins detect residual logical failures with \textbf{AUROC = 0.9713} (vs.\ 0.8231 hard baseline; 0.5002 shuffled control).
+\textbf{Soft 2D LDPC-Cat Decoding (\texttt{EMU:40Q}-calibrated).} On a 40-physical-cat product code $H_8 \otimes \mathrm{Rep}_5$ ($[[40, 4, d_Z{=}20]]$; per-qubit $p_Z$ profile calibrated on Alice \& Bob \texttt{EMU:40Q:PHYSICAL\_CATS} over 1,024 shots, stress-scaled to mean $22.9\%$, evaluated on 3,000 held-out synthetic BPSK/AWGN blocks), multiplier-free integer soft Min-Sum BP cuts LER by \textbf{3.69$\times$} over 1-bit hard BP and \textbf{6.51$\times$} over row-column decoding. Shuffled-parity control collapses to $84.03\%$ LER. Soft margins detect residual logical failures at \textbf{AUROC = 0.9713} (vs.\ 0.8231 hard; 0.5002 shuffled).
 
 \textbf{Biased-Noise Allocation \& Spatial Burst Immunity.}
 \begin{tightlist}
-  \item \textbf{Exact Shor Allocation ($\eta = p_Z/p_X = 1000$, $p_Z=0.05$):} Asymmetric $(1,9)$ (9 qubits) achieves exact binomial LER $4.83\times 10^{-4}$ vs.\ $5.78\times 10^{-3}$ for symmetric $(5,5)$ (25 qubits)---\textbf{11.96$\times$} lower LER with 2.78$\times$ fewer qubits (verified against 50,000-shot Monte Carlo, $|z| \le 0.78$).
-  \item \textbf{Concatenated Burst Layout ($[[234, 26, (3,12)]]$):} Formally proved strided wafer routing (\texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}, 22 constructive theorems) eliminates \textbf{0/200} exhaustive $2\times 2$ correlated wafer bursts vs.\ \textbf{93.68\%} failure rate (178/190) for naive adjacent routing, within a $0.171$--$0.201\,\mu\mathrm{s}$ two-tier decode budget.
+  \item \textbf{Exact Shor Sanity Check ($\eta = 1000$, $p_Z=0.05$):} Asymmetric $(1,9)$ (9q) yields exact binomial LER $4.83\times 10^{-4}$ vs.\ $5.78\times 10^{-3}$ for symmetric $(5,5)$ (25q)---\textbf{11.96$\times$} lower with 2.78$\times$ fewer qubits (50k-shot MC $|z| \le 0.78$).
+  \item \textbf{Concatenated Burst Layout ($[[234, 26, (3,12)]]$):} Formally proved strided wafer routing (\texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}, 22 constructive theorems) eliminates \textbf{0/200} exhaustive $2\times 2$ bursts vs.\ \textbf{93.68\%} (178/190) adjacent routing (modelled mean round latency $0.171$--$0.201\,\mu\mathrm{s}$; tail $\mathrm{p99}=1.54\,\mu\mathrm{s}$ at $p_Z=10^{-3}$).
 \end{tightlist}
 
 \textbf{Deferred-Measurement Equivalence \& Dissipative Stability.}
 \begin{tightlist}
-  \item \textbf{Circuit Equivalence (Lean 4):} \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}) proves exact phase-kickback folding of sequential measurements into a single deferred XOR register, complemented by 47 constructive Pauli-frame theorems (\texttt{SymplecticPauliCatFrame.lean}).
-  \item \textbf{Open-System Simulation Stability:} Near dissipative exceptional points ($\kappa_1(V) \approx 1.72\times 10^{16}$), naive eigendecomposition degrades to $97.3\%$ relative error, whereas ordered-Schur dispatch maintains \textbf{$7.15\times 10^{-16}$} error (unitarity defect $0.0$), cross-checked with 15 outward-rounded 256-bit Arb first-passage brackets; Krylov-Schur achieves \textbf{157.5$\times$} speedup over dense Schur at Fock dimension $N=256$ ($|\alpha|^2=30$).
+  \item \textbf{Circuit Equivalence (Lean 4, \texttt{schar-code} anchor):} \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}) proves exact phase-kickback folding into one deferred XOR register, with 47 constructive Pauli-frame theorems (\texttt{SymplecticPauliCatFrame.lean}).
+  \item \textbf{Open-System Stability (\texttt{DiSLOUTrajectories.jl} anchor):} Near exceptional points ($\kappa_1(V) \approx 1.72\times 10^{16}$), naive diagonalisation reaches $97.3\%$ error, whereas ordered-Schur dispatch holds \textbf{$7.15\times 10^{-16}$} error ($G=I$, unitarity defect $0.0$), backed by 15 outward-rounded 256-bit MPFR ball first-passage brackets; Krylov-Schur gives \textbf{157.5$\times$} speedup over dense Schur at $N=256$ ($|\alpha|^2=30$).
 \end{tightlist}
 
 \vspace{1pt}
@@ -105,15 +105,15 @@ Exceptional-Point Propagator Rel.\ Err. & \textbf{7.15e-16} & 0.973 (naive diag)
 \briefsec{Reproduce, Scope \& Proposed Pilot}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduce in $<10\,$s (Python 3 stdlib only):} \texttt{python3 external\_brief/reproduce\_2\_results.py}. Live: AST check ($0$ mults, $0$ floats), 128-vector $E_8$ optimality, exact Shor ($11.9605\times$), 512-case XOR, stress/scale slices; emits a SHA-256 receipt.
+    \scriptsize\textbf{Reproduce in $<10\,$s (Python 3 stdlib only):} \texttt{python3 external\_brief/reproduce\_2\_results.py}. Live: AST check ($0$ mults, $0$ floats), 128-vector $E_8$ optimality, exact Shor ($11.9605\times$), 512-case XOR, stress/scale slices; cross-checks archived JSON receipts; emits a SHA-256 receipt.
   \end{minipage}%
 }
 
 \vspace{1.5pt}
 \textbf{Honest scope.}
 \begin{tightlist}
-  \item \emph{In silico only:} all error rates come from emulation (\texttt{EMU:40Q}, synthetic biased/glitch noise), not real hardware traces. In our stress test (\texttt{noise\_robustness\_study.py}, equal-density $\mathbb{Z}^8$ rounding), $E_8$ keeps its gain under outliers and crosstalk, but the $S{=}4$ core \emph{loses} it under strong common-mode drift or correlated noise.
-  \item \emph{Core latency \& $S{=}4$ vs.\ $S{=}8/16$ RTL gap:} 45.79\,ns (ECP5) and LUT counts apply to the \textbf{$S{=}4$ decoder core only} (excludes ADC/demodulation, scaling, feedback; $\sim$954\,ns left of $1\,\mu\mathrm{s}$). In software (\texttt{quant\_scale\_study.py}, $\sigma{=}0.20$), recovering $\sim$3.0--3.15$\times$ equal-density SER gain requires $S{=}8$ or $S{=}16$ (vs.\ 1.30--1.51$\times$ at $S{=}4$); wider-input RTL is \textbf{not yet built}---planned next step if pilot traces confirm value.
+  \item \emph{In silico only:} all error rates come from emulation/synthetic channels (\texttt{EMU:40Q} $p_Z$-calibrated BPSK/AWGN, QuTiP Lindblad + synthetic glitches), not real traces. Stress test (\texttt{noise\_robustness\_study.py}, equal-density $\mathbb{Z}^8$ rounding): $E_8$ keeps its gain under outliers/crosstalk, but $S{=}4$ \emph{loses} it under strong common-mode drift or correlated noise (see \texttt{TECHNICAL\_QA.md} Q3 on median/clipping filters).
+  \item \emph{Core latency \& $S{=}4$ vs.\ $S{=}8/16$ RTL gap:} 45.79\,ns (ECP5) and LUT counts apply to the \textbf{$S{=}4$ core only} (excludes ADC/demodulation, scaling, feedback; $\sim$954\,ns left of $1\,\mu\mathrm{s}$). In software (\texttt{quant\_scale\_study.py}, $\sigma{=}0.20$), recovering $\sim$3.0--3.15$\times$ equal-density SER gain requires $S{=}8$ or $S{=}16$ (vs.\ 1.30--1.51$\times$ at $S{=}4$); wider-input RTL is \textbf{not yet built}---planned next step if pilot traces confirm value.
   \item \emph{Reproducible checks:} Lean 4 (\texttt{0 sorry}, standard axioms) and second-path replays use same-team tooling (partial independence, not a third-party audit; statuses proposed / offline staging only).
 \end{tightlist}
 
@@ -123,6 +123,6 @@ Exceptional-Point Propagator Rel.\ Err. & \textbf{7.15e-16} & 0.973 (naive diag)
   \end{minipage}%
 }
 
-{\scriptsize\textbf{External package:} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/}; see \texttt{TECHNICAL\_QA.md}).}
+{\scriptsize\textbf{External package:} \href{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/tree/worktree-qc-stream1-prep/external_brief}{\texttt{SocrateAI-Scientific-QuantumComputing/external\_brief}} (\texttt{TECHNICAL\_QA.md}).}
 
 \end{document}

@@ -71,7 +71,7 @@
       \hspace{6mm}\begin{minipage}{142mm}
         {\Large\bfseries\color{white} Formally Verified Sub-Microsecond QEC Decoding\\[4pt]\& Biased-Noise Cat-Qubit Architectures}\\[8pt]
         {\small\color{LightBg} Two Self-Contained Results: Lean 4 Formal Proofs $\cdot$ Open FPGA RTL (0 DSPs) $\cdot$ One-Command Reproducibility}\\[9pt]
-        {\footnotesize\color{LightBg} Xavier Callens \quad|\quad \texttt{github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} \quad|\quad December 2026}
+        {\footnotesize\color{LightBg} Xavier Callens \quad|\quad \href{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/tree/worktree-qc-stream1-prep/external_brief}{\color{LightBg}\texttt{github.com/xaviercallens/.../external\_brief}} \quad|\quad December 2026}
       \end{minipage}
     \end{minipage}%
   }%
@@ -79,12 +79,12 @@
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
   \textbf{\small\color{Navy} Result 1 --- Multiplier-Free $E_8$ Soft Decoder}\\[2pt]
-  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} $S{=}4$ core latency on ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{652$\times$} / \textbf{12.11$\times$} / \textbf{2.45$\times$} (vs.\ $\mathbb{Z}^8$ hard slicing) error reductions (in silico).}
+  {\footnotesize Lean 4 optimality \& RTL pipeline proofs $\to$ \textbf{45.79\,ns} $S{=}4$ core latency on ECP5 FPGA (0 DSP, 0 BRAM) $\to$ \textbf{12.11$\times$} / \textbf{2.45$\times$} (vs.\ $\mathbb{Z}^8$ hard slicing) \& \textbf{652$\times$} (glitch stress) gains (in silico).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
   \raggedright
   \textbf{\small\color{Teal} Result 2 --- Biased-Noise Cat QEC \& Stability}\\[2pt]
-  {\footnotesize \textbf{3.69$\times$} lower LER on 40Q LDPC-Cat (\texttt{EMU:40Q}), \textbf{11.96$\times$} exact Shor gain ($\eta=1000$), \textbf{0/200} $2\times 2$ burst immunity, \textbf{$7.15\times 10^{-16}$} EP propagator error.}
+  {\footnotesize \textbf{3.69$\times$} lower LER on 40Q LDPC-Cat (\texttt{EMU:40Q}-calibrated), \textbf{0/200} $2\times 2$ burst immunity, \texttt{schar-code} XOR proof, \textbf{$7.15\times 10^{-16}$} \texttt{DiSLOU} EP error.}
 \end{minipage}
 \slidefooter
 
@@ -138,8 +138,7 @@
 \begin{minipage}[t]{0.47\textwidth}
   \slidecard{Lean 4 Formal Proofs (\texttt{lean/CatCircuits/})}{%
     \begin{slidelist}
-      \item \texttt{decodeE8Int\_optimal}: global Euclidean optimality over $4E_8$.
-      \item \texttt{decodeE8Int\_restores\_single\_slice\_glitch}: deterministic glitch rejection.
+      \item \texttt{AstrolabeQEC\_Temporal8\_E8.lean}: global optimality (\texttt{decodeE8Int\_optimal}) \& single-slice glitch recovery.
       \item \texttt{AstrolabeFpgaPipelineEquiv.lean}: global Voronoi bound $\|y-c\|_2^2 \le 16$ and bit-exact equivalence with 2-stage RTL.
       \item \textbf{0 \texttt{sorry}}; depends only on standard Lean axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
     \end{slidelist}
@@ -172,14 +171,14 @@
 \begin{minipage}[t]{0.47\textwidth}
   \textbf{\small\color{Teal}Comparison vs.\ Standard Baselines}\\[3pt]
   {\scriptsize
-  \setlength{\tabcolsep}{3.0pt}
+  \setlength{\tabcolsep}{2.6pt}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     \textbf{Benchmark Regime} & \textbf{Ours} & \textbf{Baseline} \\
     \midrule
-    1-slice readout glitch & \textbf{652$\times$ lower} & 1-bit hard \\
-    Mid-meas.\ jump (F1) & \textbf{0.9977} & 0.0531 (perm.) \\
-    $H_8[8,4,4]$ cat LLR & \textbf{0.91\%} & 11.05\% (\textbf{12.11$\times$}) \\
+    1-slice $\pm 8\times$ glitch (100\%) & \textbf{652$\times$ lower} & Unclipped mean \\
+    Mid-meas.\ jump (F1) & \textbf{0.9977} & 0.905 / 0.053 \\
+    $H_8[8,4,4]$ heterog.\ LLR & \textbf{0.91\%} & 11.05\% (\textbf{12.11$\times$}) \\
     4-mode bosonic SER & \textbf{2.45$\times$ lower} & $\mathbb{Z}^8$ hard slicing \\
     \bottomrule
   \end{tabular}
@@ -193,10 +192,10 @@
 % ============================================================================
 % SLIDE 5: RESULT 2 (BIASED-NOISE CAT QEC)
 % ============================================================================
-\startslide{Result 2 (Biased-Noise Cat QEC): 2D LDPC-Cat, Shor Allocation \& Bursts}
+\startslide{Result 2 (Biased-Noise Cat QEC): 2D LDPC-Cat, Shor Check \& Bursts}
 \begin{minipage}[t]{0.52\textwidth}
-  \textbf{\small\color{Navy}40-Cat 2D LDPC-Cat (\texttt{EMU:40Q:PHYSICAL\_CATS})}\\[2pt]
-  {\scriptsize Product code $H_8 \otimes \mathrm{Rep}_5$: $[[40, 4, d_Z{=}20]]$, 3,000 held-out blocks.}\\[3pt]
+  \textbf{\small\color{Navy}40-Cat 2D LDPC-Cat (\texttt{EMU:40Q}-calibrated)}\\[2pt]
+  {\scriptsize $H_8 \otimes \mathrm{Rep}_5$ ($[[40, 4, d_Z{=}20]]$): $p_Z$ calibrated on \texttt{EMU:40Q} (1,024 shots, scaled to 22.9\%), 3,000 synthetic BPSK/AWGN blocks.}\\[3pt]
   {\scriptsize
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lcc@{}}
@@ -213,11 +212,11 @@
   {\scriptsize $\bullet$ Post-decoding logical failure detection: \textbf{AUROC = 0.9713} (vs.\ 0.8231 hard baseline; 0.5002 shuffled control).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.45\textwidth}
-  \slidecard{Asymmetric Shor ($\eta=1000$, $p_Z=0.05$)}{%
-    Exact binomial LER: $(1,9)$ (9 qubits) = \textbf{$4.83\times 10^{-4}$} vs.\ symmetric $(5,5)$ (25 qubits) = $5.78\times 10^{-3}$ --- \textbf{11.96$\times$} lower LER with \textbf{2.78$\times$} fewer qubits (50k-shot MC $|z|\le 0.78$).
+  \slidecard{Asymmetric Shor Check ($\eta=1000$, $p_Z=0.05$)}{%
+    Exact binomial sanity check: $(1,9)$ (9q) = \textbf{$4.83\times 10^{-4}$} vs.\ $(5,5)$ (25q) = $5.78\times 10^{-3}$ --- \textbf{11.96$\times$} lower LER, \textbf{2.78$\times$} fewer qubits (50k MC $|z|\le 0.78$).
   }\par\vspace{3mm}
   \slidecard{Correlated $2\times 2$ Wafer Bursts ($n=234$)}{%
-    $[[234, 26, (3,12)]]$ strided layout (22 Lean 4 theorems): \textbf{0/200} burst failures vs.\ \textbf{178/190} (93.68\%) naive adjacent layout. Total latency: \textbf{0.171--0.201\,$\mu$s}.
+    $[[234, 26, (3,12)]]$ strided layout (22 Lean 4 theorems): \textbf{0/200} burst failures vs.\ \textbf{178/190} (93.68\%) adjacent layout. Modelled mean latency: \textbf{0.171--0.201\,$\mu$s} (tail $\mathrm{p99}=1.54\,\mu\mathrm{s}$).
   }
 \end{minipage}
 \slidefooter
@@ -227,7 +226,7 @@
 % ============================================================================
 \startslide{Result 2 (Verification \& Solvers): Deferred Measurement \& Ordered Schur}
 \begin{minipage}[t]{0.48\textwidth}
-  \slidecard{Deferred-Measurement Equivalence (Lean 4)}{%
+  \slidecard{Deferred Measurement (\texttt{schar-code} Anchor)}{%
     \begin{slidelist}
       \item \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}): proves sequential mid-circuit measurement phase kickbacks fold identically into one deferred classical XOR register.
       \item \texttt{SymplecticPauliCatFrame.lean}: 47 constructive theorems (no \texttt{Classical.choice}) for Clifford Pauli-frame tracking in cat circuits.
@@ -236,10 +235,10 @@
   }
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
-  \slidecard{Dissipative Cat Solver Stability (\texttt{DiSLOU})}{%
+  \slidecard{Dissipative Stability (\texttt{DiSLOUTrajectories.jl})}{%
     \begin{slidelist}
-      \item Near chiral exceptional points ($\varepsilon=10^{-18}$, $\kappa_1(V) \approx 1.72\times 10^{16}$): naive eigendecomposition fails (\textbf{97.3\%} error), while ordered-Schur dispatch holds \textbf{$7.15\times 10^{-16}$} error (unitarity defect $0.0$).
-      \item Outward-rounded 256-bit Arb first-passage brackets: \textbf{15/15} enclosures (widths down to $2.37\times 10^{-30}$).
+      \item Near chiral exceptional points ($\varepsilon=10^{-18}$, $\kappa_1(V) \approx 1.72\times 10^{16}$): naive eigendecomposition fails (\textbf{97.3\%} error), while ordered-Schur dispatch holds \textbf{$7.15\times 10^{-16}$} error ($G=I$, defect $0.0$).
+      \item Outward-rounded 256-bit MPFR ball first-passage brackets: \textbf{15/15} enclosures (widths down to $2.37\times 10^{-30}$).
       \item High-photon scaling ($N=256$, $|\alpha|^2=30$): Krylov-Schur runs \textbf{157.5$\times$} faster than dense Schur; Quantics MPO uses \textbf{4.17\%} memory.
     \end{slidelist}
   }

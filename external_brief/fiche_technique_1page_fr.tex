@@ -49,12 +49,12 @@
 \briefsec{Résultat 1 : Décodeur souple $E_8$ sans multiplieur}
 \textbf{Principe.} Le seuillage dur (1 bit) perd la confiance analogique des mesures, tandis que les décodeurs flottants dépassent la microseconde. Par la décomposition en classes $E_8 = D_8 \cup (D_8 + \tfrac{1}{2}\mathbf{1})$ en virgule fixe ($S=4$), la recherche du plus proche point de réseau s'effectue uniquement par décalages, additions et une table de 5 carrés $\{0,1,4,9,16\}$ --- \textbf{sans aucun multiplieur ni calcul flottant}.
 
-\textbf{Preuves formelles (Lean 4).} Dans \texttt{lean/CatCircuits/}, nous prouvons l'optimalité euclidienne (\texttt{decodeE8Int\_optimal}), la correction exacte d'un défaut de lecture isolé (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}), la borne globale de Voronoï ($\|y-c\|_2^2 \le 16$) et l'équivalence bit-à-bit avec un pipeline RTL à 2 étages (\texttt{AstrolabeFpgaPipelineEquiv.lean}). Tous les modules compilent avec \texttt{0 sorry} et dépendent uniquement des axiomes standard du noyau Lean (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+\textbf{Preuves formelles (Lean 4).} Dans \texttt{lean/CatCircuits/}, nous prouvons l'optimalité euclidienne (\texttt{decodeE8Int\_optimal}) et la correction d'un parasite isolé (\texttt{decodeE8Int\_restores\_single\_slice\_glitch}) dans \texttt{AstrolabeQEC\_Temporal8\_E8.lean}, plus la borne de Voronoï ($\|y-c\|_2^2 \le 16$) et l'équivalence RTL 2 étages dans \texttt{AstrolabeFpgaPipelineEquiv.lean} (\texttt{0 sorry}, axiomes standard \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
 
 \textbf{Synthèse matérielle (cœur $S=4$) \& références.}
 \vspace{1pt}
 {\scriptsize
-\setlength{\tabcolsep}{1.8pt}
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Cible / Métrique} & \textbf{Notre décodeur $E_8$} & \textbf{Référence / Budget} \\
@@ -64,27 +64,27 @@ Multiplieurs FPGA (cœur $S{=}4$) & \textbf{0 DSP} / \textbf{0 BRAM} & 3\,248 LU
 Validation RTL (\texttt{iverilog}) & 2\,247 / 2\,247 & 747 / 747 niveau portes \\
 Rust \texttt{\#![no\_std]} ($S{=}4$, méd/p99) & \textbf{95,81\,ns} / 205,05\,ns & $< 1\,\mu\mathrm{s}$ (marge 10,44$\times$) \\
 \midrule
-LER défaut lecture 1 tranche & \textbf{652$\times$ plus bas} & Seuillage dur 1 bit \\
-Détection saut mi-mesure (F1) & \textbf{0,9977} & 0,0531 (contrôle permuté) \\
-LER LLR chat $H_8[8,4,4]$ & \textbf{0,91\,\%} (\textbf{12,11$\times$}) & 11,05\,\% (dur 1 bit) \\
+Stress parasite $\pm 8\times$ (100\,\%) & \textbf{652$\times$ plus bas} & Moyenne non écrêtée \\
+Détection saut mi-mesure (F1) & \textbf{0,9977} & 0,905 moy.\ / 0,053 perm. \\
+LER LLR chat hétérog.\ $H_8$ & \textbf{0,91\,\%} (\textbf{12,11$\times$}) & 11,05\,\% (dur 1 bit) \\
 SER constellation 4 modes & \textbf{2,45$\times$ plus bas} & Seuillage dur $\mathbb{Z}^8$ \\
 \bottomrule
 \end{tabular}
 }
 
 \briefsec{Résultat 2 : QEC bruit biaisé \& stabilité numérique}
-\textbf{Décodage souple LDPC-Cat 2D (\texttt{EMU:40Q}).} Sur un code produit de 40 qubits de chat physiques $H_8 \otimes \mathrm{Rep}_5$ ($[[40, 4, d_Z{=}20]]$, 3\,000 blocs hors échantillon sur l'émulateur Alice \& Bob \texttt{EMU:40Q:PHYSICAL\_CATS}), la propagation de croyances (BP) entière Min-Sum souple sans multiplieur réduit le taux d'erreur logique (LER) de \textbf{3,69$\times$} face au BP dur 1 bit standard et de \textbf{6,51$\times$} face au décodeur lignes-colonnes. Un contrôle négatif à graphe de parité mélangé s'effondre à $84,03\,\%$ de LER. Les marges souples post-décodage détectent les échecs logiques résiduels avec \textbf{AUROC = 0,9713} (contre 0,8231 en dur ; 0,5002 pour le contrôle mélangé).
+\textbf{Décodage souple LDPC-Cat 2D (calibré \texttt{EMU:40Q}).} Sur un code produit de 40 qubits de chat $H_8 \otimes \mathrm{Rep}_5$ ($[[40, 4, d_Z{=}20]]$ ; profil $p_Z$ par qubit calibré sur Alice \& Bob \texttt{EMU:40Q:PHYSICAL\_CATS} sur 1\,024 tirs, mis à l'échelle à $22,9\,\%$ en moyenne, évalué sur 3\,000 blocs synthétiques BPSK/AWGN), la BP entière Min-Sum souple sans multiplieur réduit le LER de \textbf{3,69$\times$} face au BP dur 1 bit et de \textbf{6,51$\times$} face au décodeur lignes-colonnes (contrôle parité mélangée : $84,03\,\%$). Les marges souples détectent les échecs résiduels avec \textbf{AUROC = 0,9713} (contre 0,8231 dur ; 0,5002 mélangé).
 
 \textbf{Allocation asymétrique \& immunité aux salves spatiales.}
 \begin{tightlist}
-  \item \textbf{Code de Shor exact ($\eta = p_Z/p_X = 1000$, $p_Z=0,05$) :} Le code asymétrique $(1,9)$ (9 qubits) atteint un LER binomial exact de $4,83\times 10^{-4}$ contre $5,78\times 10^{-3}$ pour le code symétrique $(5,5)$ (25 qubits), soit \textbf{11,96$\times$} moins d'erreurs avec 2,78$\times$ moins de qubits (vérifié sur 50\,000 tirages Monte-Carlo, $|z| \le 0,78$).
-  \item \textbf{Routage anti-salves ($[[234, 26, (3,12)]]$) :} Un placement entrelacé prouvé en Lean 4 (\texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}, 22 théorèmes constructifs) annule \textbf{0/200} salves corrélées $2\times 2$ exhaustives contre \textbf{93,68\,\%} d'échecs (178/190) pour un placement adjacent naïf, pour une latence totale à deux niveaux de $0,171$--$0,201\,\mu\mathrm{s}$.
+  \item \textbf{Vérification Shor exacte ($\eta = 1000$, $p_Z=0,05$) :} Le code asymétrique $(1,9)$ (9q) donne un LER binomial exact de $4,83\times 10^{-4}$ contre $5,78\times 10^{-3}$ pour $(5,5)$ (25q), soit \textbf{11,96$\times$} moins d'erreurs avec 2,78$\times$ moins de qubits (MC 50k tirs, $|z| \le 0,78$).
+  \item \textbf{Routage anti-salves ($[[234, 26, (3,12)]]$) :} Un placement entrelacé prouvé en Lean 4 (\texttt{ElevatorConcatAndCorrelatedBurstQEC.lean}, 22 théorèmes constructifs) annule \textbf{0/200} salves $2\times 2$ exhaustives contre \textbf{93,68\,\%} (178/190) en placement adjacent (latence moyenne modélisée $0,171$--$0,201\,\mu\mathrm{s}$ ; queue $\mathrm{p99}=1,54\,\mu\mathrm{s}$ à $p_Z=10^{-3}$).
 \end{tightlist}
 
 \textbf{Mesures différées \& stabilité des solveurs dissipatifs.}
 \begin{tightlist}
-  \item \textbf{Équivalence de circuits (Lean 4) :} \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}) prouve le repliement exact des rebonds de phase en un registre XOR différé, complété par 47 théorèmes constructifs de suivi de repère de Pauli (\texttt{SymplecticPauliCatFrame.lean}).
-  \item \textbf{Stabilité près des points exceptionnels :} Lorsque $\kappa_1(V) \approx 1,72\times 10^{16}$, la diagonalisation naïve échoue ($97,3\,\%$ d'erreur relative), alors que le dispatch par décomposition de Schur ordonnée maintient une erreur de \textbf{$7,15\times 10^{-16}$} (défaut d'unitarité $0,0$), recoupée par 15 encadrements rigoureux Arb 256 bits (arrondi extérieur) ; Krylov-Schur accélère de \textbf{157,5$\times$} le Schur dense en dimension de Fock $N=256$ ($|\alpha|^2=30$).
+  \item \textbf{Équivalence de circuits (Lean 4, ancrage \texttt{schar-code}) :} \texttt{DelayedMBU.lean} (\texttt{delayed\_mbu\_phase\_equiv}) prouve le repliement des rebonds de phase en un registre XOR différé, avec 47 théorèmes de repère de Pauli (\texttt{SymplecticPauliCatFrame.lean}).
+  \item \textbf{Stabilité points exceptionnels (ancrage \texttt{DiSLOUTrajectories.jl}) :} À $\kappa_1(V) \approx 1,72\times 10^{16}$, la diagonalisation naïve échoue ($97,3\,\%$ d'erreur), tandis que le dispatch Schur ordonné tient \textbf{$7,15\times 10^{-16}$} ($G=I$, défaut d'unitarité $0,0$), appuyé par 15 encadrements rigoureux en boules MPFR 256 bits (arrondi extérieur) ; Krylov-Schur accélère de \textbf{157,5$\times$} le Schur dense à $N=256$ ($|\alpha|^2=30$).
 \end{tightlist}
 
 \vspace{1pt}
@@ -106,14 +106,14 @@ Erreur propagateur point except. & \textbf{7,15e-16} & 0,973 (diag.\ naïve) & $
 \briefsec{Reproduire, portée \& pilote proposé}
 \colorbox{LightBg}{%
   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
-    \scriptsize\textbf{Reproduire en $<10\,$s (Python 3 stdlib seul) :} \texttt{python3 external\_brief/reproduce\_2\_results.py}. En direct : audit AST ($0$ mult., $0$ flottant), optimalité $E_8$ (128 vect.), Shor ($11,9605\times$), XOR (512 cas), robustesse/échelle ; reçu SHA-256.
+    \scriptsize\textbf{Reproduire en $<10\,$s (Python 3 stdlib seul) :} \texttt{python3 external\_brief/reproduce\_2\_results.py}. En direct : AST ($0$ mult., $0$ flot.), optimalité $E_8$, Shor ($11,9605\times$), XOR (512 cas), robustesse/échelle ; recoupe les reçus JSON archivés ; reçu SHA-256.
   \end{minipage}%
 }
 
 \vspace{1.5pt}
 \textbf{Portée honnête.}
 \begin{tightlist}
-  \item \emph{In silico uniquement :} taux issus d'émulations (\texttt{EMU:40Q}, bruit biaisé/défauts synthétiques), hors traces matérielles. Test \texttt{noise\_robustness\_study.py} (arrondi $\mathbb{Z}^8$ à densité égale) : gain conservé sous fuite/diaphonie, \emph{perdu} par le cœur $S{=}4$ sous forte dérive de mode commun ou bruit corrélé.
+  \item \emph{In silico uniquement :} taux issus d'émulations/canaux synthétiques (\texttt{EMU:40Q} calibré + BPSK/AWGN, QuTiP + défauts synthétiques), hors traces réelles. Test \texttt{noise\_robustness\_study.py} (arrondi $\mathbb{Z}^8$ à densité égale) : gain conservé sous fuite/diaphonie, \emph{perdu} par $S{=}4$ sous forte dérive ou bruit corrélé (voir \texttt{TECHNICAL\_QA.md} Q3 sur les filtres médians).
   \item \emph{Latence cœur \& décalage RTL ($S{=}4$ vs.\ $S{=}8/16$) :} 45,79\,ns (ECP5) et les LUT concernent le \textbf{cœur $S{=}4$ seul} (hors ADC/démodulation, mise à l'échelle, rétroaction ; $\sim$954\,ns libres sur $1\,\mu\mathrm{s}$). En logiciel (\texttt{quant\_scale\_study.py}, $\sigma{=}0,20$), retrouver $\sim$3,0--3,15$\times$ à densité égale demande $S{=}8/16$ (vs.\ 1,30--1,51$\times$ à $S{=}4$) ; ce RTL élargi \textbf{n'est pas conçu ni synthétisé} (étape suivante si le pilote confirme l'intérêt).
   \item \emph{Vérifications reproductibles :} Lean 4 (\texttt{0 sorry}, axiomes standard) et rejeux internes partagent le même outillage (indépendance partielle, pas un audit tiers ; statuts proposés, aucun dépôt externe publié).
 \end{tightlist}
@@ -124,6 +124,6 @@ Erreur propagateur point except. & \textbf{7,15e-16} & 0,973 (diag.\ naïve) & $
   \end{minipage}%
 }
 
-{\scriptsize\textbf{Dossier externe :} \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing} (\texttt{external\_brief/} ; voir \texttt{TECHNICAL\_QA.md}).}
+{\scriptsize\textbf{Dossier externe :} \href{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumComputing/tree/worktree-qc-stream1-prep/external_brief}{\texttt{SocrateAI-Scientific-QuantumComputing/external\_brief}} (\texttt{TECHNICAL\_QA.md}).}
 
 \end{document}

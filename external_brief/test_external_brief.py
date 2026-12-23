@@ -307,6 +307,25 @@ class DocumentTests(unittest.TestCase):
         self.assertRegex(_text("qec_slides_en.tex"), r"(?i)hard slicing")
         self.assertRegex(_text("fiche_technique_1page_fr.tex"), r"(?i)seuillage dur")
 
+    def test_alice_bob_audit_fixes_preserved(self) -> None:
+        # DiSLOU brackets use 256-bit MPFR ball arithmetic, not Arb
+        for name in ("technical_one_pager_en.tex", "fiche_technique_1page_fr.tex", "qec_slides_en.tex"):
+            txt = _text(name)
+            self.assertRegex(txt, r"MPFR", name)
+            self.assertNotRegex(txt, r"256-bit\s+Arb|Arb\s+256\s+bits", name)
+            # PDFs must link directly to external_brief/, not the unfiltered repo root
+            self.assertIn("/tree/worktree-qc-stream1-prep/external_brief", txt, name)
+            # EMU:40Q must be qualified as calibrated + synthetic BPSK/AWGN
+            self.assertRegex(txt, r"(?i)calibr", name)
+            self.assertRegex(txt, r"BPSK/AWGN", name)
+            # Concatenated n=234 latency must disclose p99 tail
+            self.assertRegex(txt, r"1[.,]54", name)
+        qa = _text("TECHNICAL_QA.md")
+        self.assertRegex(qa, r"## Q3\.")
+        self.assertRegex(qa, r"(?i)median")
+        self.assertRegex(qa, r"DiSLOUTrajectories\.jl")
+        self.assertRegex(qa, r"schar-code")
+
     def test_pilot_present_in_every_document(self) -> None:
         for name in DOCS:
             if name == "README.md" or name.endswith(".tex") or name == "TECHNICAL_QA.md":

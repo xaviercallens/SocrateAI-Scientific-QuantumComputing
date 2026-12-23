@@ -366,3 +366,14 @@ Conformément à la règle 6 de [`AGENTS.md`](AGENTS.md), toute erreur détecté
 - **Correction** : `eb <= eg` devient `eb <= eg + 1e-12`, la même tolérance que la clause voisine `eg <= eh + 1e-12`. Le shard scellé `wave4_qc4_frustration_2turn_cpu.jsonl` n'est pas modifié (il cite l'ancienne assertion comme trace historique du tour 1).
 - **Contrôles** : décalage d'arrondi `±4e-15` → ancienne `False`, nouvelle `True` ; ordre réellement inversé (`eb = eg + 5e-12`) → `False` / `False` ; code rejeté du tour 1 → `False` / `False`. Suites des lignes 203 (13 passés) et 219 (9 passés) vertes localement.
 - **Statut** : auto-audit du producteur ; vérification sur le runner en attente du prochain passage de la boucle.
+
+## LL-51 — Audit approfondi du dossier externe pour Alice & Bob et passe corrective (`external_brief/`)
+- **Failles détectées à l'audit du code sous-jacent** :
+  1. **Formulation `EMU:40Q:PHYSICAL_CATS`** (`solvers/astrolabe_qec/ldpccat_2d_bp_astrolabe_felis.py`) : `EMU:40Q` est appelé (`1 024` shots, `p_Z` brut `10,94 %`) uniquement pour calibrer le profil spatial de `p_Z`, qui est ensuite mis à l'échelle à `22,85 %` avant d'évaluer `3 000` blocs synthétiques BPSK/AWGN — les PDF laissaient entendre que les 3 000 blocs souples étaient émulés directement sur `EMU:40Q`.
+  2. **Inexactitude « Arb 256 bits » sur `DiSLOU`** (`solvers/dislou_schur/src/DislouSchur.jl`) : le solveur n'importe pas `Arblib.jl` et utilise des boules de Taylor `BigFloat` (**MPFR 256 bits**).
+  3. **Baselines & queues de latence** : `652×` (`run_temporal8_cat_benchmark.py`) vient d'un stress test 100 % glitches `±8×` contre une moyenne non écrêtée (un filtre médian/écrêtage 1 ligne neutralise aussi un pic isolé sur 1 qubit) ; `0,171–0,201 µs` sur `[[234, 26, (3,12)]]` est une moyenne modélisée dont la queue `p99` atteint `1,54 µs` (`max_terhal_backlog = 3,77 µs` à `p_Z = 1e-3`).
+  4. **Parcours clic PDF** : les 3 PDF liaient vers la racine du dépôt (`README.md` riche en jargon interne) au lieu de pointer directement vers `.../tree/worktree-qc-stream1-prep/external_brief`.
+- **Corrections appliquées** :
+  - `external_brief/README.md`, `TECHNICAL_QA.md` (ajout d'une section **Q3** complète sur filtre médian, usage exact d'`EMU:40Q`, `H_8` hétérogène `12,11×`, queue `p99 = 1,54 µs` et ancrages `DiSLOUTrajectories.jl` commit `01860e59` / `schar-code` commit `a1098359`), et les 3 `.tex`/PDF recompilés (`1/1/7` pages, `0 Overfull`, liens directs vers `external_brief/`, citation de `AstrolabeQEC_Temporal8_E8.lean`).
+  - Nouveau test `test_alice_bob_audit_fixes_preserved` dans `external_brief/test_external_brief.py` (`40/40` tests).
+- **Statut** : auto-audit du producteur ; aucune promotion de tier, aucune écriture externe (`H-EXT`, `H-PUB`, `H-TIER`, `H-GO-3` verrouillées). `proposed tier N (awaiting H-TIER)`.
