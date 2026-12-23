@@ -430,7 +430,7 @@ def a2_diamond_anderson_bracket(psi_trial: np.ndarray) -> tuple[float, float, fl
 rng = np.random.default_rng(19)
 psi = rng.normal(size=16) + 1j * rng.normal(size=16)
 eb, eg, eh = a2_diamond_anderson_bracket(psi)
-assert abs(eb - (-7.0)) < 1e-10 and abs(eg - (-7.0)) < 1e-10 and eb <= eg <= eh + 1e-12
+assert abs(eb - (-7.0)) < 1e-10 and abs(eg - (-7.0)) < 1e-10 and eb <= eg + 1e-12 and eg <= eh + 1e-12
 """,
         ),
         (
