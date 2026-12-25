@@ -85,7 +85,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"recommended planned n (max of both): {max(need, floor)}")
     rc = 0
     if args.n is not None:
-        pw = power_at(args.p1, args.p2, args.n, args.alpha)
+        try:
+            pw = power_at(args.p1, args.p2, args.n, args.alpha)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
         print(f"power at n={args.n}: {pw:.3f}")
         if pw < args.power or args.n < floor:
             print("UNDERPOWERED: change the cell (expected error >= ~2 %), raise n, or drop the hypothesis", file=sys.stderr)
