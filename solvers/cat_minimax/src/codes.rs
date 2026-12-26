@@ -43,7 +43,7 @@ impl RepetitionCatCode {
 
     /// Physical cat qubits (data + syndrome ancillae) per logical qubit: `2d - 1` (`arXiv:2302.06639`, p. 27).
     pub fn physical_qubits_per_logical(distance: u64) -> Result<u64, String> {
-        if distance == 0 || distance % 2 == 0 {
+        if distance == 0 || distance.is_multiple_of(2) {
             // Note: distance=1 is allowed in upstream anb-estimator tests (`[1, 3, 5, 9, 49]`).
             if distance == 0 {
                 return Err("distance must be >= 1".into());
@@ -85,7 +85,7 @@ impl RepetitionCatCode {
                 "phase-flip noise above threshold in 2023 repetition model: ratio={ratio:.6} >= 1"
             ));
         }
-        let exponent = ((param.distance + 1) / 2) as i32;
+        let exponent = param.distance.div_ceil(2) as i32;
         let lzp = 5.6e-2 * ratio.powi(exponent);
         let ncx = (2 * (param.distance - 1)) as f64;
         let pcx = 0.5 * (-2.0 * param.alpha_sq).exp() + qubit.px_sat;
@@ -157,7 +157,7 @@ impl RepetitionCatCode {
     /// `p_Z_L(p_Z, d) = 0.12 * d * (23 * p_Z)^(0.99 * floor((d+1)/2))`,
     /// plus unprotected bit-flip contribution `d * p_X_per_round_per_logical`.
     pub fn circuit_level_ler_2026(p_z: f64, p_x_per_round: f64, distance: u64) -> Result<(f64, f64), String> {
-        if distance < 3 || distance % 2 == 0 {
+        if distance < 3 || distance.is_multiple_of(2) {
             return Err(format!("repetition distance must be odd >= 3, got {distance}"));
         }
         if !p_z.is_finite() || p_z <= 0.0 || 23.0 * p_z >= 1.0 {
@@ -169,7 +169,7 @@ impl RepetitionCatCode {
         if !p_x_per_round.is_finite() || p_x_per_round < 0.0 {
             return Err(format!("invalid p_x_per_round: {p_x_per_round}"));
         }
-        let half_d = ((distance + 1) / 2) as f64;
+        let half_d = distance.div_ceil(2) as f64;
         let pz_logical = 0.12 * (distance as f64) * (23.0 * p_z).powf(0.99 * half_d);
         // A distance-d repetition patch exposes d data qubits over d rounds per logical cycle:
         let px_logical = (distance as f64) * (distance as f64) * p_x_per_round;
@@ -282,7 +282,7 @@ impl LdpcCatFamily {
         if !p_x_per_round.is_finite() || p_x_per_round < 0.0 {
             return Err(format!("invalid p_x_per_round: {p_x_per_round}"));
         }
-        let exp = ((s.d_ldpc + 1) / 2) as f64 * s.exp_scale_c;
+        let exp = s.d_ldpc.div_ceil(2) as f64 * s.exp_scale_c;
         let pz_l = s.prefactor_a * (s.d_ldpc as f64) * (s.inv_threshold_b * p_z).powf(exp);
         // Each logical qubit occupies ~H/2 data qubits over d_LDPC rounds per logical cycle:
         let data_per_logical = (s.h_rows as f64) / 2.0;
@@ -310,7 +310,7 @@ pub struct ElevatorConcatCode {
 
 impl ElevatorConcatCode {
     pub fn new_15_9_3(d_z: u64, gamma_gate_tier_c: f64) -> Result<Self, String> {
-        if d_z < 3 || d_z % 2 == 0 {
+        if d_z < 3 || d_z.is_multiple_of(2) {
             return Err(format!("Elevator inner distance d_Z must be odd >= 3, got {d_z}"));
         }
         if !gamma_gate_tier_c.is_finite() || gamma_gate_tier_c < 1.0 {
