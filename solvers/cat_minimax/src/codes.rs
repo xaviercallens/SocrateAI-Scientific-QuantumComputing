@@ -42,12 +42,10 @@ impl RepetitionCatCode {
     }
 
     /// Physical cat qubits (data + syndrome ancillae) per logical qubit: `2d - 1` (`arXiv:2302.06639`, p. 27).
+    /// Accepts all distances >= 1, including even ones; distance 0 is an error.
     pub fn physical_qubits_per_logical(distance: u64) -> Result<u64, String> {
-        if distance == 0 || distance % 2 == 0 {
-            // Note: distance=1 is allowed in upstream anb-estimator tests (`[1, 3, 5, 9, 49]`).
-            if distance == 0 {
-                return Err("distance must be >= 1".into());
-            }
+        if distance == 0 {
+            return Err("distance must be >= 1".into());
         }
         Ok(2 * distance - 1)
     }
