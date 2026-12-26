@@ -208,7 +208,6 @@ class KickmixCircuit:
             elif op == "DELAYED_MBU_PHASE_LOOKUP":
                 addr_ws = ins.wires[:-1]
                 anc = ins.wires[-1]
-                n_addr = len(addr_ws)
                 addrs = np.zeros(64, dtype=np.int64)
                 for bit_idx, aw in enumerate(addr_ws):
                     bit_arr = ((np.uint64(w[aw]) >> lanes) & np.uint64(1)).astype(np.int64)
