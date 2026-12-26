@@ -68,6 +68,11 @@ def strip_comments(src: str) -> str:
 
 
 def static_scan(paths: list[Path]) -> list[str]:
+    """Scan the ``.lean`` files given, or found under the directories given, with comments stripped.
+
+    Returns one ``file:line: label`` string per ``sorry``, ``admit``, ``native_decide`` or user ``axiom``
+    declaration found; an empty list when there is none.
+    """
     problems: list[str] = []
     files: list[Path] = []
     for p in paths:
@@ -85,6 +90,10 @@ def static_scan(paths: list[Path]) -> list[str]:
 
 
 def parse_log(text: str) -> dict[str, set[str]]:
+    """Read the output of ``#print axioms`` and return a mapping from each theorem name to its set of axioms.
+
+    A theorem reported as not depending on any axiom is mapped to an empty set.
+    """
     result: dict[str, set[str]] = {}
     for m in AXIOMS_RE.finditer(text):
         axioms = {a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip()}
@@ -95,6 +104,11 @@ def parse_log(text: str) -> dict[str, set[str]]:
 
 
 def check_log(text: str, constructive: bool = False) -> tuple[list[str], dict[str, set[str]]]:
+    """Check a ``#print axioms`` log and return ``(problems, parsed)``.
+
+    ``problems`` lists the theorems that use an axiom outside ``ALLOWED``, or says that the log holds no
+    ``#print axioms`` output. With ``constructive=True``, ``Classical.choice`` is rejected as well.
+    """
     parsed = parse_log(text)
     problems: list[str] = []
     if not parsed:
