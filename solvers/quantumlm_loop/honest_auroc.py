@@ -224,6 +224,8 @@ def pairwise_within_task_auroc(
     task_ids: Sequence[str], y_true: Sequence[int], scores: Sequence[float]
 ) -> float:
     """Group-AUROC: mean exact Mann-Whitney U computed strictly WITHIN each task_id."""
+    if not (len(task_ids) == len(y_true) == len(scores)):
+        raise ValueError("task_ids, y_true and scores must be sequences of equal length")
     by_task: dict[str, tuple[list[float], list[float]]] = {}
     for tid, y, s in zip(task_ids, y_true, scores):
         pos_list, neg_list = by_task.setdefault(tid, ([], []))
