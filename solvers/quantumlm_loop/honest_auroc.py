@@ -158,6 +158,12 @@ def calibration_brier_and_ece(
     y_true: Sequence[int], probs: Sequence[float], n_bins: int = 10
 ) -> tuple[float, float]:
     """Compute Brier score and equal-mass 10-bin Expected Calibration Error (ECE)."""
+    if len(y_true) != len(probs):
+        raise ValueError("y_true and probs must have the same length")
+    if len(y_true) == 0:
+        raise ValueError("y_true and probs must be non-empty")
+    if n_bins < 1:
+        raise ValueError("n_bins must be at least 1")
     y_arr = np.array([1.0 if int(y) > 0 else 0.0 for y in y_true], dtype=float)
     p_arr = np.clip(np.array([float(p) for p in probs], dtype=float), 0.0, 1.0)
     n = len(y_arr)
