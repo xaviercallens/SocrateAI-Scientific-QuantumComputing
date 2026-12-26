@@ -90,5 +90,5 @@ Every theorem compiles under `Lean 4.34.1` with `0 sorry` and `0 native_decide`,
 
 - [`AGENTS.md`](AGENTS.md) — Single source of truth for epistemic tiers (`A`, `A-cond`, `B`, `L`, `N/X`, `C`), `Producer != Verifier` separation, quarantine firewall, VM auto-stop, and human gates (`H-TIER`, `H-EXT`, `H-PUB`, `H-GCP`).
 - [`program/GOAL.md`](program/GOAL.md) & [`program/ROADMAP_QUEUE_2H.json`](program/ROADMAP_QUEUE_2H.json) — Complete milestone ledger (`Waves 1–18`) and automated 2-hour verification queue.
-- [`LL.md`](LL.md) & [`verification/`](verification/) — Timestamped lessons-learned log (`LL-01` to `LL-34`) and independent `T1-Verifier` audit reports.
+- [`LL.md`](LL.md) & [`verification/`](verification/) — Timestamped lessons-learned log (`LL-01` to `LL-51`) and independent `T1-Verifier` audit reports.
 - [`paper/zenodo_stage_and_deposit.py`](paper/zenodo_stage_and_deposit.py) — Offline SHA-256 Zenodo bundle staging (`--stage-only` performs `0` network calls until `SOCRATE_HPUB_APPROVED=1`).
