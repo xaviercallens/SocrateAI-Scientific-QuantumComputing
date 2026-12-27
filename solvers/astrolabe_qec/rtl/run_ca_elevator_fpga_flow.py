@@ -735,7 +735,6 @@ def run_full_ca_elevator_fpga_flow() -> dict[str, Any]:
 
         # 2. Lattice ECP5 open synthesis + full place-and-route (`Yosys + nextpnr-ecp5`)
         ecp5_json = tmp / "ca_elevator_ecp5.json"
-        ecp5_cfg = tmp / "ca_elevator_ecp5.config"
         yosys_ecp5_out = subprocess.run(
             [
                 "yosys",
