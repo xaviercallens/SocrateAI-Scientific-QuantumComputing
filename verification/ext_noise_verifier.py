@@ -155,7 +155,6 @@ def run(n, seed, integer_hook=None):
     rng = np.random.default_rng(seed)
     R = {}
     ih = integer_hook
-    sm = {}
     def go(name, ch, **kw):
         R[name] = cell(rng, n, ch, decs_extra=ih, **kw)
     for s in (0.15, 0.20, 0.25):
@@ -217,8 +216,7 @@ def make_integer_hook():
     """Black-box adapter around the producer's integer S=4 decoder (loaded AFTER the float path)."""
     sys.path.insert(0, "external_brief")
     import importlib
-    m = importlib.import_module("reproduce_2_results")
-    return m
+    return importlib.import_module("reproduce_2_results")
 
 
 if __name__ == "__main__":
