@@ -158,6 +158,12 @@ def calibration_brier_and_ece(
     y_true: Sequence[int], probs: Sequence[float], n_bins: int = 10
 ) -> tuple[float, float]:
     """Compute Brier score and equal-mass 10-bin Expected Calibration Error (ECE)."""
+    if len(y_true) != len(probs):
+        raise ValueError("y_true and probs must have the same length")
+    if len(y_true) == 0:
+        raise ValueError("y_true and probs must be non-empty")
+    if n_bins < 1:
+        raise ValueError("n_bins must be at least 1")
     y_arr = np.array([1.0 if int(y) > 0 else 0.0 for y in y_true], dtype=float)
     p_arr = np.clip(np.array([float(p) for p in probs], dtype=float), 0.0, 1.0)
     n = len(y_arr)
@@ -224,6 +230,8 @@ def pairwise_within_task_auroc(
     task_ids: Sequence[str], y_true: Sequence[int], scores: Sequence[float]
 ) -> float:
     """Group-AUROC: mean exact Mann-Whitney U computed strictly WITHIN each task_id."""
+    if not (len(task_ids) == len(y_true) == len(scores)):
+        raise ValueError("task_ids, y_true and scores must be sequences of equal length")
     by_task: dict[str, tuple[list[float], list[float]]] = {}
     for tid, y, s in zip(task_ids, y_true, scores):
         pos_list, neg_list = by_task.setdefault(tid, ([], []))

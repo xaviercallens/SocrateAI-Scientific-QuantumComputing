@@ -41,7 +41,7 @@ def run_tier(tier, tmp):
     exe = tmp / f'sim_{tier}.vvp'
     subprocess.run(['iverilog', '-g2005', '-o', str(exe), str(RTL_DIR / 'astrolabe_e8_decoder.v'), str(tb)], check=True)
     r = subprocess.run(['vvp', str(exe)], text=True, capture_output=True)
-    line = [l for l in r.stdout.splitlines() if 'RTL_SIM' in l]
+    line = [line_item for line_item in r.stdout.splitlines() if 'RTL_SIM' in line_item]
     return {'n': n, 'result': line[-1] if line else r.stdout[-200:]}
 
 if __name__ == '__main__':

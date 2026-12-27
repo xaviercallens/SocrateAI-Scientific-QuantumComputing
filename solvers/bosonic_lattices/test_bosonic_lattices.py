@@ -4,21 +4,16 @@
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
-import flint
 import numpy as np
-import pytest
 
 from arb_symplectic_gkp import (
-    ARB_PREC_BITS,
     arb_certified_theta_excess,
     build_standard_unimodular_lattices,
     canonical_symplectic_form,
     certify_6d_symplectic_obstruction,
     optimize_siegel_h3_symplectic_gkp,
-    siegel_h3_basis_from_params,
 )
 from crosstalk_2d_chip import run_2d_crosstalk_study
 

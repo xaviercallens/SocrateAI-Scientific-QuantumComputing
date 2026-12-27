@@ -541,10 +541,10 @@ pub struct ClassicalBaselineMetrics {
 }
 
 pub fn compute_ronnow_ttt99(sweeps_per_trial: usize, p_succ: f64) -> usize {
-    if p_succ >= 0.99 {
-        sweeps_per_trial
-    } else if p_succ <= 1e-9 {
+    if p_succ.is_nan() || p_succ <= 1e-9 {
         usize::MAX
+    } else if p_succ >= 0.99 {
+        sweeps_per_trial
     } else {
         let reps = ((1.0_f64 - 0.99).ln() / (1.0 - p_succ).ln()).ceil() as usize;
         sweeps_per_trial.saturating_mul(reps.max(1))

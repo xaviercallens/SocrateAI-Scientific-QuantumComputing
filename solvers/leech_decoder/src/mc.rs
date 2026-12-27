@@ -26,6 +26,12 @@ impl Ctx {
     }
 }
 
+impl Default for Ctx {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// Per-coordinate sigmas: set S gets sigma*eta^(1/4), complement sigma*eta^(-1/4) (geometric mean = sigma).
 pub fn sigmas(sigma: f64, eta: f64, set: &str) -> [f64; 24] {
     let hi = sigma * eta.powf(0.25);
@@ -35,7 +41,7 @@ pub fn sigmas(sigma: f64, eta: f64, set: &str) -> [f64; 24] {
         let in_s = match set {
             "even" => i % 2 == 0,
             "first" => i < 12,
-            _ => panic!("unknown set"),
+            _ => panic!("unknown set {set:?}: expected \"even\" or \"first\""),
         };
         if in_s {
             s[i] = hi;

@@ -29,7 +29,6 @@ Integrates the December 15, 2026 internal Bridge Document into
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 from fractions import Fraction
 import hashlib
 import json
@@ -39,7 +38,7 @@ import random
 from typing import Sequence
 
 from flint import acb, acb_series, arb, arb_series, ctx
-from mpmath import fabs, findroot, mp, mpc, mpf, zeta as mp_zeta
+from mpmath import fabs, findroot, mp, mpf, zeta as mp_zeta
 import numpy as np
 
 

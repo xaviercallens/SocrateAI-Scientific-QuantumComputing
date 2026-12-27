@@ -47,12 +47,12 @@ def score(order):
 def main():
     rng = random.Random(20261219)
     best = None
-    for restart in range(6):
+    for _restart in range(6):
         order = list(range(24))
         rng.shuffle(order)
         cur = score(order)
         temp = 3.0
-        for it in range(6000):
+        for _it in range(6000):
             i, j = rng.sample(range(24), 2)
             order[i], order[j] = order[j], order[i]
             new = score(order)

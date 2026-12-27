@@ -15,15 +15,12 @@ Epistemic tier:
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Dict, List, Tuple
 
 import flint
 import numpy as np
-from scipy.linalg import sqrtm
 from scipy.optimize import minimize
 
 ARB_PREC_BITS = 256
