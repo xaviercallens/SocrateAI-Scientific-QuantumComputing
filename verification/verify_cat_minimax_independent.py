@@ -134,6 +134,8 @@ def optimize_alpha_sq_scipy(
 
 def factory_qubits_2023(d_fac: int) -> int:
     """arXiv:2302.06639 p. 27: 5 * (2 d_fac - 1) physical qubits per Toffoli factory."""
+    if d_fac < 1:
+        raise ValueError(f"Code distance must be at least 1, got {d_fac}")
     return 5 * (2 * d_fac - 1)
 
 
@@ -326,6 +328,8 @@ def ler_elevator_15_9_3(p_z: float, p_x: float, d_z: int) -> tuple[float, float]
 
 def elevator_15_9_3_overhead(d_z: int) -> float:
     """arXiv:2610.37839v2 Eq. (154): n_over = (16 / 9) * (2 * d_Z - 1)."""
+    if d_z < 1:
+        raise ValueError(f"Code distance must be at least 1, got {d_z}")
     return (16.0 / 9.0) * (2 * d_z - 1)
 
 
