@@ -35,7 +35,7 @@ from typing import Any
 
 import numpy as np
 
-from build_amendment_q1_tasks import TASKS_DIR, verify_q1_task_subprocess
+from build_amendment_q1_tasks import TASKS_DIR
 from build_ood_w5_tasks import OOD_W5_CATALOG_PATH, OOD_W5_MANIFEST_PATH
 from harvest_2turn_cpu import SHARDS_DIR, verify_sealed_shard_integrity
 from honest_auroc import audit_code_length_confounding, evaluate_honest_auroc
@@ -252,7 +252,7 @@ def run_live_cuda_t4_training(
 ) -> dict[str, Any]:
     """Live PyTorch + Transformers + BitsAndBytes NF4 `ker(V_0)` training on GCP NVIDIA T4 (coexistence-safe)."""
     budget = enforce_budget_fuse(max_hours=max_hours, max_usd_cap=max_usd)
-    inputs = verify_all_input_catalogs_and_shards()
+    verify_all_input_catalogs_and_shards()
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 
     try:
