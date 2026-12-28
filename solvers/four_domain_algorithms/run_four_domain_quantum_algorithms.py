@@ -837,7 +837,6 @@ def run_p3_bliss_qubitization_p450_benchmark() -> dict[str, Any]:
         # On the 2-state subspace {|01>, |10>} U |rest>, U_hop = (X_p Z.. X_q + Y_p Z.. Y_q)/2 + P_{00,11}?
         # Better: decompose 0.5*(XX + YY) on full 256-dim space into the two genuine Pauli unitaries X_p Z.. X_q and Y_p Z.. Y_q!
         # Let's verify W directly on the 70-dim sector using standard block-encoding dilation of H_sector / lambda_bliss!
-        pass
 
     # Exact block-encoding unitary dilation of A = (H_bliss_sector - id_offset * I_70) / lambda_bliss (||A||_2 <= 1)
     h_sec_shifted = h_bliss_full[np.ix_(sector_idx, sector_idx)] - id_offset * np.eye(len(sector_idx))
